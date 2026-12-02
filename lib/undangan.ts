@@ -1,4 +1,4 @@
-import type { Db } from './db';
+import { bacaJson, type Db } from './db.ts';
 
 export type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
 export type Undangan = {
@@ -27,7 +27,9 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
              or exists (select 1 from orders o where o.project_id = p.id and o.status = 'lunas'))`,
     [token],
   );
-  if (!g || !g.published_at || !g.config) return null;
+  if (!g || !g.published_at) return null;
+  const konfig = bacaJson<{ nama1?: string; nama2?: string; batas_rsvp?: string }>(g.config);
+  if (!konfig) return null;
 
   const sesi = await db.query<Sesi>(
     `select s.id::text, s.nama, s.mulai::text, s.zona, s.lokasi
@@ -49,9 +51,9 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
     projectId: g.project_id,
     guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
     acara: {
-      nama1: g.config.nama1 || '',
-      nama2: g.config.nama2 || '',
-      batasRsvp: g.config.batas_rsvp || null,
+      nama1: konfig.nama1 || '',
+      nama2: konfig.nama2 || '',
+      batasRsvp: konfig.batas_rsvp || null,
       terbit: true,
     },
     sesi,

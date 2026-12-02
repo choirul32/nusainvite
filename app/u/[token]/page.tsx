@@ -28,7 +28,7 @@ export default async function HalamanTamu({
         <header className="nx-ticket-head">
           <div className="nx-eyebrow">BOARDING PASS · UNDANGAN</div>
           <div className="nx-title" style={{ fontSize: 25, marginTop: 8 }}>
-            {u.acara.nama1} &amp; {u.acara.nama2}
+            {u.acara.nama1 || u.acara.nama2 ? `${u.acara.nama1} & ${u.acara.nama2}` : 'Undangan Pernikahan'}
           </div>
           <div className="nx-sub">Kami menantikan kehadiranmu di hari bahagia kami.</div>
           <div className="nx-ticket-route">

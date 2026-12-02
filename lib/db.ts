@@ -18,6 +18,21 @@ export function getDb(): Promise<Db> {
   return g.__db;
 }
 
+/* Kolom jsonb kadang datang sebagai objek (PGlite) dan kadang sebagai string JSON
+   (driver postgres di Supabase lewat sql.unsafe). Fungsi ini menormalkan keduanya. */
+export function bacaJson<T>(nilai: unknown): T | null {
+  if (nilai == null) return null;
+  if (typeof nilai === 'string') {
+    try {
+      return JSON.parse(nilai) as T;
+    } catch {
+      return null;
+    }
+  }
+  if (typeof nilai === 'object') return nilai as T;
+  return null;
+}
+
 async function buatKlien(): Promise<Db> {
   const url = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL;
   if (url) {

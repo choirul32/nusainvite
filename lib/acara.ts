@@ -1,4 +1,4 @@
-import type { Db } from './db';
+import { bacaJson, type Db } from './db.ts';
 import { sudahLunas } from './pesanan.ts';
 
 export type KonfigurasiAcara = {
@@ -18,14 +18,15 @@ export async function ambilAcara(db: Db, projectId: number): Promise<Acara | nul
     [projectId],
   );
   if (!p) return null;
+  const jenis = (v: unknown) => bacaJson<KonfigurasiAcara>(v) ?? { nama1: '', nama2: '' };
   const sesi = await db.query<{ id: string; nama: string; mulai: string; zona: string; lokasi: string }>(
     `select id::text, nama, mulai::text, zona, lokasi from event_sessions where project_id = $1 order by mulai`,
     [projectId],
   );
   return {
     projectId,
-    draft: p.draft_config || { nama1: '', nama2: '' },
-    terbit: p.published_config,
+    draft: jenis(p.draft_config),
+    terbit: p.published_config ? bacaJson<KonfigurasiAcara>(p.published_config) : null,
     publishedAt: p.published_at,
     sesi,
   };
@@ -51,14 +52,15 @@ export async function simpanDraft(db: Db, projectId: number, input: { nama1: str
 }
 
 export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan> {
-  const [p] = await db.query<{ draft_config: KonfigurasiAcara; ada_sesi: string }>(
+  const [p] = await db.query<{ draft_config: unknown; ada_sesi: string }>(
     `select draft_config, (select count(*)::text from event_sessions where project_id = $1) as ada_sesi
        from projects where id = $1`,
     [projectId],
   );
   if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
   if (!(await sudahLunas(db, projectId))) return { ok: false, alasan: 'pesanan belum lunas — selesaikan pembayaran dulu' };
-  if (!p.draft_config?.nama1 || !p.draft_config?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
+  const draft = bacaJson<KonfigurasiAcara>(p.draft_config);
+  if (!draft?.nama1 || !draft?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };
 
   await db.query(
