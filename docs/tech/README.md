@@ -75,7 +75,11 @@ curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
   -d url=https://<domain>/api/telegram -d secret_token=$TELEGRAM_WEBHOOK_SECRET
 ```
 
-Perintah: `/start` (tombol Mini App), `/rekap`, `/tamu Nama | kuota`, `/terbit` (pemilik), `/bantuan`.
+Perintah: `/start`, `/buat Rani & Dimas` (acara pertama), `/sesi Nama | 2027-02-20 18:30 | Lokasi`,
+`/tamu Nama | kuota`, `/rekap`, `/terbit` (pemilik), `/bantuan`.
+
+Mode pengembangan tanpa domain: `npm run bot` menjalankan long polling (tidak perlu HTTPS/webhook).
+Tombol Mini App hanya dikirim kalau `APP_URL` https; kalau http, bot mengirim tautan teks.
 Update ganda diabaikan lewat tabel `bot_updates` (migrasi 0003).
 
 ## Definisi KPI

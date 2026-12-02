@@ -1,7 +1,7 @@
 import type { Db } from './db';
 import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
-import { terbitkan } from './acara.ts';
+import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
 
 export type Update = {
@@ -36,6 +36,8 @@ const BANTUAN = [
   '<b>Perintah Nusainvite</b>',
   '/start — buka dashboard',
   '/rekap — angka RSVP dan check-in',
+  '/buat Rani & Dimas — buat acara pertama',
+  '/sesi Nama | 2027-02-20 18:30 | Lokasi — tambah sesi',
   '/tamu Nama | kuota — tambah tamu dan dapat link pribadi',
   '/terbit — terbitkan perubahan acara (pemilik)',
   '/bantuan — pesan ini',
@@ -73,7 +75,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     }
     await kirim(deps, pesan.chat.id,
       `Halo ${esc(anggota.nama || pesan.from.first_name)}! Kamu masuk sebagai <b>${anggota.peran}</b>.\n\n` +
-      'Ketuk tombol di bawah untuk membuka dashboard.', tombol);
+      (tombol ? 'Ketuk tombol di bawah untuk membuka dashboard.' : `Buka dashboard: ${esc(deps.appUrl)}/app`), tombol);
     return { dibalas: true };
   }
 
@@ -83,7 +85,26 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   }
 
   if (!anggota) {
-    await kirim(deps, pesan.chat.id, `ID Telegram kamu belum terdaftar. Kirim ini ke pemilik acara: <code>${pesan.from.id}</code>`);
+    if (perintah === '/buat') {
+      const cocok = argumen.split(/\s*(?:&|dan)\s*/i).filter(Boolean);
+      if (cocok.length !== 2) {
+        await kirim(deps, pesan.chat.id, 'Format: <code>/buat Rani & Dimas</code>');
+        return { dibalas: true };
+      }
+      const h = await buatAcara(deps.db, { tgId: pesan.from.id, nama: pesan.from.first_name || '', nama1: cocok[0], nama2: cocok[1] });
+      await kirim(deps, pesan.chat.id, h.ok
+        ? `Acara <b>${esc(cocok[0])} & ${esc(cocok[1])}</b> dibuat. ✅\n\n` +
+          'Langkah berikutnya:\n' +
+          '1. <code>/sesi Resepsi | 2027-02-20 18:30 | Gedung Melati</code>\n' +
+          '2. <code>/tamu Budi Santoso | 2</code>\n' +
+          '3. <code>/terbit</code>'
+        : `Gagal: ${esc(h.alasan)}`);
+      return { dibalas: true };
+    }
+    await kirim(deps, pesan.chat.id,
+      `ID Telegram kamu belum terdaftar.\n\n` +
+      `Buat acara: <code>/buat Rani & Dimas</code>\n` +
+      `Atau kirim ID ini ke pemilik acara: <code>${pesan.from.id}</code>`);
     return { dibalas: true };
   }
 
@@ -94,6 +115,30 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       `<b>Rekap acara</b>\n` +
       `Diundang ${r.diundang} · Hadir ${r.hadir} · Tidak ${r.tidak} · Belum ${r.belum}\n` +
       `Akan datang ${r.orangHadir} orang · Check-in ${r.sudahCheckin}\n\n${baris || 'Belum ada sesi.'}`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/sesi') {
+    if (anggota.peran !== 'pemilik') {
+      await kirim(deps, pesan.chat.id, 'Hanya pemilik yang bisa menambah sesi.');
+      return { dibalas: true };
+    }
+    const [namaSesi, waktuMentah, lokasi] = argumen.split('|').map((x) => (x || '').trim());
+    if (!namaSesi || !waktuMentah) {
+      await kirim(deps, pesan.chat.id, 'Format: <code>/sesi Resepsi | 2027-02-20 18:30 | Gedung Melati</code>');
+      return { dibalas: true };
+    }
+    const m = waktuMentah.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})$/);
+    if (!m) {
+      await kirim(deps, pesan.chat.id, 'Waktu harus <code>YYYY-MM-DD HH:mm</code> (WIB).');
+      return { dibalas: true };
+    }
+    const h = await tambahSesi(deps.db, anggota.projectId, {
+      nama: namaSesi, mulai: `${m[1]}T${m[2]}:00+07:00`, lokasi: lokasi || '',
+    });
+    await kirim(deps, pesan.chat.id, h.ok
+      ? `Sesi <b>${esc(namaSesi)}</b> ditambahkan: ${esc(waktuMentah)} WIB${lokasi ? ', ' + esc(lokasi) : ''}.`
+      : `Gagal: ${esc(h.alasan)}`);
     return { dibalas: true };
   }
 

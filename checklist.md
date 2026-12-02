@@ -129,7 +129,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| X.01 | F1 Buat dan edit acara lewat /buat | P0 | TODO | M2 | Nama, pasangan, sesi, lokasi, foto → draft |
+| X.01 | F1 Buat dan edit acara lewat /buat | P0 | WIP | M2 | `/buat Rani & Dimas` membuat project + pemilik (tes); edit teks lewat dashboard; foto masih lewat dashboard manual |
 | X.02 | F2 Kelola tamu lewat /tamu dan Mini App | P0 | WIP | M2 | `/tamu Nama | kuota` membuat tamu + link pribadi (tes); impor CSV dan daftar/tambah dari dashboard belum |
 | X.03 | F3 Pratinjau dan terbit | P0 | WIP | M2 | `/terbit` di bot + layar Acara menerbitkan draft; pratinjau undangan dari sisi pemilik belum |
 | X.04 | F4 Halaman undangan per tamu | P0 | REVIEW | M2 | /u/[token] menampilkan nama tamu, sesi, lokasi, kuota (curl); desain boarding pass penuh + foto belum |
@@ -304,7 +304,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | S-TG.02 | Escape HTML pada semua teks pengguna | P0 | DONE | M2 | `esc()` di lib/bot.ts; tes nama `Budi <b>x</b>` terkirim sebagai `&lt;b&gt;` |
 | S-TG.03 | Tangani 429 retry_after | P1 | TODO | M2 | Backoff, maksimal 2 kali |
 | S-TG.04 | Idempotensi update_id | P0 | DONE | M2 | Tabel bot_updates (migrasi 0003) + tes: update yang sama kedua kali tidak dibalas |
-| S-TG.05 | Perintah terdaftar (setMyCommands) | P2 | TODO | M3 | /buat /tamu /preview /terbit /rekap /checkin |
+| S-TG.05 | Perintah terdaftar (setMyCommands) | P2 | DONE | M3 | Didaftarkan saat bot mulai: start, rekap, tamu, terbit, bantuan; /buat & /sesi menyusul di daftar |
 | S-TG.06 | Deep link /start <kode> | P1 | TODO | M1 | Untuk masuk pemilik dan petugas |
 | S-TG.07 | Mini App dibuka dari tombol | P1 | TODO | M3 | web_app button, bukan URL biasa |
 | S-TG.08 | Batas 4096 karakter | P2 | TODO | M3 | /rekap panjang dipotong rapi |

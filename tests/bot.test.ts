@@ -54,6 +54,13 @@ test('/start anggota mengirim tombol Mini App', async () => {
   assert.equal(kb.inline_keyboard[0][0].web_app.url, 'https://nusainvite.test/app');
 });
 
+test('/start tanpa HTTPS mengirim tautan teks, bukan tombol web_app', async () => {
+  await siapkan();
+  await tanganiUpdate({ ...deps, appUrl: 'http://localhost:3000' }, pesan('/start', 900));
+  assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/app/);
+  assert.equal(terkirim[0].body.reply_markup, undefined);
+});
+
 test('/rekap mengirim angka dari database', async () => {
   await siapkan();
   const [g] = await db.query<{ id: string }>(
@@ -74,6 +81,34 @@ test('/tamu menambah tamu dan mengirim link pribadi', async () => {
   const [g] = await db.query<{ nama: string; kuota: number }>(`select nama, kuota from guests`);
   assert.equal(g.nama, 'Budi Santoso');
   assert.equal(g.kuota, 2);
+});
+
+test('/buat membuat acara baru dan menjadikan pengirim pemilik', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/buat Rani & Dimas', 4242));
+  assert.match(terkirim[0].body.text, /dibuat/);
+  const [m] = await db.query<{ peran: string; project_id: string }>(`select peran, project_id::text from members where tg_id = 4242`);
+  assert.equal(m.peran, 'pemilik');
+  const [p] = await db.query<{ draft_config: { nama1: string } }>(`select draft_config from projects where id = $1`, [m.project_id]);
+  assert.equal(p.draft_config.nama1, 'Rani');
+});
+
+test('/buat dengan format salah tidak membuat apa pun', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/buat Rani', 4243));
+  assert.match(terkirim[0].body.text, /Format/);
+  const r = await db.query(`select 1 from projects where owner_tg_id = 4243`);
+  assert.equal(r.length, 0);
+});
+
+test('/sesi menambah sesi dengan waktu WIB', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/sesi Ngunduh | 2027-02-21 10:00 | Rumah'));
+  assert.match(terkirim[0].body.text, /Ngunduh/);
+  const [s2] = await db.query<{ mulai: string; lokasi: string }>(
+    `select mulai::text, lokasi from event_sessions where nama = 'Ngunduh'`);
+  assert.ok(s2, 'sesi tersimpan');
+  assert.match(s2.mulai, /2027-02-21 03:00:00\+00/);
 });
 
 test('petugas tidak bisa menambah tamu atau menerbitkan', async () => {

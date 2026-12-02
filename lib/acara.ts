@@ -89,3 +89,25 @@ export async function hapusSesi(db: Db, projectId: number, sessionId: string): P
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'sesi.hapus', 'event_sessions', $2::text)`, [projectId, sessionId]);
   return { ok: true };
 }
+
+/* Buat acara pertama untuk pemilik baru (dipanggil dari bot /buat).
+   Hasil: project + anggota pemilik; sesi dan penerbitan menyusul lewat /sesi dan /terbit. */
+export async function buatAcara(
+  db: Db,
+  input: { tgId: number; nama: string; nama1: string; nama2: string },
+): Promise<{ ok: true; projectId: number } | { ok: false; alasan: string }> {
+  const nama1 = input.nama1.trim().slice(0, 60);
+  const nama2 = input.nama2.trim().slice(0, 60);
+  if (nama1.length < 1 || nama2.length < 1) return { ok: false, alasan: 'tulis dua nama, contoh: /buat Rani & Dimas' };
+
+  const [p] = await db.query<{ id: string }>(
+    `insert into projects (owner_tg_id, draft_config) values ($1, $2::jsonb) returning id::text`,
+    [input.tgId, JSON.stringify({ nama1, nama2 })],
+  );
+  await db.query(
+    `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'pemilik')`,
+    [p.id, input.tgId, (input.nama || '').slice(0, 80)],
+  );
+  await db.query(`insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values ($1::bigint, $2::bigint, 'acara.buat', 'projects', $1::text)`, [p.id, input.tgId]);
+  return { ok: true, projectId: Number(p.id) };
+}

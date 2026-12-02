@@ -11,7 +11,8 @@
     "dev:local": "ALLOW_PGLITE_DEV=1 next dev",
     "seed": "ALLOW_PGLITE_DEV=1 node scripts/seed-dev.ts",
     "migrate": "node --env-file=.env.local scripts/migrate.ts",
-    "uji:rls": "node --env-file=.env.local scripts/uji-rls.ts"
+    "uji:rls": "node --env-file=.env.local scripts/uji-rls.ts",
+    "bot": "node --env-file=.env.local scripts/bot-poll.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
