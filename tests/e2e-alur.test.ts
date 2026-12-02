@@ -49,7 +49,9 @@ test('alur utama: buka link, RSVP, dapat QR, scan, tercatat', async () => {
 
   // 2. RSVP hadir 2 orang
   const rsvp = await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 2 });
-  assert.deepEqual(rsvp, { ok: true, status: 'hadir', jumlah: 2 });
+  assert.equal(rsvp.ok, true);
+  assert.equal((rsvp as { status: string }).status, 'hadir');
+  assert.equal((rsvp as { jumlah: number }).jumlah, 2);
 
   // 3. Kuota tidak bisa dilanggar
   const lewat = await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 3 });

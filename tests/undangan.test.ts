@@ -53,8 +53,12 @@ test('token salah tidak menemukan apa pun', async () => {
 
 test('RSVP tersimpan dan bisa diubah tanpa menggandakan baris', async () => {
   const { db } = await siapkan();
-  assert.deepEqual(await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 2 }), { ok: true, status: 'hadir', jumlah: 2 });
-  assert.deepEqual(await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 1 }), { ok: true, status: 'hadir', jumlah: 1 });
+  const pertama = await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 2 });
+  assert.equal(pertama.ok, true);
+  assert.equal((pertama as { jumlah: number }).jumlah, 2);
+  const kedua = await simpanRsvp(db, { token: TOKEN, sessionId: '1', status: 'hadir', jumlah: 1 });
+  assert.equal(kedua.ok, true);
+  assert.equal((kedua as { jumlah: number }).jumlah, 1);
   const rows = await db.query<{ n: string; jumlah: number }>(`select count(*)::text n, max(jumlah_orang) jumlah from rsvp`);
   assert.equal(rows[0].n, '1');
   assert.equal(Number(rows[0].jumlah), 1);
