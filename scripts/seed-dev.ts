@@ -24,6 +24,12 @@ await db.query(`insert into guests (project_id, nama, kategori, kuota, token, qr
   (1, 'Budi Santoso', 'Keluarga', 2, $1, $2),
   (1, 'Sari Wulandari', 'Teman kantor', 1, $3, $4)`, [t1, token(), t2, token()]);
 
+// Insert di atas memakai id eksplisit; identity tidak otomatis naik. Sinkronkan agar
+// penambahan berikutnya (mis. /tamu di bot) tidak bentrok primary key.
+await db.query(`select setval(pg_get_serial_sequence('projects','id'), (select coalesce(max(id),1) from projects))`);
+await db.query(`select setval(pg_get_serial_sequence('event_sessions','id'), (select coalesce(max(id),1) from event_sessions))`);
+await db.query(`select setval(pg_get_serial_sequence('guests','id'), (select coalesce(max(id),1) from guests))`);
+
 const port = process.env.PORT || 3000;
 console.log('Data contoh siap.');
 console.log(`Tamu 1 (Budi, kuota 2): http://localhost:${port}/u/${t1}`);

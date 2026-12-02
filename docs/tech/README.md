@@ -58,6 +58,19 @@ Identitas datang dari Telegram (`initData` untuk Mini App, `/start <kode>` untuk
 - Akses langsung dari klien (kalau ada) memakai JWT Supabase berisi `project_id`; policy membatasi ke proyek tersebut.
 - Kunci service role hanya di environment Vercel, bukan `NEXT_PUBLIC_*`.
 
+## Bot
+
+Webhook: `POST /api/telegram`, header `x-telegram-bot-api-secret-token` harus sama dengan `TELEGRAM_WEBHOOK_SECRET`.
+Daftarkan sekali setelah token ada:
+
+```bash
+curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+  -d url=https://<domain>/api/telegram -d secret_token=$TELEGRAM_WEBHOOK_SECRET
+```
+
+Perintah: `/start` (tombol Mini App), `/rekap`, `/tamu Nama | kuota`, `/terbit` (pemilik), `/bantuan`.
+Update ganda diabaikan lewat tabel `bot_updates` (migrasi 0003).
+
 ## Definisi KPI
 
 | KPI | Rumus | Sumber |

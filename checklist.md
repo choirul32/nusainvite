@@ -121,7 +121,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A09.03 | Format error konsisten | P1 | TODO | M2 | Satu bentuk JSON error, pesan bahasa Indonesia |
 | A09.04 | Idempotensi aksi penting | P0 | DONE | M2 | RSVP pakai ON CONFLICT update; check-in ON CONFLICT do nothing + kembalikan waktu pertama (tes) |
 | A09.05 | Upload file aman | P0 | TODO | M2 | Hanya gambar, batas ukuran, nama file acak |
-| A09.06 | Webhook bot aman | P0 | TODO | M2 | secret_token Telegram + tolak selain POST |
+| A09.06 | Webhook bot aman | P0 | DONE | M2 | /api/telegram menolak tanpa header `x-telegram-bot-api-secret-token` (401, diuji curl 2 Des) |
 | A09.07 | Rate limit endpoint publik | P0 | TODO | M4 | Halaman tamu dan RSVP |
 | A09.08 | Dokumentasi API | P2 | TODO | M6 | OpenAPI atau tabel route di README |
 
@@ -130,19 +130,19 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | X.01 | F1 Buat dan edit acara lewat /buat | P0 | TODO | M2 | Nama, pasangan, sesi, lokasi, foto → draft |
-| X.02 | F2 Kelola tamu lewat /tamu dan Mini App | P0 | TODO | M2 | Manual + CSV; baris bermasalah dilaporkan (contoh desain: 48 masuk, 2 gagal) |
-| X.03 | F3 Pratinjau dan terbit | P0 | TODO | M2 | /preview, /terbit; tamu hanya lihat versi terbit |
+| X.02 | F2 Kelola tamu lewat /tamu dan Mini App | P0 | WIP | M2 | `/tamu Nama | kuota` membuat tamu + link pribadi (tes); impor CSV dan daftar/tambah dari dashboard belum |
+| X.03 | F3 Pratinjau dan terbit | P0 | WIP | M2 | `/terbit` di bot + layar Acara menerbitkan draft; pratinjau undangan dari sisi pemilik belum |
 | X.04 | F4 Halaman undangan per tamu | P0 | REVIEW | M2 | /u/[token] menampilkan nama tamu, sesi, lokasi, kuota (curl); desain boarding pass penuh + foto belum |
 | X.05 | F5 RSVP per sesi | P0 | REVIEW | M2 | Tersimpan per sesi, bisa diubah, dibatasi kuota + batas waktu (tes); belum diuji di Supabase |
 | X.06 | F6 Boarding pass ber-QR | P0 | REVIEW | M2 | /u/[token]/qr menghasilkan SVG QR dari qr_token (bukan token link, tanpa PII); muncul setelah RSVP hadir |
-| X.07 | F7 Notifikasi dan /rekap | P1 | TODO | M3 | RSVP baru → chat pemilik; angka sama dengan dashboard |
+| X.07 | F7 Notifikasi dan /rekap | P1 | WIP | M3 | `/rekap` di bot memakai fungsi yang sama dengan dashboard (tes); notifikasi RSVP baru belum |
 | X.08 | F8 Check-in dan tolak scan ganda | P0 | WIP | M3 | lib checkin + halaman /c/[token]; idempotensi diuji. Kurang: kamera Mini App, cari nama, sesi petugas dari members |
 | X.09 | F9 Dashboard Mini App 4 layar | P0 | REVIEW | M3 | 4 layar jalan dengan data nyata (Ringkasan, Tamu, Check-in, Acara); SDK Telegram (expand/back/theme) belum |
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
 | X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | TODO | M5 | Konfirmasi transfer/QRIS + akses terbit setelah dibayar; gateway ditunda |
-| X.14 | Tambah dan ubah sesi acara | P1 | TODO | M3 | Desain punya "Tambah sesi"; sekarang sesi hanya dari seed |
+| X.14 | Tambah dan ubah sesi acara | P1 | WIP | M3 | Tambah + hapus sesi dari layar Acara (form + API, owner-only, uji curl); ubah sesi yang ada belum |
 
 ## A11 Frontend Web (halaman tamu)
 
@@ -238,7 +238,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M1 | Alur tamu, check-in, izin |
-| A23.02 | Unit test | P1 | DONE | M2 | 32 tes lulus: auth/sesi 11, RSVP+check-in+RLS 10, dashboard+anggota 5, acara+scope check-in 6 |
+| A23.02 | Unit test | P1 | DONE | M2 | 41 tes: auth/sesi 11, RSVP+check-in+RLS 10, dashboard+anggota 5, acara+sesi+scope 10, bot 7 (termasuk update ganda & escape) |
 | A23.03 | Integration test | P1 | DONE | M2 | tests/undangan.test.ts menjalankan migrasi asli di PGlite dan menguji RSVP, check-in, RLS |
 | A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
 | A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |
@@ -300,10 +300,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| S-TG.01 | Webhook dengan secret_token | P0 | TODO | M2 | Tolak request tanpa header benar |
-| S-TG.02 | Escape HTML pada semua teks pengguna | P0 | TODO | M2 | Nama tamu dan acara masuk parse_mode HTML |
+| S-TG.01 | Webhook dengan secret_token | P0 | DONE | M2 | /api/telegram: 401 tanpa header benar (uji curl); daftarkan setelah token bot ada |
+| S-TG.02 | Escape HTML pada semua teks pengguna | P0 | DONE | M2 | `esc()` di lib/bot.ts; tes nama `Budi <b>x</b>` terkirim sebagai `&lt;b&gt;` |
 | S-TG.03 | Tangani 429 retry_after | P1 | TODO | M2 | Backoff, maksimal 2 kali |
-| S-TG.04 | Idempotensi update_id | P0 | TODO | M2 | Bot bisa menerima update ganda |
+| S-TG.04 | Idempotensi update_id | P0 | DONE | M2 | Tabel bot_updates (migrasi 0003) + tes: update yang sama kedua kali tidak dibalas |
 | S-TG.05 | Perintah terdaftar (setMyCommands) | P2 | TODO | M3 | /buat /tamu /preview /terbit /rekap /checkin |
 | S-TG.06 | Deep link /start <kode> | P1 | TODO | M1 | Untuk masuk pemilik dan petugas |
 | S-TG.07 | Mini App dibuka dari tombol | P1 | TODO | M3 | web_app button, bukan URL biasa |

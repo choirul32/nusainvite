@@ -177,12 +177,27 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
 
       <Kotak judul="Sesi acara">
         {a.sesi.map((s) => (
-          <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '7px 0', borderTop: '1px solid #F0EDE4' }}>
+          <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: 12, padding: '7px 0', borderTop: '1px solid #F0EDE4' }}>
             <span>{s.nama}</span>
-            <span style={{ color: '#55617A' }}>{jam(s.mulai)} · {s.lokasi || 'lokasi menyusul'}</span>
+            <span style={{ color: '#55617A', flex: 1, textAlign: 'right' }}>{jam(s.mulai)} · {s.lokasi || 'lokasi menyusul'}</span>
+            {bisa && (
+              <form method="post" action="/api/sesi">
+                <input type="hidden" name="aksi" value="hapus" />
+                <input type="hidden" name="id" value={s.id} />
+                <button type="submit" style={{ border: '1px solid #F0D5CE', background: '#F6DAD3', color: '#B4533C', borderRadius: 7, fontSize: 10, fontWeight: 700, padding: '4px 7px' }}>Hapus</button>
+              </form>
+            )}
           </div>
         ))}
-        <p style={{ fontSize: 11, color: '#55617A', margin: '8px 0 0' }}>Tambah/ubah sesi menyusul.</p>
+        {bisa && (
+          <form method="post" action="/api/sesi" style={{ borderTop: '1px solid #F0EDE4', paddingTop: 10, marginTop: 6 }}>
+            <input type="hidden" name="aksi" value="tambah" />
+            <Field label="Nama sesi"><input name="nama" placeholder="Resepsi" style={input} required /></Field>
+            <Field label="Mulai"><input type="datetime-local" name="mulai" style={input} required /></Field>
+            <Field label="Lokasi"><input name="lokasi" placeholder="Gedung Serbaguna" style={input} /></Field>
+            <button type="submit" style={{ width: '100%', padding: '9px 0', borderRadius: 9, border: '1px solid #C9D0E0', background: '#F4F1EA', fontSize: 12, fontWeight: 700 }}>Tambah sesi</button>
+          </form>
+        )}
       </Kotak>
 
       <Kotak judul="Penerbitan">

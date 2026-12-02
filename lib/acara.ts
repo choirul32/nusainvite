@@ -66,3 +66,26 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.terbit', 'projects', ($1::bigint)::text)`, [projectId]);
   return { ok: true };
 }
+
+export async function tambahSesi(db: Db, projectId: number, input: { nama: string; mulai: string; lokasi?: string; zona?: string }): Promise<HasilSimpan> {
+  const nama = input.nama.trim().slice(0, 40);
+  if (!nama) return { ok: false, alasan: 'nama sesi wajib' };
+  if (Number.isNaN(Date.parse(input.mulai))) return { ok: false, alasan: 'waktu sesi tidak sah' };
+  await db.query(
+    `insert into event_sessions (project_id, nama, mulai, lokasi, zona) values ($1, $2, $3, $4, $5)`,
+    [projectId, nama, input.mulai, (input.lokasi || '').slice(0, 120), input.zona || 'Asia/Jakarta'],
+  );
+  await db.query(`insert into audit (project_id, aksi, entitas) values ($1::bigint, 'sesi.tambah', 'event_sessions')`, [projectId]);
+  return { ok: true };
+}
+
+export async function hapusSesi(db: Db, projectId: number, sessionId: string): Promise<HasilSimpan> {
+  const [s] = await db.query<{ n: string }>(
+    `select count(*)::text n from event_sessions where id = $1 and project_id = $2`,
+    [sessionId, projectId],
+  );
+  if (!s || s.n === '0') return { ok: false, alasan: 'sesi tidak ditemukan di acara ini' };
+  await db.query(`delete from event_sessions where id = $1 and project_id = $2`, [sessionId, projectId]);
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'sesi.hapus', 'event_sessions', $2::text)`, [projectId, sessionId]);
+  return { ok: true };
+}

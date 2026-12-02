@@ -24,6 +24,9 @@ async function siapkan() {
     ['a'.repeat(40), 'q'.repeat(40), 'b'.repeat(40), 'r'.repeat(40), 'c'.repeat(40), 's'.repeat(40)]);
   await db.query(`insert into rsvp (guest_id, session_id, status, jumlah_orang) values (1, 2, 'hadir', 2), (2, 2, 'tidak', 0)`);
   await db.query(`insert into checkins (guest_id, session_id, petugas_tg_id) values (1, 2, 901)`);
+  await pg.exec(`select setval(pg_get_serial_sequence('projects','id'), (select coalesce(max(id),1) from projects))`);
+  await pg.exec(`select setval(pg_get_serial_sequence('event_sessions','id'), (select coalesce(max(id),1) from event_sessions))`);
+  await pg.exec(`select setval(pg_get_serial_sequence('guests','id'), (select coalesce(max(id),1) from guests))`);
 }
 
 test('ringkasan menghitung tamu, RSVP, dan check-in', async () => {

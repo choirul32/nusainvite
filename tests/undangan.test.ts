@@ -26,6 +26,9 @@ async function siapkan() {
   await db.query(`insert into guests (id, project_id, nama, kategori, kuota, token, qr_token) values (1, 1, 'Budi Santoso', 'Keluarga', 2, $1, $2)`, [TOKEN, QR]);
   await db.query(`insert into members (project_id, tg_id, nama, peran) values (1, 900, 'Rani', 'pemilik')`);
   return { pg, db };
+  await pg.exec(`select setval(pg_get_serial_sequence('projects','id'), (select coalesce(max(id),1) from projects))`);
+  await pg.exec(`select setval(pg_get_serial_sequence('event_sessions','id'), (select coalesce(max(id),1) from event_sessions))`);
+  await pg.exec(`select setval(pg_get_serial_sequence('guests','id'), (select coalesce(max(id),1) from guests))`);
 }
 
 test('undangan terbit bisa dibaca lewat token', async () => {
