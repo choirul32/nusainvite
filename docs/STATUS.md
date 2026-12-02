@@ -29,6 +29,14 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 | Rekap harian otomatis | `lib/rekap-harian.ts`, dipanggil `npm run bot` tiap 15 menit |
 | Pengingat tamu belum jawab | kartu di tab Ringkasan + `POST /api/pengingat` (3 hari) |
 | Log terstruktur | `lib/log.ts` (JSON satu baris, tanpa data pribadi) |
+| Error tracking | `instrumentation.ts` → `onRequestError` mencatat tiap error server sebagai JSON |
+| Cadangan & pulih | `npm run cadangkan` (JSON.gz semua tabel), `npm run pulihkan -- --berkas=... --paksa` |
+
+## Catatan penting
+
+Database dev sempat tertinggal satu migrasi (`0005_kode_masuk.sql`), sehingga
+tabel `login_codes` belum ada dan `/masuk` akan gagal saat dipakai. Setelah
+mengambil kode baru, **selalu** jalankan `npm run migrate`.
 
 ## Bug yang sudah ditutup
 
@@ -46,7 +54,8 @@ Semua langkahnya sudah ditulis rinci di **`docs/qa/uji-manual.md`**:
 3. Uji 5 pengguna baru dan UAT pemilik acara.
 4. Deploy Vercel + staging (butuh akun Vercel & Supabase terpisah).
 5. Buat bucket privat `acara` + isi `SUPABASE_SERVICE_ROLE_KEY` supaya unggah aktif.
-6. `pg_dump` belum ada di host ini → backup/restore belum bisa diuji.
+6. Tidak perlu pg_dump lagi: cadangan memakai `npm run cadangkan` (logis, JSON.gz).
+   Pemulihan sudah diuji round-trip (tes `cadangan.test.ts`).
 
 ## Cara menjalankan
 
@@ -57,6 +66,7 @@ npm run build && npm start   # produksi
 npm test               # semua tes
 npm run seed           # data contoh 120 tamu (PGlite)
 npm run bersihkan      # cek data yang akan dihapus kebijakan retensi
+npm run cadangkan      # cadangan JSON.gz ke ./cadangan (simpan 14 terakhir)
 ```
 
 Login dashboard: kirim `/masuk` ke bot, lalu tempel kode di `/masuk`.

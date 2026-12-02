@@ -107,8 +107,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A08.03 | Row Level Security di semua tabel | P0 | DONE | M1 | Diterapkan di Supabase; `npm run uji:rls` membuktikan baris ada di server tapi anon melihat 0 baris (status 200, data kosong) |
 | A08.04 | Unique index check-in | P0 | DONE | M1 | UNIQUE(guest_id, session_id); tes: scan kedua tidak menambah baris dan mengembalikan waktu pertama |
 | A08.05 | Unique index RSVP | P0 | DONE | M1 | Tes: RSVP diubah dua kali tetap satu baris; trigger menolak jumlah > kuota walau lewat SQL langsung |
-| A08.06 | Cadangan otomatis | P0 | WIP | M5 | scripts/backup.sh + npm run backup ada; pg_dump belum terpasang di host ini |
-| A08.07 | Uji pemulihan cadangan | P0 | WIP | Belum pernah | Panduan uji restore ada di docs/qa/uji-manual.md §6; pg_dump belum terpasang di host ini |
+| A08.06 | Cadangan otomatis | P0 | DONE | M5 | lib/cadangan.ts + npm run cadangkan (JSON.gz semua tabel, simpan 14 berkas) dan npm run pulihkan; scripts/backup.sh jatuh ke cadangan logis bila pg_dump tidak ada. Cadangan nyata 2 Des: 1,0 KB, 10 tabel |
+| A08.07 | Uji pemulihan cadangan | P0 | DONE | M5 | Tes cadangan.test.ts: ekspor → kosongkan → pulihkan; jsonb, timestamp, dan sequence id kembali benar (3 tes) |
 | A08.08 | Retensi dan hapus data tamu | P1 | DONE | Hapus per tamu sudah permanen (hapusdata, cascade) + kebijakan docs/security/retensi-data.md; pembersihan otomatis per acara/bulanan belum dibuat | Hapus per tamu permanen + npm run bersihkan (lib/retensi.ts: tamu acara selesai >12 bulan, audit >24 bulan, dry run default); 3 tes retensi + docs/security/retensi-data.md |
 | A08.09 | Ekspor/impor data | P1 | DONE | M3 | Ekspor CSV /api/tamu (GET) dan impor CSV dengan laporan baris gagal |
 
@@ -230,8 +230,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A22.01 | Rencana event | P2 | TODO | M4 | buka_undangan, rsvp_hadir, check_in |
-| A22.02 | Error tracking | P1 | WIP | M4 | Belum ada Sentry; route mencatat error ke log server |
-| A22.03 | Log terstruktur | P1 | DONE | Log satu baris per aksi ada, belum berformat JSON | lib/log.ts: satu baris JSON (waktu, tingkat, aksi, data) di checkin, rsvp, masuk-kode, anggota, unggah, hapus data; tanpa nama/token di log |
+| A22.02 | Error tracking | P1 | DONE | M4 | instrumentation.ts onRequestError: setiap error server jadi satu baris JSON (jalur, metode, digest, pesan) di stderr |
+| A22.03 | Log terstruktur | P1 | DONE | M4 | lib/log.ts: satu baris JSON (waktu, tingkat, aksi, data) di checkin, rsvp, masuk-kode, anggota, unggah, hapus data; tanpa nama/token |
 | A22.04 | Uptime dan alarm | P2 | TODO | M5 | Cek /api/health tiap 5 menit |
 | A22.05 | Dashboard internal | P3 | TODO | M6 | Belum perlu |
 
