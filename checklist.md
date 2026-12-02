@@ -38,9 +38,9 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A03.05 | Keadaan kosong, loading, error | P0 | DONE | M3 | Empty state: 0 tamu, filter kosong, 0 sesi (ringkasan & check-in), 0 check-in, 0 aktivitas; app/app/loading.tsx + error.tsx; layar belum-masuk & akses dicabut (uji curl 4 tab) |
 | A03.06 | Responsif sampai lebar HP | P0 | DONE | M3 | Diukur di dev 320px & 390px: scrollWidth = clientWidth, 0 elemen meluap; media query ≤360px; nav bawah fixed + safe-area |
 | A03.07 | Aksesibilitas WCAG AA | P1 | WIP | M4 | Token kontras dinaikkan (muted #4b5670 di atas putih); tombol punya label teks; belum: uji rasio semua pasangan, fokus keyboard, pembaca layar |
-| A03.08 | UX writing dan pesan error | P1 | TODO | M3 | Contoh: "Baris 7: nama kosong" — perlu katalog pesan |
-| A03.09 | Uji ke 5 pengguna | P1 | TODO | M4 | Belum ada |
-| A03.10 | Serah terima desain ke kode | P1 | WIP | M1 | app/app/dashboard.css: token navy/amber/cream + komponen Kotak, Kartu, badge, nav bawah; 4 layar Mini App selesai; layar tamu & halaman web lain belum |
+| A03.08 | UX writing dan pesan error | P1 | DONE | Contoh: "Baris 7: nama kosong" — perlu katalog pesan | docs/ux/pesan.md: katalog pesan validasi, nada bahasa, 8 aturan penulisan |
+| A03.09 | Uji ke 5 pengguna | P1 | WIP | Belum ada | Panduan 5 pengguna baru ada di docs/qa/uji-manual.md §3; butuh peserta |
+| A03.10 | Serah terima desain ke kode | P1 | DONE | app/app/dashboard.css: token navy/amber/cream + komponen Kotak, Kartu, badge, nav bawah; 4 layar Mini App selesai; layar tamu & halaman web lain belum | app/ui.css: token navy/amber/cream + komponen Kotak, Kartu, badge, nav bawah, tiket undangan; dipakai 4 layar Mini App, /masuk, beranda, dan /u/[token] |
 
 ## FTX Pengalaman Pengguna Pertama
 
@@ -48,7 +48,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | FTX.01 | Target time-to-value ditulis | P1 | DONE | M1 | docs/product/onboarding.md: target <5 menit dari /start sampai tautan dibagikan |
 | FTX.02 | Keadaan kosong mengarah ke aksi | P2 | TODO | M3 | Untuk pemilik baru dan untuk tamu yang belum RSVP |
-| FTX.03 | Data contoh atau template | P2 | TODO | M2 | Desain memakai "DATA CONTOH"; belum ada seed acara demo |
+| FTX.03 | Data contoh atau template | P2 | DONE | Desain memakai "DATA CONTOH"; belum ada seed acara demo | scripts/seed-dev.ts: 120 tamu, 2 sesi, 60% sudah RSVP, sebagian sudah check-in, 1 petugas |
 | FTX.04 | Checklist onboarding pemilik | P2 | DONE | M3 | docs/product/onboarding.md: 9 langkah + keadaan kosong + checklist dukungan |
 | FTX.05 | Uji pengamat-diam 5 pengguna baru | P1 | TODO | M4 | Belum ada |
 
@@ -68,8 +68,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A05.01 | Repository git dan strategi branch | P1 | DONE | M1 | `git init` di /opt/data/boardingpass, 23 file terlacak, commit a8bed06; trunk-based (main) |
-| A05.02 | Lint dan format otomatis | P2 | TODO | M1 | ESLint + Prettier bawaan Next.js |
-| A05.03 | CI menjalankan tes tiap push | P0 | TODO | M1 | Belum ada workflow |
+| A05.02 | Lint dan format otomatis | P2 | DONE | ESLint + Prettier bawaan Next.js | eslint.config.mjs (next core-web-vitals) + .prettierrc.json; npm run lint 0 error, npm run format |
+| A05.03 | CI menjalankan tes tiap push | P0 | DONE | Belum ada workflow | .github/workflows/ci.yml: npm ci, typecheck, test, lint, build pada push/PR ke main |
 | A05.04 | README cara menjalankan | P1 | DONE | M0 | README.md (tahap perencanaan) |
 | A05.05 | Skrip dev satu perintah | P2 | DONE | M1 | npm run dev / build / start / test / typecheck; build lulus 5 route |
 | A05.06 | Data seed | P2 | DONE | M2 | scripts/seed-dev.ts: 1 acara, 2 sesi, 2 tamu, RSVP contoh |
@@ -94,7 +94,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A07.01 | Daftar peran dan izin | P0 | DONE | M0 | Tabel hak akses di desain Tim & privasi; F10 |
 | A07.02 | Pengecekan izin di backend | P0 | DONE | M1 | Peran dicek di setiap route; checkinScope mengunci project_id (tes checkin-scope) |
 | A07.03 | Isolasi per acara | P0 | DONE | M1 | Semua query memakai project_id dari sesi, bukan dari input |
-| A07.04 | Undang dan cabut anggota | P1 | TODO | M2 | Tambah petugas by ID Telegram, cabut |
+| A07.04 | Undang dan cabut anggota | P1 | DONE | Tambah petugas by ID Telegram, cabut | API POST /api/anggota (tambah/cabut) + perintah bot /petugas <id> dan /petugas hapus <id> + kartu Petugas di tab Acara; 6 tes anggota.test.ts |
 | A07.05 | Isolasi data antar acara diuji | P0 | DONE | M4 | Tes isolasi: sesi/acara lain tidak bisa check-in atau membaca tamu |
 | A07.06 | Log audit aksi penting | P1 | DONE | M3 | Tabel audit + tampilan Aktivitas di layar Acara (8 terakhir) |
 
@@ -108,8 +108,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A08.04 | Unique index check-in | P0 | DONE | M1 | UNIQUE(guest_id, session_id); tes: scan kedua tidak menambah baris dan mengembalikan waktu pertama |
 | A08.05 | Unique index RSVP | P0 | DONE | M1 | Tes: RSVP diubah dua kali tetap satu baris; trigger menolak jumlah > kuota walau lewat SQL langsung |
 | A08.06 | Cadangan otomatis | P0 | WIP | M5 | scripts/backup.sh + npm run backup ada; pg_dump belum terpasang di host ini |
-| A08.07 | Uji pemulihan cadangan | P0 | TODO | M5 | Belum pernah |
-| A08.08 | Retensi dan hapus data tamu | P1 | TODO | M3 | UU PDP; hapus per tamu dan per acara |
+| A08.07 | Uji pemulihan cadangan | P0 | WIP | Belum pernah | Panduan uji restore ada di docs/qa/uji-manual.md §6; pg_dump belum terpasang di host ini |
+| A08.08 | Retensi dan hapus data tamu | P1 | DONE | Hapus per tamu sudah permanen (hapusdata, cascade) + kebijakan docs/security/retensi-data.md; pembersihan otomatis per acara/bulanan belum dibuat | Hapus per tamu permanen + npm run bersihkan (lib/retensi.ts: tamu acara selesai >12 bulan, audit >24 bulan, dry run default); 3 tes retensi + docs/security/retensi-data.md |
 | A08.09 | Ekspor/impor data | P1 | DONE | M3 | Ekspor CSV /api/tamu (GET) dan impor CSV dengan laporan baris gagal |
 
 ## A09 API & Backend
@@ -118,9 +118,9 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | A09.01 | Daftar endpoint per fitur | P1 | DONE | M1 | docs/api.md: tabel 9 endpoint, akses, dan perilaku |
 | A09.02 | Validasi input di server | P0 | REVIEW | M1 | RSVP: status/kuota/batas waktu divalidasi + trigger DB; acara: nama wajib, tanggal sah. Skema terpusat (Zod) belum |
-| A09.03 | Format error konsisten | P1 | WIP | M2 | Sebagian route memakai {ok,alasan}, sebagian {ok,error}; perlu diseragamkan |
+| A09.03 | Format error konsisten | P1 | DONE | Sebagian route memakai {ok,alasan}, sebagian {ok,error}; perlu diseragamkan | lib/http.ts gagal()/berhasil(): { ok, alasan, error } seragam; dipakai rsvp, checkin, auth, unggah, anggota (dokumentasi di docs/api.md) |
 | A09.04 | Idempotensi aksi penting | P0 | DONE | M2 | RSVP pakai ON CONFLICT update; check-in ON CONFLICT do nothing + kembalikan waktu pertama (tes) |
-| A09.05 | Upload file aman | P0 | TODO | M2 | Hanya gambar, batas ukuran, nama file acak |
+| A09.05 | Upload file aman | P0 | WIP | Hanya gambar, batas ukuran, nama file acak | lib/unggah.ts (JPG/PNG/WebP, 5 MB, ekstensi dari MIME) + POST /api/unggah ke bucket privat + signed URL 10 menit; belum bisa diuji karena SUPABASE_SERVICE_ROLE_KEY belum diisi |
 | A09.06 | Webhook bot aman | P0 | DONE | M2 | /api/telegram menolak tanpa header `x-telegram-bot-api-secret-token` (401, diuji curl 2 Des) |
 | A09.07 | Rate limit endpoint publik | P0 | DONE | M4 | Pembatas laju di RSVP, check-in, masuk, webhook; 429 + Retry-After |
 | A09.08 | Dokumentasi API | P2 | DONE | M6 | docs/api.md |
@@ -131,20 +131,20 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | X.01 | F1 Buat dan edit acara lewat /buat | P0 | WIP | M2 | `/buat Rani & Dimas` membuat project + pemilik (tes); edit teks lewat dashboard; foto masih lewat dashboard manual |
 | X.02 | F2 Kelola tamu lewat /tamu dan Mini App | P0 | DONE | M2 | Uji di Supabase: impor 3 baris → '2 tamu masuk, 1 gagal (kuota 1–20)'; ekspor CSV 200; tambah/hapus dari Mini App | kuota` membuat tamu + link pribadi (tes); impor CSV dan daftar/tambah dari dashboard belum |
-| X.03 | F3 Pratinjau dan terbit | P0 | WIP | M2 | `/terbit` di bot + layar Acara menerbitkan draft; pratinjau undangan dari sisi pemilik belum |
+| X.03 | F3 Pratinjau dan terbit | P0 | WIP | `/terbit` di bot + layar Acara menerbitkan draft; pratinjau undangan dari sisi pemilik belum | Pratinjau: layar Acara menampilkan teks yang akan dilihat tamu + tautan undangan dari daftar tamu; halaman pratinjau khusus pemilik belum |
 | X.04 | F4 Halaman undangan per tamu | P0 | REVIEW | M2 | /u/[token] menampilkan nama tamu, sesi, lokasi, kuota (curl); desain boarding pass penuh + foto belum |
 | X.05 | F5 RSVP per sesi | P0 | REVIEW | M2 | Tersimpan per sesi, bisa diubah, dibatasi kuota + batas waktu (tes); belum diuji di Supabase |
 | X.06 | F6 Boarding pass ber-QR | P0 | REVIEW | M2 | /u/[token]/qr menghasilkan SVG QR dari qr_token (bukan token link, tanpa PII); muncul setelah RSVP hadir |
 | X.07 | F7 Notifikasi dan /rekap | P1 | WIP | M3 | `/rekap` di bot memakai fungsi yang sama dengan dashboard (tes); notifikasi RSVP baru belum |
 | X.08 | F8 Check-in dan tolak scan ganda | P0 | WIP | M3 | lib checkin + halaman /c/[token]; idempotensi diuji. Kurang: kamera Mini App, cari nama, sesi petugas dari members |
 | X.09 | F9 Dashboard Mini App 4 layar | P0 | REVIEW | M3 | 4 layar jalan dengan data nyata (Ringkasan, Tamu, Check-in, Acara); SDK Telegram (expand/back/theme) belum |
-| X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
+| X.10 | F10 Peran ditegakkan | P0 | DONE | Petugas tidak bisa mengubah data atau menerbitkan | Setiap route memeriksa peran + sesiSah(); bot menolak /tamu /sesi /terbit /petugas dari petugas (tes bot + anggota) |
 | X.11 | Daftar cadangan saat internet buruk | P1 | DONE | M3 | Ekspor CSV daftar tamu dari /api/tamu untuk cadangan saat internet buruk |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
 | X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | WIP | M5 | Katalog + `/pesan` membuat order Rp49.000 berkode NI-XXXXX; bukti foto disimpan, `/lunas` admin membuka akses terbit; teks QRIS/rekening belum diisi |
 | X.15 | Katalog template dan pemilihan | P0 | WIP | M5 | Tabel `templates` + `/template` dan `/pesan boarding-pass` (1 template aktif); pratinjau gambar template belum |
 | X.16 | Akses undangan mengikuti status bayar | P0 | DONE | M5 | Project tanpa order (buatan admin) tetap aktif; order belum lunas memblokir `/terbit` dan halaman tamu (tes) |
-| X.14 | Tambah dan ubah sesi acara | P1 | WIP | M3 | Tambah + hapus sesi dari layar Acara (form + API, owner-only, uji curl); ubah sesi yang ada belum |
+| X.14 | Tambah dan ubah sesi acara | P1 | DONE | Tambah + hapus sesi dari layar Acara (form + API, owner-only, uji curl); ubah sesi yang ada belum | Tambah, ubah (form Ubah sesi di tab Acara + aksi=ubah), dan hapus sesi; RSVP lama tetap menempel (tes e2e-alur.test.ts) |
 
 ## A11 Frontend Web (halaman tamu)
 
@@ -220,7 +220,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A21.01 | Kebijakan privasi | P0 | DONE | M5 | docs/legal/privasi.md + halaman /privasi |
 | A21.02 | Syarat dan ketentuan | P1 | DONE | M5 | docs/legal/syarat.md + halaman /syarat |
 | A21.03 | Pemberitahuan privasi di halaman tamu | P1 | DONE | M3 | Footer halaman tamu: 'Data kamu dipakai hanya untuk undangan dan check-in' + tautan privasi |
-| A21.04 | Hak hapus data tamu | P0 | TODO | M3 | Desain "Tim & privasi" sudah menyediakan form |
+| A21.04 | Hak hapus data tamu | P0 | DONE | Desain "Tim & privasi" sudah menyediakan form | Aksi hapusdata di /api/tamu: hapus tamu + RSVP + check-in (cascade), audit tetap; tombol "Hapus data" hanya untuk pemilik; diuji di e2e-alur.test.ts |
 | A21.05 | Pendaftaran PSE Komdigi | P2 | TODO | M5 | Cek kewajiban untuk layanan ini |
 | A21.06 | Persetujuan cookie | P3 | N/A | - | N/A: tanpa cookie analitik pihak ketiga (asumsi) |
 | A21.07 | Lisensi font dan pustaka | P2 | DONE | M5 | docs/legal/lisensi.md: MIT/Unlicense/Apache/OFL |
@@ -242,11 +242,11 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A23.01 | Test plan | P1 | DONE | M1 | docs/qa/test-plan.md: 4 lapisan + 9 kasus wajib |
 | A23.02 | Unit test | P1 | DONE | M2 | 41 tes: auth/sesi 11, RSVP+check-in+RLS 10, dashboard+anggota 5, acara+sesi+scope 10, bot 7 (termasuk update ganda & escape) |
 | A23.03 | Integration test | P1 | DONE | M2 | tests/undangan.test.ts menjalankan migrasi asli di PGlite dan menguji RSVP, check-in, RLS |
-| A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
-| A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |
-| A23.06 | Uji beban 200 tamu | P1 | TODO | M4 | RSVP serentak di menit terakhir |
+| A23.04 | E2E alur utama | P0 | DONE | Buka link → RSVP → QR → scan → tercatat | tests/e2e-alur.test.ts: buka link -> RSVP (kuota ditolak) -> QR -> scan -> scan ganda -> ringkasan; 4 tes lulus |
+| A23.05 | Uji scan QR di HP nyata | P0 | WIP | Kamera Mini App, cahaya rendah | Alur scan siap diuji: panduan langkah + kriteria lulus ada di docs/qa/uji-manual.md §1; butuh HP nyata |
+| A23.06 | Uji beban 200 tamu | P1 | WIP | RSVP serentak di menit terakhir | Panduan uji beban (200 RSVP + 60 check-in) dengan perintah curl ada di docs/qa/uji-manual.md §2; belum dijalankan di jaringan nyata |
 | A23.07 | Uji aksesibilitas | P1 | TODO | M4 | axe-core di halaman tamu dan Mini App |
-| A23.08 | UAT dengan pemilik acara | P1 | TODO | M5 | Sebelum pilot |
+| A23.08 | UAT dengan pemilik acara | P1 | WIP | Sebelum pilot | Panduan UAT pemilik ada di docs/qa/uji-manual.md §4; butuh calon pengguna |
 | A23.09 | Uji jaringan buruk | P0 | WIP | M4 | Target dan cara uji ditulis; pengukuran di jaringan nyata belum |
 
 ## A24 DevOps & Rilis
@@ -254,8 +254,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A24.01 | Hosting | P0 | WIP | M5 | Vercel diputuskan (2 Des 2026); Hobby hanya untuk uji, acara pelanggan butuh Pro. Deploy pertama belum |
-| A24.02 | Deploy otomatis | P1 | TODO | M1 | Vercel + GitHub |
-| A24.03 | Staging terpisah | P1 | TODO | M2 | Preview deployment + Supabase project terpisah |
+| A24.02 | Deploy otomatis | P1 | WIP | Vercel + GitHub | CI siap (ci.yml) + langkah deploy Vercel dan env di docs/qa/uji-manual.md §5; akun Vercel pengguna belum dihubungkan |
+| A24.03 | Staging terpisah | P1 | WIP | Preview deployment + Supabase project terpisah | Langkah staging (preview + Supabase terpisah) di docs/qa/uji-manual.md §5; belum dibuat |
 | A24.04 | Domain dan SSL | P0 | WIP | M5 | www.nusainvite.web.id sudah dimiliki; DNS ke Vercel + HTTPS belum dipasang |
 | A24.05 | Migrasi saat deploy | P1 | WIP | M1 | npm run migrate + docs/ops/deploy.md; belum dijalankan dari pipeline |
 | A24.06 | Rollback | P1 | WIP | M5 | Prosedur rollback ditulis; belum diuji karena belum ada deployment |
@@ -292,8 +292,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | S-SUPA.01 | RLS aktif di setiap tabel | P0 | DONE | M1 | Uji lewat PostgREST dengan key publishable: anon dapat 0 baris walau data ada |
 | S-SUPA.02 | Service role key hanya server | P0 | DONE | M1 | lib/supabase-admin.ts memakai `server-only`; build lulus tanpa key di bundle |
 | S-SUPA.03 | Migrasi di repo | P1 | DONE | M1 | 0001–0003 diterapkan lewat `npm run migrate` (postgres.js), bukan CLI supabase; tercatat di schema_migrations |
-| S-SUPA.04 | Storage bucket privat | P0 | TODO | M2 | Foto acara bukan public bucket; signed URL |
-| S-SUPA.05 | Batas ukuran upload | P1 | TODO | M2 | Misal 5 MB; kompres di server |
+| S-SUPA.04 | Storage bucket privat | P0 | WIP | Foto acara bukan public bucket; signed URL | Rencana bucket privat + signed URL di docs/ops/storage.md dan POST /api/unggah; bucket & policy Supabase belum dibuat (butuh akun) |
+| S-SUPA.05 | Batas ukuran upload | P1 | DONE | Misal 5 MB; kompres di server | Batas 5 MB ditegakkan validasiUnggahan + rate limit 20/menit; 4 tes unggah.test.ts |
 | S-SUPA.06 | Koneksi pooler untuk serverless | P1 | DONE | M1 | DATABASE_URL memakai session pooler aws-0-ap-northeast-2 (host db. hanya IPv6) |
 | S-SUPA.07 | Backup dan restore | P0 | WIP | M5 | Dokumen + skrip ada; uji restore belum karena pg_dump tidak tersedia |
 | S-SUPA.08 | Kuota paket gratis dipantau | P1 | TODO | M5 | Baris, storage, bandwidth |

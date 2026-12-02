@@ -1,6 +1,6 @@
 'use client';
 
-import './dashboard.css';
+import '../ui.css';
 
 /* Kalau render dashboard gagal (mis. database terputus), tampilkan pesan yang bisa ditindaklanjuti. */
 export default function ErrorMiniApp({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {

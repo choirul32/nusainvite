@@ -1,8 +1,10 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   uji:
@@ -11,11 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
       - run: npm test
+      - run: npm run lint
       - run: npm run build
         env:
           SESSION_SECRET: rahasia-ci-32-karakter-panjang-ok

@@ -8,6 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
   title: { default: 'Nusainvite — Undangan Boarding Pass', template: '%s · Nusainvite' },
   description: 'Undangan pernikahan berkonsep boarding pass, dikelola lewat Telegram.',
   applicationName: 'Nusainvite',

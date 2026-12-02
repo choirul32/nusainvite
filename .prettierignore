@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.data/
+release/
+public/
+docs/
+next-env.d.ts
+*.md
+package-lock.json
+*.tsbuildinfo
+*.log

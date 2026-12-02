@@ -92,6 +92,27 @@ export async function hapusSesi(db: Db, projectId: number, sessionId: string): P
   return { ok: true };
 }
 
+/* Ubah sesi yang sudah ada. RSVP dan check-in lama tetap menempel ke id sesi. */
+export async function ubahSesi(
+  db: Db,
+  projectId: number,
+  input: { id: string; nama: string; mulai: string; lokasi?: string; zona?: string },
+): Promise<HasilSimpan> {
+  const nama = String(input.nama || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (nama.length < 2) return { ok: false, alasan: 'nama sesi terlalu pendek' };
+  const kapan = new Date(String(input.mulai || ''));
+  if (Number.isNaN(kapan.getTime())) return { ok: false, alasan: 'waktu sesi tidak valid' };
+
+  const [s] = await db.query<{ id: string }>(
+    `update event_sessions set nama = $3, mulai = $4, lokasi = $5, zona = $6
+      where id = $1 and project_id = $2 returning id::text`,
+    [input.id, projectId, nama, kapan.toISOString(), (input.lokasi || '').slice(0, 120), input.zona || 'Asia/Jakarta'],
+  );
+  if (!s) return { ok: false, alasan: 'sesi tidak ditemukan di acara ini' };
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'sesi.ubah', 'event_sessions', $2::text)`, [projectId, input.id]);
+  return { ok: true };
+}
+
 /* Buat acara pertama untuk pemilik baru (dipanggil dari bot /buat).
    Hasil: project + anggota pemilik; sesi dan penerbitan menyusul lewat /sesi dan /terbit. */
 export async function buatAcara(

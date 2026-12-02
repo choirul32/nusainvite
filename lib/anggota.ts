@@ -23,6 +23,63 @@ export async function sesiSah(db: Db, sesi: Sesi | null | undefined): Promise<Se
   return sesi;
 }
 
+export type BarisAnggota = { tgId: number; nama: string; peran: 'pemilik' | 'petugas'; dibuat: string };
+
+export async function daftarAnggota(db: Db, projectId: number): Promise<BarisAnggota[]> {
+  const rows = await db.query<{ tg_id: string; nama: string; peran: 'pemilik' | 'petugas'; created_at: string }>(
+    `select tg_id::text, nama, peran, created_at::text from members where project_id = $1 order by peran, nama`,
+    [projectId],
+  );
+  return rows.map((r) => ({ tgId: Number(r.tg_id), nama: r.nama, peran: r.peran, dibuat: r.created_at }));
+}
+
+/* Tambah petugas by ID Telegram. Pemilik tidak bisa ditambah lewat jalur ini:
+   satu acara hanya punya satu pemilik (pembuat acara). */
+export async function tambahAnggota(
+  db: Db,
+  projectId: number,
+  input: { tgId: number; nama?: string },
+): Promise<{ ok: true; anggota: BarisAnggota } | { ok: false; alasan: string }> {
+  const tgId = Math.trunc(Number(input.tgId));
+  if (!Number.isFinite(tgId) || tgId <= 0) return { ok: false, alasan: 'ID Telegram harus angka, contoh: /petugas 123456789' };
+  const nama = String(input.nama || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+  const [p] = await db.query<{ n: string }>(`select count(*)::text n from projects where id = $1`, [projectId]);
+  if (!p || p.n === '0') return { ok: false, alasan: 'acara tidak ditemukan' };
+
+  const [ada] = await db.query<{ peran: string }>(`select peran from members where project_id = $1 and tg_id = $2`, [projectId, tgId]);
+  if (ada?.peran === 'pemilik') return { ok: false, alasan: 'ID ini sudah menjadi pemilik acara' };
+
+  const [row] = await db.query<{ tg_id: string; nama: string; peran: 'petugas'; created_at: string }>(
+    `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'petugas')
+     on conflict (project_id, tg_id) do update set nama = coalesce(nullif(excluded.nama, ''), members.nama)
+     returning tg_id::text, nama, peran, created_at::text`,
+    [projectId, tgId, nama],
+  );
+  await db.query(
+    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.tambah', 'members', $2::text, $3::jsonb)`,
+    [projectId, String(tgId), JSON.stringify({ peran: 'petugas' })],
+  );
+  return { ok: true, anggota: { tgId: Number(row.tg_id), nama: row.nama, peran: row.peran, dibuat: row.created_at } };
+}
+
+/* Cabut petugas. Pemilik acara tidak bisa dicabut (kalau pemilik hilang,
+   acara tidak ada yang bisa mengelola). */
+export async function hapusAnggota(db: Db, projectId: number, tgId: number): Promise<{ ok: true } | { ok: false; alasan: string }> {
+  const id = Math.trunc(Number(tgId));
+  if (!Number.isFinite(id)) return { ok: false, alasan: 'ID Telegram tidak valid' };
+  const [a] = await db.query<{ peran: string }>(`select peran from members where project_id = $1 and tg_id = $2`, [projectId, id]);
+  if (!a) return { ok: false, alasan: 'anggota tidak ditemukan di acara ini' };
+  if (a.peran === 'pemilik') return { ok: false, alasan: 'pemilik acara tidak bisa dicabut' };
+
+  await db.query(`delete from members where project_id = $1 and tg_id = $2`, [projectId, id]);
+  await db.query(
+    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.cabut', 'members', $2::text, $3::jsonb)`,
+    [projectId, String(id), JSON.stringify({ peran: a.peran })],
+  );
+  return { ok: true };
+}
+
 /* Identitas dari initData Telegram hanya berguna kalau ID-nya terdaftar di members.
    Satu ID bisa terdaftar di beberapa acara; MVP memakai acara terbaru. */
 export async function cariAnggota(db: Db, tgId: number): Promise<Anggota | null> {

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { sesiSah } from '@/lib/anggota';
-import { tambahSesi, hapusSesi } from '@/lib/acara';
+import { tambahSesi, hapusSesi, ubahSesi } from '@/lib/acara';
 import { getDb, dbSiap } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -23,6 +23,16 @@ export async function POST(req: Request) {
   if (aksi === 'hapus') {
     const h = await hapusSesi(db, sesi.projectId, String(f.get('id') || ''));
     return balik(h.ok ? 'ok=Sesi%20dihapus' : 'err=' + encodeURIComponent(h.alasan));
+  }
+
+  if (aksi === 'ubah') {
+    const h = await ubahSesi(db, sesi.projectId, {
+      id: String(f.get('id') || ''),
+      nama: String(f.get('nama') || ''),
+      mulai: String(f.get('mulai') || ''),
+      lokasi: String(f.get('lokasi') || ''),
+    });
+    return balik(h.ok ? 'ok=Sesi%20diperbarui' : 'err=' + encodeURIComponent(h.alasan));
   }
 
   const h = await tambahSesi(db, sesi.projectId, {

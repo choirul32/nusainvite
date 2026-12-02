@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- skrip Node CommonJS, bukan kode bundel */
 // checklist.md → release/readiness.html (satu file, tanpa jaringan, tanpa dependensi)
 // Pakai: node scripts/build-readiness.js [root-proyek]
 // Mengharapkan checklist.md dengan format: ## A06 Auth & Akun + tabel | ID | Item | Prio | Status | MS | Catatan |

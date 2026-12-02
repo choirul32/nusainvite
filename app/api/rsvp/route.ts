@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { simpanRsvp, infoRsvp } from '@/lib/undangan';
 import { beriTahu, pesanUntukRsvp } from '@/lib/notifikasi';
 import { getDb, dbSiap } from '@/lib/db';
+import { gagal } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,13 +17,13 @@ function dibatasi(kunci: string) {
 }
 
 export async function POST(req: Request) {
-  if (!dbSiap()) return NextResponse.json({ ok: false, error: 'belum dikonfigurasi' }, { status: 503 });
+  if (!dbSiap()) return gagal('Database belum dikonfigurasi', 503);
 
   const form = await req.formData();
   const token = String(form.get('token') || '');
   const asal = req.headers.get('origin') || '';
   const host = req.headers.get('host') || '';
-  if (asal && !asal.endsWith(host)) return NextResponse.json({ ok: false, error: 'origin tidak cocok' }, { status: 403 });
+  if (asal && !asal.endsWith(host)) return gagal('origin tidak cocok', 403);
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return NextResponse.redirect(new URL('/u/tidak-valid', req.url), 303);
   if (dibatasi(token)) return NextResponse.redirect(new URL(`/u/${token}?rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`, req.url), 303);
 

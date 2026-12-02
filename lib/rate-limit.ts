@@ -32,6 +32,7 @@ export const pembatas = {
   rsvp: new PembatasLaju({ batas: 12, jendelaMs: 60_000 }),
   checkin: new PembatasLaju({ batas: 60, jendelaMs: 60_000 }),
   telegram: new PembatasLaju({ batas: 120, jendelaMs: 60_000 }),
+  unggah: new PembatasLaju({ batas: 20, jendelaMs: 60_000 }),
 };
 
 export function kunciIp(req: Request): string {

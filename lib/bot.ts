@@ -5,6 +5,7 @@ import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
 import { kirimPesan } from './telegram-api.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
+import { tambahAnggota, hapusAnggota } from './anggota.ts';
 import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
@@ -44,6 +45,8 @@ const BANTUAN = [
   '/status — status pesanan',
   '/rekap — angka RSVP dan check-in',
   '/masuk — kode masuk dashboard web',
+  '/petugas 123456789 — undang petugas check-in',
+  '/petugas hapus 123456789 — cabut akses petugas',
   '/buat Rani & Dimas — buat acara pertama',
   '/sesi Nama | 2027-02-20 18:30 | Lokasi — tambah sesi',
   '/tamu Nama | kuota — tambah tamu dan dapat link pribadi',
@@ -269,6 +272,32 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       `<code>${esc(kode)}</code>\n\n` +
       `Buka ${esc(deps.appUrl)}/masuk lalu tempel kode di atas.\n` +
       `Berlaku 15 menit dan hanya bisa dipakai sekali.`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/petugas') {
+    if (anggota.peran !== 'pemilik') {
+      await kirim(deps, pesan.chat.id, 'Hanya pemilik yang bisa mengatur petugas.');
+      return { dibalas: true };
+    }
+    const bagian = argumen.split(/\s+/).filter(Boolean);
+    const cabut = (bagian[0] || '').toLowerCase() === 'hapus';
+    const idMentah = cabut ? bagian[1] : bagian[0];
+    const nama = cabut ? '' : bagian.slice(1).join(' ');
+    if (!idMentah || !/^\d{4,}$/.test(idMentah)) {
+      await kirim(deps, pesan.chat.id,
+        'Format: <code>/petugas 123456789</code> untuk mengundang, <code>/petugas hapus 123456789</code> untuk mencabut.\n' +
+        'Minta petugas mengirim /start ke bot supaya ID-nya terlihat.');
+      return { dibalas: true };
+    }
+    const h = cabut
+      ? await hapusAnggota(deps.db, anggota.projectId, Number(idMentah))
+      : await tambahAnggota(deps.db, anggota.projectId, { tgId: Number(idMentah), nama });
+    await kirim(deps, pesan.chat.id, h.ok
+      ? cabut
+        ? `Akses petugas <code>${esc(idMentah)}</code> dicabut. Sesi dashboard-nya langsung tidak berlaku.`
+        : `Petugas <code>${esc(idMentah)}</code> ditambahkan.\nMinta dia membuka bot ini lalu kirim /masuk untuk membuka dashboard.`
+      : `Gagal: ${esc(h.alasan)}`);
     return { dibalas: true };
   }
 

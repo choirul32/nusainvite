@@ -4,6 +4,7 @@ import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { sesiSah } from '@/lib/anggota';
 import { checkinScope } from '@/lib/checkin-scope';
 import { getDb, dbSiap } from '@/lib/db';
+import { gagal } from '@/lib/http';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -11,16 +12,16 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const c = await cookies();
   const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  if (!sesi) return NextResponse.json({ ok: false, alasan: 'belum masuk' }, { status: 401 });
-  if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'database belum siap' }, { status: 503 });
+  if (!sesi) return gagal('Belum masuk', 401);
+  if (!dbSiap()) return gagal('Database belum dikonfigurasi', 503);
 
   if (!pembatas.checkin.coba(`checkin:${sesi.projectId}:${kunciIp(req)}`).boleh) {
-    return NextResponse.json({ ok: false, alasan: 'terlalu banyak permintaan' }, { status: 429 });
+    return gagal('Terlalu banyak permintaan. Coba lagi sebentar.', 429);
   }
 
   const asal = req.headers.get('origin') || '';
   const host = req.headers.get('host') || '';
-  if (asal && !asal.endsWith(host)) return NextResponse.json({ ok: false, alasan: 'origin tidak cocok' }, { status: 403 });
+  if (asal && !asal.endsWith(host)) return gagal('origin tidak cocok', 403);
 
   const tipe = req.headers.get('content-type') || '';
   let body: { sessionId?: string; qrToken?: string; guestId?: string } = {};
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
     const f = await req.formData();
     body = { sessionId: String(f.get('sessionId') || ''), guestId: String(f.get('guestId') || ''), qrToken: String(f.get('qrToken') || '') };
   } else {
-    try { body = await req.json(); } catch { return NextResponse.json({ ok: false, alasan: 'body bukan JSON' }, { status: 400 }); }
+    try { body = await req.json(); } catch { return gagal('Body bukan JSON'); }
   }
 
   const hasil = await (async () => {

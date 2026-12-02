@@ -8,8 +8,12 @@
     "start": "next start",
     "test": "node --test tests/",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "dev:local": "ALLOW_PGLITE_DEV=1 next dev",
     "seed": "ALLOW_PGLITE_DEV=1 node scripts/seed-dev.ts",
+    "bersihkan": "node --env-file=.env.local scripts/bersihkan-data.ts",
     "migrate": "node --env-file=.env.local scripts/migrate.ts",
     "uji:rls": "node --env-file=.env.local scripts/uji-rls.ts",
     "bot": "node --env-file=.env.local scripts/bot-poll.ts",
@@ -29,6 +33,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "prettier": "^3.10.1",
     "typescript": "5.9.3"
   },
   "engines": {

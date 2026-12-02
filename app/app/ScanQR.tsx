@@ -14,7 +14,9 @@ export default function ScanQR({ sessionId }: { sessionId: string }) {
   const router = useRouter();
 
   useEffect(() => {
-    setDukung(typeof window !== 'undefined' && 'BarcodeDetector' in window);
+    // Cek dukungan setelah mount (async) supaya render server dan klien tidak berbeda.
+    const id = setTimeout(() => setDukung(typeof window !== 'undefined' && 'BarcodeDetector' in window), 0);
+    return () => clearTimeout(id);
   }, []);
 
   useEffect(() => () => {

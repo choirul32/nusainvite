@@ -3,10 +3,10 @@ import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { getDb, dbSiap } from '@/lib/db';
 import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
-import { sesiSah } from '@/lib/anggota';
+import { sesiSah, daftarAnggota } from '@/lib/anggota';
 import { ambilAcara, daftarAudit } from '@/lib/acara';
 import ScanQR from './ScanQR';
-import './dashboard.css';
+import '../ui.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Dashboard' };
@@ -181,7 +181,11 @@ export default async function MiniApp({ searchParams }: {
             ))}
           </div>
 
-          <DaftarTamu rows={await daftarTamu(db, sesi.projectId, q, 50, status)} adaFilter={Boolean(q || status)} />
+          <DaftarTamu
+            rows={await daftarTamu(db, sesi.projectId, q, 50, status)}
+            adaFilter={Boolean(q || status)}
+            bisaHapus={sesi.peran === 'pemilik'}
+          />
           <p className="nx-field-help">Menampilkan maksimal 50 tamu.</p>
 
           {sesi.peran === 'pemilik' && (
@@ -285,6 +289,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
   const a = await ambilAcara(await getDb(), projectId);
   if (!a) return <p style={{ fontSize: 12, marginTop: 12 }}>Acara tidak ditemukan.</p>;
   const audit = await daftarAudit(await getDb(), projectId, 8);
+  const petugas = await daftarAnggota(await getDb(), projectId);
   const bisa = peran === 'pemilik';
   const tgl = (iso?: string | null) => (iso ? iso.slice(0, 16) : '');
 
@@ -308,17 +313,32 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
           </div>
         )}
         {a.sesi.map((s) => (
-          <div key={s.id} className="nx-row">
-            <div>
-              <div className="nx-item-name">{s.nama}</div>
-              <div className="nx-item-meta">{jam(s.mulai)} · {s.lokasi || 'lokasi menyusul'}</div>
+          <div key={s.id}>
+            <div className="nx-row">
+              <div>
+                <div className="nx-item-name">{s.nama}</div>
+                <div className="nx-item-meta">{jam(s.mulai)} · {s.lokasi || 'lokasi menyusul'}</div>
+              </div>
+              {bisa && (
+                <form method="post" action="/api/sesi">
+                  <input type="hidden" name="aksi" value="hapus" />
+                  <input type="hidden" name="id" value={s.id} />
+                  <button className="nx-btn-danger" type="submit">Hapus</button>
+                </form>
+              )}
             </div>
             {bisa && (
-              <form method="post" action="/api/sesi">
-                <input type="hidden" name="aksi" value="hapus" />
-                <input type="hidden" name="id" value={s.id} />
-                <button className="nx-btn-danger" type="submit">Hapus</button>
-              </form>
+              <details style={{ margin: '0 0 6px' }}>
+                <summary className="nx-field-help" style={{ cursor: 'pointer' }}>Ubah sesi</summary>
+                <form method="post" action="/api/sesi" style={{ marginTop: 6 }}>
+                  <input type="hidden" name="aksi" value="ubah" />
+                  <input type="hidden" name="id" value={s.id} />
+                  <Field label="Nama sesi"><input className="nx-input" name="nama" defaultValue={s.nama} required /></Field>
+                  <Field label="Mulai"><input className="nx-input" type="datetime-local" name="mulai" defaultValue={s.mulai.slice(0, 16)} required /></Field>
+                  <Field label="Lokasi"><input className="nx-input" name="lokasi" defaultValue={s.lokasi || ''} /></Field>
+                  <button className="nx-btn nx-btn-soft nx-btn-block" type="submit">Simpan perubahan</button>
+                </form>
+              </details>
             )}
           </div>
         ))}
@@ -331,6 +351,33 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
             <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Tambah sesi</button>
           </form>
         )}
+      </Kotak>
+
+      <Kotak judul="Petugas" catatan={`${petugas.length} orang`}>
+        {petugas.map((m) => (
+          <div key={m.tgId} className="nx-row">
+            <div>
+              <div className="nx-item-name">{m.nama || `ID ${m.tgId}`}</div>
+              <div className="nx-item-meta">{m.peran === 'pemilik' ? 'Pemilik' : 'Petugas check-in'} · ID {m.tgId}</div>
+            </div>
+            {bisa && m.peran !== 'pemilik' && (
+              <form method="post" action="/api/anggota">
+                <input type="hidden" name="aksi" value="cabut" />
+                <input type="hidden" name="tgId" value={m.tgId} />
+                <button className="nx-btn-danger" type="submit">Cabut</button>
+              </form>
+            )}
+          </div>
+        ))}
+        {bisa && (
+          <form method="post" action="/api/anggota" style={{ borderTop: '1px solid #f1eee6', paddingTop: 8, marginTop: 4 }}>
+            <input type="hidden" name="aksi" value="tambah" />
+            <Field label="ID Telegram petugas"><input className="nx-input" name="tgId" inputMode="numeric" placeholder="123456789" required /></Field>
+            <Field label="Nama (opsional)"><input className="nx-input" name="nama" placeholder="Rio" /></Field>
+            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Undang petugas</button>
+          </form>
+        )}
+        <p className="nx-field-help">Petugas hanya bisa check-in. Minta dia kirim /start ke bot untuk melihat ID Telegram-nya.</p>
       </Kotak>
 
       <Kotak judul="Penerbitan">
@@ -373,9 +420,10 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function DaftarTamu({ rows, adaFilter }: {
+function DaftarTamu({ rows, adaFilter, bisaHapus }: {
   rows: { id: string; nama: string; kategori: string; kuota: number; status: 'hadir' | 'tidak' | null; dibuka: boolean }[];
   adaFilter: boolean;
+  bisaHapus?: boolean;
 }) {
   if (rows.length === 0) {
     return (
@@ -404,6 +452,15 @@ function DaftarTamu({ rows, adaFilter }: {
           <div>
             <div className="nx-item-name">{t.nama}</div>
             <div className="nx-item-meta">{t.kategori || '—'} · kuota {t.kuota}{t.dibuka ? ' · dibuka' : ''}</div>
+            {bisaHapus && (
+              <form method="post" action="/api/tamu" style={{ marginTop: 5 }}>
+                <input type="hidden" name="aksi" value="hapusdata" />
+                <input type="hidden" name="id" value={t.id} />
+                <button className="nx-btn-danger" type="submit" title="Hapus data tamu ini permanen (UU PDP)">
+                  Hapus data
+                </button>
+              </form>
+            )}
           </div>
           <span className={`nx-badge ${t.status === 'hadir' ? 'nx-badge-hadir' : t.status === 'tidak' ? 'nx-badge-tidak' : 'nx-badge-belum'}`}>
             {t.status === 'hadir' ? 'Hadir' : t.status === 'tidak' ? 'Tidak' : 'Belum'}

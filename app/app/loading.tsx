@@ -1,4 +1,4 @@
-import './dashboard.css';
+import '../ui.css';
 
 /* Kerangka saat data acara masih dimuat (navigasi antar tab). */
 export default function LoadingMiniApp() {

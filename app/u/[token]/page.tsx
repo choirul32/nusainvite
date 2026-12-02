@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ambilUndangan } from '@/lib/undangan';
 import { getDb, dbSiap } from '@/lib/db';
+import '../../ui.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,34 +23,44 @@ export default async function HalamanTamu({
   const kadaluarsa = u.acara.batasRsvp ? new Date(u.acara.batasRsvp) < new Date() : false;
 
   return (
-    <main style={{ maxWidth: 430, margin: '0 auto', padding: '22px 16px 40px' }}>
-      <div style={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 16, overflow: 'hidden', boxShadow: '0 14px 32px -26px rgba(20,35,59,.6)' }}>
-        <div style={{ background: '#14233B', color: '#fff', padding: '18px 20px' }}>
-          <div style={{ fontSize: 10, letterSpacing: '.14em', opacity: .8 }}>BOARDING PASS · {u.acara.nama1.toUpperCase()} &amp; {u.acara.nama2.toUpperCase()}</div>
-          <div style={{ fontSize: 22, fontWeight: 700, marginTop: 6 }}>
+    <main className="nx-wrap" style={{ paddingBottom: 32 }}>
+      <article className="nx-ticket">
+        <header className="nx-ticket-head">
+          <div className="nx-eyebrow">BOARDING PASS · UNDANGAN</div>
+          <div className="nx-title" style={{ fontSize: 25, marginTop: 8 }}>
             {u.acara.nama1} &amp; {u.acara.nama2}
           </div>
+          <div className="nx-sub">Kami menantikan kehadiranmu di hari bahagia kami.</div>
+          <div className="nx-ticket-route">
+            <span>KEPADA</span>
+            <span style={{ color: '#fff', fontWeight: 700, letterSpacing: 0, fontSize: 13 }}>{u.guest.nama.toUpperCase()}</span>
+            <span>{u.guest.kuota} ORANG</span>
+          </div>
+        </header>
+
+        <div className="nx-ticket-divider" aria-hidden>
+          <span className="nx-ticket-dash" />
         </div>
 
-        <div style={{ padding: '18px 20px' }}>
-          <div style={{ fontSize: 10, letterSpacing: '.12em', color: '#55617A' }}>KEPADA PENUMPANG TERHORMAT</div>
-          <div style={{ fontSize: 19, fontWeight: 700, margin: '4px 0 14px' }}>{u.guest.nama}</div>
-
+        <div className="nx-ticket-body">
           {u.sesi.map((s) => (
-            <div key={s.id} style={{ borderTop: '1px dashed #C9D0E0', paddingTop: 12, marginTop: 12 }}>
-              <div style={{ fontSize: 10, letterSpacing: '.12em', color: '#55617A' }}>{s.nama.toUpperCase()}</div>
-              <div style={{ fontSize: 13, marginTop: 3 }}>{formatWaktu(s.mulai, s.zona)}</div>
-              <div style={{ fontSize: 12, color: '#55617A' }}>{s.lokasi || 'Lokasi menyusul'}</div>
+            <div key={s.id} className="nx-row" style={{ alignItems: 'flex-start' }}>
+              <div>
+                <div className="nx-tile-label" style={{ marginBottom: 3 }}>{s.nama.toUpperCase()}</div>
+                <div style={{ fontSize: 13, fontWeight: 700 }}>{formatWaktu(s.mulai, s.zona)}</div>
+              </div>
+              <div className="nx-item-meta" style={{ textAlign: 'right', maxWidth: 150 }}>{s.lokasi || 'Lokasi menyusul'}</div>
             </div>
           ))}
 
-          <div style={{ marginTop: 16, background: '#F4F1EA', borderRadius: 12, padding: '12px 14px', fontSize: 12 }}>
-            <div>Kuota kamu: <b>{u.guest.kuota} orang</b></div>
-            {u.acara.batasRsvp && <div style={{ color: '#55617A', marginTop: 3 }}>Ubah RSVP sampai {formatWaktu(u.acara.batasRsvp, 'Asia/Jakarta')}</div>}
-          </div>
+          {u.acara.batasRsvp && (
+            <p className="nx-field-help">
+              Ubah RSVP sampai {formatWaktu(u.acara.batasRsvp, 'Asia/Jakarta')}.
+            </p>
+          )}
 
-          {statusRsvp === 'ok' && <div style={{ marginTop: 10, background: '#D5EBDD', color: '#14563A', padding: '9px 12px', borderRadius: 10, fontSize: 12 }}>RSVP tersimpan. Terima kasih!</div>}
-          {statusRsvp && statusRsvp !== 'ok' && <div style={{ marginTop: 10, background: '#F6DAD3', color: '#B4533C', padding: '9px 12px', borderRadius: 10, fontSize: 12 }}>{decodeURIComponent(statusRsvp)}</div>}
+          {statusRsvp === 'ok' && <div className="nx-msg nx-msg-ok">RSVP tersimpan. Terima kasih!</div>}
+          {statusRsvp && statusRsvp !== 'ok' && <div className="nx-msg nx-msg-err">{decodeURIComponent(statusRsvp)}</div>}
 
           {!kadaluarsa ? (
             <form action="/api/rsvp" method="post" style={{ marginTop: 14 }}>
@@ -57,49 +68,56 @@ export default async function HalamanTamu({
               {u.sesi.map((s) => {
                 const r = u.rsvp[s.id];
                 return (
-                  <fieldset key={s.id} style={{ border: '1px solid #C9D0E0', borderRadius: 12, padding: '10px 12px', margin: '0 0 10px' }}>
-                    <legend style={{ fontSize: 11, padding: '0 6px', color: '#55617A' }}>{s.nama}</legend>
+                  <fieldset key={s.id} className="nx-fieldset">
+                    <legend>{s.nama}</legend>
                     <input type="hidden" name={`session_${s.id}`} value={s.id} />
-                    <label style={{ display: 'flex', gap: 8, fontSize: 13, padding: '4px 0' }}>
+                    <label className="nx-radio">
                       <input type="radio" name={`status_${s.id}`} value="hadir" defaultChecked={r?.status === 'hadir'} /> Hadir
                     </label>
-                    <label style={{ display: 'flex', gap: 8, fontSize: 13, padding: '4px 0' }}>
+                    <label className="nx-radio">
                       <input type="radio" name={`status_${s.id}`} value="tidak" defaultChecked={r?.status === 'tidak'} /> Tidak bisa hadir
                     </label>
-                    <label style={{ display: 'flex', gap: 8, fontSize: 12, padding: '6px 0 2px', color: '#55617A', alignItems: 'center' }}>
+                    <label className="nx-field-help" style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 6 }}>
                       Jumlah orang
-                      <select name={`jumlah_${s.id}`} defaultValue={String(r?.jumlah ?? Math.min(2, u.guest.kuota))} style={{ padding: '6px 8px', borderRadius: 8, border: '1px solid #C9D0E0' }}>
+                      <select
+                        className="nx-input"
+                        name={`jumlah_${s.id}`}
+                        defaultValue={String(r?.jumlah ?? Math.min(2, u.guest.kuota))}
+                        style={{ width: 92, padding: '7px 9px' }}
+                      >
                         {Array.from({ length: u.guest.kuota }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
                       </select>
                     </label>
                   </fieldset>
                 );
               })}
-              <button type="submit" style={{ width: '100%', background: '#14233B', color: '#fff', border: 0, borderRadius: 10, padding: '13px 16px', fontSize: 14, fontWeight: 700 }}>
+              <button type="submit" className="nx-btn nx-btn-amber nx-btn-block" style={{ padding: '14px 16px', fontSize: 14 }}>
                 Kirim RSVP
               </button>
             </form>
           ) : (
-            <div style={{ marginTop: 12, background: '#FCEBC9', borderRadius: 10, padding: '10px 12px', fontSize: 12 }}>Batas ubah RSVP sudah lewat. Hubungi panitia untuk perubahan.</div>
-          )}
-
-          {hadir && u.guest.qrToken && (
-            <div style={{ marginTop: 18, textAlign: 'center', borderTop: '1px dashed #C9D0E0', paddingTop: 16 }}>
-              <div style={{ fontSize: 10, letterSpacing: '.12em', color: '#55617A' }}>BOARDING PASS · TUNJUKKAN SAAT MASUK</div>
-              {/* QR dibuat server-side, tidak memuat data pribadi */}
-              <img src={`/u/${token}/qr`} alt="QR boarding pass" width={180} height={180} style={{ margin: '10px auto 6px' }} />
-              <div style={{ fontSize: 11, color: '#55617A' }}>Satu tamu hanya bisa check-in satu kali per sesi.</div>
+            <div className="nx-msg" style={{ background: '#fcecc8', borderColor: '#f0dca6', color: '#8a6109' }}>
+              Batas ubah RSVP sudah lewat. Hubungi panitia untuk perubahan.
             </div>
           )}
 
-          <p style={{ fontSize: 11, color: '#55617A', lineHeight: 1.6, marginTop: 16 }}>
-            Data RSVP kamu hanya dipakai untuk acara ini dan bisa diminta dihapus.
+          {hadir && u.guest.qrToken && (
+            <div className="nx-qr">
+              <div className="nx-tile-label">BOARDING PASS · TUNJUKKAN SAAT MASUK</div>
+              {/* QR dibuat server-side, tidak memuat data pribadi */}
+              <img src={`/u/${token}/qr`} alt={`QR boarding pass ${u.guest.nama}`} width={180} height={180} />
+              <div className="nx-field-help" style={{ marginTop: 0 }}>Satu tamu hanya bisa check-in satu kali per sesi.</div>
+            </div>
+          )}
+
+          <p className="nx-field-help" style={{ marginTop: 16 }}>
+            Data kamu dipakai hanya untuk undangan dan check-in, dan bisa diminta dihapus ke panitia.
           </p>
         </div>
-      </div>
-      <footer style={{ marginTop: 22, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
-        Data kamu dipakai hanya untuk undangan dan check-in.{' '}
-        <a href="/privasi" style={{ color: '#55617A' }}>Kebijakan privasi</a>
+      </article>
+
+      <footer style={{ marginTop: 18, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
+        Nusainvite · <a href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</a>
       </footer>
     </main>
   );
@@ -118,12 +136,14 @@ function formatWaktu(iso: string, zona: string) {
 
 function Pesan({ judul, isi }: { judul: string; isi: string }) {
   return (
-    <main style={{ maxWidth: 420, margin: '0 auto', padding: '40px 18px' }}>
-      <h1 style={{ fontSize: 22 }}>{judul}</h1>
-      <p style={{ color: '#55617A', lineHeight: 1.6 }}>{isi}</p>
-      <footer style={{ marginTop: 22, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
-        Data kamu dipakai hanya untuk undangan dan check-in.{' '}
-        <a href="/privasi" style={{ color: '#55617A' }}>Kebijakan privasi</a>
+    <main className="nx-wrap" style={{ paddingTop: 40 }}>
+      <div className="nx-head">
+        <div className="nx-eyebrow">NUSAINVITE</div>
+        <div className="nx-title">{judul}</div>
+        <div className="nx-sub">{isi}</div>
+      </div>
+      <footer style={{ marginTop: 18, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
+        Data kamu dipakai hanya untuk undangan dan check-in. <a href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</a>
       </footer>
     </main>
   );

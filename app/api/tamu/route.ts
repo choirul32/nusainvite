@@ -93,5 +93,24 @@ export async function POST(req: Request) {
     return NextResponse.redirect(new URL('/app?tab=tamu&ok=' + encodeURIComponent('Tamu dihapus'), req.url), 303);
   }
 
+  if (aksi === 'hapusdata') {
+    // Hak hapus (UU PDP): hapus tamu beserta RSVP dan check-in-nya (cascade),
+    // jejak aksi tetap ada di audit tanpa data pribadi.
+    const id = String(fd.get('id') || '');
+    const [terhapus] = await db.query<{ id: string }>(
+      `delete from guests where id = $1::bigint and project_id = $2 returning id::text`,
+      [id, s.projectId],
+    );
+    if (!terhapus) {
+      return NextResponse.redirect(new URL('/app?tab=tamu&err=' + encodeURIComponent('Tamu tidak ditemukan'), req.url), 303);
+    }
+    await db.query(
+      `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id, detail)
+       values ($1::bigint, $2::bigint, 'tamu.hapusdata', 'guests', $3, $4::jsonb)`,
+      [s.projectId, s.tgId, id, JSON.stringify({ alasan: 'permintaan pemilik' })],
+    );
+    return NextResponse.redirect(new URL('/app?tab=tamu&ok=' + encodeURIComponent('Data tamu dihapus permanen'), req.url), 303);
+  }
+
   return NextResponse.json({ ok: false, alasan: 'aksi tidak dikenal' }, { status: 400 });
 }
