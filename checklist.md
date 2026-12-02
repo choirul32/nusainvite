@@ -229,10 +229,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A22.01 | Rencana event | P2 | TODO | M4 | buka_undangan, rsvp_hadir, check_in |
+| A22.01 | Rencana event | P2 | DONE | M4 | Tabel `metrik` (migrasi 0006) + lib/metrik.ts: buka_undangan (halaman tamu), rsvp_hadir/rsvp_tidak, check_in; kartu "Aktivitas 7 hari" di Ringkasan; 3 tes |
 | A22.02 | Error tracking | P1 | DONE | M4 | instrumentation.ts onRequestError: setiap error server jadi satu baris JSON (jalur, metode, digest, pesan) di stderr |
 | A22.03 | Log terstruktur | P1 | DONE | M4 | lib/log.ts: satu baris JSON (waktu, tingkat, aksi, data) di checkin, rsvp, masuk-kode, anggota, unggah, hapus data; tanpa nama/token |
-| A22.04 | Uptime dan alarm | P2 | TODO | M5 | Cek /api/health tiap 5 menit |
+| A22.04 | Uptime dan alarm | P2 | DONE | M5 | `npm run uptime` cek /api/health, exit 1 + pesan Telegram bila gagal; docs/ops/uptime.md berisi cron 5 menit; 2 tes |
 | A22.05 | Dashboard internal | P3 | TODO | M6 | Belum perlu |
 
 ## A23 Testing & QA

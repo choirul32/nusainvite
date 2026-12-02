@@ -19,7 +19,8 @@
     "bot": "node --env-file=.env.local scripts/bot-poll.ts",
     "backup": "bash scripts/backup.sh",
     "cadangkan": "node --env-file=.env.local scripts/cadangkan.ts",
-    "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts"
+    "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts",
+    "uptime": "node --env-file=.env.local scripts/uptime.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

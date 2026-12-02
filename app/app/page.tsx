@@ -6,6 +6,7 @@ import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
 import { sesiSah, daftarAnggota } from '@/lib/anggota';
 import { ambilAcara, daftarAudit } from '@/lib/acara';
 import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
+import { ringkasMetrik } from '@/lib/metrik';
 import ScanQR from './ScanQR';
 import '../ui.css';
 
@@ -91,6 +92,7 @@ export default async function MiniApp({ searchParams }: {
     ? await statusPengingat(db, sesi.projectId)
     : null;
   const namaAcara = [acara?.draft.nama1, acara?.draft.nama2].filter(Boolean).join(' & ') || 'acara ini';
+  const metrik = tab === 'ringkasan' ? await ringkasMetrik(db, sesi.projectId, 7) : null;
   const dijawab = r.hadir + r.tidak;
   const persen = r.diundang > 0 ? Math.round((dijawab / r.diundang) * 100) : 0;
   const riwayat = sesiId ? await daftarCheckin(db, sesi.projectId, sesiId) : [];
@@ -171,6 +173,25 @@ export default async function MiniApp({ searchParams }: {
               </div>
             ))}
           </Kotak>
+
+          {metrik && (
+            <Kotak judul="Aktivitas 7 hari" catatan="dari data kunjungan">
+              <div className="nx-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                <div>
+                  <div className="nx-hero-num" style={{ fontSize: 22 }}>{metrik.bukaUndangan}</div>
+                  <div className="nx-field-help">Undangan dibuka</div>
+                </div>
+                <div>
+                  <div className="nx-hero-num" style={{ fontSize: 22 }}>{metrik.rsvpHadir + metrik.rsvpTidak}</div>
+                  <div className="nx-field-help">Jawaban RSVP</div>
+                </div>
+                <div>
+                  <div className="nx-hero-num" style={{ fontSize: 22 }}>{metrik.checkIn}</div>
+                  <div className="nx-field-help">Check-in</div>
+                </div>
+              </div>
+            </Kotak>
+          )}
 
           {sesi.peran === 'pemilik' && (
             <Kotak judul="Pengingat tamu" catatan={`${belumJawab.length} belum menjawab`}>

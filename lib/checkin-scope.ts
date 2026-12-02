@@ -1,7 +1,7 @@
 import type { Db } from './db';
 
 export type Hasil =
-  | { ok: true; hasil: 'baru' | 'sudah'; nama: string; orang: number; waktu: string }
+  | { ok: true; hasil: 'baru' | 'sudah'; nama: string; orang: number; waktu: string; guestId: string }
   | { ok: false; alasan: string };
 
 /* Check-in dari dashboard: pastikan sesi dan tamu benar-benar milik acara ini,
@@ -37,11 +37,11 @@ export async function checkinScope(
      on conflict (guest_id, session_id) do nothing returning waktu::text`,
     [t.id, input.sessionId, input.petugasTgId],
   );
-  if (baru) return { ok: true, hasil: 'baru', nama: t.nama, orang: Number(t.jumlah || 0), waktu: baru.waktu };
+  if (baru) return { ok: true, hasil: 'baru', nama: t.nama, orang: Number(t.jumlah || 0), waktu: baru.waktu, guestId: t.id };
 
   const [lama] = await db.query<{ waktu: string }>(
     `select waktu::text from checkins where guest_id = $1 and session_id = $2`,
     [t.id, input.sessionId],
   );
-  return { ok: true, hasil: 'sudah', nama: t.nama, orang: Number(t.jumlah || 0), waktu: lama.waktu };
+  return { ok: true, hasil: 'sudah', nama: t.nama, orang: Number(t.jumlah || 0), waktu: lama.waktu, guestId: t.id };
 }

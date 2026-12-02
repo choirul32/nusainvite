@@ -61,7 +61,7 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
   };
 }
 
-export type HasilRsvp = { ok: true; status: 'hadir' | 'tidak'; jumlah: number } | { ok: false; alasan: string };
+export type HasilRsvp = { ok: true; status: 'hadir' | 'tidak'; jumlah: number; guestId: string } | { ok: false; alasan: string };
 
 /* RSVP idempoten: satu baris per tamu per sesi, boleh diubah selama batas waktu belum lewat.
    Kuota ditegakkan trigger database, bukan hanya di sini. */
@@ -90,12 +90,12 @@ export async function simpanRsvp(
      do update set status = excluded.status, jumlah_orang = excluded.jumlah_orang, diubah_pada = now()`,
     [info.guest_id, input.sessionId, input.status, jumlah],
   );
-  return { ok: true, status: input.status, jumlah };
+  return { ok: true, status: input.status, jumlah, guestId: info.guest_id };
 }
 
 export type HasilCheckin =
-  | { ok: true; hasil: 'baru'; nama: string; orang: number; waktu: string }
-  | { ok: true; hasil: 'sudah'; nama: string; waktu: string }
+  | { ok: true; hasil: 'baru'; nama: string; orang: number; waktu: string; guestId: string }
+  | { ok: true; hasil: 'sudah'; nama: string; waktu: string; guestId: string }
   | { ok: false; alasan: string };
 
 /* Check-in idempoten: unique (guest_id, session_id) menjamin scan kedua tidak menambah baris.
@@ -121,13 +121,13 @@ export async function checkin(
      returning waktu::text`,
     [g.guest_id, input.sessionId, input.petugasTgId],
   );
-  if (baru) return { ok: true, hasil: 'baru', nama: g.nama, orang: g.jumlah, waktu: baru.waktu };
+  if (baru) return { ok: true, hasil: 'baru', nama: g.nama, orang: g.jumlah, waktu: baru.waktu, guestId: g.guest_id };
 
   const [lama] = await db.query<{ waktu: string }>(
     `select waktu::text from checkins where guest_id = $1 and session_id = $2`,
     [g.guest_id, input.sessionId],
   );
-  return { ok: true, hasil: 'sudah', nama: g.nama, waktu: lama.waktu };
+  return { ok: true, hasil: 'sudah', nama: g.nama, waktu: lama.waktu, guestId: g.guest_id };
 }
 
 /* Konteks untuk notifikasi pemilik: nama tamu, nama sesi, project, dan apakah RSVP sudah ada. */

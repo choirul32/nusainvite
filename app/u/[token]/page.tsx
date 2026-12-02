@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ambilUndangan } from '@/lib/undangan';
+import { catatMetrik } from '@/lib/metrik';
 import { getDb, dbSiap } from '@/lib/db';
 import '../../ui.css';
 
@@ -18,6 +19,8 @@ export default async function HalamanTamu({
 
   const u = await ambilUndangan(await getDb(), token);
   if (!u) return <Pesan judul="Undangan belum terbit" isi="Panitia belum menerbitkan undangan ini, atau link sudah tidak berlaku." />;
+
+  await catatMetrik(await getDb(), { projectId: u.projectId, nama: 'buka_undangan', guestId: u.guest.id });
 
   const hadir = Object.values(u.rsvp).some((r) => r.status === 'hadir');
   const kadaluarsa = u.acara.batasRsvp ? new Date(u.acara.batasRsvp) < new Date() : false;

@@ -6,6 +6,7 @@ import { checkinScope } from '@/lib/checkin-scope';
 import { getDb, dbSiap } from '@/lib/db';
 import { gagal } from '@/lib/http';
 import { catatLog } from '@/lib/log';
+import { catatMetrik } from '@/lib/metrik';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +45,10 @@ export async function POST(req: Request) {
       guestId: body.guestId ? String(body.guestId) : undefined,
     });
   })();
+  if (hasil.ok && hasil.hasil === 'baru') {
+    await catatMetrik(await getDb(), { projectId: sesi.projectId, nama: 'check_in', guestId: hasil.guestId, sessionId: body.sessionId });
+  }
+
   catatLog(hasil.ok ? 'info' : 'warn', 'checkin', {
     projectId: sesi.projectId,
     sesi: String(body.sessionId || ''),
