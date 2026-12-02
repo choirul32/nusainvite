@@ -96,3 +96,23 @@ Lulus bila tidak ada pelanggaran serious/critical dan semua aksi utama bisa dica
 
 Setelah semua lulus: perbarui `checklist.md` (status DONE + tanggal), jalankan
 `node scripts/build-readiness.js`, lalu tag rilis `v0.1.0-pilot`.
+
+
+## Audit aksesibilitas (otomatis)
+
+1. Kontras warna (cepat, tanpa browser):
+   ```bash
+   npm run cek:kontras     # 8 pasangan token UI; exit 1 bila ada yang < ambang
+   ```
+2. axe-core di halaman nyata (butuh Chromium):
+   ```bash
+   cp node_modules/axe-core/axe.min.js public/axe.min.js
+   # buka halaman, lalu di console:
+   #   const s=document.createElement('script'); s.src='/axe.min.js'; document.head.appendChild(s)
+   #   await new Promise(r=>s.onload=r); await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}})
+   rm public/axe.min.js   # jangan ikut ter-deploy
+   ```
+   Halaman yang wajib diuji: `/`, `/masuk`, `/u/<token>`, dan `/app?tab=ringkasan|tamu|checkin|acara`.
+   Hasil 2 Des 2026: 0 pelanggaran di tujuh halaman tersebut.
+
+Kriteria lulus: tidak ada pelanggaran `critical`/`serious`, dan `npm run cek:kontras` lulus semua.

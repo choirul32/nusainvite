@@ -28,7 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <body style={{ margin: 0, background: '#FAF9F5', color: '#14233B', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-        {children}
+        <a href="#isi" className="nx-lompat">Lompat ke isi utama</a>
+        <div id="isi" tabIndex={-1}>
+          {children}
+        </div>
       </body>
     </html>
   );

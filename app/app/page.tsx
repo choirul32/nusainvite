@@ -269,7 +269,8 @@ export default async function MiniApp({ searchParams }: {
               <Kotak judul="Impor CSV">
                 <form method="post" action="/api/tamu" encType="multipart/form-data">
                   <input type="hidden" name="aksi" value="impor" />
-                  <input type="file" name="berkas" accept=".csv,text/csv" required style={{ fontSize: 12, width: '100%' }} />
+                  <label htmlFor="berkas-impor" className="nx-field-help" style={{ display: 'block', marginBottom: 4 }}>Berkas CSV tamu</label>
+                  <input id="berkas-impor" type="file" name="berkas" accept=".csv,text/csv" required style={{ fontSize: 12, width: '100%' }} />
                   <div className="nx-field-help">Format: <span className="nx-code">nama,kuota</span> per baris. Maksimal 1000 baris.</div>
                   <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Impor</button>
                 </form>

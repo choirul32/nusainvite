@@ -37,7 +37,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A03.04 | Desain semua layar rilis pertama | P1 | DONE | M0 | 12 layar di docs/design/mini-app/ (Ringkasan, Tamu, Check-in, Acara, Masuk, Detail, Undangan, RSVP, Tim) |
 | A03.05 | Keadaan kosong, loading, error | P0 | DONE | M3 | Empty state: 0 tamu, filter kosong, 0 sesi (ringkasan & check-in), 0 check-in, 0 aktivitas; app/app/loading.tsx + error.tsx; layar belum-masuk & akses dicabut (uji curl 4 tab) |
 | A03.06 | Responsif sampai lebar HP | P0 | DONE | M3 | Diukur di dev 320px & 390px: scrollWidth = clientWidth, 0 elemen meluap; media query ≤360px; nav bawah fixed + safe-area |
-| A03.07 | Aksesibilitas WCAG AA | P1 | WIP | M4 | Token kontras dinaikkan (muted #4b5670 di atas putih); tombol punya label teks; belum: uji rasio semua pasangan, fokus keyboard, pembaca layar |
+| A03.07 | Aksesibilitas WCAG AA | P1 | DONE | M4 | Skip-link "Lompat ke isi", fokus terlihat (outline amber 3px), prefers-reduced-motion, aria-live pada hasil scan, label berkas CSV, nav #4b5670 (7.3:1); axe-core WCAG2A/AA: 0 pelanggaran di 7 halaman; `npm run cek:kontras` 8/8 lulus (4 tes) |
 | A03.08 | UX writing dan pesan error | P1 | DONE | Contoh: "Baris 7: nama kosong" — perlu katalog pesan | docs/ux/pesan.md: katalog pesan validasi, nada bahasa, 8 aturan penulisan |
 | A03.09 | Uji ke 5 pengguna | P1 | WIP | Belum ada | Panduan 5 pengguna baru ada di docs/qa/uji-manual.md §3; butuh peserta |
 | A03.10 | Serah terima desain ke kode | P1 | DONE | app/app/dashboard.css: token navy/amber/cream + komponen Kotak, Kartu, badge, nav bawah; 4 layar Mini App selesai; layar tamu & halaman web lain belum | app/ui.css: token navy/amber/cream + komponen Kotak, Kartu, badge, nav bawah, tiket undangan; dipakai 4 layar Mini App, /masuk, beranda, dan /u/[token] |
@@ -245,7 +245,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A23.04 | E2E alur utama | P0 | DONE | Buka link → RSVP → QR → scan → tercatat | tests/e2e-alur.test.ts: buka link -> RSVP (kuota ditolak) -> QR -> scan -> scan ganda -> ringkasan; 4 tes lulus |
 | A23.05 | Uji scan QR di HP nyata | P0 | WIP | Kamera Mini App, cahaya rendah | Alur scan siap diuji: panduan langkah + kriteria lulus ada di docs/qa/uji-manual.md §1; butuh HP nyata |
 | A23.06 | Uji beban 200 tamu | P1 | WIP | RSVP serentak di menit terakhir | Panduan uji beban (200 RSVP + 60 check-in) dengan perintah curl ada di docs/qa/uji-manual.md §2; belum dijalankan di jaringan nyata |
-| A23.07 | Uji aksesibilitas | P1 | TODO | M4 | axe-core di halaman tamu dan Mini App |
+| A23.07 | Uji aksesibilitas | P1 | DONE | M4 | axe-core 4.x (wcag2a+wcag2aa) di beranda, /masuk, halaman tamu, dan 4 tab Mini App: 0 pelanggaran (2 Des 2026). Prosedur di docs/qa/uji-manual.md |
 | A23.08 | UAT dengan pemilik acara | P1 | WIP | Sebelum pilot | Panduan UAT pemilik ada di docs/qa/uji-manual.md §4; butuh calon pengguna |
 | A23.09 | Uji jaringan buruk | P0 | WIP | M4 | Target dan cara uji ditulis; pengukuran di jaringan nyata belum |
 

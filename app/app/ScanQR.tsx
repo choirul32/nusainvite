@@ -97,7 +97,7 @@ export default function ScanQR({ sessionId }: { sessionId: string }) {
       )}
 
       {pesan && (
-        <div className={`nx-msg ${pesan.includes('berhasil') ? 'nx-msg-ok' : 'nx-msg-err'}`} style={{ marginBottom: 0 }}>
+        <div role="status" aria-live="polite" className={`nx-msg ${pesan.includes('berhasil') ? 'nx-msg-ok' : 'nx-msg-err'}`} style={{ marginBottom: 0 }}>
           {pesan}
         </div>
       )}

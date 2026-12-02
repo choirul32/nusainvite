@@ -339,7 +339,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  color: #7b8496;
+  color: #4b5670;
 }
 .nx-nav a.nx-on { color: var(--nx-navy); background: #f4f1ea; }
 .nx-nav svg { width: 18px; height: 18px; }
@@ -421,4 +421,34 @@
   .nx-hero-num { font-size: 28px; }
   .nx-nav { padding-left: 4px; padding-right: 4px; }
   .nx-nav a { font-size: 9px; }
+}
+
+
+/* Aksesibilitas (A26.01 / WCAG 2.1 AA) */
+.nx-lompat {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 50;
+  background: var(--nx-navy);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nx-lompat:focus { left: 8px; }
+
+:focus-visible {
+  outline: 3px solid var(--nx-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

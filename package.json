@@ -20,7 +20,8 @@
     "backup": "bash scripts/backup.sh",
     "cadangkan": "node --env-file=.env.local scripts/cadangkan.ts",
     "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts",
-    "uptime": "node --env-file=.env.local scripts/uptime.ts"
+    "uptime": "node --env-file=.env.local scripts/uptime.ts",
+    "cek:kontras": "node scripts/cek-kontras.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
@@ -36,6 +37,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
     "prettier": "^3.10.1",
