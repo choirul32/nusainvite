@@ -1,0 +1,79 @@
+# Arsitektur & Keputusan Teknis — Undangan Boarding Pass
+
+Diperbarui: 2 Des 2026
+
+## Bentuk sistem
+
+```
+Pemilik / Petugas                Tamu
+   │ Telegram                     │ link pribadi
+   ▼                              ▼
+Bot (webhook)  ──────────►  Next.js di Vercel
+Mini App (Telegram WebApp) ─┘   ├─ /u/[token]      halaman undangan
+                                ├─ /app            Mini App (dashboard)
+                                └─ /api/*          route handler
+                                       │
+                          ┌────────────┴────────────┐
+                          ▼                         ▼
+                    Supabase Postgres         Supabase Storage
+                    (RLS, unique index)       (foto acara)
+```
+
+## ADR
+
+**ADR-01 — Next.js App Router, satu proyek.**
+Halaman tamu butuh SSR + meta share, Mini App butuh SPA, bot butuh endpoint webhook. Satu deploy mengurangi jumlah layanan yang bisa mati. Konsekuensi: bundle Mini App ikut dalam proyek yang sama → pantau ukuran halaman tamu < 3 MB.
+
+**ADR-02 — Supabase sebagai Postgres + Storage, bukan Supabase Auth.**
+Identitas datang dari Telegram (`initData` untuk Mini App, `/start <kode>` untuk bot). Supabase Auth tidak dipakai agar tidak ada dua sumber identitas. Konsekuensi: sesi aplikasi harus dibuat sendiri (cookie HttpOnly bertanda tangan, 30 hari) dan diverifikasi di setiap route handler.
+
+**ADR-03 — Verifikasi `initData` di server, bukan di klien.**
+`initData` ditandatangani HMAC-SHA256 dengan kunci `HMAC_SHA256(bot_token, "WebAppData")`; server memeriksa tanda tangan dan `auth_date` (tolak > 1 jam). Data pengguna dari klien tidak pernah dipercaya.
+
+**ADR-04 — Token tamu dan QR berbeda, keduanya acak.**
+`guests.token` (32 byte base64url) untuk link undangan; `checkins.qr` tidak menyimpan PII. QR hanya memuat token acak sekali pakai per sesi; penerjemahan token → tamu terjadi di server. Konsekuensi: QR tidak bisa dibaca manusia, jadi selalu ada pencarian nama manual.
+
+**ADR-05 — Draft dan terbit dipisah.**
+`projects.draft_config` vs `published_config` + `schema_version`; tamu hanya membaca versi terbit. Konsekuensi: setiap perubahan harus punya alur "Terbitkan perubahan" dan pratinjau.
+
+**ADR-06 — Check-in idempoten lewat unique index.**
+`UNIQUE (guest_id, session_id)` pada `checkins`. Scan kedua tidak menulis baris baru dan mengembalikan waktu scan pertama. Ini yang menjamin metrik "check-in ganda lolos = 0".
+
+## Skema data (ringkas)
+
+| Tabel | Kolom penting | Aturan |
+| --- | --- | --- |
+| projects | id, owner_tg_id, draft_config jsonb, published_config jsonb, schema_version | satu baris per acara |
+| event_sessions | id, project_id, nama, mulai, zona, lokasi | urut waktu |
+| members | project_id, tg_id, peran (pemilik/petugas) | unik (project_id, tg_id) |
+| guests | id, project_id, nama, kategori, kuota, token, dibuka_pada | token unik |
+| rsvp | id, guest_id, session_id, status, jumlah_orang, diubah_pada | unik (guest_id, session_id) |
+| checkins | id, guest_id, session_id, waktu, petugas_tg_id | unik (guest_id, session_id) |
+| audit | project_id, aktor, aksi, entitas, waktu | append-only |
+
+## Aturan RLS
+
+- RLS aktif di semua tabel; tidak ada tabel tanpa policy.
+- Akses dari server memakai service role (hanya di route handler, tidak pernah dikirim ke klien).
+- Akses langsung dari klien (kalau ada) memakai JWT Supabase berisi `project_id`; policy membatasi ke proyek tersebut.
+- Kunci service role hanya di environment Vercel, bukan `NEXT_PUBLIC_*`.
+
+## Definisi KPI
+
+| KPI | Rumus | Sumber |
+| --- | --- | --- |
+| Tamu diundang | COUNT(guests) | guests |
+| Sudah membuka | COUNT(guests.dibuka_pada NOT NULL) | guests |
+| Sudah menjawab | COUNT(DISTINCT guest_id) pada rsvp | rsvp |
+| Akan datang | SUM(rsvp.jumlah_orang) status hadir | rsvp |
+| Sudah check-in | COUNT(checkins) per sesi | checkins |
+
+## Menjalankan
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev        # http://localhost:3000
+```
+
+Belum ada kode aplikasi — ini tahap perencanaan (M0).
