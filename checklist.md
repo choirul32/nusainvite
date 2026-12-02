@@ -103,8 +103,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A08.01 | Skema dan relasi | P0 | DONE | M0 | docs/tech/README.md §Skema; 6 tabel + audit |
-| A08.02 | Migrasi berversi | P0 | REVIEW | M1 | 0001 + 0002 dijalankan di PGlite (Postgres asli) lewat tes; belum dijalankan di project Supabase |
-| A08.03 | Row Level Security di semua tabel | P0 | REVIEW | M1 | Semua 7 tabel `enable row level security`, tanpa policy longgar; belum diterapkan ke project Supabase |
+| A08.02 | Migrasi berversi | P0 | DONE | M1 | `npm run migrate` menerapkan 0001–0003 ke Supabase (schema_migrations); 9 tabel terverifikasi 2 Des |
+| A08.03 | Row Level Security di semua tabel | P0 | DONE | M1 | Diterapkan di Supabase; `npm run uji:rls` membuktikan baris ada di server tapi anon melihat 0 baris (status 200, data kosong) |
 | A08.04 | Unique index check-in | P0 | DONE | M1 | UNIQUE(guest_id, session_id); tes: scan kedua tidak menambah baris dan mengembalikan waktu pertama |
 | A08.05 | Unique index RSVP | P0 | DONE | M1 | Tes: RSVP diubah dua kali tetap satu baris; trigger menolak jumlah > kuota walau lewat SQL langsung |
 | A08.06 | Cadangan otomatis | P0 | TODO | M5 | Supabase daily backup; uji restore |
@@ -287,9 +287,9 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| S-SUPA.01 | RLS aktif di setiap tabel | P0 | REVIEW | M1 | Semua tabel enable RLS di migrasi; tes policy menyusul setelah project Supabase ada |
+| S-SUPA.01 | RLS aktif di setiap tabel | P0 | DONE | M1 | Uji lewat PostgREST dengan key publishable: anon dapat 0 baris walau data ada |
 | S-SUPA.02 | Service role key hanya server | P0 | DONE | M1 | lib/supabase-admin.ts memakai `server-only`; build lulus tanpa key di bundle |
-| S-SUPA.03 | Migrasi di repo | P1 | REVIEW | M1 | 0001 + 0002 ada dan dijalankan di PGlite tiap tes; belum lewat supabase db push |
+| S-SUPA.03 | Migrasi di repo | P1 | DONE | M1 | 0001–0003 diterapkan lewat `npm run migrate` (postgres.js), bukan CLI supabase; tercatat di schema_migrations |
 | S-SUPA.04 | Storage bucket privat | P0 | TODO | M2 | Foto acara bukan public bucket; signed URL |
 | S-SUPA.05 | Batas ukuran upload | P1 | TODO | M2 | Misal 5 MB; kompres di server |
 | S-SUPA.06 | Koneksi pooler untuk serverless | P1 | TODO | M1 | Transaction pooler, bukan koneksi langsung |

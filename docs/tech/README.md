@@ -58,6 +58,13 @@ Identitas datang dari Telegram (`initData` untuk Mini App, `/start <kode>` untuk
 - Akses langsung dari klien (kalau ada) memakai JWT Supabase berisi `project_id`; policy membatasi ke proyek tersebut.
 - Kunci service role hanya di environment Vercel, bukan `NEXT_PUBLIC_*`.
 
+## Database (Supabase terpasang)
+
+- Project ref `qflpfpamuuxhbotcxzda`, region **ap-northeast-2 (Seoul)**.
+- Koneksi server memakai **Session pooler** `aws-0-ap-northeast-2.pooler.supabase.com:5432` (host `db.…` hanya IPv6 dan tidak bisa dipakai Vercel/serverless).
+- Migrasi: `npm run migrate` (mencatat di `schema_migrations`), saat ini 0001–0003.
+- Uji RLS: `npm run uji:rls` — menyisipkan satu baris lewat koneksi server, lalu memastikan anon (key publishable) tidak melihatnya.
+
 ## Bot
 
 Webhook: `POST /api/telegram`, header `x-telegram-bot-api-secret-token` harus sama dengan `TELEGRAM_WEBHOOK_SECRET`.

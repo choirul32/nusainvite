@@ -9,7 +9,9 @@
     "test": "node --test tests/",
     "typecheck": "tsc --noEmit",
     "dev:local": "ALLOW_PGLITE_DEV=1 next dev",
-    "seed": "ALLOW_PGLITE_DEV=1 node scripts/seed-dev.ts"
+    "seed": "ALLOW_PGLITE_DEV=1 node scripts/seed-dev.ts",
+    "migrate": "node --env-file=.env.local scripts/migrate.ts",
+    "uji:rls": "node --env-file=.env.local scripts/uji-rls.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
