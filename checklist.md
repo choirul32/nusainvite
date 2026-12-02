@@ -79,7 +79,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A06.01 | Masuk lewat Telegram Mini App | P0 | REVIEW | M1 | Verifikasi initData + cookie sesi jadi (POST /api/auth/telegram, 11 tes); pencarian anggota di tabel members belum |
+| A06.01 | Masuk lewat Telegram Mini App | P0 | REVIEW | M1 | initData → cari members → cookie sesi berisi projectId + peran; ID tak terdaftar ditolak 403 (tes anggota 1). Belum diuji dari klien Telegram sungguhan |
 | A06.02 | Masuk lewat bot (link ajaib) | P0 | TODO | M1 | /start <kode> untuk pemilik/petugas; kode 15 menit sekali pakai |
 | A06.03 | Tamu tanpa akun | P0 | DONE | M2 | /u/[token] membaca tamu dari token 32 byte tanpa login; token salah → 404 (curl 2 Des) |
 | A06.04 | Sesi dan kedaluwarsa | P0 | REVIEW | M1 | Cookie HttpOnly 30 hari bertanda tangan HMAC; pencabutan saat anggota dihapus belum ada |
@@ -92,7 +92,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A07.01 | Daftar peran dan izin | P0 | DONE | M0 | Tabel hak akses di desain Tim & privasi; F10 |
-| A07.02 | Pengecekan izin di backend | P0 | TODO | M1 | Setiap route handler memeriksa peran dari sesi, bukan dari body |
+| A07.02 | Pengecekan izin di backend | P0 | WIP | M1 | /api/auth/telegram dan dashboard membaca sesi; penulisan data oleh petugas belum diblokir karena endpoint tulis belum ada |
 | A07.03 | Isolasi per acara | P0 | TODO | M1 | Semua query difilter project_id dari sesi |
 | A07.04 | Undang dan cabut anggota | P1 | TODO | M2 | Tambah petugas by ID Telegram, cabut |
 | A07.05 | Isolasi data antar acara diuji | P0 | TODO | M4 | Tes: akun acara A tidak bisa membaca acara B |
@@ -137,7 +137,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.06 | F6 Boarding pass ber-QR | P0 | REVIEW | M2 | /u/[token]/qr menghasilkan SVG QR dari qr_token (bukan token link, tanpa PII); muncul setelah RSVP hadir |
 | X.07 | F7 Notifikasi dan /rekap | P1 | TODO | M3 | RSVP baru → chat pemilik; angka sama dengan dashboard |
 | X.08 | F8 Check-in dan tolak scan ganda | P0 | WIP | M3 | lib checkin + halaman /c/[token]; idempotensi diuji. Kurang: kamera Mini App, cari nama, sesi petugas dari members |
-| X.09 | F9 Dashboard Mini App 4 layar | P0 | TODO | M3 | Ringkasan, Tamu, Check-in, Acara |
+| X.09 | F9 Dashboard Mini App 4 layar | P0 | WIP | M3 | 2 dari 4 layar jalan (Ringkasan, Tamu) dengan data nyata; Check-in (kamera) dan Acara belum |
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
@@ -161,8 +161,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A12.01 | Inisialisasi Telegram WebApp SDK | P0 | TODO | M3 | expand(), theme, tombol back |
-| A12.02 | Layar Ringkasan | P0 | TODO | M3 | Angka sesuai definisi KPI |
-| A12.03 | Layar Tamu | P0 | TODO | M3 | Cari, filter status, salin link |
+| A12.02 | Layar Ringkasan | P0 | REVIEW | M3 | /app?tab=ringkasan: 4 kartu + rekap per sesi dari fungsi ringkasan(); 5 tes. SDK Telegram belum dipasang |
+| A12.03 | Layar Tamu | P0 | REVIEW | M3 | /app?tab=tamu: cari nama/kategori, status pill, kuota. Filter status dan salin link belum |
 | A12.04 | Layar Check-in | P0 | TODO | M3 | Kamera QR + cari nama manual |
 | A12.05 | Layar Acara | P0 | TODO | M3 | Edit draft, pratinjau, terbitkan |
 | A12.06 | Safe area dan keyboard | P2 | TODO | M3 | Layar kecil, keyboard tidak menutup tombol |
@@ -237,7 +237,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M1 | Alur tamu, check-in, izin |
-| A23.02 | Unit test | P1 | DONE | M2 | 21 tes lulus: 11 auth/sesi + 10 domain (kuota, batas waktu, idempotensi) |
+| A23.02 | Unit test | P1 | DONE | M2 | 26 tes lulus: auth/sesi 11, domain RSVP+check-in+RLS 10, dashboard+anggota 5 |
 | A23.03 | Integration test | P1 | DONE | M2 | tests/undangan.test.ts menjalankan migrasi asli di PGlite dan menguji RSVP, check-in, RLS |
 | A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
 | A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |

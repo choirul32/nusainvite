@@ -64,8 +64,9 @@ Identitas datang dari Telegram (`initData` untuk Mini App, `/start <kode>` untuk
 | --- | --- | --- |
 | Tamu diundang | COUNT(guests) | guests |
 | Sudah membuka | COUNT(guests.dibuka_pada NOT NULL) | guests |
-| Sudah menjawab | COUNT(DISTINCT guest_id) pada rsvp | rsvp |
-| Akan datang | SUM(rsvp.jumlah_orang) status hadir | rsvp |
+| Sudah menjawab | jumlah tamu dengan ≥1 baris rsvp (dihitung sekali walau ikut 2 sesi) | rsvp |
+| Hadir / Tidak / Belum | per tamu: hadir bila ada sesi berstatus hadir; tidak bila ada rsvp tapi tidak ada hadir; sisanya belum | rsvp + guests |
+| Akan datang | SUM(jumlah_orang) status hadir pada **sesi terakhir** (resepsi) | rsvp |
 | Sudah check-in | COUNT(checkins) per sesi | checkins |
 
 ## Menjalankan

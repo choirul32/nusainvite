@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { verifyInitData } from '@/lib/telegram';
 import { NAMA_COOKIE, tandatanganiSesi } from '@/lib/session';
+import { cariAnggota } from '@/lib/anggota';
+import { getDb, dbSiap } from '@/lib/db';
 
-/* Tukar initData Mini App menjadi cookie sesi.
-   M1: hanya memverifikasi identitas; pencarian anggota di tabel members menyusul. */
+/* Tukar initData Mini App menjadi cookie sesi. Hanya ID Telegram yang terdaftar di members. */
 export async function POST(req: Request) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const secret = process.env.SESSION_SECRET;
@@ -20,14 +21,20 @@ export async function POST(req: Request) {
   const hasil = verifyInitData(initData, botToken);
   if (!hasil.ok) return NextResponse.json({ ok: false, error: 'initData tidak valid' }, { status: 401 });
 
-  const cookie = tandatanganiSesi({ tgId: hasil.user.id, nama: hasil.user.first_name || 'Petugas', projectId: 0, peran: 'petugas' }, secret);
-  const res = NextResponse.json({ ok: true, tgId: hasil.user.id });
+  if (!dbSiap()) return NextResponse.json({ ok: false, error: 'Database belum dikonfigurasi' }, { status: 503 });
+  const anggota = await cariAnggota(await getDb(), hasil.user.id);
+  if (!anggota) return NextResponse.json({ ok: false, error: 'ID Telegram ini belum terdaftar di acara mana pun' }, { status: 403 });
+
+  const cookie = tandatanganiSesi({
+    tgId: hasil.user.id,
+    nama: anggota.nama || hasil.user.first_name || 'Petugas',
+    projectId: anggota.projectId,
+    peran: anggota.peran,
+  }, secret);
+
+  const res = NextResponse.json({ ok: true, tgId: hasil.user.id, peran: anggota.peran, projectId: anggota.projectId });
   res.cookies.set(NAMA_COOKIE, cookie, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: 30 * 86400,
+    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 30 * 86400,
   });
   return res;
 }
