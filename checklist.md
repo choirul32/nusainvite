@@ -141,7 +141,9 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
-| X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | TODO | M5 | Konfirmasi transfer/QRIS + akses terbit setelah dibayar; gateway ditunda |
+| X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | WIP | M5 | Katalog + `/pesan` membuat order Rp49.000 berkode NI-XXXXX; bukti foto disimpan, `/lunas` admin membuka akses terbit; teks QRIS/rekening belum diisi |
+| X.15 | Katalog template dan pemilihan | P0 | WIP | M5 | Tabel `templates` + `/template` dan `/pesan boarding-pass` (1 template aktif); pratinjau gambar template belum |
+| X.16 | Akses undangan mengikuti status bayar | P0 | DONE | M5 | Project tanpa order (buatan admin) tetap aktif; order belum lunas memblokir `/terbit` dan halaman tamu (tes) |
 | X.14 | Tambah dan ubah sesi acara | P1 | WIP | M3 | Tambah + hapus sesi dari layar Acara (form + API, owner-only, uji curl); ubah sesi yang ada belum |
 
 ## A11 Frontend Web (halaman tamu)

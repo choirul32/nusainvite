@@ -3,6 +3,7 @@ import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
+import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
   update_id: number;
@@ -11,6 +12,7 @@ export type Update = {
     chat: { id: number };
     from?: { id: number; first_name?: string };
     text?: string;
+    photo?: { file_id: string }[];
   };
 };
 
@@ -19,6 +21,8 @@ export type BotDeps = {
   appUrl: string;
   botToken: string;
   fetchImpl?: typeof fetch;
+  adminTgId?: number;
+  paymentInfo?: string;
 };
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
@@ -34,7 +38,11 @@ async function kirim(deps: BotDeps, chatId: number, text: string, keyboard?: unk
 
 const BANTUAN = [
   '<b>Perintah Nusainvite</b>',
-  '/start — buka dashboard',
+  '/start — menu utama',
+  '/template — lihat template dan harga',
+  '/pesan boarding-pass — buat pesanan',
+  '/bayar — cara bayar dan kirim bukti',
+  '/status — status pesanan',
   '/rekap — angka RSVP dan check-in',
   '/buat Rani & Dimas — buat acara pertama',
   '/sesi Nama | 2027-02-20 18:30 | Lokasi — tambah sesi',
@@ -47,7 +55,7 @@ const BANTUAN = [
    update ganda tidak dibalas dua kali. */
 export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ dibalas: boolean; alasan?: string }> {
   const pesan = update.message;
-  if (!pesan?.text || !pesan.from) return { dibalas: false, alasan: 'bukan pesan teks' };
+  if (!pesan?.from) return { dibalas: false, alasan: 'bukan pesan' };
 
   // idempotensi: update_id unik; kalau sudah ada, jangan diproses lagi.
   const [baru] = await deps.db.query<{ update_id: string }>(
@@ -56,6 +64,27 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   );
   if (!baru) return { dibalas: false, alasan: 'update ganda' };
 
+  // Bukti transfer berupa foto: simpan ke pesanan yang masih menunggu bayar.
+  if (pesan.photo?.length) {
+    const o = await pesananAktif(deps.db, pesan.from.id);
+    if (!o) return { dibalas: false, alasan: 'tidak ada pesanan' };
+    if (o.status === 'lunas') {
+      await kirim(deps, pesan.chat.id, 'Pesanan kamu sudah lunas ✅');
+      return { dibalas: true };
+    }
+    const h = await simpanBukti(deps.db, o.kode, pesan.photo[pesan.photo.length - 1].file_id);
+    await kirim(deps, pesan.chat.id, h.ok
+      ? `Bukti diterima untuk pesanan <b>${esc(o.kode)}</b>. Admin akan memeriksa, lalu kamu dapat kabar di sini.`
+      : `Gagal menyimpan bukti: ${esc(h.alasan)}`);
+    if (h.ok && deps.adminTgId) {
+      await kirim(deps, deps.adminTgId,
+        `Bukti bayar baru: <b>${esc(o.kode)}</b> · ${esc(o.templateNama || '')} · Rp${o.harga.toLocaleString('id-ID')}\n` +
+        `Verifikasi: <code>/lunas ${esc(o.kode)}</code>`);
+    }
+    return { dibalas: true };
+  }
+
+  if (!pesan.text) return { dibalas: false, alasan: 'bukan pesan teks' };
   const teks = pesan.text.trim();
   if (!teks.startsWith('/')) return { dibalas: false, alasan: 'bukan perintah' };
   const [perintahMentah, ...sisa] = teks.split(/\s+/);
@@ -69,13 +98,109 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       : undefined;
     if (!anggota) {
       await kirim(deps, pesan.chat.id,
-        `Halo! ID Telegram kamu: <code>${pesan.from.id}</code>\n\n` +
-        'Minta pemilik acara menambahkan ID ini sebagai pemilik atau petugas, lalu kirim /start lagi.');
+        `<b>Nusainvite</b> — undangan digital dengan QR check-in.\n\n` +
+        'Pilih template, bayar, lalu isi data lewat dashboard di Telegram.\n\n' +
+        'Mulai: <code>/template</code> atau <code>/pesan boarding-pass</code>');
+      return { dibalas: true };
+    }
+    const pesanan = await pesananAktif(deps.db, pesan.from.id);
+    if (pesanan && pesanan.status !== 'lunas') {
+      await kirim(deps, pesan.chat.id,
+        `Halo ${esc(anggota.nama || pesan.from.first_name)}!\n\n` +
+        `Pesanan <b>${esc(pesanan.kode)}</b> masih <b>${pesanan.status.replace('_', ' ')}</b>.\n` +
+        `Kirim bukti transfer sebagai foto, atau cek <code>/bayar</code>.`);
       return { dibalas: true };
     }
     await kirim(deps, pesan.chat.id,
       `Halo ${esc(anggota.nama || pesan.from.first_name)}! Kamu masuk sebagai <b>${anggota.peran}</b>.\n\n` +
       (tombol ? 'Ketuk tombol di bawah untuk membuka dashboard.' : `Buka dashboard: ${esc(deps.appUrl)}/app`), tombol);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/template') {
+    const ts = await daftarTemplate(deps.db);
+    const baris = ts.map((t) => `• <b>${esc(t.nama)}</b> — Rp${t.harga.toLocaleString('id-ID')}\n  ${esc(t.deskripsi || '')}\n  pesan: <code>/pesan ${esc(t.kode)}</code>`).join('\n\n');
+    await kirim(deps, pesan.chat.id, `<b>Template tersedia</b>\n\n${baris || 'Belum ada template aktif.'}`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/pesan') {
+    if (anggota) {
+      await kirim(deps, pesan.chat.id, 'Kamu sudah punya acara. Satu akun Telegram untuk satu acara.');
+      return { dibalas: true };
+    }
+    const kodeTemplate = (argumen.split(/\s+/)[0] || '').toLowerCase() || 'boarding-pass';
+    const h = await buatPesanan(deps.db, { tgId: pesan.from.id, nama: pesan.from.first_name || '', kodeTemplate });
+    if (!h.ok) {
+      await kirim(deps, pesan.chat.id, `Gagal: ${esc(h.alasan)}\nLihat <code>/template</code>.`);
+      return { dibalas: true };
+    }
+    const o = h.pesanan;
+    await kirim(deps, pesan.chat.id,
+      `Pesanan dibuat ✅\n\n` +
+      `Template: <b>${esc(o.templateNama || o.templateKode || '')}</b>\n` +
+      `Kode: <b>${esc(o.kode)}</b>\n` +
+      `Total: <b>Rp${o.harga.toLocaleString('id-ID')}</b>\n\n` +
+      `${esc(deps.paymentInfo || 'Info pembayaran belum diatur. Hubungi admin.')}\n\n` +
+      `Setelah transfer, <b>kirim foto bukti</b> ke chat ini.`);
+    if (deps.adminTgId) {
+      await kirim(deps, deps.adminTgId, `Pesanan baru: <b>${esc(o.kode)}</b> dari ${esc(pesan.from.first_name || '')} (${pesan.from.id})`);
+    }
+    return { dibalas: true };
+  }
+
+  if (perintah === '/status') {
+    const o = await pesananAktif(deps.db, pesan.from.id);
+    await kirim(deps, pesan.chat.id, o
+      ? `Pesanan <b>${esc(o.kode)}</b>\nTemplate: ${esc(o.templateNama || '-')}\nStatus: <b>${esc(o.status.replace('_', ' '))}</b>\nTotal: Rp${o.harga.toLocaleString('id-ID')}`
+      : 'Belum ada pesanan. Mulai dengan <code>/template</code>.');
+    return { dibalas: true };
+  }
+
+  if (perintah === '/bayar') {
+    const o = await pesananAktif(deps.db, pesan.from.id);
+    await kirim(deps, pesan.chat.id,
+      (o ? `Pesanan <b>${esc(o.kode)}</b> · Rp${o.harga.toLocaleString('id-ID')} · ${esc(o.status.replace('_', ' '))}\n\n` : '') +
+      `${esc(deps.paymentInfo || 'Info pembayaran belum diatur. Hubungi admin.')}\n\n` +
+      'Kirim foto bukti transfer ke chat ini.');
+    return { dibalas: true };
+  }
+
+  if (perintah === '/pesanan' || perintah === '/lunas' || perintah === '/tolak') {
+    if (!deps.adminTgId || pesan.from.id !== deps.adminTgId) {
+      await kirim(deps, pesan.chat.id, 'Perintah ini hanya untuk admin.');
+      return { dibalas: true };
+    }
+    if (perintah === '/pesanan') {
+      const daftar = await pesananMenunggu(deps.db);
+      const baris = daftar.map((o) => `• <b>${esc(o.kode)}</b> · ${esc(o.templateNama || '-')} · Rp${o.harga.toLocaleString('id-ID')} · ${esc(o.status.replace('_', ' '))}${o.buktiFileId ? ' · bukti ✓' : ''}`).join('\n');
+      await kirim(deps, pesan.chat.id, `<b>Pesanan menunggu</b>\n\n${baris || 'Tidak ada.'}`);
+      return { dibalas: true };
+    }
+    const kode = argumen.trim();
+    if (!kode) {
+      await kirim(deps, pesan.chat.id, `Format: <code>${perintah} NI-XXXXX</code>`);
+      return { dibalas: true };
+    }
+    const h = perintah === '/lunas'
+      ? await tandaiLunas(deps.db, kode, pesan.from.id)
+      : await tandaiBatal(deps.db, kode, pesan.from.id);
+    if (!h.ok) {
+      await kirim(deps, pesan.chat.id, `Gagal: ${esc(h.alasan)}`);
+      return { dibalas: true };
+    }
+    await kirim(deps, pesan.chat.id, perintah === '/lunas'
+      ? `Pesanan ${esc(kode)} ditandai <b>lunas</b>. Pelanggan bisa mengisi data dan menerbitkan undangan.`
+      : `Pesanan ${esc(kode)} dibatalkan.`);
+    const o = await cariPesanan(deps.db, kode);
+    if (o) {
+      const [m] = await deps.db.query<{ tg_id: string }>(`select tg_id::text from members where project_id = $1 and peran = 'pemilik' limit 1`, [o.projectId]);
+      if (m) {
+        await kirim(deps, Number(m.tg_id), perintah === '/lunas'
+          ? `Pembayaran <b>${esc(kode)}</b> diterima ✅\n\nLengkapi data di dashboard: <code>/start</code>`
+          : `Pesanan <b>${esc(kode)}</b> dibatalkan. Hubungi admin kalau ada pertanyaan.`);
+      }
+    }
     return { dibalas: true };
   }
 

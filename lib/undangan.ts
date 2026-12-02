@@ -20,7 +20,9 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
     `select g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token,
             p.published_config as config, p.published_at
        from guests g join projects p on p.id = g.project_id
-      where g.token = $1 and g.dihapus_pada is null`,
+      where g.token = $1 and g.dihapus_pada is null
+        and (not exists (select 1 from orders o where o.project_id = p.id)
+             or exists (select 1 from orders o where o.project_id = p.id and o.status = 'lunas'))`,
     [token],
   );
   if (!g || !g.published_at || !g.config) return null;

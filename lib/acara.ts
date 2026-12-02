@@ -1,4 +1,5 @@
 import type { Db } from './db';
+import { sudahLunas } from './pesanan.ts';
 
 export type KonfigurasiAcara = {
   nama1: string; nama2: string; batas_rsvp?: string | null; peta?: string | null;
@@ -56,6 +57,7 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
     [projectId],
   );
   if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  if (!(await sudahLunas(db, projectId))) return { ok: false, alasan: 'pesanan belum lunas — selesaikan pembayaran dulu' };
   if (!p.draft_config?.nama1 || !p.draft_config?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };
 

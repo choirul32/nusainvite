@@ -44,7 +44,7 @@ while (jalan) {
     for (const u of r.result as Update[]) {
       offset = Math.max(offset, u.update_id + 1);
       const h = await tanganiUpdate({ db, appUrl, botToken: token }, u);
-      if (h.dibalas) console.log('balas update', u.update_id);
+      if (h.dibalas) console.log('balas update', u.update_id, 'dari', u.message?.from?.id ?? '');
     }
   } catch (e) {
     console.error('polling error:', (e as Error).message);

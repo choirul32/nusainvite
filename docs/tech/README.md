@@ -65,6 +65,17 @@ Identitas datang dari Telegram (`initData` untuk Mini App, `/start <kode>` untuk
 - Migrasi: `npm run migrate` (mencatat di `schema_migrations`), saat ini 0001–0003.
 - Uji RLS: `npm run uji:rls` — menyisipkan satu baris lewat koneksi server, lalu memastikan anon (key publishable) tidak melihatnya.
 
+## Alur pesanan dan pembayaran (manual)
+
+1. `/template` — daftar template aktif (`templates`) dan harga.
+2. `/pesan boarding-pass` — membuat project kosong + anggota pemilik + order `menunggu_bayar` berkode `NI-XXXXX`.
+3. Pelanggan transfer, lalu **kirim foto bukti**; order jadi `menunggu_verifikasi`.
+4. Admin (`ADMIN_TG_ID`) memeriksa dengan `/pesanan`, lalu `/lunas NI-XXXXX` — pelanggan diberi tahu.
+5. Pemilik melengkapi data di Mini App, lalu `/terbit`. `/terbit` dan halaman tamu hanya jalan kalau order `lunas`.
+
+Project tanpa order (dibuat admin lewat `/buat`) dianggap aktif, supaya data lama tidak terkunci.
+Teks pembayaran diatur lewat `PAYMENT_INFO` di `.env.local`.
+
 ## Bot
 
 Webhook: `POST /api/telegram`, header `x-telegram-bot-api-secret-token` harus sama dengan `TELEGRAM_WEBHOOK_SECRET`.

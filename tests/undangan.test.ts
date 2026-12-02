@@ -10,7 +10,7 @@ const QR = 'q'.repeat(40);
 
 const pg = new PGlite();
 const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of ['0001_init.sql', '0002_qr_dan_batas_rsvp.sql']) {
+for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
   await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
 }
 await pg.exec(`create role anon_tamu nologin; grant select on guests to anon_tamu;`);

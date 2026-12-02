@@ -7,7 +7,7 @@ import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot.ts';
 
 const pg = new PGlite();
 const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of ['0001_init.sql', '0002_qr_dan_batas_rsvp.sql', '0003_bot_updates.sql']) {
+for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
   await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
 }
 
@@ -16,6 +16,8 @@ const deps: BotDeps = {
   db,
   appUrl: 'https://nusainvite.test',
   botToken: 'token-uji',
+  adminTgId: 777,
+  paymentInfo: 'Transfer QRIS ke toko Nusainvite',
   fetchImpl: (async (url: string, opt: { body: string }) => {
     terkirim.push({ url: String(url), body: JSON.parse(opt.body) });
     return { ok: true, json: async () => ({ ok: true }) } as never;
@@ -28,7 +30,7 @@ function pesan(text: string, from = 900, updateId = id++): Update {
 }
 
 async function siapkan() {
-  await pg.exec(`truncate bot_updates, rsvp, checkins, audit, guests, event_sessions, members, projects restart identity cascade`);
+  await pg.exec(`truncate bot_updates, rsvp, checkins, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
   await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config, published_at)
     values (1, 900, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now())`);
   await db.query(`insert into event_sessions (id, project_id, nama, mulai) values (1, 1, 'Resepsi', now())`);
@@ -39,11 +41,11 @@ async function siapkan() {
   await pg.exec(`select setval(pg_get_serial_sequence('guests','id'), (select coalesce(max(id),1) from guests))`);
 }
 
-test('/start dari ID tak terdaftar menyebut ID-nya sendiri', async () => {
+test('/start dari pengguna baru mengarah ke katalog', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));
   assert.equal(h.dibalas, true);
-  assert.match(terkirim[0].body.text, /12345/);
+  assert.match(terkirim[0].body.text, /\/template/);
 });
 
 test('/start anggota mengirim tombol Mini App', async () => {
@@ -134,4 +136,72 @@ test('nama tamu berisi tag di-escape', async () => {
   await tanganiUpdate(deps, pesan('/tamu Budi <b>x</b> | 1'));
   assert.ok(!/<b>x/.test(terkirim[0].body.text));
   assert.match(terkirim[0].body.text, /&lt;b&gt;/);
+});
+
+test('/template menampilkan template dan harganya', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/template', 12345));
+  assert.match(terkirim[0].body.text, /Boarding Pass/);
+  assert.match(terkirim[0].body.text, /49\.000/);
+});
+
+test('/pesan membuat project, anggota pemilik, dan order menunggu bayar', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  assert.match(terkirim[0].body.text, /NI-[A-Z0-9]{5}/);
+  const [m] = await db.query<{ project_id: string; peran: string }>(`select project_id::text, peran from members where tg_id = 4321`);
+  assert.equal(m.peran, 'pemilik');
+  const [o] = await db.query<{ status: string; harga: number }>(`select status, harga from orders where project_id = $1`, [m.project_id]);
+  assert.equal(o.status, 'menunggu_bayar');
+  assert.equal(o.harga, 49000);
+});
+
+test('bukti transfer berupa foto menyimpan file_id dan memberitahu admin', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  terkirim = [];
+  await tanganiUpdate(deps, {
+    update_id: 9999,
+    message: { message_id: 9999, chat: { id: 55 }, from: { id: 4321, first_name: 'Rani' }, photo: [{ file_id: 'foto-bukti-1' }] },
+  });
+  const [o] = await db.query<{ status: string; bukti_file_id: string }>(`select status, bukti_file_id from orders`);
+  assert.equal(o.status, 'menunggu_verifikasi');
+  assert.equal(o.bukti_file_id, 'foto-bukti-1');
+  assert.ok(terkirim.some((x) => x.body.chat_id === 777 && /NI-/.test(x.body.text)));
+});
+
+test('/lunas hanya admin, lalu undangan boleh terbit', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  const [o] = await db.query<{ kode: string }>(`select kode from orders`);
+  const [m] = await db.query<{ project_id: string }>(`select project_id::text from members where tg_id = 4321`);
+
+  terkirim = [];
+  await tanganiUpdate(deps, pesan(`/lunas ${o.kode}`, 4321));
+  assert.match(terkirim[0].body.text, /hanya untuk admin/i);
+
+  terkirim = [];
+  await tanganiUpdate(deps, pesan(`/lunas ${o.kode}`, 777));
+  assert.match(terkirim[0].body.text, /lunas/);
+  const [o2] = await db.query<{ status: string }>(`select status from orders`);
+  assert.equal(o2.status, 'lunas');
+
+  // sekarang pemilik bisa melengkapi dan menerbitkan
+  const pid = m.project_id;
+  await db.query(`update projects set draft_config = '{"nama1":"Rani","nama2":"Dimas"}'::jsonb where id = $1`, [pid]);
+  await db.query(`insert into event_sessions (project_id, nama, mulai) values ($1, 'Resepsi', now())`, [pid]);
+  terkirim = [];
+  await tanganiUpdate(deps, pesan('/terbit', 4321));
+  assert.match(terkirim[0].body.text, /diterbitkan/i);
+});
+
+test('sebelum lunas, /terbit ditolak', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  const [m] = await db.query<{ project_id: string }>(`select project_id::text from members where tg_id = 4321`);
+  await db.query(`update projects set draft_config = '{"nama1":"Rani","nama2":"Dimas"}'::jsonb where id = $1`, [m.project_id]);
+  await db.query(`insert into event_sessions (project_id, nama, mulai) values ($1, 'Resepsi', now())`, [m.project_id]);
+  terkirim = [];
+  await tanganiUpdate(deps, pesan('/terbit', 4321));
+  assert.match(terkirim[0].body.text, /belum lunas/i);
 });
