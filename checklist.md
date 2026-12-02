@@ -67,7 +67,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A05.01 | Repository git dan strategi branch | P1 | WIP | M1 | Repo lokal di /opt/data/boardingpass; belum ada remote |
+| A05.01 | Repository git dan strategi branch | P1 | DONE | M1 | `git init` di /opt/data/boardingpass, 23 file terlacak, commit a8bed06; trunk-based (main) |
 | A05.02 | Lint dan format otomatis | P2 | TODO | M1 | ESLint + Prettier bawaan Next.js |
 | A05.03 | CI menjalankan tes tiap push | P0 | TODO | M1 | Belum ada workflow |
 | A05.04 | README cara menjalankan | P1 | DONE | M0 | README.md (tahap perencanaan) |
