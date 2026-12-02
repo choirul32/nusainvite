@@ -17,14 +17,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'id_ID',
     siteName: 'Nusainvite',
+    images: [{ url: '/og', width: 1200, height: 630, alt: 'Nusainvite — undangan boarding pass' }],
   },
-  twitter: { card: 'summary' },
+  twitter: { card: 'summary_large_image', images: ['/og'] },
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <body style={{ margin: 0, background: '#FAF9F5', color: '#14233B', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
         {children}
       </body>

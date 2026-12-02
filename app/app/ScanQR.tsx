@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
    Kalau tidak tersedia, petugas tetap bisa memakai pencarian nama manual. */
 export default function ScanQR({ sessionId }: { sessionId: string }) {
   const video = useRef<HTMLVideoElement | null>(null);
+  const selesai = useRef(false);
   const [status, setStatus] = useState<'idle' | 'nyala' | 'proses' | 'hasil'>('idle');
   const [pesan, setPesan] = useState('');
   const [dukung, setDukung] = useState(true);
@@ -16,8 +17,15 @@ export default function ScanQR({ sessionId }: { sessionId: string }) {
     setDukung(typeof window !== 'undefined' && 'BarcodeDetector' in window);
   }, []);
 
+  useEffect(() => () => {
+    const v = video.current;
+    const s = v?.srcObject as MediaStream | null;
+    s?.getTracks().forEach((t) => t.stop());
+  }, []);
+
   async function mulai() {
     if (!dukung || !sessionId) return;
+    selesai.current = false;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
       if (video.current) {
@@ -27,16 +35,17 @@ export default function ScanQR({ sessionId }: { sessionId: string }) {
       setStatus('nyala');
       const detektor = new (window as unknown as { BarcodeDetector: new (o: { formats: string[] }) => { detect(v: HTMLVideoElement): Promise<{ rawValue: string }[]> } }).BarcodeDetector({ formats: ['qr_code'] });
       const loop = async () => {
-        if (!video.current || status === 'hasil') return;
+        if (!video.current || selesai.current) return;
         const hasil = await detektor.detect(video.current).catch(() => []);
         if (hasil.length) {
+          selesai.current = true;
           stream.getTracks().forEach((t) => t.stop());
           setStatus('proses');
           const r = await fetch('/api/checkin', {
             method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ sessionId, qrToken: hasil[0].rawValue }),
           }).then((x) => x.json());
-          setPesan(r.ok ? `${r.nama} — ${r.hasil === 'baru' ? 'berhasil' : 'sudah check-in'}` : r.alasan);
+          setPesan(r.ok ? `${r.nama} — ${r.hasil === 'baru' ? 'berhasil check-in' : 'sudah check-in'}` : r.alasan);
           setStatus('hasil');
           router.refresh();
           return;
@@ -51,16 +60,45 @@ export default function ScanQR({ sessionId }: { sessionId: string }) {
   }
 
   return (
-    <div style={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 14, padding: 14 }}>
-      <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 8 }}>Pindai QR</div>
-      {!dukung && <p style={{ fontSize: 11.5, color: '#55617A', margin: '0 0 8px' }}>Browser ini tidak mendukung pemindai QR. Pakai pencarian nama.</p>}
-      <video ref={video} playsInline muted style={{ width: '100%', borderRadius: 10, background: '#14233B', display: status === 'nyala' ? 'block' : 'none' }} />
+    <div>
+      <div className="nx-card-title" style={{ marginBottom: 8 }}>
+        <span>Pindai boarding pass</span>
+        <span className="nx-card-note">kamera belakang</span>
+      </div>
+
+      {!dukung && (
+        <p className="nx-field-help" style={{ marginBottom: 8 }}>
+          Browser ini tidak punya pemindai QR bawaan. Pakai pencarian nama manual di bawah.
+        </p>
+      )}
+
+      <video
+        ref={video}
+        playsInline
+        muted
+        style={{
+          width: '100%', borderRadius: 12, background: '#14233B', aspectRatio: '4 / 3', objectFit: 'cover',
+          display: status === 'nyala' ? 'block' : 'none',
+        }}
+      />
+
       {status !== 'nyala' && (
-        <button onClick={mulai} disabled={!dukung || !sessionId} style={{ width: '100%', padding: '12px 0', borderRadius: 10, border: 0, background: '#14233B', color: '#fff', fontSize: 13, fontWeight: 700, opacity: dukung && sessionId ? 1 : .5 }}>
+        <button
+          type="button"
+          onClick={mulai}
+          disabled={!dukung || !sessionId}
+          className="nx-btn nx-btn-amber nx-btn-block"
+          style={{ padding: '13px 0', opacity: dukung && sessionId ? 1 : 0.5 }}
+        >
           {status === 'idle' ? 'Nyalakan kamera' : status === 'proses' ? 'Memeriksa…' : 'Pindai lagi'}
         </button>
       )}
-      {pesan && <p style={{ fontSize: 12, margin: '10px 0 0', color: pesan.includes('berhasil') ? '#14563A' : '#B4533C' }}>{pesan}</p>}
+
+      {pesan && (
+        <div className={`nx-msg ${pesan.includes('berhasil') ? 'nx-msg-ok' : 'nx-msg-err'}`} style={{ marginBottom: 0 }}>
+          {pesan}
+        </div>
+      )}
     </div>
   );
 }

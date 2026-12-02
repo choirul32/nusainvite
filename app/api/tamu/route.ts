@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
+import { sesiSah } from '@/lib/anggota';
 import { getDb, dbSiap } from '@/lib/db';
 import { tambahTamu } from '@/lib/tamu';
 import { validasiTamuCsv, keCsv } from '@/lib/csv';
@@ -20,6 +21,7 @@ export async function GET() {
   if (!s) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai pemilik' }, { status: 401 });
 
   const db = await getDb();
+  if (!(await sesiSah(db, s))) return NextResponse.json({ ok: false, alasan: 'akses sudah dicabut' }, { status: 401 });
   const baris = await db.query<{ nama: string; kuota: number; token: string; kategori: string }>(
     `select nama, kuota, token, kategori from guests
       where project_id = $1 and dihapus_pada is null order by nama`,
@@ -53,6 +55,9 @@ export async function POST(req: Request) {
   const fd = await req.formData();
   const aksi = String(fd.get('aksi') || '');
   const db = await getDb();
+  if (!(await sesiSah(db, s))) {
+    return NextResponse.json({ ok: false, alasan: 'akses sudah dicabut' }, { status: 401 });
+  }
 
   if (aksi === 'impor') {
     const berkas = fd.get('berkas');

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
+import { sesiSah } from '@/lib/anggota';
 import { checkinScope } from '@/lib/checkin-scope';
 import { getDb, dbSiap } from '@/lib/db';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -30,13 +31,17 @@ export async function POST(req: Request) {
     try { body = await req.json(); } catch { return NextResponse.json({ ok: false, alasan: 'body bukan JSON' }, { status: 400 }); }
   }
 
-  const hasil = await checkinScope(await getDb(), {
-    projectId: sesi.projectId,
-    sessionId: String(body.sessionId || ''),
-    petugasTgId: sesi.tgId,
-    qrToken: body.qrToken ? String(body.qrToken) : undefined,
-    guestId: body.guestId ? String(body.guestId) : undefined,
-  });
+  const hasil = await (async () => {
+    const db = await getDb();
+    if (!(await sesiSah(db, sesi))) return { ok: false as const, alasan: 'akses sudah dicabut' };
+    return checkinScope(db, {
+      projectId: sesi.projectId,
+      sessionId: String(body.sessionId || ''),
+      petugasTgId: sesi.tgId,
+      qrToken: body.qrToken ? String(body.qrToken) : undefined,
+      guestId: body.guestId ? String(body.guestId) : undefined,
+    });
+  })();
   if (hasil.ok && !tipe.includes('json')) {
     const q = hasil.hasil === 'baru' ? `ok=${encodeURIComponent(hasil.nama + ' berhasil check-in')}` : `err=${encodeURIComponent(hasil.nama + ' sudah check-in')}`;
     return NextResponse.redirect(new URL(`/app?tab=checkin&${q}`, req.url), 303);

@@ -4,6 +4,7 @@ import { ringkasan } from './dashboard.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
 import { kirimPesan } from './telegram-api.ts';
+import { buatKodeMasuk } from './kode-masuk.ts';
 import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
@@ -42,6 +43,7 @@ const BANTUAN = [
   '/bayar — cara bayar dan kirim bukti',
   '/status — status pesanan',
   '/rekap — angka RSVP dan check-in',
+  '/masuk — kode masuk dashboard web',
   '/buat Rani & Dimas — buat acara pertama',
   '/sesi Nama | 2027-02-20 18:30 | Lokasi — tambah sesi',
   '/tamu Nama | kuota — tambah tamu dan dapat link pribadi',
@@ -257,6 +259,16 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       `<b>Rekap acara</b>\n` +
       `Diundang ${r.diundang} · Hadir ${r.hadir} · Tidak ${r.tidak} · Belum ${r.belum}\n` +
       `Akan datang ${r.orangHadir} orang · Check-in ${r.sudahCheckin}\n\n${baris || 'Belum ada sesi.'}`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/masuk') {
+    const { kode } = await buatKodeMasuk(deps.db, { tgId: pesan.from.id, projectId: anggota.projectId });
+    await kirim(deps, pesan.chat.id,
+      `<b>Kode masuk dashboard</b>\n` +
+      `<code>${esc(kode)}</code>\n\n` +
+      `Buka ${esc(deps.appUrl)}/masuk lalu tempel kode di atas.\n` +
+      `Berlaku 15 menit dan hanya bisa dipakai sekali.`);
     return { dibalas: true };
   }
 

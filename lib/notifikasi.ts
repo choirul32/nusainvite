@@ -48,3 +48,16 @@ export function teksRsvpBerubah(namaTamu: string, sesi: string, status: 'hadir' 
     ? `<b>RSVP diubah</b>\n${esc(namaTamu)} sekarang hadir di ${esc(sesi)} — ${jumlah} orang.`
     : `<b>RSVP diubah</b>\n${esc(namaTamu)} sekarang tidak hadir di ${esc(sesi)}.`;
 }
+
+export type KonteksRsvp = { nama: string; sesi: string; sudahAda: boolean; jumlahLama: number | null };
+
+/* Tentukan pesan yang dikirim: null bila tidak ada perubahan berarti. */
+export function pesanUntukRsvp(
+  sebelum: KonteksRsvp,
+  hasil: { status: 'hadir' | 'tidak'; jumlah: number },
+): string | null {
+  if (sebelum.sudahAda && sebelum.jumlahLama === hasil.jumlah && hasil.status === 'hadir') return null;
+  return sebelum.sudahAda
+    ? teksRsvpBerubah(sebelum.nama, sebelum.sesi, hasil.status, hasil.jumlah)
+    : teksRsvpBaru(sebelum.nama, sebelum.sesi, hasil.status, hasil.jumlah);
+}

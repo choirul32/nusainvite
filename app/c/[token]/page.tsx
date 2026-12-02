@@ -1,4 +1,5 @@
 import { getDb } from '@/lib/db';
+import { sesiSah } from '@/lib/anggota';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { cookies } from 'next/headers';
 import { checkin } from '@/lib/undangan';
@@ -13,7 +14,8 @@ export default async function HalamanCheckin({
   const { token } = await params;
   const { sesi } = await searchParams;
   const c = await cookies();
-  const sesiLogin = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
+  const db = await getDb();
+  const sesiLogin = await sesiSah(db, bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || ''));
   if (!sesiLogin) redirect('/app');
 
   if (!sesi) {
@@ -25,7 +27,7 @@ export default async function HalamanCheckin({
     );
   }
 
-  const hasil = await checkin(await getDb(), { qrToken: token, sessionId: sesi, petugasTgId: sesiLogin.tgId });
+  const hasil = await checkin(db, { qrToken: token, sessionId: sesi, petugasTgId: sesiLogin.tgId });
 
   return (
     <main style={{ maxWidth: 420, margin: '0 auto', padding: '32px 18px' }}>

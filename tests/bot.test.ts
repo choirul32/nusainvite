@@ -75,6 +75,19 @@ test('/rekap mengirim angka dari database', async () => {
   assert.match(terkirim[0].body.text, /Akan datang 2 orang/);
 });
 
+test('/masuk mengirim kode sekali pakai dan tautan halaman masuk', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/masuk', 901));
+  const teks = terkirim[0].body.text;
+  const kode = teks.match(/<code>([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})<\/code>/)?.[1];
+  assert.ok(kode, 'kode masuk ada di balasan');
+  assert.match(teks, /nusainvite\.test\/masuk/);
+  const [baris] = await db.query<{ dipakai_pada: string | null }>(
+    `select dipakai_pada::text from login_codes where tg_id = 901`,
+  );
+  assert.equal(baris.dipakai_pada, null, 'kode belum terpakai saat baru dikirim');
+});
+
 test('/tamu menambah tamu dan mengirim link pribadi', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/tamu Budi Santoso | 2'));

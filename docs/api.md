@@ -7,6 +7,7 @@ Autentikasi: cookie sesi `bp_sesi` (HMAC, 30 hari) atau header rahasia untuk web
 | --- | --- | --- | --- |
 | GET | `/api/health` | publik | `{ ok, db, waktu }` |
 | POST | `/api/auth/telegram` | publik | Tukar `initData` Mini App jadi cookie; 401/403/429 |
+| POST | `/api/auth/kode` | publik | Tukar kode `/masuk` dari bot jadi cookie; form (303) atau JSON; sekali pakai, 15 menit |
 | POST | `/api/rsvp` | tamu | Form RSVP per sesi; 303 ke `/u/<token>?rsvp=ok` |
 | POST | `/api/checkin` | petugas/pemilik | JSON atau form; idempoten, 400 bila ganda |
 | POST | `/api/acara` | pemilik | `aksi=draft|terbit` |

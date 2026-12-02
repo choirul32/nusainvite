@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="Nusainvite">
+  <rect width="320" height="80" fill="#FAF9F5"/>
+  <rect x="8" y="20" width="40" height="40" rx="10" fill="#14233B"/>
+  <path d="M18 32h20a3 3 0 0 1 3 3v2a4 4 0 0 0 0 8v2a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3v-2a4 4 0 0 0 0-8v-2a3 3 0 0 1 3-3z" fill="none" stroke="#F2A93B" stroke-width="2"/>
+  <text x="60" y="39" font-family="Space Grotesk, system-ui, sans-serif" font-size="19" font-weight="700" fill="#14233B" letter-spacing=".4">NUSAINVITE</text>
+  <text x="60" y="56" font-family="system-ui, sans-serif" font-size="8.5" fill="#55617A" letter-spacing="2.2">UNDANGAN BOARDING PASS</text>
+</svg>

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
+import { sesiSah } from '@/lib/anggota';
 import { simpanDraft, terbitkan } from '@/lib/acara';
 import { getDb, dbSiap } from '@/lib/db';
 
@@ -16,6 +17,9 @@ export async function POST(req: Request) {
   const form = await req.formData();
   const aksi = String(form.get('aksi') || 'draft');
   const db = await getDb();
+  if (!(await sesiSah(db, sesi))) {
+    return NextResponse.redirect(new URL('/app?tab=acara&err=' + encodeURIComponent('Akses ke acara ini sudah dicabut'), req.url), 303);
+  }
 
   if (aksi === 'terbit') {
     const h = await terbitkan(db, sesi.projectId);
