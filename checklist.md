@@ -59,7 +59,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A04.01 | Stack dipilih dengan alasan | P0 | DONE | M0 | Next.js + Supabase per PRD; docs/tech/README.md ADR-01..06 |
 | A04.02 | Diagram arsitektur | P1 | DONE | M0 | docs/tech/README.md §Bentuk sistem (teks); gambar menyusul |
 | A04.03 | Desain API dan versinya | P1 | TODO | M1 | Belum ada daftar route handler dan bentuk JSON |
-| A04.04 | Strategi konfigurasi dan secret | P0 | TODO | M1 | Belum ada .env.example dan aturan variabel publik |
+| A04.04 | Strategi konfigurasi dan secret | P0 | DONE | M1 | .env.example (Supabase, token bot, SESSION_SECRET); service role diimpor lewat `server-only`, tidak ada key di NEXT_PUBLIC |
 | A04.05 | Estimasi biaya server per bulan | P2 | TODO | M5 | Vercel + Supabase; hitung setelah pilot |
 | A04.06 | Batas skala yang ditargetkan | P2 | TODO | M1 | 200 tamu/acara, 10 acara/bulan (asumsi) |
 
@@ -71,7 +71,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A05.02 | Lint dan format otomatis | P2 | TODO | M1 | ESLint + Prettier bawaan Next.js |
 | A05.03 | CI menjalankan tes tiap push | P0 | TODO | M1 | Belum ada workflow |
 | A05.04 | README cara menjalankan | P1 | DONE | M0 | README.md (tahap perencanaan) |
-| A05.05 | Skrip dev satu perintah | P2 | TODO | M1 | `npm run dev` setelah scaffold |
+| A05.05 | Skrip dev satu perintah | P2 | DONE | M1 | npm run dev / build / start / test / typecheck; build lulus 5 route |
 | A05.06 | Data seed | P2 | TODO | M2 | Acara contoh 120 tamu untuk uji tampilan |
 | A05.07 | Definisi selesai | P2 | TODO | M1 | Usulan: tes lulus + checklist diperbarui + review 1 orang |
 
@@ -79,10 +79,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A06.01 | Masuk lewat Telegram Mini App | P0 | TODO | M1 | Verifikasi initData (ADR-03), sesi cookie HttpOnly |
+| A06.01 | Masuk lewat Telegram Mini App | P0 | REVIEW | M1 | Verifikasi initData + cookie sesi jadi (POST /api/auth/telegram, 11 tes); pencarian anggota di tabel members belum |
 | A06.02 | Masuk lewat bot (link ajaib) | P0 | TODO | M1 | /start <kode> untuk pemilik/petugas; kode 15 menit sekali pakai |
 | A06.03 | Tamu tanpa akun | P0 | TODO | M2 | Token link 32 byte; tidak ada login untuk tamu |
-| A06.04 | Sesi dan kedaluwarsa | P0 | TODO | M1 | 30 hari, bisa dicabut saat anggota dihapus |
+| A06.04 | Sesi dan kedaluwarsa | P0 | REVIEW | M1 | Cookie HttpOnly 30 hari bertanda tangan HMAC; pencabutan saat anggota dihapus belum ada |
 | A06.05 | Keluar dari semua perangkat | P2 | TODO | M6 | Belum ada rencana |
 | A06.06 | Rate limit masuk dan RSVP | P0 | TODO | M4 | RSVP dibatasi per token/IP (PRD §Data, teknis, keamanan) |
 | A06.07 | Pencabutan akses petugas | P0 | TODO | M2 | Cabut anggota = sesi langsung mati |
@@ -103,10 +103,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A08.01 | Skema dan relasi | P0 | DONE | M0 | docs/tech/README.md §Skema; 6 tabel + audit |
-| A08.02 | Migrasi berversi | P0 | TODO | M1 | supabase/migrations, satu file per perubahan |
-| A08.03 | Row Level Security di semua tabel | P0 | TODO | M1 | Wajib; PRD §Data, teknis, keamanan |
-| A08.04 | Unique index check-in | P0 | TODO | M1 | UNIQUE(guest_id, session_id) — ADR-06 |
-| A08.05 | Unique index RSVP | P0 | TODO | M1 | UNIQUE(guest_id, session_id) agar RSVP bisa diubah, bukan digandakan |
+| A08.02 | Migrasi berversi | P0 | REVIEW | M1 | supabase/migrations/0001_init.sql (6 tabel + audit, trigger kuota, view rekap); belum dijalankan di Postgres |
+| A08.03 | Row Level Security di semua tabel | P0 | REVIEW | M1 | Semua 7 tabel `enable row level security`, tanpa policy longgar; belum diterapkan ke project Supabase |
+| A08.04 | Unique index check-in | P0 | REVIEW | M1 | UNIQUE(guest_id, session_id) di 0001_init.sql; belum diuji di Postgres |
+| A08.05 | Unique index RSVP | P0 | REVIEW | M1 | UNIQUE(guest_id, session_id) + trigger kuota di 0001_init.sql; belum diuji di Postgres |
 | A08.06 | Cadangan otomatis | P0 | TODO | M5 | Supabase daily backup; uji restore |
 | A08.07 | Uji pemulihan cadangan | P0 | TODO | M5 | Belum pernah |
 | A08.08 | Retensi dan hapus data tamu | P1 | TODO | M3 | UU PDP; hapus per tamu dan per acara |
@@ -146,12 +146,12 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A11.01 | Routing halaman tamu | P0 | TODO | M2 | /u/[token], 404 untuk token salah, tanpa membocorkan nama |
+| A11.01 | Routing halaman tamu | P0 | REVIEW | M2 | /u/[token] ada: token salah bentuk → 404 (curl), token valid → "Undangan belum terbit"; pencarian token di DB menyusul |
 | A11.02 | Form RSVP dan validasi | P0 | TODO | M2 | Geser + tombol alternatif; jumlah orang dibatasi kuota |
 | A11.03 | Loading dan error | P1 | TODO | M2 | Skeleton singkat; error jelas saat jaringan buruk |
 | A11.04 | Ukuran halaman < 3 MB | P0 | TODO | M4 | PRD; ukur dengan Lighthouse, foto dikompres di server |
 | A11.05 | Pratinjau link (OG) | P2 | TODO | M5 | Perlu gambar OG; tanpa PII di judul |
-| A11.06 | noindex halaman tamu | P1 | TODO | M2 | Jangan sampai masuk mesin pencari |
+| A11.06 | noindex halaman tamu | P1 | DONE | M2 | metadata robots noindex,nofollow di layout; dicek di / dan /u/[token] (curl) |
 | A11.07 | Core Web Vitals | P2 | TODO | M4 | Target LCP < 2.5 dtk di 4G |
 | A11.08 | Uji lintas browser | P2 | TODO | M4 | Chrome Android, Safari iOS |
 
@@ -202,8 +202,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A20.02 | OWASP Top 10 dicek | P1 | TODO | M4 | Terutama akses tidak sah dan injeksi |
 | A20.03 | HTTPS dan HSTS | P0 | TODO | M5 | Vercel + domain |
 | A20.04 | Header keamanan (CSP) | P1 | TODO | M4 | next.config headers |
-| A20.05 | Secret hanya di server | P0 | TODO | M1 | Service role Supabase tidak boleh NEXT_PUBLIC |
-| A20.06 | Verifikasi initData & anti-replay | P0 | TODO | M1 | Cek HMAC + auth_date ≤ 1 jam |
+| A20.05 | Secret hanya di server | P0 | DONE | M1 | lib/supabase-admin.ts `import 'server-only'`; .env.example memisahkan key server dari NEXT_PUBLIC |
+| A20.06 | Verifikasi initData & anti-replay | P0 | DONE | M1 | lib/telegram.ts HMAC WebAppData + timingSafeEqual + auth_date ≤ 1 jam; 6 tes (sah, hash salah, token lain, kedaluwarsa, tanpa hash, user rusak) |
 | A20.07 | Token acak tidak bisa ditebak | P0 | TODO | M2 | 32 byte; bandingkan constant-time |
 | A20.08 | CSRF pada form RSVP | P1 | TODO | M2 | SameSite + origin check |
 | A20.09 | Review keamanan sebelum pilot | P1 | TODO | M5 | Checklist manual atau bantuan pihak ketiga |
@@ -236,7 +236,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M1 | Alur tamu, check-in, izin |
-| A23.02 | Unit test | P1 | TODO | M2 | Token, kuota, hitung KPI |
+| A23.02 | Unit test | P1 | REVIEW | M2 | 11 tes (node --test) untuk initData dan sesi; fitur RSVP/kuota belum |
 | A23.03 | Integration test | P1 | TODO | M2 | RSVP + check-in + unique index |
 | A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
 | A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |
@@ -272,22 +272,22 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| S-NEXT.01 | Versi Next.js dan Node dipatok | P1 | TODO | M1 | engines + packageManager |
+| S-NEXT.01 | Versi Next.js dan Node dipatok | P1 | DONE | M1 | next 16.4.6 / react 19.3.1 / ts 5.9.3 exact + package-lock |
 | S-NEXT.02 | Server vs client component dipisah | P1 | TODO | M1 | Service role hanya di server |
-| S-NEXT.03 | Variabel NEXT_PUBLIC_ minimal | P0 | TODO | M1 | Tidak ada secret di prefix publik |
+| S-NEXT.03 | Variabel NEXT_PUBLIC_ minimal | P0 | DONE | M1 | Hanya URL Supabase dan username bot; key/service role di sisi server |
 | S-NEXT.04 | Route handler tervalidasi | P0 | TODO | M2 | Body, origin, sesi |
-| S-NEXT.05 | Cache dan revalidate | P2 | TODO | M3 | Halaman tamu tidak boleh cache antar tamu |
+| S-NEXT.05 | Cache dan revalidate | P2 | DONE | M3 | next.config: /u/* Cache-Control private,no-store; halaman force-dynamic; dicek curl |
 | S-NEXT.06 | Ukuran bundle Mini App | P1 | TODO | M4 | Analisis bundle; target < 200 KB JS |
 | S-NEXT.07 | Gambar lewat next/image | P2 | TODO | M3 | Foto acara dikompres, ukuran terbatas |
-| S-NEXT.08 | Metadata dan noindex | P1 | TODO | M2 | robots di halaman tamu |
+| S-NEXT.08 | Metadata dan noindex | P1 | DONE | M2 | Sama dengan A11.06: meta robots noindex,nofollow terkirim |
 
 ## S-SUPA Modul Stack (Supabase)
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| S-SUPA.01 | RLS aktif di setiap tabel | P0 | TODO | M1 | Tanpa kecuali; tes policy |
-| S-SUPA.02 | Service role key hanya server | P0 | TODO | M1 | Cek tidak bocor ke bundle klien |
-| S-SUPA.03 | Migrasi di repo | P1 | TODO | M1 | supabase/migrations berversi |
+| S-SUPA.01 | RLS aktif di setiap tabel | P0 | REVIEW | M1 | Semua tabel enable RLS di migrasi; tes policy menyusul setelah project Supabase ada |
+| S-SUPA.02 | Service role key hanya server | P0 | DONE | M1 | lib/supabase-admin.ts memakai `server-only`; build lulus tanpa key di bundle |
+| S-SUPA.03 | Migrasi di repo | P1 | REVIEW | M1 | supabase/migrations/0001_init.sql ada; belum dijalankan lewat supabase db push |
 | S-SUPA.04 | Storage bucket privat | P0 | TODO | M2 | Foto acara bukan public bucket; signed URL |
 | S-SUPA.05 | Batas ukuran upload | P1 | TODO | M2 | Misal 5 MB; kompres di server |
 | S-SUPA.06 | Koneksi pooler untuk serverless | P1 | TODO | M1 | Transaction pooler, bukan koneksi langsung |
