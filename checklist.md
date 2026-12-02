@@ -81,7 +81,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | A06.01 | Masuk lewat Telegram Mini App | P0 | REVIEW | M1 | Verifikasi initData + cookie sesi jadi (POST /api/auth/telegram, 11 tes); pencarian anggota di tabel members belum |
 | A06.02 | Masuk lewat bot (link ajaib) | P0 | TODO | M1 | /start <kode> untuk pemilik/petugas; kode 15 menit sekali pakai |
-| A06.03 | Tamu tanpa akun | P0 | TODO | M2 | Token link 32 byte; tidak ada login untuk tamu |
+| A06.03 | Tamu tanpa akun | P0 | DONE | M2 | /u/[token] membaca tamu dari token 32 byte tanpa login; token salah → 404 (curl 2 Des) |
 | A06.04 | Sesi dan kedaluwarsa | P0 | REVIEW | M1 | Cookie HttpOnly 30 hari bertanda tangan HMAC; pencabutan saat anggota dihapus belum ada |
 | A06.05 | Keluar dari semua perangkat | P2 | TODO | M6 | Belum ada rencana |
 | A06.06 | Rate limit masuk dan RSVP | P0 | TODO | M4 | RSVP dibatasi per token/IP (PRD §Data, teknis, keamanan) |
@@ -103,10 +103,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A08.01 | Skema dan relasi | P0 | DONE | M0 | docs/tech/README.md §Skema; 6 tabel + audit |
-| A08.02 | Migrasi berversi | P0 | REVIEW | M1 | supabase/migrations/0001_init.sql (6 tabel + audit, trigger kuota, view rekap); belum dijalankan di Postgres |
+| A08.02 | Migrasi berversi | P0 | REVIEW | M1 | 0001 + 0002 dijalankan di PGlite (Postgres asli) lewat tes; belum dijalankan di project Supabase |
 | A08.03 | Row Level Security di semua tabel | P0 | REVIEW | M1 | Semua 7 tabel `enable row level security`, tanpa policy longgar; belum diterapkan ke project Supabase |
-| A08.04 | Unique index check-in | P0 | REVIEW | M1 | UNIQUE(guest_id, session_id) di 0001_init.sql; belum diuji di Postgres |
-| A08.05 | Unique index RSVP | P0 | REVIEW | M1 | UNIQUE(guest_id, session_id) + trigger kuota di 0001_init.sql; belum diuji di Postgres |
+| A08.04 | Unique index check-in | P0 | DONE | M1 | UNIQUE(guest_id, session_id); tes: scan kedua tidak menambah baris dan mengembalikan waktu pertama |
+| A08.05 | Unique index RSVP | P0 | DONE | M1 | Tes: RSVP diubah dua kali tetap satu baris; trigger menolak jumlah > kuota walau lewat SQL langsung |
 | A08.06 | Cadangan otomatis | P0 | TODO | M5 | Supabase daily backup; uji restore |
 | A08.07 | Uji pemulihan cadangan | P0 | TODO | M5 | Belum pernah |
 | A08.08 | Retensi dan hapus data tamu | P1 | TODO | M3 | UU PDP; hapus per tamu dan per acara |
@@ -119,7 +119,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A09.01 | Daftar endpoint per fitur | P1 | TODO | M1 | Halaman tamu, RSVP, check-in, unggah foto, bot webhook |
 | A09.02 | Validasi input di server | P0 | TODO | M1 | Zod atau validasi manual; tolak jumlah orang > kuota |
 | A09.03 | Format error konsisten | P1 | TODO | M2 | Satu bentuk JSON error, pesan bahasa Indonesia |
-| A09.04 | Idempotensi aksi penting | P0 | TODO | M2 | RSVP dan check-in aman diulang |
+| A09.04 | Idempotensi aksi penting | P0 | DONE | M2 | RSVP pakai ON CONFLICT update; check-in ON CONFLICT do nothing + kembalikan waktu pertama (tes) |
 | A09.05 | Upload file aman | P0 | TODO | M2 | Hanya gambar, batas ukuran, nama file acak |
 | A09.06 | Webhook bot aman | P0 | TODO | M2 | secret_token Telegram + tolak selain POST |
 | A09.07 | Rate limit endpoint publik | P0 | TODO | M4 | Halaman tamu dan RSVP |
@@ -132,23 +132,23 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.01 | F1 Buat dan edit acara lewat /buat | P0 | TODO | M2 | Nama, pasangan, sesi, lokasi, foto → draft |
 | X.02 | F2 Kelola tamu lewat /tamu dan Mini App | P0 | TODO | M2 | Manual + CSV; baris bermasalah dilaporkan (contoh desain: 48 masuk, 2 gagal) |
 | X.03 | F3 Pratinjau dan terbit | P0 | TODO | M2 | /preview, /terbit; tamu hanya lihat versi terbit |
-| X.04 | F4 Halaman undangan per tamu | P0 | TODO | M2 | Nama tamu muncul; tombol selain geser |
-| X.05 | F5 RSVP per sesi | P0 | TODO | M2 | Hadir/tidak, jumlah ≤ kuota, bisa diubah sampai batas |
-| X.06 | F6 Boarding pass ber-QR | P0 | TODO | M2 | QR hanya setelah RSVP hadir; QR tanpa PII |
+| X.04 | F4 Halaman undangan per tamu | P0 | REVIEW | M2 | /u/[token] menampilkan nama tamu, sesi, lokasi, kuota (curl); desain boarding pass penuh + foto belum |
+| X.05 | F5 RSVP per sesi | P0 | REVIEW | M2 | Tersimpan per sesi, bisa diubah, dibatasi kuota + batas waktu (tes); belum diuji di Supabase |
+| X.06 | F6 Boarding pass ber-QR | P0 | REVIEW | M2 | /u/[token]/qr menghasilkan SVG QR dari qr_token (bukan token link, tanpa PII); muncul setelah RSVP hadir |
 | X.07 | F7 Notifikasi dan /rekap | P1 | TODO | M3 | RSVP baru → chat pemilik; angka sama dengan dashboard |
-| X.08 | F8 Check-in dan tolak scan ganda | P0 | TODO | M3 | Hasil < 3 dtk; tolak dengan waktu scan pertama; cari nama manual |
+| X.08 | F8 Check-in dan tolak scan ganda | P0 | WIP | M3 | lib checkin + halaman /c/[token]; idempotensi diuji. Kurang: kamera Mini App, cari nama, sesi petugas dari members |
 | X.09 | F9 Dashboard Mini App 4 layar | P0 | TODO | M3 | Ringkasan, Tamu, Check-in, Acara |
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
-| X.12 | Batas ubah RSVP | P1 | TODO | M2 | Tanggal batas per acara; setelah itu tombol mati |
+| X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
 
 ## A11 Frontend Web (halaman tamu)
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A11.01 | Routing halaman tamu | P0 | REVIEW | M2 | /u/[token] ada: token salah bentuk → 404 (curl), token valid → "Undangan belum terbit"; pencarian token di DB menyusul |
-| A11.02 | Form RSVP dan validasi | P0 | TODO | M2 | Geser + tombol alternatif; jumlah orang dibatasi kuota |
-| A11.03 | Loading dan error | P1 | TODO | M2 | Skeleton singkat; error jelas saat jaringan buruk |
+| A11.02 | Form RSVP dan validasi | P0 | REVIEW | M2 | Form radio hadir/tidak + jumlah 1..kuota; POST /api/rsvp 303 → ?rsvp=ok (curl 2 Des); tombol geser belum |
+| A11.03 | Loading dan error | P1 | REVIEW | M2 | Pesan galat RSVP tampil di halaman; skeleton/batas waktu jaringan belum |
 | A11.04 | Ukuran halaman < 3 MB | P0 | TODO | M4 | PRD; ukur dengan Lighthouse, foto dikompres di server |
 | A11.05 | Pratinjau link (OG) | P2 | TODO | M5 | Perlu gambar OG; tanpa PII di judul |
 | A11.06 | noindex halaman tamu | P1 | DONE | M2 | metadata robots noindex,nofollow di layout; dicek di / dan /u/[token] (curl) |
@@ -236,8 +236,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M1 | Alur tamu, check-in, izin |
-| A23.02 | Unit test | P1 | REVIEW | M2 | 11 tes (node --test) untuk initData dan sesi; fitur RSVP/kuota belum |
-| A23.03 | Integration test | P1 | TODO | M2 | RSVP + check-in + unique index |
+| A23.02 | Unit test | P1 | DONE | M2 | 21 tes lulus: 11 auth/sesi + 10 domain (kuota, batas waktu, idempotensi) |
+| A23.03 | Integration test | P1 | DONE | M2 | tests/undangan.test.ts menjalankan migrasi asli di PGlite dan menguji RSVP, check-in, RLS |
 | A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
 | A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |
 | A23.06 | Uji beban 200 tamu | P1 | TODO | M4 | RSVP serentak di menit terakhir |
@@ -287,7 +287,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | S-SUPA.01 | RLS aktif di setiap tabel | P0 | REVIEW | M1 | Semua tabel enable RLS di migrasi; tes policy menyusul setelah project Supabase ada |
 | S-SUPA.02 | Service role key hanya server | P0 | DONE | M1 | lib/supabase-admin.ts memakai `server-only`; build lulus tanpa key di bundle |
-| S-SUPA.03 | Migrasi di repo | P1 | REVIEW | M1 | supabase/migrations/0001_init.sql ada; belum dijalankan lewat supabase db push |
+| S-SUPA.03 | Migrasi di repo | P1 | REVIEW | M1 | 0001 + 0002 ada dan dijalankan di PGlite tiap tes; belum lewat supabase db push |
 | S-SUPA.04 | Storage bucket privat | P0 | TODO | M2 | Foto acara bukan public bucket; signed URL |
 | S-SUPA.05 | Batas ukuran upload | P1 | TODO | M2 | Misal 5 MB; kompres di server |
 | S-SUPA.06 | Koneksi pooler untuk serverless | P1 | TODO | M1 | Transaction pooler, bukan koneksi langsung |

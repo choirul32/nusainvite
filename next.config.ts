@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
+  // PGlite (Postgres WASM) dan driver postgres dimuat apa adanya oleh Node, bukan di-bundle.
+  serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
   // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
   async headers() {
     return [

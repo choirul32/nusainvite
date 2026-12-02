@@ -1,0 +1,124 @@
+import type { Db } from './db';
+
+export type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
+export type Undangan = {
+  guest: { id: string; nama: string; kategori: string; kuota: number; qrToken: string | null };
+  acara: { nama1: string; nama2: string; batasRsvp: string | null; terbit: boolean };
+  sesi: Sesi[];
+  rsvp: Record<string, { status: 'hadir' | 'tidak'; jumlah: number }>;
+};
+
+type Baris = {
+  guest_id: string; nama: string; kategori: string; kuota: number; qr_token: string | null;
+  config: { nama1?: string; nama2?: string; batas_rsvp?: string } | null;
+  published_at: string | null;
+};
+
+/* Ambil undangan berdasarkan token link pribadi. Hanya versi terbit yang boleh tampil. */
+export async function ambilUndangan(db: Db, token: string): Promise<Undangan | null> {
+  const [g] = await db.query<Baris>(
+    `select g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token,
+            p.published_config as config, p.published_at
+       from guests g join projects p on p.id = g.project_id
+      where g.token = $1 and g.dihapus_pada is null`,
+    [token],
+  );
+  if (!g || !g.published_at || !g.config) return null;
+
+  const sesi = await db.query<Sesi>(
+    `select s.id::text, s.nama, s.mulai::text, s.zona, s.lokasi
+       from event_sessions s join guests g on g.project_id = s.project_id
+      where g.token = $1 order by s.mulai`,
+    [token],
+  );
+
+  const rows = await db.query<{ session_id: string; status: 'hadir' | 'tidak'; jumlah_orang: number }>(
+    `select r.session_id::text, r.status, r.jumlah_orang
+       from rsvp r join guests g on g.id = r.guest_id
+      where g.token = $1`,
+    [token],
+  );
+  const rsvp: Undangan['rsvp'] = {};
+  for (const r of rows) rsvp[r.session_id] = { status: r.status, jumlah: r.jumlah_orang };
+
+  return {
+    guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
+    acara: {
+      nama1: g.config.nama1 || '',
+      nama2: g.config.nama2 || '',
+      batasRsvp: g.config.batas_rsvp || null,
+      terbit: true,
+    },
+    sesi,
+    rsvp,
+  };
+}
+
+export type HasilRsvp = { ok: true; status: 'hadir' | 'tidak'; jumlah: number } | { ok: false; alasan: string };
+
+/* RSVP idempoten: satu baris per tamu per sesi, boleh diubah selama batas waktu belum lewat.
+   Kuota ditegakkan trigger database, bukan hanya di sini. */
+export async function simpanRsvp(
+  db: Db,
+  input: { token: string; sessionId: string; status: 'hadir' | 'tidak'; jumlah: number; sekarang?: Date },
+): Promise<HasilRsvp> {
+  if (!['hadir', 'tidak'].includes(input.status)) return { ok: false, alasan: 'status tidak dikenal' };
+  const jumlah = input.status === 'tidak' ? 0 : Math.trunc(input.jumlah);
+  if (!Number.isFinite(jumlah) || jumlah < 0) return { ok: false, alasan: 'jumlah orang tidak sah' };
+
+  const [info] = await db.query<{ guest_id: string; kuota: number; batas: string | null }>(
+    `select g.id as guest_id, g.kuota, p.published_config->>'batas_rsvp' as batas
+       from guests g join projects p on p.id = g.project_id
+      where g.token = $1 and g.dihapus_pada is null and p.published_at is not null`,
+    [input.token],
+  );
+  if (!info) return { ok: false, alasan: 'undangan tidak ditemukan' };
+  if (info.batas && new Date(info.batas) < (input.sekarang || new Date())) return { ok: false, alasan: 'batas ubah RSVP sudah lewat' };
+  if (jumlah > info.kuota) return { ok: false, alasan: `kuota ${info.kuota} orang` };
+
+  await db.query(
+    `insert into rsvp (guest_id, session_id, status, jumlah_orang)
+     values ($1, $2, $3, $4)
+     on conflict (guest_id, session_id)
+     do update set status = excluded.status, jumlah_orang = excluded.jumlah_orang, diubah_pada = now()`,
+    [info.guest_id, input.sessionId, input.status, jumlah],
+  );
+  return { ok: true, status: input.status, jumlah };
+}
+
+export type HasilCheckin =
+  | { ok: true; hasil: 'baru'; nama: string; orang: number; waktu: string }
+  | { ok: true; hasil: 'sudah'; nama: string; waktu: string }
+  | { ok: false; alasan: string };
+
+/* Check-in idempoten: unique (guest_id, session_id) menjamin scan kedua tidak menambah baris.
+   Scan kedua mengembalikan waktu scan pertama (PRD F8). */
+export async function checkin(
+  db: Db,
+  input: { qrToken: string; sessionId: string; petugasTgId: number },
+): Promise<HasilCheckin> {
+  const [g] = await db.query<{ guest_id: string; nama: string; status: string; jumlah: number }>(
+    `select g.id as guest_id, g.nama, r.status, r.jumlah_orang as jumlah
+       from guests g
+       left join rsvp r on r.guest_id = g.id and r.session_id = $2
+      where g.qr_token = $1 and g.dihapus_pada is null`,
+    [input.qrToken, input.sessionId],
+  );
+  if (!g) return { ok: false, alasan: 'QR tidak dikenali' };
+  if (g.status !== 'hadir') return { ok: false, alasan: 'tamu belum RSVP hadir' };
+
+  const [baru] = await db.query<{ waktu: string }>(
+    `insert into checkins (guest_id, session_id, petugas_tg_id)
+     values ($1, $2, $3)
+     on conflict (guest_id, session_id) do nothing
+     returning waktu::text`,
+    [g.guest_id, input.sessionId, input.petugasTgId],
+  );
+  if (baru) return { ok: true, hasil: 'baru', nama: g.nama, orang: g.jumlah, waktu: baru.waktu };
+
+  const [lama] = await db.query<{ waktu: string }>(
+    `select waktu::text from checkins where guest_id = $1 and session_id = $2`,
+    [g.guest_id, input.sessionId],
+  );
+  return { ok: true, hasil: 'sudah', nama: g.nama, waktu: lama.waktu };
+}

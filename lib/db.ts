@@ -1,0 +1,50 @@
+import postgres from 'postgres';
+
+/* Antarmuka minimal supaya kode domain bisa diuji dengan PGlite (Postgres di memori)
+   dan dijalankan di Supabase (Postgres lewat pooler). */
+export type Db = { query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]> };
+
+let klien: Promise<Db> | null = null;
+
+export function dbSiap(): boolean {
+  return Boolean(process.env.DATABASE_URL || process.env.SUPABASE_DB_URL) ||
+    (process.env.ALLOW_PGLITE_DEV === '1' && process.env.NODE_ENV !== 'production');
+}
+
+export function getDb(): Promise<Db> {
+  if (!klien) klien = buatKlien();
+  return klien;
+}
+
+async function buatKlien(): Promise<Db> {
+  const url = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL;
+  if (url) {
+    const sql = postgres(url, { prepare: false, max: 1, idle_timeout: 20 });
+    return {
+      async query<T>(teks: string, params: unknown[] = []) {
+        return (await sql.unsafe(teks, params as never[])) as unknown as T[];
+      },
+    };
+  }
+
+  /* Mode pengembangan tanpa Supabase: Postgres asli (PGlite, WASM) di .data/devdb.
+     Dimatikan kecuali ALLOW_PGLITE_DEV=1 agar tidak pernah terpakai di produksi. */
+  if (process.env.ALLOW_PGLITE_DEV === '1' && process.env.NODE_ENV !== 'production') {
+    const { PGlite } = await import('@electric-sql/pglite');
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    fs.mkdirSync('.data', { recursive: true });
+    const pg = new PGlite('.data/devdb');
+    const dir = path.join(process.cwd(), 'supabase', 'migrations');
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.sql')).sort()) {
+      await pg.exec(fs.readFileSync(path.join(dir, f), 'utf8'));
+    }
+    return {
+      async query<T>(teks: string, params: unknown[] = []) {
+        return (await pg.query(teks, params as never[])).rows as T[];
+      },
+    };
+  }
+
+  throw new Error('DATABASE_URL belum diset (atau ALLOW_PGLITE_DEV=1 untuk database lokal)');
+}

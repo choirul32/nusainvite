@@ -7,19 +7,25 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test tests/",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev:local": "ALLOW_PGLITE_DEV=1 next dev",
+    "seed": "ALLOW_PGLITE_DEV=1 node scripts/seed-dev.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "next": "16.4.6",
+    "postgres": "^4.2.0",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@supabase/supabase-js": "2.120.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@electric-sql/pglite": "^0.6.1",
     "@types/node": "26.6.11",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=22.18"

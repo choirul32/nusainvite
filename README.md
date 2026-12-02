@@ -8,9 +8,15 @@ Yang sudah jalan: `GET /api/health`, `POST /api/auth/telegram`, `/u/[token]` (to
 
 ```bash
 npm install
-cp .env.example .env.local     # isi Supabase & token bot
-npm run dev                    # http://localhost:3000
-npm test                       # node --test (verifikasi initData, sesi)
+npm test                       # 21 tes: initData, sesi, SQL + RLS (PGlite)
+
+# Coba tanpa Supabase (Postgres WASM, data di .data/devdb)
+npm run seed                   # cetak 2 link tamu contoh
+npm run dev:local              # http://localhost:3000/u/<token>
+
+# Dengan Supabase
+cp .env.example .env.local     # DATABASE_URL + token bot
+npm run dev
 ```
 
 - PRD: `docs/prd.md`
