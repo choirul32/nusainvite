@@ -4,6 +4,7 @@ import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { sesiSah, tambahAnggota, hapusAnggota } from '@/lib/anggota';
 import { getDb, dbSiap } from '@/lib/db';
 import { gagal, berhasil } from '@/lib/http';
+import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,8 @@ export async function POST(req: Request) {
       : aksi === 'cabut'
         ? await hapusAnggota(db, sesi.projectId, Number(tgId))
         : { ok: false as const, alasan: 'aksi tidak dikenal' };
+
+  catatLog(hasil.ok ? 'info' : 'warn', `anggota.${aksi}`, { projectId: sesi.projectId, aktor: sesi.tgId, ok: hasil.ok });
 
   if (json) return hasil.ok ? berhasil() : gagal(hasil.alasan);
   return hasil.ok

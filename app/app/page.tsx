@@ -5,6 +5,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
 import { sesiSah, daftarAnggota } from '@/lib/anggota';
 import { ambilAcara, daftarAudit } from '@/lib/acara';
+import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import ScanQR from './ScanQR';
 import '../ui.css';
 
@@ -82,6 +83,14 @@ export default async function MiniApp({ searchParams }: {
 
   const r = await ringkasan(db, sesi.projectId);
   const sesiId = p.sesi || r.sesi[r.sesi.length - 1]?.id || '';
+  const acara = tab === 'ringkasan' ? await ambilAcara(db, sesi.projectId) : null;
+  const belumJawab = tab === 'ringkasan' && sesi.peran === 'pemilik'
+    ? await tamuBelumJawab(db, sesi.projectId, process.env.APP_URL || '', 500)
+    : [];
+  const pengingat = tab === 'ringkasan' && sesi.peran === 'pemilik'
+    ? await statusPengingat(db, sesi.projectId)
+    : null;
+  const namaAcara = [acara?.draft.nama1, acara?.draft.nama2].filter(Boolean).join(' & ') || 'acara ini';
   const dijawab = r.hadir + r.tidak;
   const persen = r.diundang > 0 ? Math.round((dijawab / r.diundang) * 100) : 0;
   const riwayat = sesiId ? await daftarCheckin(db, sesi.projectId, sesiId) : [];
@@ -162,6 +171,40 @@ export default async function MiniApp({ searchParams }: {
               </div>
             ))}
           </Kotak>
+
+          {sesi.peran === 'pemilik' && (
+            <Kotak judul="Pengingat tamu" catatan={`${belumJawab.length} belum menjawab`}>
+              {belumJawab.length === 0 ? (
+                <div className="nx-field-help" style={{ fontSize: 12 }}>
+                  Semua tamu sudah menjawab RSVP. Tidak ada yang perlu diingatkan.
+                </div>
+              ) : (
+                <>
+                  <p className="nx-field-help" style={{ marginTop: 0 }}>
+                    Salin pesan di bawah, kirim lewat WhatsApp. Tautan tiap tamu berbeda.
+                    {pengingat && !pengingat.boleh && pengingat.bolehPada && (
+                      <> Pengingat berikutnya bisa mulai {new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(pengingat.bolehPada))}.</>
+                    )}
+                  </p>
+                  <details>
+                    <summary className="nx-field-help" style={{ cursor: 'pointer' }}>Lihat pesan siap kirim</summary>
+                    <textarea
+                      readOnly
+                      value={teksPengingat(namaAcara, belumJawab)}
+                      rows={6}
+                      className="nx-input"
+                      style={{ marginTop: 8, fontSize: 11.5, fontFamily: 'ui-monospace, monospace' }}
+                    />
+                  </details>
+                  <form method="post" action="/api/pengingat" style={{ marginTop: 8 }}>
+                    <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" disabled={pengingat ? !pengingat.boleh : false}>
+                      {pengingat && !pengingat.boleh ? 'Sudah diingatkan (tunggu 3 hari)' : 'Tandai sudah diingatkan'}
+                    </button>
+                  </form>
+                </>
+              )}
+            </Kotak>
+          )}
         </>
       )}
 

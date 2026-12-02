@@ -177,8 +177,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | A14.01 | Notifikasi RSVP baru ke pemilik | P1 | DONE | M3 | beriTahu() dipanggil setelah RSVP tersimpan; teks teksRsvpBaru |
 | A14.02 | Notifikasi perubahan RSVP | P2 | DONE | M3 | RSVP yang diubah mengirim teksRsvpBerubah (tes unit alur) |
-| A14.03 | Rekap harian | P2 | TODO | M3 | Satu pesan per hari selama periode RSVP |
-| A14.04 | Pengingat 34 yang belum jawab | P2 | TODO | M3 | Tombol di dashboard; batasi sekali per 3 hari |
+| A14.03 | Rekap harian | P2 | DONE | Satu pesan per hari selama periode RSVP | lib/rekap-harian.ts: sekali sehari setelah 08.00 WIB, hanya bila ada aktivitas, penanda audit per hari; dipanggil bot-poll tiap 15 menit; 4 tes |
+| A14.04 | Pengingat 34 yang belum jawab | P2 | DONE | Tombol di dashboard; batasi sekali per 3 hari | Kartu Pengingat di tab Ringkasan: daftar tamu belum menjawab + teks siap tempel (link pribadi), POST /api/pengingat dibatasi 3 hari; 3 tes |
 | A14.05 | Preferensi notifikasi | P2 | TODO | M3 | Sesuai desain "RSVP dan notifikasi" |
 
 ## A16 Integrasi Pihak Ketiga
@@ -231,7 +231,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | --- | --- | --- | --- | --- | --- |
 | A22.01 | Rencana event | P2 | TODO | M4 | buka_undangan, rsvp_hadir, check_in |
 | A22.02 | Error tracking | P1 | WIP | M4 | Belum ada Sentry; route mencatat error ke log server |
-| A22.03 | Log terstruktur | P1 | WIP | M3 | Log satu baris per aksi ada, belum berformat JSON |
+| A22.03 | Log terstruktur | P1 | DONE | Log satu baris per aksi ada, belum berformat JSON | lib/log.ts: satu baris JSON (waktu, tingkat, aksi, data) di checkin, rsvp, masuk-kode, anggota, unggah, hapus data; tanpa nama/token di log |
 | A22.04 | Uptime dan alarm | P2 | TODO | M5 | Cek /api/health tiap 5 menit |
 | A22.05 | Dashboard internal | P3 | TODO | M6 | Belum perlu |
 

@@ -3,6 +3,7 @@ import { simpanRsvp, infoRsvp } from '@/lib/undangan';
 import { beriTahu, pesanUntukRsvp } from '@/lib/notifikasi';
 import { getDb, dbSiap } from '@/lib/db';
 import { gagal } from '@/lib/http';
+import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,8 @@ export async function POST(req: Request) {
       if (pesan) await beriTahu(db, sebelum.projectId, pesan);
     }
   }
+
+  catatLog(terakhirGalat ? 'warn' : 'info', 'rsvp', { galat: terakhirGalat || undefined });
 
   const url = terakhirGalat
     ? new URL(`/u/${token}?rsvp=${encodeURIComponent(terakhirGalat)}`, req.url)

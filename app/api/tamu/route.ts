@@ -6,6 +6,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { tambahTamu } from '@/lib/tamu';
 import { validasiTamuCsv, keCsv } from '@/lib/csv';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
+import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -109,6 +110,7 @@ export async function POST(req: Request) {
        values ($1::bigint, $2::bigint, 'tamu.hapusdata', 'guests', $3, $4::jsonb)`,
       [s.projectId, s.tgId, id, JSON.stringify({ alasan: 'permintaan pemilik' })],
     );
+    catatLog('info', 'tamu.hapusdata', { projectId: s.projectId, aktor: s.tgId });
     return NextResponse.redirect(new URL('/app?tab=tamu&ok=' + encodeURIComponent('Data tamu dihapus permanen'), req.url), 303);
   }
 

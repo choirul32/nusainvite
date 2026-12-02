@@ -1,5 +1,6 @@
 import { getDb } from '../lib/db.ts';
 import { tanganiUpdate, type Update } from '../lib/bot.ts';
+import { kirimRekapHarian } from '../lib/rekap-harian.ts';
 
 /* Mode pengembangan: ambil update dengan long polling, tanpa perlu domain/HTTPS.
    Jalankan: npm run bot
@@ -30,8 +31,23 @@ await api('setMyCommands', {
 
 let offset = 0;
 let jalan = true;
+let cekRekapTerakhir = 0;
 process.on('SIGINT', () => { jalan = false; });
 process.on('SIGTERM', () => { jalan = false; });
+
+/* Rekap harian: dicek tiap 15 menit, hanya terkirim sekali sehari setelah 08.00 WIB. */
+async function cekRekap() {
+  if (Date.now() - cekRekapTerakhir < 15 * 60 * 1000) return;
+  cekRekapTerakhir = Date.now();
+  try {
+    const h = await kirimRekapHarian({ db, botToken: token! });
+    if (h.terkirim > 0) console.log('rekap harian terkirim:', h.terkirim);
+  } catch (e) {
+    console.error('rekap harian gagal:', (e as Error).message);
+  }
+}
+
+await cekRekap();
 
 while (jalan) {
   try {
@@ -46,6 +62,7 @@ while (jalan) {
       const h = await tanganiUpdate({ db, appUrl, botToken: token }, u);
       if (h.dibalas) console.log('balas update', u.update_id, 'dari', u.message?.from?.id ?? '');
     }
+    await cekRekap();
   } catch (e) {
     console.error('polling error:', (e as Error).message);
     await new Promise((t) => setTimeout(t, 3000));

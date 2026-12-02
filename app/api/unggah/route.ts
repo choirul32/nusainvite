@@ -5,6 +5,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { gagal, berhasil } from '@/lib/http';
 import { validasiUnggahan, namaBerkasBaru, pathSimpan } from '@/lib/unggah';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
+import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,6 +67,8 @@ export async function POST(req: Request) {
      values ($1::bigint, $2::bigint, 'berkas.unggah', 'storage', $3, $4::jsonb)`,
     [sesi.projectId, sesi.tgId, path, JSON.stringify({ ukuran: cek.ukuran, tipe: cek.tipe })],
   );
+
+  catatLog('info', 'berkas.unggah', { projectId: sesi.projectId, ukuran: cek.ukuran, tipe: cek.tipe });
 
   return berhasil({ path, url: hasil.signedURL ? `${url}/storage/v1${hasil.signedURL}` : null, kedaluwarsaDetik: 600 });
 }

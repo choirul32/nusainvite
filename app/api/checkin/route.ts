@@ -5,6 +5,7 @@ import { sesiSah } from '@/lib/anggota';
 import { checkinScope } from '@/lib/checkin-scope';
 import { getDb, dbSiap } from '@/lib/db';
 import { gagal } from '@/lib/http';
+import { catatLog } from '@/lib/log';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -43,6 +44,13 @@ export async function POST(req: Request) {
       guestId: body.guestId ? String(body.guestId) : undefined,
     });
   })();
+  catatLog(hasil.ok ? 'info' : 'warn', 'checkin', {
+    projectId: sesi.projectId,
+    sesi: String(body.sessionId || ''),
+    hasil: hasil.ok ? hasil.hasil : 'ditolak',
+    alasan: hasil.ok ? undefined : hasil.alasan,
+  });
+
   if (hasil.ok && !tipe.includes('json')) {
     const q = hasil.hasil === 'baru' ? `ok=${encodeURIComponent(hasil.nama + ' berhasil check-in')}` : `err=${encodeURIComponent(hasil.nama + ' sudah check-in')}`;
     return NextResponse.redirect(new URL(`/app?tab=checkin&${q}`, req.url), 303);

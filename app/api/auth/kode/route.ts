@@ -4,6 +4,7 @@ import { tukarKodeMasuk } from '@/lib/kode-masuk';
 import { anggotaDi } from '@/lib/anggota';
 import { NAMA_COOKIE, tandatanganiSesi } from '@/lib/session';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
+import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,11 +41,16 @@ export async function POST(req: Request) {
   const db = await getDb();
 
   const hasil = await tukarKodeMasuk(db, kode);
-  if (!hasil) return gagal('Kode salah, sudah dipakai, atau kedaluwarsa', 401);
+  if (!hasil) {
+    catatLog('warn', 'masuk.kode.gagal', { ip: kunciIp(req) });
+    return gagal('Kode salah, sudah dipakai, atau kedaluwarsa', 401);
+  }
 
   // Kode hanya berlaku untuk anggota yang masih terdaftar di acara itu.
   const anggota = await anggotaDi(db, hasil.tgId, hasil.projectId);
   if (!anggota) return gagal('Akses ke acara ini sudah dicabut', 403);
+
+  catatLog('info', 'masuk.kode', { projectId: hasil.projectId, peran: anggota.peran });
 
   const res = json
     ? NextResponse.json({ ok: true, peran: anggota.peran, projectId: hasil.projectId })
