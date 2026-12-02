@@ -97,6 +97,10 @@ export default async function HalamanTamu({
           </p>
         </div>
       </div>
+      <footer style={{ marginTop: 22, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
+        Data kamu dipakai hanya untuk undangan dan check-in.{' '}
+        <a href="/privasi" style={{ color: '#55617A' }}>Kebijakan privasi</a>
+      </footer>
     </main>
   );
 }
@@ -117,6 +121,10 @@ function Pesan({ judul, isi }: { judul: string; isi: string }) {
     <main style={{ maxWidth: 420, margin: '0 auto', padding: '40px 18px' }}>
       <h1 style={{ fontSize: 22 }}>{judul}</h1>
       <p style={{ color: '#55617A', lineHeight: 1.6 }}>{isi}</p>
+      <footer style={{ marginTop: 22, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
+        Data kamu dipakai hanya untuk undangan dan check-in.{' '}
+        <a href="/privasi" style={{ color: '#55617A' }}>Kebijakan privasi</a>
+      </footer>
     </main>
   );
 }

@@ -1,8 +1,24 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#14233B',
+};
 
 export const metadata: Metadata = {
-  title: 'Nusainvite — Undangan Boarding Pass',
+  title: { default: 'Nusainvite — Undangan Boarding Pass', template: '%s · Nusainvite' },
   description: 'Undangan pernikahan berkonsep boarding pass, dikelola lewat Telegram.',
+  applicationName: 'Nusainvite',
+  openGraph: {
+    title: 'Nusainvite — Undangan Boarding Pass',
+    description: 'Undangan pernikahan berkonsep boarding pass, dikelola lewat Telegram.',
+    type: 'website',
+    locale: 'id_ID',
+    siteName: 'Nusainvite',
+  },
+  twitter: { card: 'summary' },
   robots: { index: false, follow: false },
 };
 

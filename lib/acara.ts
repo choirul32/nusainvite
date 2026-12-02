@@ -113,3 +113,14 @@ export async function buatAcara(
   await db.query(`insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values ($1::bigint, $2::bigint, 'acara.buat', 'projects', $1::text)`, [p.id, input.tgId]);
   return { ok: true, projectId: Number(p.id) };
 }
+
+export type BarisAudit = { aksi: string; entitas: string; waktu: string; aktor: string | null };
+export async function daftarAudit(db: Db, projectId: number, batas = 8): Promise<BarisAudit[]> {
+  return db.query<BarisAudit>(
+    `select a.aksi, a.entitas, a.waktu::text,
+            coalesce(m.nama, nullif(a.aktor_tg_id, 0)::text) as aktor
+       from audit a left join members m on m.tg_id = a.aktor_tg_id and m.project_id = a.project_id
+      where a.project_id = $1 order by a.waktu desc limit $2`,
+    [projectId, batas],
+  );
+}

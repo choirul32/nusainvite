@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { checkinScope } from '@/lib/checkin-scope';
 import { getDb, dbSiap } from '@/lib/db';
+import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,10 @@ export async function POST(req: Request) {
   const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
   if (!sesi) return NextResponse.json({ ok: false, alasan: 'belum masuk' }, { status: 401 });
   if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'database belum siap' }, { status: 503 });
+
+  if (!pembatas.checkin.coba(`checkin:${sesi.projectId}:${kunciIp(req)}`).boleh) {
+    return NextResponse.json({ ok: false, alasan: 'terlalu banyak permintaan' }, { status: 429 });
+  }
 
   const asal = req.headers.get('origin') || '';
   const host = req.headers.get('host') || '';

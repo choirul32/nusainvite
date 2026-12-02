@@ -3,9 +3,16 @@ import { verifyInitData } from '@/lib/telegram';
 import { NAMA_COOKIE, tandatanganiSesi } from '@/lib/session';
 import { cariAnggota } from '@/lib/anggota';
 import { getDb, dbSiap } from '@/lib/db';
+import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 /* Tukar initData Mini App menjadi cookie sesi. Hanya ID Telegram yang terdaftar di members. */
 export async function POST(req: Request) {
+  const batas = pembatas.masuk.coba(`masuk:${kunciIp(req)}`);
+  if (!batas.boleh) {
+    return NextResponse.json({ ok: false, error: 'Terlalu banyak percobaan. Coba lagi sebentar.' }, {
+      status: 429, headers: { 'retry-after': String(batas.detikTunggu) },
+    });
+  }
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const secret = process.env.SESSION_SECRET;
   if (!botToken || !secret) return NextResponse.json({ ok: false, error: 'Server belum dikonfigurasi' }, { status: 503 });

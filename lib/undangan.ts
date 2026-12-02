@@ -2,6 +2,7 @@ import type { Db } from './db';
 
 export type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
 export type Undangan = {
+  projectId: string;
   guest: { id: string; nama: string; kategori: string; kuota: number; qrToken: string | null };
   acara: { nama1: string; nama2: string; batasRsvp: string | null; terbit: boolean };
   sesi: Sesi[];
@@ -9,6 +10,7 @@ export type Undangan = {
 };
 
 type Baris = {
+  project_id: string;
   guest_id: string; nama: string; kategori: string; kuota: number; qr_token: string | null;
   config: { nama1?: string; nama2?: string; batas_rsvp?: string } | null;
   published_at: string | null;
@@ -17,7 +19,7 @@ type Baris = {
 /* Ambil undangan berdasarkan token link pribadi. Hanya versi terbit yang boleh tampil. */
 export async function ambilUndangan(db: Db, token: string): Promise<Undangan | null> {
   const [g] = await db.query<Baris>(
-    `select g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token,
+    `select g.project_id::text, g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token,
             p.published_config as config, p.published_at
        from guests g join projects p on p.id = g.project_id
       where g.token = $1 and g.dihapus_pada is null
@@ -44,6 +46,7 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
   for (const r of rows) rsvp[r.session_id] = { status: r.status, jumlah: r.jumlah_orang };
 
   return {
+    projectId: g.project_id,
     guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
     acara: {
       nama1: g.config.nama1 || '',
@@ -123,4 +126,18 @@ export async function checkin(
     [g.guest_id, input.sessionId],
   );
   return { ok: true, hasil: 'sudah', nama: g.nama, waktu: lama.waktu };
+}
+
+/* Konteks untuk notifikasi pemilik: nama tamu, nama sesi, project, dan apakah RSVP sudah ada. */
+export async function infoRsvp(db: Db, token: string, sessionId: string) {
+  const [r] = await db.query<{ project_id: string; nama: string; sesi: string; ada: string; jumlah: number | null }>(
+    `select g.project_id::text, g.nama, s.nama as sesi,
+            (select count(*)::text from rsvp x where x.guest_id = g.id and x.session_id = s.id) as ada,
+            (select x.jumlah_orang from rsvp x where x.guest_id = g.id and x.session_id = s.id limit 1) as jumlah
+       from guests g join event_sessions s on s.project_id = g.project_id and s.id = $2::bigint
+      where g.token = $1`,
+    [token, sessionId],
+  );
+  if (!r) return null;
+  return { projectId: r.project_id, nama: r.nama, sesi: r.sesi, sudahAda: Number(r.ada) > 0, jumlahLama: r.jumlah };
 }

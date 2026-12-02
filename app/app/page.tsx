@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { getDb, dbSiap } from '@/lib/db';
 import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
-import { ambilAcara } from '@/lib/acara';
+import { ambilAcara, daftarAudit } from '@/lib/acara';
 import ScanQR from './ScanQR';
 
 export const dynamic = 'force-dynamic';
@@ -100,7 +100,30 @@ export default async function MiniApp({ searchParams }: {
             ))}
           </div>
           <DaftarTamu rows={await daftarTamu(db, sesi.projectId, q, 50, status)} />
-          <p style={{ fontSize: 11, color: '#55617A', marginTop: 10 }}>Menampilkan maksimal 50 tamu. Link pribadi tiap tamu menyusul.</p>
+          <p style={{ fontSize: 11, color: '#55617A', marginTop: 10 }}>Menampilkan maksimal 50 tamu.</p>
+
+          {sesi.peran === 'pemilik' && (
+            <>
+              <Kotak judul="Tambah tamu">
+                <form method="post" action="/api/tamu" style={{ display: 'flex', gap: 6 }}>
+                  <input type="hidden" name="aksi" value="tambah" />
+                  <input name="nama" placeholder="Nama tamu" required style={{ flex: 1, padding: '9px 11px', border: '1px solid #C9D0E0', borderRadius: 9, fontSize: 12.5 }} />
+                  <input name="kuota" type="number" min={1} max={20} defaultValue={2} style={{ width: 62, padding: '9px 8px', border: '1px solid #C9D0E0', borderRadius: 9, fontSize: 12.5 }} />
+                  <button type="submit" style={{ padding: '9px 12px', borderRadius: 9, border: 0, background: '#14233B', color: '#fff', fontSize: 12, fontWeight: 700 }}>Tambah</button>
+                </form>
+              </Kotak>
+
+              <Kotak judul="Impor CSV">
+                <form method="post" action="/api/tamu" encType="multipart/form-data">
+                  <input type="hidden" name="aksi" value="impor" />
+                  <input type="file" name="berkas" accept=".csv,text/csv" required style={{ fontSize: 12, width: '100%' }} />
+                  <div style={{ fontSize: 10.5, color: '#55617A', margin: '6px 0' }}>Format: <code>nama,kuota</code> per baris. Maksimal 1000 baris.</div>
+                  <button type="submit" style={{ width: '100%', padding: '9px 0', borderRadius: 9, border: '1px solid #C9D0E0', background: '#F4F1EA', fontSize: 12, fontWeight: 700 }}>Impor</button>
+                </form>
+                <a href="/api/tamu" style={{ display: 'block', textAlign: 'center', marginTop: 8, fontSize: 11.5, color: '#14233B' }}>Unduh CSV tamu</a>
+              </Kotak>
+            </>
+          )}
         </>
       )}
 
@@ -160,6 +183,7 @@ export default async function MiniApp({ searchParams }: {
 async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pemilik' | 'petugas' }) {
   const a = await ambilAcara(await getDb(), projectId);
   if (!a) return <p style={{ fontSize: 12 }}>Acara tidak ditemukan.</p>;
+  const audit = await daftarAudit(await getDb(), projectId, 8);
   const bisa = peran === 'pemilik';
   const tgl = (iso?: string | null) => (iso ? iso.slice(0, 16) : '');
 
@@ -198,6 +222,16 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
             <button type="submit" style={{ width: '100%', padding: '9px 0', borderRadius: 9, border: '1px solid #C9D0E0', background: '#F4F1EA', fontSize: 12, fontWeight: 700 }}>Tambah sesi</button>
           </form>
         )}
+      </Kotak>
+
+      <Kotak judul="Aktivitas terakhir">
+        {audit.length === 0 && <div style={{ fontSize: 12, color: '#55617A' }}>Belum ada aktivitas.</div>}
+        {audit.map((a, i) => (
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, padding: '6px 0', borderTop: '1px solid #F0EDE4', gap: 8 }}>
+            <span>{a.aksi.replace(/\./g, ' · ')}</span>
+            <span style={{ color: '#55617A' }}>{a.aktor || 'sistem'} · {jam(a.waktu)}</span>
+          </div>
+        ))}
       </Kotak>
 
       <Kotak judul="Penerbitan">

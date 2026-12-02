@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { simpanRsvp } from '@/lib/undangan';
+import { simpanRsvp, infoRsvp } from '@/lib/undangan';
+import { beriTahu, teksRsvpBaru, teksRsvpBerubah } from '@/lib/notifikasi';
 import { getDb, dbSiap } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -33,8 +34,15 @@ export async function POST(req: Request) {
     const status = String(nilai) === 'tidak' ? 'tidak' : 'hadir';
     const jumlah = Number(form.get(`jumlah_${kunci.slice(7)}`) || 0);
     if (!sessionId) { terakhirGalat = 'sesi tidak dikenal'; continue; }
+    const sebelum = await infoRsvp(db, token, sessionId);
     const hasil = await simpanRsvp(db, { token, sessionId, status, jumlah });
-    if (!hasil.ok) terakhirGalat = hasil.alasan;
+    if (!hasil.ok) { terakhirGalat = hasil.alasan; continue; }
+    if (sebelum && !(sebelum.sudahAda && sebelum.jumlahLama === hasil.jumlah && status === 'hadir')) {
+      const teks = sebelum.sudahAda
+        ? teksRsvpBerubah(sebelum.nama, sebelum.sesi, hasil.status, hasil.jumlah)
+        : teksRsvpBaru(sebelum.nama, sebelum.sesi, hasil.status, hasil.jumlah);
+      await beriTahu(db, sebelum.projectId, teks);
+    }
   }
 
   const url = terakhirGalat

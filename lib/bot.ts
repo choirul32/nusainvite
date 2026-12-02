@@ -3,6 +3,7 @@ import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
+import { kirimPesan } from './telegram-api.ts';
 import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
@@ -28,11 +29,8 @@ export type BotDeps = {
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
 
 async function kirim(deps: BotDeps, chatId: number, text: string, keyboard?: unknown) {
-  const f = deps.fetchImpl || fetch;
-  await f(`https://api.telegram.org/bot${deps.botToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', ...(keyboard ? { reply_markup: keyboard } : {}) }),
+  await kirimPesan(deps.botToken, { chat_id: chatId, text, parse_mode: 'HTML', ...(keyboard ? { reply_markup: keyboard } : {}) }, {
+    fetchImpl: deps.fetchImpl,
   });
 }
 
@@ -93,6 +91,25 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   const anggota = await cariAnggota(deps.db, pesan.from.id);
 
   if (perintah === '/start') {
+    // Deep link: /start <token tamu> atau /start NI-XXXXX
+    if (/^[A-Za-z0-9_-]{32,64}$/.test(argumen)) {
+      const [g] = await deps.db.query<{ ada: string }>(`select 1 as ada from guests where token = $1 and dihapus_pada is null`, [argumen]);
+      if (g) {
+        await kirim(deps, pesan.chat.id,
+          'Undangan kamu sudah siap. Ketuk tombol di bawah untuk membukanya.',
+          { inline_keyboard: [[{ text: 'Buka undangan', url: `${deps.appUrl}/u/${argumen}` }]] });
+        return { dibalas: true };
+      }
+    }
+    if (/^NI-[A-Z0-9]{5}$/i.test(argumen)) {
+      const o = await cariPesanan(deps.db, argumen);
+      if (o) {
+        await kirim(deps, pesan.chat.id,
+          `Pesanan <b>${esc(o.kode)}</b>\nTemplate: ${esc(o.templateNama || '-')}\nStatus: <b>${esc(o.status.replace('_', ' '))}</b>\nTotal: Rp${o.harga.toLocaleString('id-ID')}`);
+        return { dibalas: true };
+      }
+    }
+
     const tombol = deps.appUrl.startsWith('https://')
       ? { inline_keyboard: [[{ text: 'Buka dashboard', web_app: { url: `${deps.appUrl}/app` } }]] }
       : undefined;
