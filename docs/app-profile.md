@@ -34,9 +34,17 @@ Diperbarui: 2 Des 2026 · sumber: PRD pengguna + pembacaan 12 layar desain (`doc
 | Hosting | Vercel (Hobby saat pengembangan, Pro saat komersial) | PRD risiko paket gratis |
 | Styling | Tailwind CSS | mengikuti desain yang ada (Space Grotesk, palet navy/amber) |
 
-## Keputusan yang masih terbuka
+## Keputusan (2 Des 2026)
 
-1. Harga jual dan model bayar (per acara vs langganan) — `[KEPUTUSAN DIBUTUHKAN]`.
-2. Tanggal rilis dan acara pilot pertama — `[KEPUTUSAN DIBUTUHKAN]`.
-3. Siapa yang mengembangkan (solo, agensi, atau saya lanjutkan) — `[KEPUTUSAN DIBUTUHKAN]`.
-4. Nama produk final — desain memakai "Love Airlines" sebagai contoh, bukan nama jual.
+| Hal | Keputusan | Catatan |
+| --- | --- | --- |
+| Nama produk | **Nusainvite** | "Love Airlines" hanya tema desain boarding pass |
+| Domain | **www.nusainvite.web.id** | sudah dimiliki pengguna; DNS mengarah ke Vercel menyusul |
+| Harga | **Rp49.000** | harga perkenalan, asumsi per acara; pembayaran manual dulu (transfer/QRIS), gateway ditunda |
+| Hosting | **Vercel** | Hobby hanya untuk uji; acara pelanggan butuh Pro (komersial) |
+| Pengembang | saya lanjutkan | — |
+
+## Masih terbuka
+
+1. Tanggal rilis dan acara pilot pertama — `[KEPUTUSAN DIBUTUHKAN]`.
+2. Mekanisme pembayaran Rp49.000 (transfer manual vs QRIS vs gateway) — usulan: transfer manual + verifikasi bot.

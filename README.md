@@ -1,6 +1,6 @@
-# Undangan Boarding Pass
+# Nusainvite
 
-Undangan pernikahan berkonsep boarding pass: bot Telegram + Mini App untuk pemilik dan petugas, halaman web pribadi untuk tamu.
+Nusainvite — undangan pernikahan berkonsep boarding pass: bot Telegram + Mini App untuk pemilik dan petugas, halaman web pribadi untuk tamu.
 
 Status: **fondasi (M1)** — kerangka Next.js, verifikasi Telegram, sesi, skema + RLS. Belum ada data tamu sungguhan.
 

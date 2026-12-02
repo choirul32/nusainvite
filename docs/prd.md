@@ -73,4 +73,4 @@ Data Mini App dari Telegram diverifikasi di server. Token link dan QR acak dan b
 | Paket gratis dibatasi atau dijeda | Pakai paket berbayar untuk acara pelanggan; Vercel Hobby hanya non-komersial |
 | Link diteruskan ke orang lain | Kuota per tamu dan satu kali check-in |
 
-**Belum diputuskan:** harga jual, tanggal rilis, dan siapa yang mengembangkan.
+**Keputusan 2 Des 2026:** nama **Nusainvite**, domain **www.nusainvite.web.id**, harga perkenalan **Rp49.000** per acara, hosting **Vercel**. Tanggal rilis dan acara pilot belum diputuskan.

@@ -12,7 +12,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A01.03 | Scope MVP vs nanti | P1 | DONE | M0 | §Ruang lingkup: masuk vs ditunda |
 | A01.04 | User stories & kriteria selesai | P1 | DONE | M0 | F1–F10 dengan kriteria diterima |
 | A01.05 | Metrik sukses | P1 | DONE | M0 | RSVP ≥60%, scan <3 dtk, scan ganda 0 |
-| A01.06 | Model bisnis dan harga | P0 | TODO | M0 | [KEPUTUSAN DIBUTUHKAN] belum ada harga jual |
+| A01.06 | Model bisnis dan harga | P0 | DONE | M0 | Rp49.000 harga perkenalan, asumsi per acara (diputuskan 2 Des 2026); pembayaran manual dulu |
 | A01.07 | Roadmap bertanggal | P1 | REVIEW | M0 | roadmap.md ada; tanggal menunggu tanggal acara pilot |
 | A01.08 | Daftar risiko dan mitigasi | P1 | DONE | M0 | PRD §Rilis, metrik, risiko (3 baris) |
 | A01.09 | Analisis kompetitor | P2 | TODO | M6 | Belum ada; bandingkan dengan undangan digital populer |
@@ -21,7 +21,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A02.01 | Nama produk final | P2 | TODO | M5 | [KEPUTUSAN DIBUTUHKAN] "Love Airlines" hanya contoh di desain |
+| A02.01 | Nama produk final | P2 | DONE | M5 | **Nusainvite** (diputuskan 2 Des 2026); "Love Airlines" tetap tema boarding pass |
 | A02.02 | Logo dan lockup | P2 | TODO | M3 | Desain memakai wordmark teks + ikon pesawat |
 | A02.03 | Favicon 32/180/192/512 | P3 | TODO | M5 | Belum ada |
 | A02.04 | Gambar Open Graph undangan | P2 | TODO | M5 | Perlu untuk pratinjau link di WhatsApp |
@@ -141,6 +141,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
+| X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | TODO | M5 | Konfirmasi transfer/QRIS + akses terbit setelah dibayar; gateway ditunda |
 
 ## A11 Frontend Web (halaman tamu)
 
@@ -249,10 +250,10 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A24.01 | Hosting | P0 | WIP | M5 | Vercel; Hobby hanya non-komersial (risiko PRD) |
+| A24.01 | Hosting | P0 | WIP | M5 | Vercel diputuskan (2 Des 2026); Hobby hanya untuk uji, acara pelanggan butuh Pro. Deploy pertama belum |
 | A24.02 | Deploy otomatis | P1 | TODO | M1 | Vercel + GitHub |
 | A24.03 | Staging terpisah | P1 | TODO | M2 | Preview deployment + Supabase project terpisah |
-| A24.04 | Domain dan SSL | P0 | TODO | M5 | [KEPUTUSAN DIBUTUHKAN] nama domain |
+| A24.04 | Domain dan SSL | P0 | WIP | M5 | www.nusainvite.web.id sudah dimiliki; DNS ke Vercel + HTTPS belum dipasang |
 | A24.05 | Migrasi saat deploy | P1 | TODO | M1 | supabase db push di CI |
 | A24.06 | Rollback | P1 | TODO | M5 | Vercel instant rollback + migrasi mundur |
 | A24.07 | Halaman status | P3 | TODO | M6 | Belum perlu |
