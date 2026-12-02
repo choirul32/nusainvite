@@ -11,6 +11,7 @@ Autentikasi: cookie sesi `bp_sesi` (HMAC, 30 hari) atau header rahasia untuk web
 | POST | `/api/rsvp` | tamu | Form RSVP per sesi; 303 ke `/u/<token>?rsvp=ok` |
 | POST | `/api/checkin` | petugas/pemilik | JSON atau form; idempoten, 400 bila ganda |
 | POST | `/api/anggota` | pemilik | `aksi=tambah|cabut`, `tgId`, `nama` (opsional) |
+| POST | `/api/pengingat` | pemilik | Catat pengingat ke tamu yang belum RSVP; dibatasi sekali per 3 hari |
 | POST | `/api/unggah` | pemilik/petugas | Multipart `berkas`; JPG/PNG/WebP maks 5 MB; balikan path + signed URL 10 menit |
 | POST | `/api/acara` | pemilik | `aksi=draft|terbit` |
 | POST | `/api/sesi` | pemilik | `aksi=tambah|hapus` |

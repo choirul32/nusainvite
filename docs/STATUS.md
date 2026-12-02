@@ -6,7 +6,7 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 ## Kondisi sekarang
 
 - Build produksi lulus (`npm run build`), semua route balas 200 di server lokal.
-- Tes otomatis: lihat `npm test` (82+ tes, 0 gagal) — termasuk alur E2E tamu.
+- Tes otomatis: `npm test` — 97 tes, 0 gagal (termasuk E2E alur tamu, retensi, pengingat, rekap).
 - Lint 0 error (`npm run lint`), typecheck bersih (`npm run typecheck`).
 - Yang menyala di mesin dev: web `http://localhost:3000` dan bot `@NusaInviteBot`
   (long polling). Dashboard Hermes sengaja dimatikan untuk menghemat RAM.
@@ -26,6 +26,9 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 | Halaman tamu | tiket boarding pass + QR + form RSVP |
 | Ikon & OG | `/icon`, `/apple-icon`, `/ikon/192|512`, `/og`, manifest |
 | CI + lint | `.github/workflows/ci.yml`, `eslint.config.mjs`, `.prettierrc.json` |
+| Rekap harian otomatis | `lib/rekap-harian.ts`, dipanggil `npm run bot` tiap 15 menit |
+| Pengingat tamu belum jawab | kartu di tab Ringkasan + `POST /api/pengingat` (3 hari) |
+| Log terstruktur | `lib/log.ts` (JSON satu baris, tanpa data pribadi) |
 
 ## Bug yang sudah ditutup
 
