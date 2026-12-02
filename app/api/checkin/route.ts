@@ -1,0 +1,40 @@
+import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
+import { checkinScope } from '@/lib/checkin-scope';
+import { getDb, dbSiap } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
+export async function POST(req: Request) {
+  const c = await cookies();
+  const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
+  if (!sesi) return NextResponse.json({ ok: false, alasan: 'belum masuk' }, { status: 401 });
+  if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'database belum siap' }, { status: 503 });
+
+  const asal = req.headers.get('origin') || '';
+  const host = req.headers.get('host') || '';
+  if (asal && !asal.endsWith(host)) return NextResponse.json({ ok: false, alasan: 'origin tidak cocok' }, { status: 403 });
+
+  const tipe = req.headers.get('content-type') || '';
+  let body: { sessionId?: string; qrToken?: string; guestId?: string } = {};
+  if (tipe.includes('application/x-www-form-urlencoded') || tipe.includes('multipart/form-data')) {
+    const f = await req.formData();
+    body = { sessionId: String(f.get('sessionId') || ''), guestId: String(f.get('guestId') || ''), qrToken: String(f.get('qrToken') || '') };
+  } else {
+    try { body = await req.json(); } catch { return NextResponse.json({ ok: false, alasan: 'body bukan JSON' }, { status: 400 }); }
+  }
+
+  const hasil = await checkinScope(await getDb(), {
+    projectId: sesi.projectId,
+    sessionId: String(body.sessionId || ''),
+    petugasTgId: sesi.tgId,
+    qrToken: body.qrToken ? String(body.qrToken) : undefined,
+    guestId: body.guestId ? String(body.guestId) : undefined,
+  });
+  if (hasil.ok && !tipe.includes('json')) {
+    const q = hasil.hasil === 'baru' ? `ok=${encodeURIComponent(hasil.nama + ' berhasil check-in')}` : `err=${encodeURIComponent(hasil.nama + ' sudah check-in')}`;
+    return NextResponse.redirect(new URL(`/app?tab=checkin&${q}`, req.url), 303);
+  }
+  return NextResponse.json(hasil, { status: hasil.ok ? 200 : 400 });
+}

@@ -92,7 +92,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A07.01 | Daftar peran dan izin | P0 | DONE | M0 | Tabel hak akses di desain Tim & privasi; F10 |
-| A07.02 | Pengecekan izin di backend | P0 | WIP | M1 | /api/auth/telegram dan dashboard membaca sesi; penulisan data oleh petugas belum diblokir karena endpoint tulis belum ada |
+| A07.02 | Pengecekan izin di backend | P0 | WIP | M1 | `/api/acara` menolak petugas (diuji: redirect err), check-in butuh sesi; endpoint kelola tamu belum ada sehingga belum semua aksi tertutup |
 | A07.03 | Isolasi per acara | P0 | TODO | M1 | Semua query difilter project_id dari sesi |
 | A07.04 | Undang dan cabut anggota | P1 | TODO | M2 | Tambah petugas by ID Telegram, cabut |
 | A07.05 | Isolasi data antar acara diuji | P0 | TODO | M4 | Tes: akun acara A tidak bisa membaca acara B |
@@ -117,7 +117,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A09.01 | Daftar endpoint per fitur | P1 | TODO | M1 | Halaman tamu, RSVP, check-in, unggah foto, bot webhook |
-| A09.02 | Validasi input di server | P0 | TODO | M1 | Zod atau validasi manual; tolak jumlah orang > kuota |
+| A09.02 | Validasi input di server | P0 | REVIEW | M1 | RSVP: status/kuota/batas waktu divalidasi + trigger DB; acara: nama wajib, tanggal sah. Skema terpusat (Zod) belum |
 | A09.03 | Format error konsisten | P1 | TODO | M2 | Satu bentuk JSON error, pesan bahasa Indonesia |
 | A09.04 | Idempotensi aksi penting | P0 | DONE | M2 | RSVP pakai ON CONFLICT update; check-in ON CONFLICT do nothing + kembalikan waktu pertama (tes) |
 | A09.05 | Upload file aman | P0 | TODO | M2 | Hanya gambar, batas ukuran, nama file acak |
@@ -137,11 +137,12 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.06 | F6 Boarding pass ber-QR | P0 | REVIEW | M2 | /u/[token]/qr menghasilkan SVG QR dari qr_token (bukan token link, tanpa PII); muncul setelah RSVP hadir |
 | X.07 | F7 Notifikasi dan /rekap | P1 | TODO | M3 | RSVP baru → chat pemilik; angka sama dengan dashboard |
 | X.08 | F8 Check-in dan tolak scan ganda | P0 | WIP | M3 | lib checkin + halaman /c/[token]; idempotensi diuji. Kurang: kamera Mini App, cari nama, sesi petugas dari members |
-| X.09 | F9 Dashboard Mini App 4 layar | P0 | WIP | M3 | 2 dari 4 layar jalan (Ringkasan, Tamu) dengan data nyata; Check-in (kamera) dan Acara belum |
+| X.09 | F9 Dashboard Mini App 4 layar | P0 | REVIEW | M3 | 4 layar jalan dengan data nyata (Ringkasan, Tamu, Check-in, Acara); SDK Telegram (expand/back/theme) belum |
 | X.10 | F10 Peran ditegakkan | P0 | TODO | M2 | Petugas tidak bisa mengubah data atau menerbitkan |
 | X.11 | Daftar cadangan saat internet buruk | P1 | TODO | M3 | Unduh CSV/PDF nama tamu untuk dicatat manual (risiko PRD) |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
 | X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | TODO | M5 | Konfirmasi transfer/QRIS + akses terbit setelah dibayar; gateway ditunda |
+| X.14 | Tambah dan ubah sesi acara | P1 | TODO | M3 | Desain punya "Tambah sesi"; sekarang sesi hanya dari seed |
 
 ## A11 Frontend Web (halaman tamu)
 
@@ -163,8 +164,8 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A12.01 | Inisialisasi Telegram WebApp SDK | P0 | TODO | M3 | expand(), theme, tombol back |
 | A12.02 | Layar Ringkasan | P0 | REVIEW | M3 | /app?tab=ringkasan: 4 kartu + rekap per sesi dari fungsi ringkasan(); 5 tes. SDK Telegram belum dipasang |
 | A12.03 | Layar Tamu | P0 | REVIEW | M3 | /app?tab=tamu: cari nama/kategori, status pill, kuota. Filter status dan salin link belum |
-| A12.04 | Layar Check-in | P0 | TODO | M3 | Kamera QR + cari nama manual |
-| A12.05 | Layar Acara | P0 | TODO | M3 | Edit draft, pratinjau, terbitkan |
+| A12.04 | Layar Check-in | P0 | REVIEW | M3 | Pilih sesi, ScanQR (BarcodeDetector Chrome Android), cari nama manual + tombol check-in, riwayat sesi. Kamera belum diuji di HP sungguhan |
+| A12.05 | Layar Acara | P0 | REVIEW | M3 | Edit nama pasangan + batas RSVP (draft), terbitkan; daftar sesi masih baca-saja. Diuji: draft tidak mengubah versi terbit, terbit menyalin, petugas ditolak |
 | A12.06 | Safe area dan keyboard | P2 | TODO | M3 | Layar kecil, keyboard tidak menutup tombol |
 | A12.07 | Tema terang/gelap Telegram | P3 | TODO | M6 | Ikut tema klien |
 
@@ -237,7 +238,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M1 | Alur tamu, check-in, izin |
-| A23.02 | Unit test | P1 | DONE | M2 | 26 tes lulus: auth/sesi 11, domain RSVP+check-in+RLS 10, dashboard+anggota 5 |
+| A23.02 | Unit test | P1 | DONE | M2 | 32 tes lulus: auth/sesi 11, RSVP+check-in+RLS 10, dashboard+anggota 5, acara+scope check-in 6 |
 | A23.03 | Integration test | P1 | DONE | M2 | tests/undangan.test.ts menjalankan migrasi asli di PGlite dan menguji RSVP, check-in, RLS |
 | A23.04 | E2E alur utama | P0 | TODO | M3 | Buka link → RSVP → QR → scan → tercatat |
 | A23.05 | Uji scan QR di HP nyata | P0 | TODO | M4 | Kamera Mini App, cahaya rendah |

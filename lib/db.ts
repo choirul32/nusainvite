@@ -4,7 +4,9 @@ import postgres from 'postgres';
    dan dijalankan di Supabase (Postgres lewat pooler). */
 export type Db = { query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]> };
 
-let klien: Promise<Db> | null = null;
+/* Disimpan di globalThis: Next memuat modul ini sekali per bundle (route, page, action),
+   sedangkan PGlite hanya boleh punya SATU instance per direktori data. */
+const g = globalThis as unknown as { __db?: Promise<Db> };
 
 export function dbSiap(): boolean {
   return Boolean(process.env.DATABASE_URL || process.env.SUPABASE_DB_URL) ||
@@ -12,8 +14,8 @@ export function dbSiap(): boolean {
 }
 
 export function getDb(): Promise<Db> {
-  if (!klien) klien = buatKlien();
-  return klien;
+  if (!g.__db) g.__db = buatKlien();
+  return g.__db;
 }
 
 async function buatKlien(): Promise<Db> {

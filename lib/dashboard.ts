@@ -62,16 +62,35 @@ export type BarisTamu = {
   id: string; nama: string; kategori: string; kuota: number; status: 'hadir' | 'tidak' | null; dibuka: boolean;
 };
 
-export async function daftarTamu(db: Db, projectId: number, cari = '', batas = 50): Promise<BarisTamu[]> {
+export async function daftarTamu(db: Db, projectId: number, cari = '', batas = 50, status: '' | 'hadir' | 'tidak' | 'belum' = ''): Promise<BarisTamu[]> {
   const rows = await db.query<{ id: string; nama: string; kategori: string; kuota: number; status: 'hadir' | 'tidak' | null; dibuka: string | null }>(
     `select g.id::text, g.nama, g.kategori, g.kuota, g.dibuka_pada as dibuka,
             (select r.status from rsvp r where r.guest_id = g.id order by r.diubah_pada desc limit 1) as status
        from guests g
       where g.project_id = $1 and g.dihapus_pada is null
         and ($2 = '' or g.nama ilike '%' || $2 || '%' or g.kategori ilike '%' || $2 || '%')
+        and ($4 = '' or coalesce((select r.status from rsvp r where r.guest_id = g.id order by r.diubah_pada desc limit 1), 'belum') = $4)
       order by g.nama
       limit $3`,
-    [projectId, cari, batas],
+    [projectId, cari, batas, status],
   );
   return rows.map((x) => ({ id: x.id, nama: x.nama, kategori: x.kategori, kuota: x.kuota, status: x.status, dibuka: !!x.dibuka }));
+}
+
+export type BarisCheckin = { nama: string; orang: number; waktu: string; petugas: string };
+
+export async function daftarCheckin(db: Db, projectId: number, sessionId: string, batas = 20): Promise<BarisCheckin[]> {
+  const rows = await db.query<{ nama: string; orang: number; waktu: string; petugas: string }>(
+    `select g.nama, coalesce(r.jumlah_orang, 0) as orang, c.waktu::text,
+            coalesce(m.nama, 'petugas') as petugas
+       from checkins c
+       join guests g on g.id = c.guest_id
+       join event_sessions s on s.id = c.session_id
+       left join rsvp r on r.guest_id = c.guest_id and r.session_id = c.session_id
+       left join members m on m.project_id = s.project_id and m.tg_id = c.petugas_tg_id
+      where s.project_id = $1 and c.session_id = $2
+      order by c.waktu desc limit $3`,
+    [projectId, sessionId, batas],
+  );
+  return rows.map((x) => ({ nama: x.nama, orang: Number(x.orang), waktu: x.waktu, petugas: x.petugas }));
 }
