@@ -5,6 +5,11 @@
 2. Build menjalankan `next build`; tes dijalankan di CI (.github/workflows/ci.yml).
 3. Migrasi dijalankan **sebelum** rilis yang membutuhkan skema baru:
    `npm run migrate` dari mesin yang punya `DATABASE_URL`.
+- Setelah migrasi, periksa kesiapan skema: `npm run deploy:cek`.
+  Perintah ini membaca `information_schema`, mencetak jumlah tabel & migrasi
+  yang tercatat, dan keluar dengan kode 1 bila ada tabel wajib yang hilang
+  (atau bila database tidak bisa dihubungi). Jalankan juga di CI sebelum
+  `npm run build` supaya deploy berhenti lebih awal.
 4. Verifikasi: `/api/health` 200, `/u/<token> contoh>` 200, `/privasi` 200.
 
 ## Rollback

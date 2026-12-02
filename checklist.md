@@ -257,7 +257,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A24.02 | Deploy otomatis | P1 | WIP | Vercel + GitHub | CI siap (ci.yml) + langkah deploy Vercel dan env di docs/qa/uji-manual.md §5; akun Vercel pengguna belum dihubungkan |
 | A24.03 | Staging terpisah | P1 | WIP | Preview deployment + Supabase project terpisah | Langkah staging (preview + Supabase terpisah) di docs/qa/uji-manual.md §5; belum dibuat |
 | A24.04 | Domain dan SSL | P0 | WIP | M5 | www.nusainvite.web.id sudah dimiliki; DNS ke Vercel + HTTPS belum dipasang |
-| A24.05 | Migrasi saat deploy | P1 | WIP | M1 | npm run migrate + docs/ops/deploy.md; belum dijalankan dari pipeline |
+| A24.05 | Migrasi saat deploy | P1 | WIP | M1 | `npm run migrate` + `npm run deploy:cek` (cek 14 tabel & 6 migrasi, exit 1 bila kurang / DB tak terjangkau); lolos lokal, belum dijalankan pada deployment nyata |
 | A24.06 | Rollback | P1 | WIP | M5 | Prosedur rollback ditulis; belum diuji karena belum ada deployment |
 | A24.07 | Halaman status | P3 | TODO | M6 | Belum perlu |
 
