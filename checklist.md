@@ -265,11 +265,11 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A25.01 | Dokumentasi bantuan pemilik | P2 | TODO | M5 | Cara /buat, /tamu, /terbit |
+| A25.01 | Dokumentasi bantuan pemilik | P2 | DONE | M5 | docs/ops/bantuan-pemilik.md: mulai 5 menit, tabel semua perintah bot, 4 tab dashboard, 5 pertanyaan umum |
 | A25.02 | Kanal support | P1 | TODO | M5 | Bot atau WhatsApp pribadi |
 | A25.03 | Kumpulkan masukan setelah pilot | P1 | TODO | M6 | Pertanyaan tetap ke pemilik dan petugas |
-| A25.04 | Tinjauan KPI mingguan | P2 | TODO | M6 | Bandingkan dengan target PRD |
-| A25.05 | Catatan utang teknis | P2 | TODO | M5 | Mulai dari keputusan yang ditunda |
+| A25.04 | Tinjauan KPI mingguan | P2 | DONE | M6 | docs/product/kpi.md: 8 KPI + target, query SQL pengambil angka, template catatan mingguan, aturan tinjauan |
+| A25.05 | Catatan utang teknis | P2 | DONE | M5 | docs/engineering/utang-teknis.md: 8 utang dengan alasan tunda + pemicu bayar, 3 keputusan terbuka |
 | A25.06 | Rencana penghentian layanan | P3 | TODO | M6 | Ekspor data tamu bila layanan ditutup |
 
 ## S-NEXT Modul Stack (Next.js)
