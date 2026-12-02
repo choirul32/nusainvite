@@ -254,7 +254,7 @@ export default async function MiniApp({ searchParams }: {
 
           {sesi.peran === 'pemilik' && (
             <>
-              <Kotak judul="Tambah tamu">
+              <Kotak judul="Tambah tamu" id="tambah-tamu">
                 <form method="post" action="/api/tamu" style={{ display: 'grid', gap: 6 }}>
                   <input type="hidden" name="aksi" value="tambah" />
                   <input className="nx-input" name="nama" placeholder="Nama tamu" required />
@@ -501,11 +501,13 @@ function DaftarTamu({ rows, adaFilter, bisaHapus }: {
               ? 'Coba kata kunci lain atau hapus filter status.'
               : 'Tambahkan tamu satu per satu, impor CSV, atau pakai perintah /tamu di bot.'}
           </div>
-          {adaFilter && (
-            <div className="nx-empty-actions">
+          <div className="nx-empty-actions">
+            {adaFilter ? (
               <Link className="nx-btn nx-btn-soft" href="/app?tab=tamu" style={{ textDecoration: 'none' }}>Hapus filter</Link>
-            </div>
-          )}
+            ) : (
+              <a className="nx-btn nx-btn-amber" href="#tambah-tamu" style={{ textDecoration: 'none' }}>Isi form tambah tamu</a>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -553,9 +555,9 @@ function RiwayatCheckin({ rows }: { rows: { nama: string; orang: number; waktu: 
   );
 }
 
-function Kotak({ judul, catatan, children }: { judul: string; catatan?: string; children: React.ReactNode }) {
+function Kotak({ judul, catatan, children, id }: { judul: string; catatan?: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="nx-card">
+    <section className="nx-card" id={id}>
       <div className="nx-card-title">
         <span>{judul}</span>
         {catatan && <span className="nx-card-note">{catatan}</span>}

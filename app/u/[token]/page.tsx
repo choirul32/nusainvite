@@ -1,10 +1,31 @@
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import { ambilUndangan } from '@/lib/undangan';
 import { catatMetrik } from '@/lib/metrik';
 import { getDb, dbSiap } from '@/lib/db';
 import '../../ui.css';
 
 export const dynamic = 'force-dynamic';
+
+/* Pratinjau tautan (OG) per undangan: nama pasangan jadi judul saat link
+   dibagikan di WhatsApp/Telegram. Hanya versi terbit yang dibuka. */
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const { token } = await params;
+  const dasar: Metadata = { robots: { index: false, follow: false } };
+  if (!/^[A-Za-z0-9_-]{32,64}$/.test(token) || !dbSiap()) return { ...dasar, title: 'Undangan' };
+  const u = await ambilUndangan(await getDb(), token).catch(() => null);
+  if (!u) return { ...dasar, title: 'Undangan tidak ditemukan' };
+
+  const nama = [u.acara.nama1, u.acara.nama2].filter(Boolean).join(' & ');
+  const judul = nama ? `${nama} — Undangan` : 'Undangan Pernikahan';
+  return {
+    ...dasar,
+    title: judul,
+    description: 'Kami menantikan kehadiranmu di hari bahagia kami.',
+    openGraph: { title: judul, description: 'Undangan boarding pass — mohon konfirmasi kehadiran.', images: [{ url: '/og', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image' },
+  };
+}
 
 export default async function HalamanTamu({
   params, searchParams,

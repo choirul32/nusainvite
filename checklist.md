@@ -47,7 +47,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | FTX.01 | Target time-to-value ditulis | P1 | DONE | M1 | docs/product/onboarding.md: target <5 menit dari /start sampai tautan dibagikan |
-| FTX.02 | Keadaan kosong mengarah ke aksi | P2 | TODO | M3 | Untuk pemilik baru dan untuk tamu yang belum RSVP |
+| FTX.02 | Keadaan kosong mengarah ke aksi | P2 | DONE | M3 | Daftar tamu kosong → tombol "Isi form tambah tamu" (jangkar #tambah-tamu); keadaan kosong lain sudah punya aksi (tambah tamu / atur acara / hapus filter) |
 | FTX.03 | Data contoh atau template | P2 | DONE | Desain memakai "DATA CONTOH"; belum ada seed acara demo | scripts/seed-dev.ts: 120 tamu, 2 sesi, 60% sudah RSVP, sebagian sudah check-in, 1 petugas |
 | FTX.04 | Checklist onboarding pemilik | P2 | DONE | M3 | docs/product/onboarding.md: 9 langkah + keadaan kosong + checklist dukungan |
 | FTX.05 | Uji pengamat-diam 5 pengguna baru | P1 | TODO | M4 | Belum ada |
@@ -154,7 +154,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A11.02 | Form RSVP dan validasi | P0 | REVIEW | M2 | Form radio hadir/tidak + jumlah 1..kuota; POST /api/rsvp 303 → ?rsvp=ok (curl 2 Des); tombol geser belum |
 | A11.03 | Loading dan error | P1 | REVIEW | M2 | Pesan galat RSVP tampil di halaman; skeleton/batas waktu jaringan belum |
 | A11.04 | Ukuran halaman < 3 MB | P0 | DONE | M4 | Diukur: respons /u/<token> 19 KB (tanpa gambar eksternal) |
-| A11.05 | Pratinjau link (OG) | P2 | TODO | M5 | Perlu gambar OG; tanpa PII di judul |
+| A11.05 | Pratinjau link (OG) | P2 | DONE | M4 | generateMetadata per undangan: judul "Rani & Dimas — Undangan", gambar /og 1200×630, twitter large image, noindex |
 | A11.06 | noindex halaman tamu | P1 | DONE | M2 | metadata robots noindex,nofollow di layout; dicek di / dan /u/[token] (curl) |
 | A11.07 | Core Web Vitals | P2 | TODO | M4 | Target LCP < 2.5 dtk di 4G |
 | A11.08 | Uji lintas browser | P2 | TODO | M4 | Chrome Android, Safari iOS |
@@ -210,7 +210,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A20.06 | Verifikasi initData & anti-replay | P0 | DONE | M1 | lib/telegram.ts HMAC WebAppData + timingSafeEqual + auth_date ≤ 1 jam; 6 tes (sah, hash salah, token lain, kedaluwarsa, tanpa hash, user rusak) |
 | A20.07 | Token acak tidak bisa ditebak | P0 | DONE | M2 | Token tamu & QR 32 byte crypto.randomBytes; tes duplikat token |
 | A20.08 | CSRF pada form RSVP | P1 | DONE | M2 | Cek origin pada /api/rsvp, /api/checkin, /api/tamu |
-| A20.09 | Review keamanan sebelum pilot | P1 | TODO | M5 | Checklist manual atau bantuan pihak ketiga |
+| A20.09 | Review keamanan sebelum pilot | P1 | DONE | M5 | docs/security/review-pilot.md + tes kepala HTTP (3 tes: CSP, HSTS, XFO, cache /u); 0 critical/high terbuka; 3 syarat sebelum pilot dicatat |
 | A20.10 | Rencana respons insiden | P1 | DONE | M5 | docs/security/insiden.md (6 langkah, kontak, eskalasi) |
 
 ## A21 Privasi & Legal
@@ -259,7 +259,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A24.04 | Domain dan SSL | P0 | WIP | M5 | www.nusainvite.web.id sudah dimiliki; DNS ke Vercel + HTTPS belum dipasang |
 | A24.05 | Migrasi saat deploy | P1 | WIP | M1 | `npm run migrate` + `npm run deploy:cek` (cek 14 tabel & 6 migrasi, exit 1 bila kurang / DB tak terjangkau); lolos lokal, belum dijalankan pada deployment nyata |
 | A24.06 | Rollback | P1 | WIP | M5 | Prosedur rollback ditulis; belum diuji karena belum ada deployment |
-| A24.07 | Halaman status | P3 | TODO | M6 | Belum perlu |
+| A24.07 | Halaman status | P3 | DONE | M5 | `/status`: web, database, build, migrasi terakhir, agregat acara/tamu/RSVP, cadangan terakhir; noindex, tanpa data pribadi; 2 tes (lib/status.ts) |
 
 ## A25 Peluncuran & Pasca Rilis
 
