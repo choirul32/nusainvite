@@ -1,6 +1,7 @@
 import type { Db } from './db';
 import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
+import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
 import { kirimPesan } from './telegram-api.ts';
@@ -51,6 +52,7 @@ const BANTUAN = [
   '/sesi Nama | 2027-02-20 18:30 | Lokasi — tambah sesi',
   '/tamu Nama | kuota — tambah tamu dan dapat link pribadi',
   '/terbit — terbitkan perubahan acara (pemilik)',
+  '/notif — atur notifikasi: /notif rekap off, /notif rsvp off',
   '/bantuan — pesan ini',
 ].join('\n');
 
@@ -262,6 +264,28 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       `<b>Rekap acara</b>\n` +
       `Diundang ${r.diundang} · Hadir ${r.hadir} · Tidak ${r.tidak} · Belum ${r.belum}\n` +
       `Akan datang ${r.orangHadir} orang · Check-in ${r.sudahCheckin}\n\n${baris || 'Belum ada sesi.'}`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/notif') {
+    if (anggota.peran !== 'pemilik') {
+      await kirim(deps, pesan.chat.id, 'Hanya pemilik acara yang bisa mengubah notifikasi.');
+      return { dibalas: true };
+    }
+    const [kunci, nilai] = argumen.toLowerCase().split(/\s+/);
+    if (!kunci) {
+      const opsi = await ambilOpsi(deps.db, anggota.projectId);
+      await kirim(deps, pesan.chat.id,
+        `<b>Notifikasi acara ini</b>\n${jadikanTeks(opsi)}\n\nUbah: <code>/notif rekap on|off</code> atau <code>/notif rsvp on|off</code>`);
+      return { dibalas: true };
+    }
+    if (!['rekap', 'rsvp'].includes(kunci) || !['on', 'off', 'aktif', 'mati'].includes(nilai || '')) {
+      await kirim(deps, pesan.chat.id, 'Format: <code>/notif rekap on|off</code> atau <code>/notif rsvp on|off</code>');
+      return { dibalas: true };
+    }
+    const nyala = nilai === 'on' || nilai === 'aktif';
+    const opsi = await setOpsi(deps.db, anggota.projectId, kunci as 'rekap' | 'rsvp', nyala);
+    await kirim(deps, pesan.chat.id, `Disimpan.\n${jadikanTeks(opsi)}`);
     return { dibalas: true };
   }
 

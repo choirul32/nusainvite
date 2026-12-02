@@ -28,6 +28,7 @@ export async function proyekPerluRekap(db: Db, sekarang: Date = new Date()): Pro
     `select p.id::text, p.owner_tg_id::text
        from projects p
       where p.published_at is not null
+        and coalesce((p.notif->>'rekap')::boolean, true)
         and exists (select 1 from guests g where g.project_id = p.id and g.dihapus_pada is null)
         and (
           exists (select 1 from rsvp r join event_sessions s on s.id = r.session_id where s.project_id = p.id)

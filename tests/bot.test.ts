@@ -41,6 +41,26 @@ async function siapkan() {
   await pg.exec(`select setval(pg_get_serial_sequence('guests','id'), (select coalesce(max(id),1) from guests))`);
 }
 
+test('/notif menampilkan pengaturan dan bisa diubah pemilik', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/notif'));
+  assert.match(terkirim[0].body.text, /Rekap harian: <b>aktif<\/b>/);
+
+  await tanganiUpdate(deps, pesan('/notif rekap off'));
+  assert.match(terkirim[1].body.text, /Rekap harian: <b>mati<\/b>/);
+  const [p1] = await db.query<{ notif: unknown }>(`select notif from projects where id = 1`);
+  assert.deepEqual(p1.notif, { rekap: false, rsvp: true });
+});
+
+test('/notif ditolak untuk petugas dan format salah', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/notif rekap off', 901));
+  assert.match(terkirim[0].body.text, /Hanya pemilik/);
+
+  await tanganiUpdate(deps, pesan('/notif rekap'));
+  assert.match(terkirim[1].body.text, /Format:/);
+});
+
 test('/start dari pengguna baru mengarah ke katalog', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));

@@ -59,6 +59,13 @@ test('rekap dikirim sekali sehari lalu berhenti', async () => {
   assert.equal(h3.terkirim, 1, 'hari berikutnya dikirim lagi');
 });
 
+test('acara yang mematikan rekap harian dilewati', async () => {
+  await siapkan();
+  await db.query(`update projects set notif = '{"rekap":false}'::jsonb where id = 1`);
+  const siang = new Date('2026-12-02T03:00:00Z');
+  assert.deepEqual(await proyekPerluRekap(db, siang), []);
+});
+
 test('teks rekap berisi angka dan sesi', () => {
   const teks = teksRekapHarian('Rani & Dimas', {
     diundang: 10, dibuka: 8, hadir: 6, tidak: 1, belum: 3, orangHadir: 12, sudahCheckin: 4,

@@ -1,5 +1,6 @@
 import type { Db } from './db';
 import { kirimPesan } from './telegram-api.ts';
+import { ambilOpsi } from './opsi-notif.ts';
 
 /* Pemberitahuan ke pemilik acara. Tidak pernah menggagalkan alur utama:
    kalau token kosong atau Telegram menolak, cukup dicatat. */
@@ -25,6 +26,8 @@ export async function beriTahu(
 ): Promise<boolean> {
   const token = tokenBot();
   if (!token) return false;
+  const opsiNotif = await ambilOpsi(db, projectId);
+  if (!opsiNotif.rsvp) return false;
   const tg = await pemilik(db, projectId);
   if (!tg) return false;
   try {

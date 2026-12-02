@@ -179,7 +179,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | A14.02 | Notifikasi perubahan RSVP | P2 | DONE | M3 | RSVP yang diubah mengirim teksRsvpBerubah (tes unit alur) |
 | A14.03 | Rekap harian | P2 | DONE | Satu pesan per hari selama periode RSVP | lib/rekap-harian.ts: sekali sehari setelah 08.00 WIB, hanya bila ada aktivitas, penanda audit per hari; dipanggil bot-poll tiap 15 menit; 4 tes |
 | A14.04 | Pengingat 34 yang belum jawab | P2 | DONE | Tombol di dashboard; batasi sekali per 3 hari | Kartu Pengingat di tab Ringkasan: daftar tamu belum menjawab + teks siap tempel (link pribadi), POST /api/pengingat dibatasi 3 hari; 3 tes |
-| A14.05 | Preferensi notifikasi | P2 | TODO | M3 | Sesuai desain "RSVP dan notifikasi" |
+| A14.05 | Preferensi notifikasi | P2 | DONE | M3 | `/notif` di bot (lihat/ubah: rekap, rsvp on\|off); kolom `projects.notif` (migrasi 0007); rekap harian dan notifikasi RSVP menghormati pilihan; 6 tes |
 
 ## A16 Integrasi Pihak Ketiga
 
