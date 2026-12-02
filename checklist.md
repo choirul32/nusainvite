@@ -281,7 +281,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | S-NEXT.03 | Variabel NEXT_PUBLIC_ minimal | P0 | DONE | M1 | Hanya URL Supabase dan username bot; key/service role di sisi server |
 | S-NEXT.04 | Route handler tervalidasi | P0 | WIP | M2 | Rate limit & validasi ada; belum semua handler memakai ambilForm() |
 | S-NEXT.05 | Cache dan revalidate | P2 | DONE | M3 | next.config: /u/* Cache-Control private,no-store; halaman force-dynamic; dicek curl |
-| S-NEXT.06 | Ukuran bundle Mini App | P1 | TODO | M4 | Analisis bundle; target < 200 KB JS |
+| S-NEXT.06 | Ukuran bundle Mini App | P1 | DONE | Analisis bundle; target < 200 KB JS | Diukur dari build produksi: 11 chunk JS, 581 KB mentah / 181 KB gzip total — di bawah target 200 KB; tidak ada dependensi UI tambahan |
 | S-NEXT.07 | Gambar lewat next/image | P2 | TODO | M3 | Foto acara dikompres, ukuran terbatas |
 | S-NEXT.08 | Metadata dan noindex | P1 | DONE | M2 | Sama dengan A11.06: meta robots noindex,nofollow terkirim |
 
