@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     }
     await db.query(
       `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id, detail)
-       values ($1::bigint, $2::bigint, 'tamu.hapusdata', 'guests', $3, $4::jsonb)`,
+       values ($1::bigint, $2::bigint, 'tamu.hapusdata', 'guests', $3, $4::text::jsonb)`,
       [s.projectId, s.tgId, id, JSON.stringify({ alasan: 'permintaan pemilik' })],
     );
     catatLog('info', 'tamu.hapusdata', { projectId: s.projectId, aktor: s.tgId });

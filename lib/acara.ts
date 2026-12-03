@@ -43,7 +43,7 @@ export async function simpanDraft(db: Db, projectId: number, input: { nama1: str
 
   await db.query(
     `update projects
-        set draft_config = coalesce(draft_config, '{}'::jsonb) || $2::jsonb
+        set draft_config = coalesce(draft_config, '{}'::jsonb) || $2::text::jsonb
       where id = $1`,
     [projectId, JSON.stringify({ nama1, nama2, ...(input.batasRsvp !== undefined ? { batas_rsvp: input.batasRsvp } : {}) })],
   );
@@ -131,9 +131,9 @@ export async function ubahTema(db: Db, projectId: number, tema: 'boarding' | 'bi
   const terbitLama = bacaJson<Record<string, unknown>>(p.terbit);
   const terbit = terbitLama ? { ...terbitLama, tema } : null;
 
-  await db.query(`update projects set draft_config = $2::jsonb, published_config = $3::jsonb where id = $1`,
+  await db.query(`update projects set draft_config = $2::text::jsonb, published_config = $3::text::jsonb where id = $1`,
     [projectId, JSON.stringify(draft), terbit ? JSON.stringify(terbit) : null]);
-  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.tema', 'projects', $1::text, $2::jsonb)`,
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.tema', 'projects', $1::text, $2::text::jsonb)`,
     [projectId, JSON.stringify({ tema })]);
   return { ok: true };
 }
@@ -147,7 +147,7 @@ export async function buatAcara(
   if (nama1.length < 1 || nama2.length < 1) return { ok: false, alasan: 'tulis dua nama, contoh: /buat Rani & Dimas' };
 
   const [p] = await db.query<{ id: string }>(
-    `insert into projects (owner_tg_id, draft_config) values ($1, $2::jsonb) returning id::text`,
+    `insert into projects (owner_tg_id, draft_config) values ($1, $2::text::jsonb) returning id::text`,
     [input.tgId, JSON.stringify({ nama1, nama2 })],
   );
   await db.query(

@@ -35,6 +35,14 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 
 ## Catatan penting
 
+**jsonb harus ditulis sebagai `$n::text::jsonb`.** Driver `postgres` meng-encode
+parameter string yang di-cast langsung `::jsonb` sebagai string JSON, sehingga
+kolom tersimpan ganda-encode (`"{\"hari\":…}"`). Akibatnya `published_config->>'nama1'`
+NULL (batas RSVP tidak ditegakkan) dan penanda `rekap.harian` tidak pernah cocok
+(rekap harian terkirim berulang). Semua penulisan sudah diperbaiki dan data lama
+dikonversi; jangan kembalikan ke `$n::jsonb`.
+
+
 Database dev sempat tertinggal satu migrasi (`0005_kode_masuk.sql`), sehingga
 tabel `login_codes` belum ada dan `/masuk` akan gagal saat dipakai. Setelah
 mengambil kode baru, **selalu** jalankan `npm run migrate`.

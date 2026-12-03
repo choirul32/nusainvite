@@ -82,6 +82,96 @@ test('/tema menolak pilihan asing dan bukan pemilik', async () => {
   assert.match(terkirim[1].body.text, /Hanya pemilik/);
 });
 
+test('/start pemilik mengirim menu inline (bukan keyboard)', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/start'));
+
+  const inline = terkirim.find((t) => {
+    const rm = t.body.reply_markup as { inline_keyboard?: { text: string; callback_data?: string }[][] } | undefined;
+    return Boolean(rm?.inline_keyboard?.some((baris) => baris.some((b) => (b.callback_data || '').startsWith('menu:'))));
+  });
+  assert.ok(inline, 'tidak ada menu inline');
+
+  const rm = inline.body.reply_markup as { inline_keyboard: { text: string; callback_data: string }[][] };
+  const label = rm.inline_keyboard.flat().map((b) => b.text);
+  assert.ok(label.includes('👥 Tamu'), `label: ${label.join(', ')}`);
+  assert.ok(label.includes('📊 Rekap'));
+  assert.ok(label.includes('🎨 Tampilan'));
+
+  const adaReplyKeyboard = terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard));
+  assert.equal(adaReplyKeyboard, false, 'menu tetap tidak boleh memakai reply keyboard');
+  assert.ok(terkirim.some((t) => Boolean((t.body.reply_markup as { remove_keyboard?: boolean })?.remove_keyboard)), 'keyboard lama dibersihkan');
+});
+
+test('nav:acara membuka submenu dengan tombol kembali', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, {
+    update_id: 910,
+    callback_query: { id: 'cb-2', data: 'nav:acara', from: { id: 900, first_name: 'Rani' }, message: { message_id: 6, chat: { id: 55 } } },
+  });
+  assert.equal(h.dibalas, true);
+  const msg = terkirim.find((t) => /Acara/.test(t.body.text) && Boolean((t.body.reply_markup as { inline_keyboard?: unknown })?.inline_keyboard));
+  assert.ok(msg, 'submenu tidak terkirim');
+  const labels = (msg.body.reply_markup as { inline_keyboard: { text: string }[][] }).inline_keyboard.flat().map((b) => b.text);
+  assert.ok(labels.includes('📅 Tambah sesi'));
+  assert.ok(labels.some((l) => l.includes('Menu utama')), 'tidak ada tombol kembali');
+});
+
+test('navigasi menu menukar isi pesan, bukan mengirim balon baru', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, {
+    update_id: 912,
+    callback_query: { id: 'cb-4', data: 'nav:tamu', from: { id: 900, first_name: 'Rani' }, message: { message_id: 9, chat: { id: 55 } } },
+  });
+  assert.ok(terkirim.some((t) => t.url.endsWith('editMessageText')), 'editMessageText tidak dipanggil');
+  const edit = terkirim.find((t) => t.url.endsWith('editMessageText'))!;
+  assert.equal((edit.body as { message_id?: number }).message_id, 9);
+  assert.ok(!terkirim.some((t) => t.url.endsWith('sendMessage')), 'tidak boleh mengirim pesan baru untuk navigasi');
+});
+
+test('/pengingat menampilkan tamu belum jawab dan teks siap kirim', async () => {
+  await siapkan();
+  await db.query(`insert into guests (project_id, nama, kuota, token) values (1, 'Budi', 2, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')`);
+  await tanganiUpdate(deps, pesan('/pengingat'));
+  const t = terkirim[0].body.text;
+  assert.match(t, /belum menjawab/);
+  assert.match(t, /Teks siap kirim/);
+});
+
+test('nav:utama mengembalikan menu kategori', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, {
+    update_id: 911,
+    callback_query: { id: 'cb-3', data: 'nav:utama', from: { id: 900, first_name: 'Rani' }, message: { message_id: 7, chat: { id: 55 } } },
+  });
+  assert.ok(terkirim.some((t) => /Pilih kategori/.test(t.body.text)));
+});
+
+test('/buat untuk pemilik yang sudah punya acara memberi arahan, bukan error', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/buat'));
+  assert.doesNotMatch(terkirim[0].body.text, /tidak dikenal/);
+  assert.match(terkirim[0].body.text, /sudah punya acara/);
+});
+
+test('ketukan tombol menu diolah sebagai perintah', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, pesan('📊 Rekap'));
+  assert.equal(h.dibalas, true);
+  assert.match(terkirim[0].body.text, /Rekap acara/);
+});
+
+test('callback_query menu:rekap dijawab dan dijalankan', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, {
+    update_id: 900,
+    callback_query: { id: 'cb-1', data: 'menu:/rekap', from: { id: 900, first_name: 'Rani' }, message: { message_id: 5, chat: { id: 55 } } },
+  });
+  assert.equal(h.dibalas, true);
+  assert.ok(terkirim.some((t) => t.url.endsWith('answerCallbackQuery')), 'answerCallbackQuery dipanggil');
+  assert.ok(terkirim.some((t) => /Rekap acara/.test(t.body.text)));
+});
+
 test('/start dari pengguna baru mengarah ke katalog', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));

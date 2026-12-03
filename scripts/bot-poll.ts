@@ -51,7 +51,7 @@ await cekRekap();
 
 while (jalan) {
   try {
-    const r = await api('getUpdates', { offset, timeout: 30, allowed_updates: ['message'] });
+    const r = await api('getUpdates', { offset, timeout: 30, allowed_updates: ['message', 'callback_query'] });
     if (!r.ok) {
       console.error('getUpdates gagal:', r.description);
       await new Promise((t) => setTimeout(t, r.error_code === 409 ? 5000 : 2000));
