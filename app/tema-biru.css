@@ -1,6 +1,8 @@
 /* Tema "biru" — boarding pass terang bergaya aviation (desain kiriman pengguna).
    Mobile-first: tiket vertikal, stub di bawah, dua kolom hanya di >=720px. */
 
+.tb, .tb *, .tb *::before, .tb *::after { box-sizing: border-box; }
+
 .tb {
   width: 100%;
   overflow-x: hidden;
@@ -30,6 +32,8 @@
   font-family: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   letter-spacing: -0.01em;
 }
+
+.tb-sheet > * { flex: 0 0 auto; }
 
 .tb-sheet {
   width: 100%;
