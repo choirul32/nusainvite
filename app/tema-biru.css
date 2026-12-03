@@ -1,11 +1,11 @@
 /* Tema "biru" — boarding pass terang bergaya aviation (desain kiriman pengguna).
-   Mobile-first: tiket vertikal, stub di bawah, dua kolom hanya di >=720px. */
+   Orientasi: LANDSCAPE, seperti game HP. Di portrait muncul ajakan memutar perangkat.
+   Navigasi: GESER ke samping antar halaman (scroll-snap horizontal), bukan gulir panjang.
+   Tiap halaman setinggi layar; konten yang lebih tinggi digulir di dalam halamannya sendiri. */
 
 .tb, .tb *, .tb *::before, .tb *::after { box-sizing: border-box; }
 
 .tb {
-  width: 100%;
-  overflow-x: hidden;
   --tb-primary: #004483;
   --tb-primary-container: #135ca8;
   --tb-on-primary: #ffffff;
@@ -19,13 +19,19 @@
   --tb-rose: #e06d77;
   --tb-olive: #7b967a;
 
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--tb-ink);
+  font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background:
     radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
     var(--tb-bg);
-  min-height: 100vh;
-  color: var(--tb-ink);
-  font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  padding: 14px 12px 28px;
 }
 
 .tb-display {
@@ -33,57 +39,240 @@
   letter-spacing: -0.01em;
 }
 
-.tb-sheet > * { flex: 0 0 auto; }
-
-.tb-sheet {
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
+/* Wadah halaman: acuan container query + jadi bingkai HP di desktop */
+.tb-layar {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: inline-size;
+  container-name: layar;
 }
 
-/* Desktop: tampilkan seperti HP landscape (bingkai perangkat), bukan halaman web lebar. */
+/* Trek geser horizontal */
+.tb-sheet {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.tb-sheet::-webkit-scrollbar { display: none; }
+.tb-sheet:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: -3px; }
+
+/* Satu halaman = satu layar penuh */
+.tb-halaman {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+}
+.tb-halaman::-webkit-scrollbar { width: 6px; }
+.tb-halaman::-webkit-scrollbar-thumb { background: #c9d5e8; border-radius: 6px; }
+
+/* flex 0 0 auto + margin auto: memusatkan saat muat, mulai dari atas saat lebih tinggi
+   (auto margin jadi 0 ketika ada luapan, jadi konten tidak terpotong) */
+.tb-isi {
+  flex: 0 0 auto;
+  margin: auto;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- Desktop: bingkai HP LANDSCAPE ---------- */
 @media (min-width: 900px) {
   .tb {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 26px 18px 34px;
+    padding: 24px 20px;
     background:
       radial-gradient(900px 480px at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
       #dfe8fa;
   }
-  .tb-sheet {
-    max-width: 860px;
-    max-height: 76vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  .tb-layar {
+    flex: 0 0 auto;
+    width: min(880px, calc(100vw - 80px));
+    max-width: 880px;
+    height: min(500px, calc(100dvh - 120px));
+    min-height: 380px;
     border: 10px solid #0f172a;
-    border-radius: 34px;
-    padding: 12px;
+    border-radius: 30px;
+    overflow: hidden;
     background: var(--tb-bg);
     box-shadow:
       0 42px 90px -46px rgba(0, 40, 90, 0.6),
       0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-    scrollbar-width: thin;
   }
-  .tb-sheet::-webkit-scrollbar { width: 8px; }
-  .tb-sheet::-webkit-scrollbar-thumb { background: #b9c7de; border-radius: 8px; }
+  /* Takik kamera di sisi atas bingkai landscape */
+  .tb-layar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    width: 88px;
+    height: 4px;
+    transform: translateX(-50%);
+    border-radius: 0 0 6px 6px;
+    background: rgba(15, 23, 42, 0.35);
+    pointer-events: none;
+    z-index: 2;
+  }
   .tb-hint { display: block; }
 }
 
 /* Petunjuk hanya tampil di desktop */
 .tb-hint {
   display: none;
-  margin: 0 auto 12px;
+  margin: 0 auto 10px;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #4b5670;
   font-weight: 700;
   text-align: center;
+}
+
+/* ---------- Pintu masuk: ketuk untuk fullscreen + kunci landscape ---------- */
+.tb-buka {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 22px;
+  text-align: center;
+  max-width: 420px;
+  /* Latar tetap terlihat bagus saat portrait maupun landscape */
+  width: 100%;
+}
+.tb-buka-eyebrow {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--tb-primary); font-weight: 700;
+}
+.tb-buka-nama { margin: 0; font-size: clamp(28px, 8vw, 46px); line-height: 1.05; color: var(--tb-ink); }
+.tb-buka-tamu {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--tb-low);
+  border: 1px solid var(--tb-secondary-container);
+  border-radius: 14px;
+  padding: 9px 18px;
+  margin-top: 2px;
+}
+.tb-buka-tamu strong { font-size: 14px; }
+.tb-buka-tombol { padding: 13px 26px; font-size: 13px; margin-top: 6px; }
+.tb-buka-catatan { margin: 0; font-size: 11px; color: var(--tb-muted); line-height: 1.5; }
+
+/* Pintu masuk menutupi seluruh layar; undangan disembunyikan sampai diketuk */
+.tb:not(.tb-mulai) .tb-layar { display: none; }
+.tb.tb-mulai .tb-buka { display: none; }
+
+/* Sesudah mulai: ajakan memutar hanya muncul bila memang masih portrait */
+@media (orientation: landscape) {
+  .tb.tb-mulai .tb-putar { display: none; }
+}
+@media (min-width: 900px) {
+  .tb.tb-mulai .tb-putar { display: none; }
+}
+
+/* Portrait (kunci landscape ditolak): tetap tampilkan ajakan memutar,
+   kecuali tamu memilih lanjut tegak. */
+@media (orientation: portrait) and (max-width: 899px) {
+  .tb.tb-mulai:not(.tb-tegak) .tb-layar { display: none; }
+  .tb.tb-mulai:not(.tb-tegak) .tb-putar { display: flex; }
+}
+
+/* ---------- Ajakan memutar (HP masih portrait) ---------- */
+.tb-putar {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 340px;
+}
+.tb-putar-ikon { color: var(--tb-primary); animation: tb-putar 2.4s ease-in-out infinite; }
+@keyframes tb-putar {
+  0%, 45% { transform: rotate(0deg); }
+  70%, 100% { transform: rotate(-90deg); }
+}
+.tb-putar-judul {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tb-primary);
+}
+.tb-putar-teks { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--tb-muted); }
+.tb-putar-lewati {
+  margin-top: 2px;
+  border: 0; background: none; padding: 6px 8px;
+  font: inherit; font-size: 11.5px; font-weight: 700;
+  color: var(--tb-primary); text-decoration: underline; cursor: pointer;
+}
+
+/* Landscape HP: ruang vertikal pendek. Aturannya diletakkan di akhir berkas
+   (lihat bagian "PADAT LANDSCAPE") supaya tidak ditimpa aturan dasar di bawah. */
+
+/* Navigasi halaman */
+.tb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(235, 241, 255, 0.96), rgba(235, 241, 255, 0.55));
+}
+.tb-titik-wadah { display: flex; align-items: center; gap: 6px; }
+.tb-titik {
+  width: 7px; height: 7px; padding: 0;
+  border: 0; border-radius: 999px;
+  background: #b9c7de;
+  cursor: pointer;
+  transition: width 0.22s ease, background 0.22s ease;
+}
+.tb-titik[aria-current='true'] { width: 20px; background: var(--tb-primary); }
+.tb-panah {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0;
+  border: 1px solid var(--tb-outline); border-radius: 999px;
+  background: var(--tb-surface); color: var(--tb-primary);
+  font-size: 15px; line-height: 1; cursor: pointer;
+}
+.tb-panah:disabled { opacity: 0.35; cursor: default; }
+
+/* Hanya untuk pembaca layar */
+.tb-sr {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.tb-geser {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--tb-muted); font-weight: 700;
 }
 
 .tb-ticket {
@@ -97,8 +286,9 @@
   box-shadow: 0 24px 48px -34px rgba(0, 68, 131, 0.55);
 }
 
-@media (min-width: 720px) {
-  .tb-ticket { grid-template-columns: 1fr 220px; }
+/* Landscape lebar: stub pindah ke kanan, jadi satu tiket memanjang seperti boarding pass asli */
+@container layar (min-width: 640px) {
+  .tb-ticket { grid-template-columns: 1fr 200px; }
 }
 
 .tb-main { display: flex; flex-direction: column; min-width: 0; }
@@ -172,7 +362,6 @@
   background: var(--tb-low);
   border-top: 1px solid var(--tb-outline);
 }
-@media (min-width: 480px) { .tb-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tb-strip-label { font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tb-muted); font-weight: 700; }
 .tb-strip-nilai { font-size: 11.5px; font-weight: 700; }
 
@@ -182,16 +371,16 @@
   border-top: 2px dashed var(--tb-outline);
   display: flex; flex-direction: column; justify-content: space-between;
 }
-@media (min-width: 720px) {
-  .tb-stub { border-top: 0; border-left: 2px dashed var(--tb-outline); }
-}
 .tb-stub-celah {
   position: absolute; left: -12px; width: 24px; height: 24px; border-radius: 999px;
   background: var(--tb-bg); border: 1px solid var(--tb-outline);
 }
 .tb-stub-celah-atas { top: -13px; }
 .tb-stub-celah-bawah { bottom: -13px; }
-@media (min-width: 720px) { .tb-stub-celah-atas { top: -13px; left: -13px; } }
+@container layar (min-width: 640px) {
+  .tb-stub { border-top: 0; border-left: 2px dashed var(--tb-outline); }
+  .tb-stub-celah-atas { top: -13px; left: -13px; }
+}
 
 .tb-stub-isi { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; flex: 1; justify-content: center; }
 .tb-qr { background: #fff; border: 1px solid var(--tb-outline); border-radius: 12px; padding: 8px; position: relative; }
@@ -209,7 +398,6 @@
 .tb-kutip-sumber { font-size: 11px; font-weight: 700; color: var(--tb-primary); }
 
 .tb-dua { display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 560px) { .tb-dua { grid-template-columns: 1fr 1fr; } }
 .tb-kartu { background: var(--tb-surface); border: 1px solid var(--tb-outline); border-radius: 14px; padding: 12px; display: flex; gap: 9px; align-items: flex-start; }
 .tb-ikon { color: var(--tb-primary); flex-shrink: 0; margin-top: 1px; }
 .tb-ikon-rose { color: var(--tb-rose); }
@@ -223,7 +411,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border-radius: 999px; padding: 9px 14px; font-size: 11.5px; font-weight: 700;
   border: 1px solid var(--tb-primary); background: #fff; color: var(--tb-primary);
-  text-decoration: none; cursor: pointer;
+  text-decoration: none; cursor: pointer; font-family: inherit;
 }
 .tb-tombol-isi { background: var(--tb-primary); color: #fff; }
 .tb-tombol-blok { width: 100%; }
@@ -254,6 +442,69 @@
 
 .tb-media { flex-direction: column; gap: 8px; align-items: flex-start !important; }
 
+/* Tata letak mengikuti lebar bingkai (container), bukan lebar jendela */
+@container layar (min-width: 560px) {
+  .tb-dua { grid-template-columns: 1fr 1fr; }
+  .tb-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tb-teks { font-size: 13px; }
+  .tb-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+  .tb-timeline::before { display: none; }
+  .tb-galeri { grid-template-columns: repeat(6, 1fr); }
+  .tb-galeri img { height: 70px; }
+  .tb-media { flex-direction: row; align-items: center !important; justify-content: space-between; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tb * { animation: none !important; transition: none !important; }
+  .tb * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ===================================================================
+   PADAT LANDSCAPE — HP mendatar (tinggi layar ≤ 520px).
+   Diletakkan paling akhir supaya menimpa ukuran dasar di atas:
+   tiket harus terlihat utuh tanpa perlu menggulir.
+   =================================================================== */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tb-halaman { padding: 8px 12px; }
+  .tb-nav { padding: 4px 14px calc(4px + env(safe-area-inset-bottom)); }
+  .tb-titik { width: 6px; height: 6px; }
+  .tb-titik[aria-current='true'] { width: 16px; }
+  .tb-panah { width: 26px; height: 26px; font-size: 13px; }
+
+  .tb-band { padding: 6px 14px; }
+  .tb-band-title { font-size: 10px; }
+  .tb-body { padding: 9px 13px; gap: 7px; }
+  .tb-kepada { padding: 5px 10px; }
+  .tb-kepada-nama { font-size: 13px; }
+  .tb-badge { padding: 3px 8px; font-size: 9px; }
+  .tb-eyebrow { font-size: 9px; }
+  .tb-couple { font-size: clamp(22px, 4vw, 28px); margin: 1px 0 0; }
+  .tb-route { padding-top: 6px; }
+  .tb-route-kode { font-size: 17px; }
+  .tb-route-kota { font-size: 10.5px; }
+  .tb-route-ket { font-size: 9.5px; }
+  .tb-info { padding: 7px 10px; gap: 4px; }
+  .tb-info-label { font-size: 9px; }
+  .tb-info-nilai { font-size: 11.5px; }
+  .tb-info-sub { font-size: 10px; }
+
+  /* Empat sel strip dalam satu baris rapat */
+  .tb-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px; padding: 5px 14px; }
+  .tb-strip-label { font-size: 8.5px; }
+  .tb-strip-nilai { font-size: 10px; }
+
+  .tb-stub-isi { padding: 9px; gap: 6px; }
+  .tb-qr { padding: 5px; }
+  .tb-qr img, .tb-qr svg { width: 96px; height: 96px; }
+  .tb-serial { font-size: 9px; }
+
+  .tb-seksi-isi { padding: 10px 14px; gap: 8px; }
+  .tb-kutip { padding: 9px 10px; }
+  .tb-kutip-teks { font-size: 13.5px; }
+  .tb-teks { font-size: 11.5px; line-height: 1.5; }
+  .tb-kartu { padding: 9px 10px; }
+  .tb-galeri img { height: 52px; }
+  .tb-timeline { gap: 8px 18px; }
+  .tb-tombol { padding: 7px 12px; font-size: 11px; }
+  .tb-buka { padding: 16px 20px; gap: 7px; }
+  .tb-buka-tombol { padding: 11px 22px; }
 }
