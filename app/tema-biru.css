@@ -640,3 +640,33 @@
   text-align: center;
   box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6);
 }
+
+/* Pintu masuk bertahap: ajakan memutar → tombol buka → layar penuh */
+.tb-buka .tb-putar { display: flex; margin-top: 4px; }
+.tb-buka .tb-putar-ikon { animation: tb-putar 2.6s ease-in-out infinite; }
+
+.tb-keluar {
+  position: absolute;
+  z-index: 7;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 68, 131, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--tb-primary);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.5);
+  transition: background 160ms ease, color 160ms ease;
+}
+.tb-keluar:hover { background: #fff; }
+.tb-keluar:active { transform: scale(0.97); }
+.tb-keluar:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: 2px; }
+.tb-keluar-aktif { background: var(--tb-primary); color: #fff; border-color: var(--tb-primary); }

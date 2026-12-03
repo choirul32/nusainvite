@@ -109,7 +109,27 @@ export default function TemaBiru(props: Props) {
      dipicu sentuhan pengguna, dan tidak semua peramban mendukung (iOS Safari
      menolak kunci orientasi). Kalau ditolak, undangan tetap jalan tegak. */
   const [mendatar, setMendatar] = useState(false);
+  const [potret, setPotret] = useState(true);
   const [pesanMode, setPesanMode] = useState('');
+
+  /* Toast mode hilang sendiri supaya tidak menutupi undangan. */
+  useEffect(() => {
+    if (!pesanMode) return;
+    const t = setTimeout(() => setPesanMode(''), 7000);
+    return () => clearTimeout(t);
+  }, [pesanMode]);
+
+  /* Orientasi dipantau supaya pintu masuk tahu kapan tombol "Buka" boleh muncul. */
+  useEffect(() => {
+    const sinkron = () => setPotret(window.innerHeight >= window.innerWidth);
+    sinkron();
+    window.addEventListener('resize', sinkron);
+    window.addEventListener('orientationchange', sinkron);
+    return () => {
+      window.removeEventListener('resize', sinkron);
+      window.removeEventListener('orientationchange', sinkron);
+    };
+  }, []);
 
   const masukMendatar = useCallback(async () => {
     setMulai(true);
@@ -125,7 +145,12 @@ export default function TemaBiru(props: Props) {
       setPesanMode('');
     } catch {
       setMendatar(false);
-      setPesanMode('HP/peramban ini belum mengizinkan kunci mendatar. Putar HP-mu manual — tampilannya sudah menyesuaikan.');
+      const sudahMendatar = window.innerWidth > window.innerHeight;
+      setPesanMode(
+        sudahMendatar
+          ? 'Peramban ini tidak mengizinkan layar penuh otomatis. Undangan tetap jalan — putar HP kembali kapan saja.'
+          : 'Peramban ini belum mengizinkan kunci mendatar. Putar HP-mu manual — tampilannya sudah menyesuaikan.',
+      );
     }
   }, []);
 
@@ -748,7 +773,7 @@ export default function TemaBiru(props: Props) {
 
   return (
     <main className={`tb${mulai ? ' tb-mulai' : ''}`}>
-      {/* Pintu masuk: satu ketukan, tanpa kunci orientasi. */}
+      {/* Pintu masuk bertahap: putar HP → tombol Buka → layar penuh mendatar. */}
       {!mulai && (
         <div className="tb-buka">
           <span className="tb-buka-eyebrow">Undangan pernikahan</span>
@@ -757,17 +782,41 @@ export default function TemaBiru(props: Props) {
             <span className="tb-kepada-label">Kepada</span>
             <strong>{guest.nama}</strong>
           </div>
-          <div className="tb-buka-aksi">
-            <button type="button" className="tb-tombol tb-tombol-isi tb-buka-tombol" onClick={bukaUndangan}>
-              <IkonPesawat size={14} /> Buka undangan
-            </button>
-            <button type="button" className="tb-tombol-kaca tb-buka-tombol" onClick={masukMendatar}>
-              ⤢ Layar penuh mendatar
-            </button>
-          </div>
-          <p className="tb-buka-catatan">Geser ke samping untuk pindah halaman. Mode mendatar memakai layar penuh.</p>
+
+          {potret ? (
+            <div className="tb-putar">
+              <svg className="tb-putar-ikon" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+                <path d="M10.5 5.2h3" />
+              </svg>
+              <p className="tb-putar-judul">Putar HP-mu mendatar</p>
+              <p className="tb-buka-catatan">Undangan ini dibaca seperti boarding pass: mendatar, lalu layar penuh.</p>
+              <button type="button" className="tb-putar-lewati" onClick={bukaUndangan}>
+                Lanjut tegak saja
+              </button>
+            </div>
+          ) : (
+            <div className="tb-buka-aksi">
+              <button type="button" className="tb-tombol tb-tombol-isi tb-buka-tombol" onClick={masukMendatar}>
+                <IkonPesawat size={14} /> Buka undangan
+              </button>
+              <p className="tb-buka-catatan">Layar akan penuh otomatis. Tombol keluar ada di pojok kanan atas.</p>
+            </div>
+          )}
+
           {pesanMode && <p className="tb-buka-catatan">{pesanMode}</p>}
         </div>
+      )}
+
+      {mulai && (
+        <button
+          type="button"
+          className={`tb-keluar${mendatar ? ' tb-keluar-aktif' : ''}`}
+          onClick={mendatar ? keluarMendatar : masukMendatar}
+          aria-label={mendatar ? 'Keluar dari layar penuh' : 'Buka layar penuh'}
+        >
+          {mendatar ? '✕ Keluar' : '⤢ Layar penuh'}
+        </button>
       )}
 
       {mulai && pesanMode && (
@@ -854,15 +903,6 @@ export default function TemaBiru(props: Props) {
             aria-label="Halaman berikutnya"
           >
             ›
-          </button>
-          <button
-            type="button"
-            className={`tb-panah tb-panah-mendatar${mendatar ? ' tb-aktif' : ''}`}
-            onClick={mendatar ? keluarMendatar : masukMendatar}
-            aria-label={mendatar ? 'Keluar dari mode mendatar' : 'Mode mendatar layar penuh'}
-            title={mendatar ? 'Keluar mode mendatar' : 'Mode mendatar'}
-          >
-            ⤢
           </button>
         </nav>
         <p className="tb-sr" aria-live="polite">
