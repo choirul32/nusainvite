@@ -1,6 +1,7 @@
 import type { Db } from './db';
 import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
+import { ubahTema } from './acara.ts';
 import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
@@ -53,6 +54,7 @@ const BANTUAN = [
   '/tamu Nama | kuota — tambah tamu dan dapat link pribadi',
   '/terbit — terbitkan perubahan acara (pemilik)',
   '/notif — atur notifikasi: /notif rekap off, /notif rsvp off',
+  '/tema — ganti tampilan undangan: /tema biru atau /tema boarding',
   '/bantuan — pesan ini',
 ].join('\n');
 
@@ -286,6 +288,31 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     const nyala = nilai === 'on' || nilai === 'aktif';
     const opsi = await setOpsi(deps.db, anggota.projectId, kunci as 'rekap' | 'rsvp', nyala);
     await kirim(deps, pesan.chat.id, `Disimpan.\n${jadikanTeks(opsi)}`);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/tema') {
+    if (anggota.peran !== 'pemilik') {
+      await kirim(deps, pesan.chat.id, 'Hanya pemilik acara yang bisa mengganti tema.');
+      return { dibalas: true };
+    }
+    const pilihan = argumen.toLowerCase().trim();
+    if (!pilihan) {
+      await kirim(deps, pesan.chat.id,
+        '<b>Tema undangan</b>\n' +
+        '• <code>boarding</code> — tiket navy/amber (bawaan)\n' +
+        '• <code>biru</code> — boarding pass terang dengan animasi\n\n' +
+        'Ubah: <code>/tema biru</code> atau <code>/tema boarding</code>');
+      return { dibalas: true };
+    }
+    if (!['boarding', 'biru'].includes(pilihan)) {
+      await kirim(deps, pesan.chat.id, 'Pilihan tema: <code>boarding</code> atau <code>biru</code>.');
+      return { dibalas: true };
+    }
+    const h = await ubahTema(deps.db, anggota.projectId, pilihan as 'boarding' | 'biru');
+    await kirim(deps, pesan.chat.id, h.ok
+      ? `Tema diganti ke <b>${esc(pilihan)}</b>. Buka tautan tamu untuk melihat.`
+      : `Gagal: ${esc(h.alasan)}`);
     return { dibalas: true };
   }
 

@@ -44,6 +44,13 @@ export const PASANGAN_UI: PasanganUji[] = [
   { nama: 'amber di navy', depan: '#f2a93b', belakang: '#14233b', minimum: 4.5 },
   { nama: 'navy di amber (tombol)', depan: '#14233b', belakang: '#f2a93b', minimum: 4.5 },
   { nama: 'garis di krem (non-teks)', depan: '#e4e0d6', belakang: '#faf9f5', minimum: 1 },
+  { nama: 'teks utama tema biru', depan: '#191c21', belakang: '#fdfbff', minimum: 4.5 },
+  { nama: 'teks samar tema biru', depan: '#424751', belakang: '#fdfbff', minimum: 4.5 },
+  { nama: 'teks samar di biru muda', depan: '#424751', belakang: '#f2f6ff', minimum: 4.5 },
+  { nama: 'biru tua di putih', depan: '#004483', belakang: '#fdfbff', minimum: 4.5 },
+  { nama: 'putih di biru header', depan: '#ffffff', belakang: '#135ca8', minimum: 4.5 },
+  { nama: 'biru muda di biru header', depan: '#bed6ff', belakang: '#135ca8', minimum: 4.5 },
+  { nama: 'putih di biru tua (tombol)', depan: '#ffffff', belakang: '#004483', minimum: 4.5 },
 ];
 
 export function periksaPasangan(pasangan: PasanganUji[] = PASANGAN_UI) {

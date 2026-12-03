@@ -110,3 +110,35 @@ test('RLS menolak akses langsung sebagai anon', async () => {
   const rows2 = await db.query<{ n: string }>(`select count(*)::text n from guests`);
   assert.equal(rows2[0].n, '1');
 });
+
+
+test('tema biru dan profil mempelai dibaca dari published_config', async () => {
+  const { db } = await siapkan();
+  await db.query(`update projects set published_config = $1::jsonb where id = 1`, [JSON.stringify({
+    nama1: 'Choirul', nama2: 'Aisyah', tema: 'biru', tagline: 'The Wedding of',
+    quote_teks: 'Kutipan', quote_sumber: 'QS. Ar-Rum: 21',
+    mempelai1: { nama: 'Choirul, S.Kom.', ortu: 'Putra Bpk. Fauzi', ig: '@choirul' },
+    mempelai2: { nama: 'Aisyah, S.Pd.', ortu: 'Putri Bpk. Hendra', ig: '@aisyah' },
+    dresscode: 'Batik', maps_url: 'https://maps.example/x', live_url: 'https://youtu.be/x',
+    galeri: ['https://contoh/1.jpg', 123, 'https://contoh/2.jpg'],
+    rekening: { bank: 'Bank BSI', nomor: '7123', atasNama: 'Choirul' },
+    kado_alamat: 'Jl. Contoh 1',
+  })]);
+
+  const u = await ambilUndangan(db, TOKEN);
+  assert.equal(u?.acara.tema, 'biru');
+  assert.equal(u?.acara.mempelai1.ig, '@choirul');
+  assert.equal(u?.acara.dresscode, 'Batik');
+  assert.equal(u?.acara.liveUrl, 'https://youtu.be/x');
+  assert.deepEqual(u?.acara.galeri, ['https://contoh/1.jpg', 'https://contoh/2.jpg']);
+  assert.equal(u?.acara.rekening?.bank, 'Bank BSI');
+});
+
+test('tanpa konfigurasi tema, bawaan boarding dan galeri kosong', async () => {
+  const { db } = await siapkan();
+  const u = await ambilUndangan(db, TOKEN);
+  assert.equal(u?.acara.tema, 'boarding');
+  assert.deepEqual(u?.acara.galeri, []);
+  assert.equal(u?.acara.rekening, null);
+  assert.equal(u?.acara.mempelai1.nama, 'Rani');
+});

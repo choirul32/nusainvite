@@ -142,7 +142,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | X.11 | Daftar cadangan saat internet buruk | P1 | DONE | M3 | Ekspor CSV daftar tamu dari /api/tamu untuk cadangan saat internet buruk |
 | X.12 | Batas ubah RSVP | P1 | DONE | M2 | published_config.batas_rsvp; simpanRsvp menolak lewat batas (tes) dan form diganti pesan |
 | X.13 | Tagihan Rp49.000 dan pembayaran manual | P1 | WIP | M5 | Katalog + `/pesan` membuat order Rp49.000 berkode NI-XXXXX; bukti foto disimpan, `/lunas` admin membuka akses terbit; teks QRIS/rekening belum diisi |
-| X.15 | Katalog template dan pemilihan | P0 | WIP | M5 | Tabel `templates` + `/template` dan `/pesan boarding-pass` (1 template aktif); pratinjau gambar template belum |
+| X.15 | Katalog template dan pemilihan | P0 | WIP | M2 | Dua tema siap: `boarding` (navy/amber) dan `biru` (desain kiriman pengguna, animasi `motion`); pilih lewat `/tema`. Halaman katalog bergambar + harga belum ada |
 | X.16 | Akses undangan mengikuti status bayar | P0 | DONE | M5 | Project tanpa order (buatan admin) tetap aktif; order belum lunas memblokir `/terbit` dan halaman tamu (tes) |
 | X.14 | Tambah dan ubah sesi acara | P1 | DONE | Tambah + hapus sesi dari layar Acara (form + API, owner-only, uji curl); ubah sesi yang ada belum | Tambah, ubah (form Ubah sesi di tab Acara + aksi=ubah), dan hapus sesi; RSVP lama tetap menempel (tes e2e-alur.test.ts) |
 
@@ -282,7 +282,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | S-NEXT.04 | Route handler tervalidasi | P0 | WIP | M2 | Rate limit & validasi ada; belum semua handler memakai ambilForm() |
 | S-NEXT.05 | Cache dan revalidate | P2 | DONE | M3 | next.config: /u/* Cache-Control private,no-store; halaman force-dynamic; dicek curl |
 | S-NEXT.06 | Ukuran bundle Mini App | P1 | DONE | Analisis bundle; target < 200 KB JS | Diukur dari build produksi: 11 chunk JS, 581 KB mentah / 181 KB gzip total — di bawah target 200 KB; tidak ada dependensi UI tambahan |
-| S-NEXT.07 | Gambar lewat next/image | P2 | TODO | M3 | Foto acara dikompres, ukuran terbatas |
+| S-NEXT.07 | Gambar lewat next/image | P2 | WIP | M6 | Galeri tema biru memakai `<img loading="lazy">`; next/image menunggu daftar `images.remotePatterns` resmi (domain foto belum ditetapkan) |
 | S-NEXT.08 | Metadata dan noindex | P1 | DONE | M2 | Sama dengan A11.06: meta robots noindex,nofollow terkirim |
 
 ## S-SUPA Modul Stack (Supabase)

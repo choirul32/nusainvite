@@ -61,6 +61,27 @@ test('/notif ditolak untuk petugas dan format salah', async () => {
   assert.match(terkirim[1].body.text, /Format:/);
 });
 
+test('/tema mengganti tema di draft dan versi terbit', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/tema biru'));
+  assert.match(terkirim[0].body.text, /Tema diganti ke <b>biru<\/b>/);
+  const [p1] = await db.query<{ draft: unknown; terbit: unknown }>(
+    `select draft_config draft, published_config terbit from projects where id = 1`,
+  );
+  assert.equal((p1.draft as { tema?: string }).tema, 'biru');
+  assert.equal((p1.terbit as { tema?: string }).tema, 'biru');
+  assert.equal((p1.terbit as { nama1?: string }).nama1, 'Rani', 'nama tidak hilang');
+});
+
+test('/tema menolak pilihan asing dan bukan pemilik', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/tema ungu'));
+  assert.match(terkirim[0].body.text, /Pilihan tema/);
+
+  await tanganiUpdate(deps, pesan('/tema biru', 901));
+  assert.match(terkirim[1].body.text, /Hanya pemilik/);
+});
+
 test('/start dari pengguna baru mengarah ke katalog', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));

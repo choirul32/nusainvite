@@ -25,6 +25,7 @@ Diperbarui: 2 Des 2026 · Untuk pengelola acara (bukan tamu).
 | `/terbit` | Terbitkan undangan (bisa diulang untuk pembaruan) |
 | `/lunas` | Tandai tagihan Rp49.000 sudah dibayar |
 | `/notif` | Atur notifikasi: `/notif rekap off`, `/notif rsvp off` |
+| `/tema` | Ganti tampilan undangan: `/tema biru` atau `/tema boarding` |
 | `/masuk` | Kode sekali pakai untuk membuka dashboard |
 | `/petugas <id> [nama]` | Tambah petugas; `/petugas hapus <id>` cabut akses |
 | `/bantuan` | Daftar perintah ini |

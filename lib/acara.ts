@@ -117,6 +117,27 @@ export async function ubahSesi(
 
 /* Buat acara pertama untuk pemilik baru (dipanggil dari bot /buat).
    Hasil: project + anggota pemilik; sesi dan penerbitan menyusul lewat /sesi dan /terbit. */
+
+/* Pilih tema tampilan undangan. Langsung berlaku untuk draft dan versi terbit,
+   supaya pemilik tidak perlu menerbitkan ulang hanya untuk ganti tampilan. */
+export async function ubahTema(db: Db, projectId: number, tema: 'boarding' | 'biru'): Promise<HasilSimpan> {
+  if (!['boarding', 'biru'].includes(tema)) return { ok: false, alasan: 'tema tidak dikenal' };
+  const [p] = await db.query<{ draft: unknown; terbit: unknown }>(
+    `select draft_config draft, published_config terbit from projects where id = $1`, [projectId],
+  );
+  if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+
+  const draft = { ...(bacaJson<Record<string, unknown>>(p.draft) ?? {}), tema };
+  const terbitLama = bacaJson<Record<string, unknown>>(p.terbit);
+  const terbit = terbitLama ? { ...terbitLama, tema } : null;
+
+  await db.query(`update projects set draft_config = $2::jsonb, published_config = $3::jsonb where id = $1`,
+    [projectId, JSON.stringify(draft), terbit ? JSON.stringify(terbit) : null]);
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.tema', 'projects', $1::text, $2::jsonb)`,
+    [projectId, JSON.stringify({ tema })]);
+  return { ok: true };
+}
+
 export async function buatAcara(
   db: Db,
   input: { tgId: number; nama: string; nama1: string; nama2: string },

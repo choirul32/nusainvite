@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ambilUndangan } from '@/lib/undangan';
 import { catatMetrik } from '@/lib/metrik';
+import TemaBiru from './TemaBiru';
+import '../../tema-biru.css';
 import { getDb, dbSiap } from '@/lib/db';
 import '../../ui.css';
 
@@ -45,6 +47,25 @@ export default async function HalamanTamu({
 
   const hadir = Object.values(u.rsvp).some((r) => r.status === 'hadir');
   const kadaluarsa = u.acara.batasRsvp ? new Date(u.acara.batasRsvp) < new Date() : false;
+
+  if (u.acara.tema === 'biru') {
+    const waktu: Record<string, string> = {};
+    for (const s of u.sesi) waktu[s.id] = formatWaktu(s.mulai, s.zona);
+    return (
+      <TemaBiru
+        token={token}
+        guest={{ nama: u.guest.nama, kategori: u.guest.kategori, kuota: u.guest.kuota, qrToken: u.guest.qrToken }}
+        acara={u.acara}
+        sesi={u.sesi}
+        rsvp={u.rsvp}
+        statusRsvp={statusRsvp}
+        kadaluarsa={kadaluarsa}
+        hadir={hadir}
+        waktu={waktu}
+        batasTeks={u.acara.batasRsvp ? formatWaktu(u.acara.batasRsvp, 'Asia/Jakarta') : null}
+      />
+    );
+  }
 
   return (
     <main className="nx-wrap" style={{ paddingBottom: 32 }}>

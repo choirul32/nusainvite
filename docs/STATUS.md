@@ -22,6 +22,7 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 | Pembersihan data lama | `npm run bersihkan` (dry run default), `lib/retensi.ts`, 3 tes |
 | Ubah sesi acara | aksi `ubah` + form "Ubah sesi" |
 | Unggah aman | `lib/unggah.ts` (5 MB, JPG/PNG/WebP), `POST /api/unggah` |
+| Tema undangan | `boarding` (navy) dan `biru` (terang, animasi motion) — pilih dengan `/tema` |
 | Dashboard Mini App | header boarding pass, 4 tab, empty/loading/error, responsif 320 px |
 | Halaman tamu | tiket boarding pass + QR + form RSVP |
 | Ikon & OG | `/icon`, `/apple-icon`, `/ikon/192|512`, `/og`, manifest |

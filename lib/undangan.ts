@@ -1,10 +1,33 @@
 import { bacaJson, type Db } from './db.ts';
 
 export type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
+
+export type ProfilMempelai = { nama: string; ortu: string; ig: string };
+export type Tema = 'boarding' | 'biru';
+
+export type Acara = {
+  nama1: string;
+  nama2: string;
+  batasRsvp: string | null;
+  terbit: boolean;
+  tema: Tema;
+  tagline: string;
+  quoteTeks: string;
+  quoteSumber: string;
+  mempelai1: ProfilMempelai;
+  mempelai2: ProfilMempelai;
+  dresscode: string;
+  mapsUrl: string;
+  liveUrl: string;
+  galeri: string[];
+  rekening: { bank: string; nomor: string; atasNama: string } | null;
+  kadoAlamat: string;
+};
+
 export type Undangan = {
   projectId: string;
   guest: { id: string; nama: string; kategori: string; kuota: number; qrToken: string | null };
-  acara: { nama1: string; nama2: string; batasRsvp: string | null; terbit: boolean };
+  acara: Acara;
   sesi: Sesi[];
   rsvp: Record<string, { status: 'hadir' | 'tidak'; jumlah: number }>;
 };
@@ -12,7 +35,7 @@ export type Undangan = {
 type Baris = {
   project_id: string;
   guest_id: string; nama: string; kategori: string; kuota: number; qr_token: string | null;
-  config: { nama1?: string; nama2?: string; batas_rsvp?: string } | null;
+  config: Record<string, unknown> | null;
   published_at: string | null;
 };
 
@@ -28,7 +51,7 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
     [token],
   );
   if (!g || !g.published_at) return null;
-  const konfig = bacaJson<{ nama1?: string; nama2?: string; batas_rsvp?: string }>(g.config);
+  const konfig = bacaJson<Record<string, unknown>>(g.config);
   if (!konfig) return null;
 
   const sesi = await db.query<Sesi>(
@@ -51,10 +74,26 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
     projectId: g.project_id,
     guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
     acara: {
-      nama1: konfig.nama1 || '',
-      nama2: konfig.nama2 || '',
-      batasRsvp: konfig.batas_rsvp || null,
+      nama1: String(konfig.nama1 || ''),
+      nama2: String(konfig.nama2 || ''),
+      batasRsvp: konfig.batas_rsvp ? String(konfig.batas_rsvp) : null,
       terbit: true,
+      tema: konfig.tema === 'biru' ? 'biru' : 'boarding',
+      tagline: String(konfig.tagline || 'The Wedding of'),
+      quoteTeks: String(konfig.quote_teks || ''),
+      quoteSumber: String(konfig.quote_sumber || ''),
+      mempelai1: { nama: String((konfig.mempelai1 as ProfilMempelai)?.nama || konfig.nama1 || ''), ortu: String((konfig.mempelai1 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai1 as ProfilMempelai)?.ig || '') },
+      mempelai2: { nama: String((konfig.mempelai2 as ProfilMempelai)?.nama || konfig.nama2 || ''), ortu: String((konfig.mempelai2 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai2 as ProfilMempelai)?.ig || '') },
+      dresscode: String(konfig.dresscode || ''),
+      mapsUrl: String(konfig.maps_url || ''),
+      liveUrl: String(konfig.live_url || ''),
+      galeri: Array.isArray(konfig.galeri) ? (konfig.galeri as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
+      rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
+        bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
+        nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),
+        atasNama: String((konfig.rekening as Record<string, unknown>).atasNama || ''),
+      } : null,
+      kadoAlamat: String(konfig.kado_alamat || ''),
     },
     sesi,
     rsvp,

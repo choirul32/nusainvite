@@ -7,7 +7,7 @@ export type InfoCadangan = { berkas: string; ukuran: string; waktu: string } | n
 
 export function daftarCadangan(dir = path.join(process.cwd(), 'cadangan')): InfoCadangan {
   try {
-    const semua = fs.readdirSync(dir)
+    const semua = fs.readdirSync(/*turbopackIgnore: true*/ dir)
       .filter((f) => f.endsWith('.json.gz') || f.endsWith('.sql.gz'))
       .map((f) => ({ f, t: fs.statSync(path.join(/*turbopackIgnore: true*/ dir, f)).mtimeMs }))
       .sort((a, b) => b.t - a.t);
