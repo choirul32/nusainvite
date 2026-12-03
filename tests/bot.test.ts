@@ -82,6 +82,34 @@ test('/tema menolak pilihan asing dan bukan pemilik', async () => {
   assert.match(terkirim[1].body.text, /Hanya pemilik/);
 });
 
+test('/start pemilik mengirim menu tombol', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/start'));
+  const kirimTerakhir = terkirim[terkirim.length - 1].body as { reply_markup?: { keyboard?: { text: string }[][] } };
+  const label = (kirimTerakhir.reply_markup?.keyboard || []).flat().map((t) => t.text);
+  assert.ok(label.includes('👥 Tamu'), `label: ${label.join(', ')}`);
+  assert.ok(label.includes('📊 Rekap'));
+  assert.ok(label.includes('🎨 Tema'));
+});
+
+test('ketukan tombol menu diolah sebagai perintah', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, pesan('📊 Rekap'));
+  assert.equal(h.dibalas, true);
+  assert.match(terkirim[0].body.text, /Rekap acara/);
+});
+
+test('callback_query menu:rekap dijawab dan dijalankan', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, {
+    update_id: 900,
+    callback_query: { id: 'cb-1', data: 'menu:/rekap', from: { id: 900, first_name: 'Rani' }, message: { message_id: 5, chat: { id: 55 } } },
+  });
+  assert.equal(h.dibalas, true);
+  assert.ok(terkirim.some((t) => t.url.endsWith('answerCallbackQuery')), 'answerCallbackQuery dipanggil');
+  assert.ok(terkirim.some((t) => /Rekap acara/.test(t.body.text)));
+});
+
 test('/start dari pengguna baru mengarah ke katalog', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));

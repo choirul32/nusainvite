@@ -52,6 +52,16 @@ async function panggil(metode: string, isi: Record<string, unknown>, token: stri
   return terakhir;
 }
 
+/* Wajib dipanggil setelah callback_query, agar tombol tidak berputar terus. */
+export async function jawabCallback(
+  token: string,
+  callbackId: string,
+  isi: { text?: string; show_alert?: boolean } = {},
+  opsi: OpsiKirim = {},
+): Promise<void> {
+  await panggil('answerCallbackQuery', { callback_query_id: callbackId, ...isi }, token, opsi).catch(() => null);
+}
+
 export async function kirimPesan(
   token: string,
   isi: { chat_id: number | string; text: string; parse_mode?: string; reply_markup?: unknown },

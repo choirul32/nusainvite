@@ -13,6 +13,8 @@ Diperbarui: 2 Des 2026 · Untuk pengelola acara (bukan tamu).
 
 ## Perintah bot
 
+Kirim `/start` atau `/menu` untuk memunculkan **menu tombol** di bawah kolom chat (Buat acara, Tamu, Rekap, Terbit, Tema, Notifikasi, Masuk, Petugas, Template, Bantuan).
+
 | Perintah | Kegunaan |
 | --- | --- |
 | `/buat` | Membuat acara baru |
