@@ -41,7 +41,13 @@ export type BotDeps = {
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
 
 async function kirim(deps: BotDeps, chatId: number, text: string, keyboard?: unknown) {
-  await kirimPesan(deps.botToken, { chat_id: chatId, text, parse_mode: 'HTML', ...(keyboard ? { reply_markup: keyboard } : {}) }, {
+  /* Setiap balasan ke pemilik/petugas membawa menu, supaya tidak perlu /menu. */
+  let bawah = keyboard;
+  if (bawah === undefined) {
+    const a = await cariAnggota(deps.db, chatId).catch(() => null);
+    if (a) bawah = menuUtama(a.peran as 'pemilik' | 'petugas');
+  }
+  await kirimPesan(deps.botToken, { chat_id: chatId, text, parse_mode: 'HTML', ...(bawah ? { reply_markup: bawah } : {}) }, {
     fetchImpl: deps.fetchImpl,
   });
 }

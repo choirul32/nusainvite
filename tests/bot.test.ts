@@ -26,7 +26,7 @@ const deps: BotDeps = {
 
 let id = 1;
 function pesan(text: string, from = 900, updateId = id++): Update {
-  return { update_id: updateId, message: { message_id: updateId, chat: { id: 55 }, from: { id: from, first_name: 'Rani' }, text } };
+  return { update_id: updateId, message: { message_id: updateId, chat: { id: from }, from: { id: from, first_name: 'Rani' }, text } };
 }
 
 async function siapkan() {
@@ -117,6 +117,20 @@ test('nav:acara membuka submenu dengan tombol kembali', async () => {
   assert.ok(labels.some((l) => l.includes('Menu utama')), 'tidak ada tombol kembali');
 });
 
+test('balasan ke pemilik otomatis menyertakan menu', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/rekap'));
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { callback_data?: string }[][] } | undefined;
+  assert.ok(rm?.inline_keyboard?.flat().some((b) => (b.callback_data || '').startsWith('nav:')), 'menu tidak ikut di balasan');
+});
+
+test('balasan ke non-anggota tidak menyertakan menu', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/template', 999));
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: unknown } | undefined;
+  assert.equal(Boolean(rm?.inline_keyboard), false);
+});
+
 test('navigasi menu menukar isi pesan, bukan mengirim balon baru', async () => {
   await siapkan();
   await tanganiUpdate(deps, {
@@ -191,7 +205,9 @@ test('/start tanpa HTTPS mengirim tautan teks, bukan tombol web_app', async () =
   await siapkan();
   await tanganiUpdate({ ...deps, appUrl: 'http://localhost:3000' }, pesan('/start', 900));
   assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/app/);
-  assert.equal(terkirim[0].body.reply_markup, undefined);
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { web_app?: unknown }[][] } | undefined;
+  const adaWebApp = (rm?.inline_keyboard || []).flat().some((b) => b.web_app);
+  assert.equal(adaWebApp, false, 'tanpa HTTPS tidak boleh ada tombol web_app');
 });
 
 test('/rekap mengirim angka dari database', async () => {
