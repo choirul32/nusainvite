@@ -49,7 +49,8 @@ export async function catatPengingat(db: Db, projectId: number, jumlah: number):
 /* Pesan siap tempel ke WhatsApp: sebut jumlah, sertakan link pribadi tiap tamu. */
 export function teksPengingat(namaAcara: string, daftar: TamuBelumJawab[]): string {
   if (daftar.length === 0) return '';
-  const kepala = `Halo! Kami menunggu konfirmasi kehadiran untuk ${namaAcara}. Mohon balas lewat tautan di bawah ya:`;
+  const titik = namaAcara.trim().endsWith('.') ? '' : '.';
+  const kepala = `Halo! Kami menunggu konfirmasi kehadiran untuk ${namaAcara}${titik} Mohon balas lewat tautan di bawah ya:`;
   const isi = daftar.map((t, i) => `${i + 1}. ${t.nama} — ${t.link}`).join('\n');
   return `${kepala}\n\n${isi}`;
 }

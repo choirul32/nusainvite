@@ -117,6 +117,27 @@ test('nav:acara membuka submenu dengan tombol kembali', async () => {
   assert.ok(labels.some((l) => l.includes('Menu utama')), 'tidak ada tombol kembali');
 });
 
+test('navigasi menu menukar isi pesan, bukan mengirim balon baru', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, {
+    update_id: 912,
+    callback_query: { id: 'cb-4', data: 'nav:tamu', from: { id: 900, first_name: 'Rani' }, message: { message_id: 9, chat: { id: 55 } } },
+  });
+  assert.ok(terkirim.some((t) => t.url.endsWith('editMessageText')), 'editMessageText tidak dipanggil');
+  const edit = terkirim.find((t) => t.url.endsWith('editMessageText'))!;
+  assert.equal((edit.body as { message_id?: number }).message_id, 9);
+  assert.ok(!terkirim.some((t) => t.url.endsWith('sendMessage')), 'tidak boleh mengirim pesan baru untuk navigasi');
+});
+
+test('/pengingat menampilkan tamu belum jawab dan teks siap kirim', async () => {
+  await siapkan();
+  await db.query(`insert into guests (project_id, nama, kuota, token) values (1, 'Budi', 2, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')`);
+  await tanganiUpdate(deps, pesan('/pengingat'));
+  const t = terkirim[0].body.text;
+  assert.match(t, /belum menjawab/);
+  assert.match(t, /Teks siap kirim/);
+});
+
 test('nav:utama mengembalikan menu kategori', async () => {
   await siapkan();
   await tanganiUpdate(deps, {

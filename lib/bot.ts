@@ -1,11 +1,12 @@
 import type { Db } from './db';
 import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
-import { ubahTema } from './acara.ts';
+import { ubahTema, ambilAcara } from './acara.ts';
 import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
-import { kirimPesan, jawabCallback } from './telegram-api.ts';
+import { tamuBelumJawab, teksPengingat } from './pengingat.ts';
+import { kirimPesan, jawabCallback, editPesan } from './telegram-api.ts';
 import { menuUtama, submenu, judulSubmenu, GRUP, HAPUS_KEYBOARD, perintahDariMenu } from './menu.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { tambahAnggota, hapusAnggota } from './anggota.ts';
@@ -49,6 +50,7 @@ const BANTUAN = [
   '<b>Perintah Nusainvite</b>',
   '/start — menu utama',
   '/menu — tampilkan menu tombol',
+  '/pengingat — teks siap kirim untuk tamu yang belum jawab',
   '/template — lihat template dan harga',
   '/pesan boarding-pass — buat pesanan',
   '/bayar — cara bayar dan kirim bukti',
@@ -81,19 +83,26 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
 
     const anggotaCb = await cariAnggota(deps.db, cb.from.id);
     const peranCb = (anggotaCb?.peran as 'pemilik' | 'petugas' | undefined) ?? 'tamu';
+    const pesanId = cb.message?.message_id ?? 0;
+
+    /* Tukar isi balon yang sama; kirim baru hanya bila edit ditolak Telegram. */
+    const gantiMenu = async (teks: string, kb: unknown) => {
+      const hasil = await editPesan(deps.botToken, chatId, pesanId, teks, kb, { fetchImpl: deps.fetchImpl });
+      if (hasil === 'gagal') await kirim(deps, chatId, teks, kb);
+    };
 
     if (data === 'nav:utama' || data === 'noop') {
-      await kirim(deps, chatId, '<b>Menu Nusainvite</b>\nPilih kategori:', menuUtama(peranCb));
+      await gantiMenu('<b>Menu Nusainvite</b>\nPilih kategori:', menuUtama(peranCb));
       return { dibalas: true };
     }
 
     if (data.startsWith('nav:')) {
       const grupId = data.slice(4);
       if (GRUP[grupId]) {
-        await kirim(deps, chatId, `${judulSubmenu(grupId)}\nPilih salah satu:`, submenu(grupId));
+        await gantiMenu(`${judulSubmenu(grupId)}\nPilih salah satu:`, submenu(grupId));
         return { dibalas: true };
       }
-      await kirim(deps, chatId, '<b>Menu Nusainvite</b>', menuUtama(peranCb));
+      await gantiMenu('<b>Menu Nusainvite</b>', menuUtama(peranCb));
       return { dibalas: true };
     }
 
@@ -205,6 +214,25 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     await kirim(deps, pesan.chat.id,
       'Kamu sudah punya acara — satu akun Telegram untuk satu acara.\n\n' +
       'Yang bisa diubah:\n• <code>/sesi Nama | 2027-02-20 18:30 | Lokasi</code>\n• <code>/tema biru</code>\n• <code>/terbit</code>', menuUtama('pemilik'));
+    return { dibalas: true };
+  }
+
+  if (perintah === '/pengingat' && anggota) {
+    const acara = await ambilAcara(deps.db, anggota.projectId);
+    const konf = acara?.terbit ?? acara?.draft ?? null;
+    const namaAcara = konf ? `${konf.nama1} & ${konf.nama2}` : 'acara kami';
+    const daftar = await tamuBelumJawab(deps.db, anggota.projectId, deps.appUrl, 30);
+    if (daftar.length === 0) {
+      await kirim(deps, pesan.chat.id, 'Semua tamu sudah menjawab. 🎉', menuUtama('pemilik'));
+      return { dibalas: true };
+    }
+    const contoh = teksPengingat(namaAcara, daftar.slice(0, 5));
+    await kirim(deps, pesan.chat.id,
+      `<b>${daftar.length} tamu belum menjawab</b>\n\n` +
+      'Teks siap kirim (salin, lalu tempel ke WhatsApp/grup):\n' +
+      `<pre>${esc(contoh)}</pre>` +
+      (daftar.length > 5 ? `\n…dan ${daftar.length - 5} tamu lain — lengkapnya di dashboard (Ringkasan → Pengingat tamu).` : ''),
+      menuUtama('pemilik'));
     return { dibalas: true };
   }
 

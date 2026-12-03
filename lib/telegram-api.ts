@@ -62,6 +62,39 @@ export async function jawabCallback(
   await panggil('answerCallbackQuery', { callback_query_id: callbackId, ...isi }, token, opsi).catch(() => null);
 }
 
+/* Tukar isi pesan menu tanpa menambah balon baru (navigasi submenu). */
+export async function editPesan(
+  token: string,
+  chatId: number,
+  messageId: number,
+  teks: string,
+  replyMarkup?: unknown,
+  opsi: OpsiKirim = {},
+): Promise<'ok' | 'sama' | 'gagal'> {
+  if (!messageId) return 'gagal';
+  const f = opsi.fetchImpl || fetch;
+  try {
+    const r = await f(`https://api.telegram.org/bot${token}/editMessageText`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        message_id: messageId,
+        text: teks,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        reply_markup: replyMarkup,
+      }),
+    });
+    const d = (await r.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+    if (d.ok) return 'ok';
+    if (/not modified/i.test(d.description || '')) return 'sama';
+    return 'gagal';
+  } catch {
+    return 'gagal';
+  }
+}
+
 export async function kirimPesan(
   token: string,
   isi: { chat_id: number | string; text: string; parse_mode?: string; reply_markup?: unknown },

@@ -19,7 +19,8 @@ export const GRUP: Record<string, GrupMenu> = {
     label: '👥 Tamu',
     items: [
       { label: '📋 Daftar tamu', perintah: '/tamu' },
-      { label: '🔔 Notifikasi & pengingat', perintah: '/notif' },
+      { label: '🔔 Pengingat tamu', perintah: '/pengingat' },
+      { label: '🔕 Notifikasi & rekap', perintah: '/notif' },
     ],
   },
   tampilan: {
