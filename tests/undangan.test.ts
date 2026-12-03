@@ -123,6 +123,14 @@ test('tema biru dan profil mempelai dibaca dari published_config', async () => {
     galeri: ['https://contoh/1.jpg', 123, 'https://contoh/2.jpg'],
     rekening: { bank: 'Bank BSI', nomor: '7123', atasNama: 'Choirul' },
     kado_alamat: 'Jl. Contoh 1',
+    kisah: [{ tahun: '2022', judul: 'Awal', teks: 'Ketemu' }, { tahun: 2026 }],
+    galeri_keterangan: ['Satu', 5, 'Dua'],
+    protokol: 'Datang 15 menit lebih awal.',
+    parkir: 'Parkir di timur.',
+    turut: ['Kel. Fauzi', 7],
+    quote_penutup: 'Dua hati, satu tujuan.',
+    video_url: 'https://youtu.be/prewed',
+    musik_label: 'Akustik',
   })]);
 
   const u = await ambilUndangan(db, TOKEN);
@@ -132,6 +140,16 @@ test('tema biru dan profil mempelai dibaca dari published_config', async () => {
   assert.equal(u?.acara.liveUrl, 'https://youtu.be/x');
   assert.deepEqual(u?.acara.galeri, ['https://contoh/1.jpg', 'https://contoh/2.jpg']);
   assert.equal(u?.acara.rekening?.bank, 'Bank BSI');
+  assert.equal(u?.acara.kisah.length, 2);
+  assert.equal(u?.acara.kisah[0].judul, 'Awal');
+  assert.equal(u?.acara.kisah[1].tahun, '2026');
+  assert.deepEqual(u?.acara.galeriKeterangan, ['Satu', 'Dua']);
+  assert.deepEqual(u?.acara.turut, ['Kel. Fauzi']);
+  assert.equal(u?.acara.protokol, 'Datang 15 menit lebih awal.');
+  assert.equal(u?.acara.parkir, 'Parkir di timur.');
+  assert.equal(u?.acara.quotePenutup, 'Dua hati, satu tujuan.');
+  assert.equal(u?.acara.videoUrl, 'https://youtu.be/prewed');
+  assert.equal(u?.acara.musikLabel, 'Akustik');
 });
 
 test('tanpa konfigurasi tema, bawaan boarding dan galeri kosong', async () => {

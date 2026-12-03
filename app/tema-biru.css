@@ -2,6 +2,8 @@
    Mobile-first: tiket vertikal, stub di bawah, dua kolom hanya di >=720px. */
 
 .tb {
+  width: 100%;
+  overflow-x: hidden;
   --tb-primary: #004483;
   --tb-primary-container: #135ca8;
   --tb-on-primary: #ffffff;
@@ -30,11 +32,54 @@
 }
 
 .tb-sheet {
-  max-width: 860px;
+  width: 100%;
+  max-width: 520px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* Desktop: tampilkan seperti HP landscape (bingkai perangkat), bukan halaman web lebar. */
+@media (min-width: 900px) {
+  .tb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 18px 34px;
+    background:
+      radial-gradient(900px 480px at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
+      #dfe8fa;
+  }
+  .tb-sheet {
+    max-width: 860px;
+    max-height: 76vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 10px solid #0f172a;
+    border-radius: 34px;
+    padding: 12px;
+    background: var(--tb-bg);
+    box-shadow:
+      0 42px 90px -46px rgba(0, 40, 90, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    scrollbar-width: thin;
+  }
+  .tb-sheet::-webkit-scrollbar { width: 8px; }
+  .tb-sheet::-webkit-scrollbar-thumb { background: #b9c7de; border-radius: 8px; }
+  .tb-hint { display: block; }
+}
+
+/* Petunjuk hanya tampil di desktop */
+.tb-hint {
+  display: none;
+  margin: 0 auto 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b5670;
+  font-weight: 700;
+  text-align: center;
 }
 
 .tb-ticket {
@@ -192,6 +237,18 @@
 
 .tb-kaki { text-align: center; font-size: 10.5px; color: #55617a; line-height: 1.8; }
 .tb-kaki a { color: var(--tb-primary); }
+
+.tb-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.tb-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; border-left: 2px dotted var(--tb-outline); }
+.tb-timeline-item { position: relative; display: flex; gap: 10px; }
+.tb-timeline-titik { position: absolute; left: -14px; top: 5px; width: 10px; height: 10px; border-radius: 999px; background: var(--tb-primary); box-shadow: 0 0 0 3px rgba(0, 68, 131, 0.12); }
+.tb-timeline-isi { min-width: 0; }
+.tb-timeline-tahun { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; color: var(--tb-primary); letter-spacing: 0.08em; }
+
+.tb-turut { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--tb-ink); }
+.tb-turut li::marker { color: var(--tb-primary); }
+
+.tb-media { flex-direction: column; gap: 8px; align-items: flex-start !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .tb * { animation: none !important; transition: none !important; }

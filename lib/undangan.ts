@@ -20,6 +20,14 @@ export type Acara = {
   mapsUrl: string;
   liveUrl: string;
   galeri: string[];
+  galeriKeterangan: string[];
+  kisah: { tahun: string; judul: string; teks: string }[];
+  protokol: string;
+  parkir: string;
+  turut: string[];
+  quotePenutup: string;
+  videoUrl: string;
+  musikLabel: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;
   kadoAlamat: string;
 };
@@ -88,6 +96,19 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
       mapsUrl: String(konfig.maps_url || ''),
       liveUrl: String(konfig.live_url || ''),
       galeri: Array.isArray(konfig.galeri) ? (konfig.galeri as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
+      galeriKeterangan: Array.isArray(konfig.galeri_keterangan) ? (konfig.galeri_keterangan as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
+      kisah: Array.isArray(konfig.kisah)
+        ? (konfig.kisah as Record<string, unknown>[])
+            .filter((k) => k && typeof k === 'object')
+            .slice(0, 4)
+            .map((k) => ({ tahun: String(k.tahun || ''), judul: String(k.judul || ''), teks: String(k.teks || '') }))
+        : [],
+      protokol: String(konfig.protokol || ''),
+      parkir: String(konfig.parkir || ''),
+      turut: Array.isArray(konfig.turut) ? (konfig.turut as string[]).filter((x) => typeof x === 'string').slice(0, 10) : [],
+      quotePenutup: String(konfig.quote_penutup || ''),
+      videoUrl: String(konfig.video_url || ''),
+      musikLabel: String(konfig.musik_label || ''),
       rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
         bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
         nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),

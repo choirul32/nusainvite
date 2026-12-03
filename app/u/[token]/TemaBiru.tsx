@@ -80,6 +80,7 @@ export default function TemaBiru(props: Props) {
 
   return (
     <main className="tb">
+      <p className="tb-hint">Pratinjau HP · buka di HP untuk pengalaman penuh</p>
       <div className="tb-sheet">
         {/* ---------- Tiket utama (halaman depan) ---------- */}
         <motion.section className="tb-ticket" variants={wadah} initial="sembunyi" animate="tampil">
@@ -324,37 +325,124 @@ export default function TemaBiru(props: Props) {
                       <IkonPin /> Buka Google Maps
                     </motion.a>
                   )}
-                  {acara.liveUrl && (
-                    <motion.a className="tb-tombol tb-tombol-isi" href={acara.liveUrl} target="_blank" rel="noopener noreferrer" whileTap={kurangi ? undefined : { scale: 0.97 }}>
-                      Tonton Live
-                    </motion.a>
-                  )}
                 </div>
               )}
             </div>
           </motion.section>
         )}
 
-        {/* ---------- Galeri (hanya bila ada foto) ---------- */}
-        {acara.galeri.length > 0 && (
+        {/* ---------- Flight log: kisah & galeri ---------- */}
+        {(acara.kisah.length > 0 || acara.galeri.length > 0) && (
           <motion.section className="tb-seksi" variants={muncul} initial="sembunyi" whileInView="tampil" viewport={{ once: true, margin: '-40px' }}>
             <div className="tb-band">
-              <span className="tb-band-title">Flight Log · Galeri</span>
-              <span className="tb-band-meta">{acara.galeri.length} MOMEN</span>
+              <span className="tb-band-title">Flight Log · Kisah Cinta &amp; Galeri</span>
+              <span className="tb-band-meta">{acara.kisah[0]?.tahun || ''}{acara.kisah.length > 1 ? ` ✈ ${acara.kisah[acara.kisah.length - 1].tahun}` : ''}</span>
             </div>
             <div className="tb-seksi-isi">
-              <div className="tb-galeri">
-                {acara.galeri.map((src, i) => (
-                  <figure key={`${src}-${i}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`Momen ${i + 1}`} loading="lazy" />
-                    <figcaption>Momen {i + 1}</figcaption>
-                  </figure>
-                ))}
-              </div>
+              {acara.kisah.length > 0 && (
+                <ol className="tb-timeline">
+                  {acara.kisah.map((k, i) => (
+                    <motion.li
+                      key={`${k.tahun}-${i}`}
+                      className="tb-timeline-item"
+                      initial={kurangi ? undefined : { opacity: 0, x: -12 }}
+                      whileInView={kurangi ? undefined : { opacity: 1, x: 0 }}
+                      viewport={{ once: true, margin: '-30px' }}
+                      transition={{ duration: 0.45, delay: i * 0.08, ease: [0.2, 0, 0, 1] }}
+                    >
+                      <span className="tb-timeline-titik" aria-hidden />
+                      <div className="tb-timeline-isi">
+                        <div className="tb-timeline-tahun">{k.tahun}</div>
+                        <div className="tb-info-nilai">{k.judul}</div>
+                        {k.teks && <p className="tb-teks" style={{ fontSize: 11.5, marginTop: 2 }}>{k.teks}</p>}
+                      </div>
+                    </motion.li>
+                  ))}
+                </ol>
+              )}
+
+              {acara.galeri.length > 0 && (
+                <div className="tb-galeri">
+                  {acara.galeri.map((src, i) => (
+                    <figure key={`${src}-${i}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={src} alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`} loading="lazy" />
+                      <figcaption>{acara.galeriKeterangan[i] || `Momen ${i + 1}`}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
+              {acara.quotePenutup && (
+                <p className="tb-display" style={{ fontStyle: 'italic', fontSize: 17, color: 'var(--tb-primary)', margin: 0, textAlign: 'center' }}>
+                  “{acara.quotePenutup}”
+                </p>
+              )}
             </div>
           </motion.section>
         )}
+
+        {/* ---------- Lokasi, protokol & turut mengundang ---------- */}
+        <motion.section className="tb-seksi" variants={muncul} initial="sembunyi" whileInView="tampil" viewport={{ once: true, margin: '-40px' }}>
+          <div className="tb-band">
+            <span className="tb-band-title">Panduan Lokasi, Protokol &amp; Turut Mengundang</span>
+            <span className="tb-band-meta">GATE KTL</span>
+          </div>
+          <div className="tb-seksi-isi">
+            <div className="tb-kartu" style={{ flexDirection: 'column', gap: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <span className="tb-info-label">Lokasi Acara &amp; Akses Gate</span>
+                <IkonPin />
+              </div>
+              {sesi.map((s) => (
+                <p key={s.id} className="tb-teks" style={{ fontSize: 12 }}>
+                  <strong style={{ color: 'var(--tb-ink)' }}>{s.nama}:</strong> {s.lokasi || 'menyusul'}
+                </p>
+              ))}
+              {acara.mapsUrl && (
+                <motion.a className="tb-tombol tb-tombol-isi" href={acara.mapsUrl} target="_blank" rel="noopener noreferrer" whileTap={kurangi ? undefined : { scale: 0.97 }} style={{ alignSelf: 'flex-start', marginTop: 4 }}>
+                  <IkonPin /> Buka Rute Google Maps
+                </motion.a>
+              )}
+            </div>
+
+            {acara.protokol && (
+              <div className="tb-kartu">
+                <IkonOrang />
+                <div>
+                  <div className="tb-info-label">Catatan &amp; Protokol Tamu</div>
+                  <p className="tb-teks" style={{ fontSize: 12 }}>{acara.protokol}</p>
+                </div>
+              </div>
+            )}
+
+            {acara.turut.length > 0 && (
+              <div className="tb-kartu" style={{ flexDirection: 'column', gap: 6 }}>
+                <div className="tb-info-label">Turut Mengundang</div>
+                <ul className="tb-turut">
+                  {acara.turut.map((t, i) => <li key={i}>{t}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {acara.liveUrl && (
+              <motion.div className="tb-kartu tb-media" whileHover={kurangi ? undefined : { y: -2 }} style={{ alignItems: 'center' }}>
+                <div>
+                  <div className="tb-info-label">Live Flight</div>
+                  <div className="tb-info-nilai">Siaran langsung akad</div>
+                  <p className="tb-teks" style={{ fontSize: 11.5 }}>Bagi yang berhalangan hadir, silakan bergabung lewat YouTube.</p>
+                </div>
+                <motion.a className="tb-tombol tb-tombol-isi" href={acara.liveUrl} target="_blank" rel="noopener noreferrer" whileTap={kurangi ? undefined : { scale: 0.97 }}>
+                  Tonton Live
+                </motion.a>
+              </motion.div>
+            )}
+
+            {acara.parkir && (
+              <p className="tb-teks" style={{ fontSize: 11.5 }}>{acara.parkir}</p>
+            )}
+          </div>
+        </motion.section>
 
         {/* ---------- Amplop digital ---------- */}
         {(acara.rekening || acara.kadoAlamat) && (
