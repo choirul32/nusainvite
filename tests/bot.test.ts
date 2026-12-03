@@ -96,11 +96,41 @@ test('/start pemilik mengirim menu inline (bukan keyboard)', async () => {
   const label = rm.inline_keyboard.flat().map((b) => b.text);
   assert.ok(label.includes('👥 Tamu'), `label: ${label.join(', ')}`);
   assert.ok(label.includes('📊 Rekap'));
-  assert.ok(label.includes('🎨 Tema'));
+  assert.ok(label.includes('🎨 Tampilan'));
 
   const adaReplyKeyboard = terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard));
   assert.equal(adaReplyKeyboard, false, 'menu tetap tidak boleh memakai reply keyboard');
   assert.ok(terkirim.some((t) => Boolean((t.body.reply_markup as { remove_keyboard?: boolean })?.remove_keyboard)), 'keyboard lama dibersihkan');
+});
+
+test('nav:acara membuka submenu dengan tombol kembali', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, {
+    update_id: 910,
+    callback_query: { id: 'cb-2', data: 'nav:acara', from: { id: 900, first_name: 'Rani' }, message: { message_id: 6, chat: { id: 55 } } },
+  });
+  assert.equal(h.dibalas, true);
+  const msg = terkirim.find((t) => /Acara/.test(t.body.text) && Boolean((t.body.reply_markup as { inline_keyboard?: unknown })?.inline_keyboard));
+  assert.ok(msg, 'submenu tidak terkirim');
+  const labels = (msg.body.reply_markup as { inline_keyboard: { text: string }[][] }).inline_keyboard.flat().map((b) => b.text);
+  assert.ok(labels.includes('📅 Tambah sesi'));
+  assert.ok(labels.some((l) => l.includes('Menu utama')), 'tidak ada tombol kembali');
+});
+
+test('nav:utama mengembalikan menu kategori', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, {
+    update_id: 911,
+    callback_query: { id: 'cb-3', data: 'nav:utama', from: { id: 900, first_name: 'Rani' }, message: { message_id: 7, chat: { id: 55 } } },
+  });
+  assert.ok(terkirim.some((t) => /Pilih kategori/.test(t.body.text)));
+});
+
+test('/buat untuk pemilik yang sudah punya acara memberi arahan, bukan error', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/buat'));
+  assert.doesNotMatch(terkirim[0].body.text, /tidak dikenal/);
+  assert.match(terkirim[0].body.text, /sudah punya acara/);
 });
 
 test('ketukan tombol menu diolah sebagai perintah', async () => {
