@@ -27,15 +27,17 @@ export function menuUntuk(peran: 'pemilik' | 'petugas' | null): ItemMenu[][] {
   return MENU_TAMU;
 }
 
-/* reply_markup keyboard tetap. is_persistent menjaga menu tidak hilang. */
-export function papanMenu(peran: 'pemilik' | 'petugas' | null) {
+/* Menu inline: tombol menempel di dalam chat, tidak menutupi keyboard HP. */
+export function menuInline(peran: 'pemilik' | 'petugas' | null) {
   return {
-    keyboard: menuUntuk(peran).map((baris) => baris.map((i) => ({ text: i.label }))),
-    resize_keyboard: true,
-    is_persistent: true,
-    input_field_placeholder: peran ? 'Pilih menu atau ketik perintah…' : 'Pilih menu di bawah…',
+    inline_keyboard: menuUntuk(peran).map((baris) =>
+      baris.map((i) => ({ text: i.label, callback_data: `menu:${i.perintah}` })),
+    ),
   };
 }
+
+/* Dipakai sekali untuk membersihkan keyboard tetikus lama di klien Telegram. */
+export const HAPUS_KEYBOARD = { remove_keyboard: true };
 
 const PETA = new Map(
   [...MENU_PEMILIK, ...MENU_PETUGAS, ...MENU_TAMU].flat().map((i) => [i.label, i.perintah] as const),

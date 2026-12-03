@@ -6,7 +6,7 @@ import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
 import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
 import { tambahTamu } from './tamu.ts';
 import { kirimPesan, jawabCallback } from './telegram-api.ts';
-import { papanMenu, perintahDariMenu } from './menu.ts';
+import { menuInline, HAPUS_KEYBOARD, perintahDariMenu } from './menu.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { tambahAnggota, hapusAnggota } from './anggota.ts';
 import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
@@ -152,7 +152,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
         `<b>Nusainvite</b> — undangan digital dengan QR check-in.\n\n` +
         'Pilih template, bayar, lalu isi data lewat dashboard di Telegram.\n\n' +
         'Mulai: <code>/template</code> atau <code>/pesan boarding-pass</code>',
-        papanMenu(null));
+        menuInline(null));
       return { dibalas: true };
     }
     const pesanan = await pesananAktif(deps.db, pesan.from.id);
@@ -160,19 +160,21 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       await kirim(deps, pesan.chat.id,
         `Halo ${esc(anggota.nama || pesan.from.first_name)}!\n\n` +
         `Pesanan <b>${esc(pesanan.kode)}</b> masih <b>${pesanan.status.replace('_', ' ')}</b>.\n` +
-        `Kirim bukti transfer sebagai foto, atau cek <code>/bayar</code>.`, papanMenu(anggota.peran as 'pemilik' | 'petugas'));
+        `Kirim bukti transfer sebagai foto, atau cek <code>/bayar</code>.`, menuInline(anggota.peran as 'pemilik' | 'petugas'));
       return { dibalas: true };
     }
     await kirim(deps, pesan.chat.id,
       `Halo ${esc(anggota.nama || pesan.from.first_name)}! Kamu masuk sebagai <b>${anggota.peran}</b>.\n\n` +
       (tombol ? 'Ketuk tombol di bawah untuk membuka dashboard.' : `Buka dashboard: ${esc(deps.appUrl)}/app`), tombol);
-    await kirim(deps, pesan.chat.id, 'Menu cepat:', papanMenu(anggota.peran as 'pemilik' | 'petugas'));
+    await kirim(deps, pesan.chat.id, 'Menu cepat:', menuInline(anggota.peran as 'pemilik' | 'petugas'));
+    await kirim(deps, pesan.chat.id, 'Menu keyboard lama dimatikan — semua tombol ada di dalam chat.', HAPUS_KEYBOARD);
     return { dibalas: true };
   }
 
   if (perintah === '/menu') {
     const peran = (anggota?.peran as 'pemilik' | 'petugas' | undefined) ?? null;
-    await kirim(deps, pesan.chat.id, '<b>Menu Nusainvite</b>\nPilih lewat tombol di bawah, atau ketik perintah.', papanMenu(peran));
+    await kirim(deps, pesan.chat.id, '<b>Menu Nusainvite</b>\nPilih lewat tombol di chat ini.', menuInline(peran));
+    await kirim(deps, pesan.chat.id, 'Siap. Tombol ada di atas.', HAPUS_KEYBOARD);
     return { dibalas: true };
   }
 

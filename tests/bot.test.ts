@@ -82,14 +82,25 @@ test('/tema menolak pilihan asing dan bukan pemilik', async () => {
   assert.match(terkirim[1].body.text, /Hanya pemilik/);
 });
 
-test('/start pemilik mengirim menu tombol', async () => {
+test('/start pemilik mengirim menu inline (bukan keyboard)', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/start'));
-  const kirimTerakhir = terkirim[terkirim.length - 1].body as { reply_markup?: { keyboard?: { text: string }[][] } };
-  const label = (kirimTerakhir.reply_markup?.keyboard || []).flat().map((t) => t.text);
+
+  const inline = terkirim.find((t) => {
+    const rm = t.body.reply_markup as { inline_keyboard?: { text: string; callback_data?: string }[][] } | undefined;
+    return Boolean(rm?.inline_keyboard?.some((baris) => baris.some((b) => (b.callback_data || '').startsWith('menu:'))));
+  });
+  assert.ok(inline, 'tidak ada menu inline');
+
+  const rm = inline.body.reply_markup as { inline_keyboard: { text: string; callback_data: string }[][] };
+  const label = rm.inline_keyboard.flat().map((b) => b.text);
   assert.ok(label.includes('👥 Tamu'), `label: ${label.join(', ')}`);
   assert.ok(label.includes('📊 Rekap'));
   assert.ok(label.includes('🎨 Tema'));
+
+  const adaReplyKeyboard = terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard));
+  assert.equal(adaReplyKeyboard, false, 'menu tetap tidak boleh memakai reply keyboard');
+  assert.ok(terkirim.some((t) => Boolean((t.body.reply_markup as { remove_keyboard?: boolean })?.remove_keyboard)), 'keyboard lama dibersihkan');
 });
 
 test('ketukan tombol menu diolah sebagai perintah', async () => {
