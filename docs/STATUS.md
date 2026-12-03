@@ -1,13 +1,14 @@
-# Status Nusainvite — 2 Desember 2026
+# Status Nusainvite — 3 Desember 2026
 
 Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
-(183 item; angka terbaru di `release/readiness.html`).
+(184 item; angka terbaru di `release/readiness.html`).
 
 ## Kondisi sekarang
 
-- Build produksi lulus (`npm run build`), semua route balas 200 di server lokal.
-- Tes otomatis: `npm test` — 97 tes, 0 gagal (termasuk E2E alur tamu, retensi, pengingat, rekap).
-- Lint 0 error (`npm run lint`), typecheck bersih (`npm run typecheck`).
+- Build produksi lulus (`npm run build`, 27 route), semua route balas 200 di server lokal.
+- Tes otomatis: `npm test` — 125 tes di 23 berkas, 0 gagal (termasuk E2E alur tamu, retensi, pengingat, rekap, tema undangan).
+- Lint 0 error (5 warning), typecheck bersih (`npm run typecheck`).
+- Siap rilis: 145 DONE dari 182 item (80%); 12 item P0 belum selesai.
 - Yang menyala di mesin dev: web `http://localhost:3000` dan bot `@NusaInviteBot`
   (long polling). Dashboard Hermes sengaja dimatikan untuk menghemat RAM.
 
@@ -23,8 +24,9 @@ Ringkasan untuk melanjutkan pekerjaan. Sumber kebenaran tetap `checklist.md`
 | Ubah sesi acara | aksi `ubah` + form "Ubah sesi" |
 | Unggah aman | `lib/unggah.ts` (5 MB, JPG/PNG/WebP), `POST /api/unggah` |
 | Tema undangan | `boarding` (navy) dan `biru` (terang, animasi motion) — pilih dengan `/tema` |
-| Dashboard Mini App | header boarding pass, 4 tab, empty/loading/error, responsif 320 px |
-| Halaman tamu | tiket boarding pass + QR + form RSVP |
+| Konten undangan lanjutan di tema biru | Kisah (timeline), galeri berketerangan, protokol, parkir, turut mengundang, dress code, Maps, live, kutipan penutup, amplop digital — dirender `TemaBiru.tsx`, dibaca dari config jsonb. **Belum ada UI/API untuk mengisi** (checklist X.17) |
+| Halaman tamu | tiket boarding pass + QR + form RSVP, dua tema; desktop menampilkan bingkai HP landscape |
+| Dashboard Mini App | header boarding pass, 4 tab, empty/loading/error, responsif 320 px, ScanQR + cari nama |
 | Ikon & OG | `/icon`, `/apple-icon`, `/ikon/192|512`, `/og`, manifest |
 | CI + lint | `.github/workflows/ci.yml`, `eslint.config.mjs`, `.prettierrc.json` |
 | Rekap harian otomatis | `lib/rekap-harian.ts`, dipanggil `npm run bot` tiap 15 menit |
@@ -66,16 +68,33 @@ Semua langkahnya sudah ditulis rinci di **`docs/qa/uji-manual.md`**:
 6. Tidak perlu pg_dump lagi: cadangan memakai `npm run cadangkan` (logis, JSON.gz).
    Pemulihan sudah diuji round-trip (tes `cadangan.test.ts`).
 
+## Yang bisa dikerjakan dari repo (belum selesai)
+
+1. **X.17** — UI/API untuk mengisi konten undangan lanjutan (kisah, galeri, protokol, amplop digital).
+   Sekarang hanya bisa lewat SQL; tema biru sudah merender semuanya.
+2. **X.03** — halaman pratinjau undangan dari sisi pemilik.
+3. **S-NEXT.04** — pindahkan validasi route ke `lib/validasi.ts` (`ambilForm`) yang sudah ada dan diuji.
+4. **S-TG.05** — daftarkan sisa perintah di `setMyCommands` (`/buat`, `/sesi`, `/tema`, `/notif`, `/masuk`, `/petugas`, `/pesan`, `/status`).
+
 ## Cara menjalankan
 
 ```bash
-cd /opt/data/boardingpass
 npm run dev            # pengembangan (port 3000)
 npm run build && npm start   # produksi
-npm test               # semua tes
+npm test               # semua tes (125)
 npm run seed           # data contoh 120 tamu (PGlite)
 npm run bersihkan      # cek data yang akan dihapus kebijakan retensi
 npm run cadangkan      # cadangan JSON.gz ke ./cadangan (simpan 14 terakhir)
+```
+
+Catatan Windows: dua skrip memakai sintaks env POSIX (`VAR=nilai perintah`) sehingga gagal di
+PowerShell/cmd: `dev:local` dan `seed`. `npm run dev` sendiri jalan, tetapi tanpa `DATABASE_URL`
+ia tidak punya database; untuk PGlite lokal set env dulu:
+
+```powershell
+$env:ALLOW_PGLITE_DEV='1'; $env:NODE_ENV='development'
+node scripts/seed-dev.ts   # isi data contoh
+npm run dev                # jalankan web
 ```
 
 Login dashboard: kirim `/masuk` ke bot, lalu tempel kode di `/masuk`.
