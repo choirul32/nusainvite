@@ -73,7 +73,7 @@ export async function kirimRekapHarian(deps: {
       await kirimPesan(deps.botToken, { chat_id: t.ownerTgId, text: teksRekapHarian(namaAcara, r), parse_mode: 'HTML' }, { fetchImpl: deps.fetchImpl });
       await deps.db.query(
         `insert into audit (project_id, aksi, entitas, entitas_id, detail)
-         values ($1::bigint, 'rekap.harian', 'projects', $2::text, $3::jsonb)`,
+         values ($1::bigint, 'rekap.harian', 'projects', $2::text, $3::text::jsonb)`,
         [t.projectId, String(t.projectId), JSON.stringify({ hari })],
       );
       terkirim += 1;

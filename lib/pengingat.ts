@@ -41,7 +41,7 @@ export async function statusPengingat(db: Db, projectId: number, sekarang: Date 
 export async function catatPengingat(db: Db, projectId: number, jumlah: number): Promise<void> {
   await db.query(
     `insert into audit (project_id, aksi, entitas, entitas_id, detail)
-     values ($1::bigint, 'pengingat.kirim', 'guests', '', $2::jsonb)`,
+     values ($1::bigint, 'pengingat.kirim', 'guests', '', $2::text::jsonb)`,
     [projectId, JSON.stringify({ jumlah })],
   );
 }

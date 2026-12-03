@@ -22,7 +22,7 @@ export async function ambilOpsi(db: Db, projectId: number | string): Promise<Ops
 }
 
 export async function simpanOpsi(db: Db, projectId: number | string, opsi: OpsiNotif): Promise<void> {
-  await db.query(`update projects set notif = $2::jsonb where id = $1`, [projectId, JSON.stringify(opsi)]);
+  await db.query(`update projects set notif = $2::text::jsonb where id = $1`, [projectId, JSON.stringify(opsi)]);
 }
 
 export async function setOpsi(

@@ -57,7 +57,7 @@ export async function tambahAnggota(
     [projectId, tgId, nama],
   );
   await db.query(
-    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.tambah', 'members', $2::text, $3::jsonb)`,
+    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.tambah', 'members', $2::text, $3::text::jsonb)`,
     [projectId, String(tgId), JSON.stringify({ peran: 'petugas' })],
   );
   return { ok: true, anggota: { tgId: Number(row.tg_id), nama: row.nama, peran: row.peran, dibuat: row.created_at } };
@@ -74,7 +74,7 @@ export async function hapusAnggota(db: Db, projectId: number, tgId: number): Pro
 
   await db.query(`delete from members where project_id = $1 and tg_id = $2`, [projectId, id]);
   await db.query(
-    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.cabut', 'members', $2::text, $3::jsonb)`,
+    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'anggota.cabut', 'members', $2::text, $3::text::jsonb)`,
     [projectId, String(id), JSON.stringify({ peran: a.peran })],
   );
   return { ok: true };
