@@ -19,7 +19,8 @@
   --tb-rose: #e06d77;
   --tb-olive: #7b967a;
 
-  position: relative;
+  position: fixed;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,6 +28,7 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   color: var(--tb-ink);
   font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background:
@@ -47,6 +49,7 @@
   flex: 1;
   min-height: 0;
   width: 100%;
+  overflow: hidden;
   container-type: inline-size;
   container-name: layar;
 }
@@ -58,13 +61,12 @@
   flex: 1;
   min-height: 0;
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  max-width: 100%;
+  /* Tanpa overflow hidden: halaman lain harus tetap bisa dilukis & disentuh
+     saat trek digeser dengan transform (bukan scroll). Klip ada di .tb. */
+  overflow: visible;
+  touch-action: pan-y;
+  will-change: transform;
 }
 .tb-sheet::-webkit-scrollbar { display: none; }
 .tb-sheet:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: -3px; }
@@ -74,13 +76,12 @@
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 12px 16px;
+  touch-action: pan-y;
+  padding: 12px 16px 18px;
   display: flex;
   flex-direction: column;
   scrollbar-width: thin;
@@ -112,8 +113,8 @@
     flex: 0 0 auto;
     width: min(880px, calc(100vw - 80px));
     max-width: 880px;
-    height: min(500px, calc(100dvh - 120px));
-    min-height: 380px;
+    height: min(700px, calc(100dvh - 80px));
+    min-height: 420px;
     border: 10px solid #0f172a;
     border-radius: 30px;
     overflow: hidden;
@@ -193,12 +194,6 @@
   .tb.tb-mulai .tb-putar { display: none; }
 }
 
-/* Portrait (kunci landscape ditolak): tetap tampilkan ajakan memutar,
-   kecuali tamu memilih lanjut tegak. */
-@media (orientation: portrait) and (max-width: 899px) {
-  .tb.tb-mulai:not(.tb-tegak) .tb-layar { display: none; }
-  .tb.tb-mulai:not(.tb-tegak) .tb-putar { display: flex; }
-}
 
 /* ---------- Ajakan memutar (HP masih portrait) ---------- */
 .tb-putar {
@@ -507,4 +502,93 @@
   .tb-tombol { padding: 7px 12px; font-size: 11px; }
   .tb-buka { padding: 16px 20px; gap: 7px; }
   .tb-buka-tombol { padding: 11px 22px; }
+}
+
+
+/* ---------- Revisi: geser ber-spring, parallax, progres, hitung mundur ---------- */
+.tb-orb {
+  position: absolute;
+  z-index: 0;
+  width: 58vmax;
+  height: 58vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(46px);
+  opacity: 0.5;
+}
+.tb-orb-a { top: -26vmax; left: -14vmax; background: radial-gradient(circle, #bcd7ff 0%, rgba(188, 215, 255, 0) 68%); }
+.tb-orb-b { bottom: -30vmax; right: -12vmax; background: radial-gradient(circle, #ffd9dd 0%, rgba(255, 217, 221, 0) 66%); }
+
+.tb-layar { z-index: 1; }
+
+.tb-progres {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(0, 68, 131, 0.12);
+  overflow: hidden;
+}
+.tb-progres > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--tb-primary), #4d8fd6);
+  transform-origin: left center;
+}
+
+.tb-hitung {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+.tb-hitung-sel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  background: rgba(0, 68, 131, 0.06);
+  border: 1px solid rgba(0, 68, 131, 0.1);
+}
+.tb-hitung-sel strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--tb-primary);
+  font-variant-numeric: tabular-nums;
+}
+.tb-hitung-sel span {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+}
+
+@media (min-width: 900px) {
+  .tb-progres { bottom: 44px; }
+  .tb-orb { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-orb { display: none; }
+}
+
+.tb-sheet-tarik { cursor: grabbing; }
+.tb-sheet:active { cursor: grabbing; }
+
+/* Bingkai desktop lebih pendek dari HP sungguhan: rapatkan tiket sedikit
+   supaya AKD/RSP dan stubb QR tidak terpotong. */
+@media (min-width: 900px) {
+  .tb-halaman { padding: 8px 12px 10px; }
+  .tb-isi { gap: 9px; }
+  .tb-body { gap: 10px; padding: 12px 16px; }
+  .tb-couple { font-size: clamp(24px, 3.4vw, 33px); }
+  .tb-hitung-sel { padding: 4px 2px; }
+  .tb-hitung-sel strong { font-size: 16px; }
+  .tb-hitung-sel span { font-size: 8px; }
 }

@@ -53,32 +53,57 @@ const IkonBank = () => (
   </svg>
 );
 
+function sisaWaktu(mulai?: string): number {
+  if (!mulai) return 0;
+  return new Date(mulai).getTime() - Date.now();
+}
+
+/* Hitung mundur: angka bergerak tiap detik — interaksi ringan tanpa menambah dependensi. */
+function HitungMundur({ mulai }: { mulai?: string }) {
+  const [sisa, setSisa] = useState<number | null>(null);
+  useEffect(() => {
+    const tik = () => setSisa(sisaWaktu(mulai));
+    tik();
+    const t = setInterval(tik, 1000);
+    return () => clearInterval(t);
+  }, [mulai]);
+
+  if (sisa === null || sisa <= 0) return null;
+  const bagian: [number, string][] = [
+    [Math.floor(sisa / 86_400_000), 'hari'],
+    [Math.floor(sisa / 3_600_000) % 24, 'jam'],
+    [Math.floor(sisa / 60_000) % 60, 'menit'],
+    [Math.floor(sisa / 1000) % 60, 'detik'],
+  ];
+
+  return (
+    <div className="tb-hitung" role="timer" aria-label="Sisa waktu menuju acara">
+      {bagian.map(([n, label]) => (
+        <div className="tb-hitung-sel" key={label}>
+          <strong>{String(n).padStart(2, '0')}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function TemaBiru(props: Props) {
   const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks } = props;
   const kurangi = useReducedMotion();
   const trek = useRef<HTMLDivElement>(null);
   const [halamanAktif, setHalamanAktif] = useState(0);
-  const [tegak, setTegak] = useState(false);
   const [mulai, setMulai] = useState(false);
+  const [geser, setGeser] = useState(0);
+  const [menarik, setMenarik] = useState(false);
+  const totalRef = useRef(1);
+  const lebarRef = useRef(1);
+  const mulaiSentuh = useRef<{ x: number; y: number } | null>(null);
+  const arah = useRef<'x' | 'y' | null>(null);
 
-  /* Browser hanya mengizinkan kunci orientasi setelah sentuhan pengguna dan dalam
-     mode layar penuh. Jadi ketukan "Buka undangan" dipakai untuk meminta fullscreen
-     lalu mengunci landscape — seperti game HP. Bila ditolak (iOS Safari tidak
-     mendukung API ini), undangan tetap terbuka dan tampil ajakan memutar. */
-  const bukaUndangan = useCallback(async () => {
-    try {
-      const el = document.documentElement;
-      if (!document.fullscreenElement && el.requestFullscreen) {
-        await el.requestFullscreen({ navigationUI: 'hide' }).catch(() => undefined);
-      }
-      const orientasi = window.screen?.orientation as
-        | (ScreenOrientation & { lock?: (nilai: string) => Promise<void> })
-        | undefined;
-      if (orientasi?.lock) await orientasi.lock('landscape').catch(() => undefined);
-    } finally {
-      setMulai(true);
-    }
-  }, []);
+  /* Satu ketukan: masuk ke undangan. Tidak ada kunci orientasi — portrait dan
+     landscape sama-sama nyaman, jadi tamu tidak terjebak miring. */
+  const bukaUndangan = useCallback(() => setMulai(true), []);
 
   const muncul: Variants = kurangi
     ? { tampil: { opacity: 1, y: 0 } }
@@ -102,33 +127,89 @@ export default function TemaBiru(props: Props) {
     return (nama || '—').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || '—';
   };
 
-  const keHalaman = useCallback(
-    (i: number) => {
-      const el = trek.current;
-      if (!el) return;
-      const target = Math.max(0, Math.min(i, el.children.length - 1));
-      el.scrollTo({ left: target * el.clientWidth, behavior: kurangi ? 'auto' : 'smooth' });
-      setHalamanAktif(target);
-    },
-    [kurangi],
-  );
+  const keHalaman = useCallback((i: number) => {
+    const target = Math.max(0, Math.min(i, totalRef.current - 1));
+    setHalamanAktif(target);
+    setGeser(0);
+  }, []);
 
-  /* Index halaman mengikuti posisi geser, jadi titik navigasi tetap benar
-     walau tamu menggeser dengan jempol. */
+  /* Ukur lebar halaman; dipakai untuk ambang geser dan bar progres. */
   useEffect(() => {
     const el = trek.current;
     if (!el) return;
-    const hitung = () => {
-      const jumlah = el.children.length;
-      setHalamanAktif(jumlah ? Math.round(el.scrollLeft / el.clientWidth) : 0);
+    const ukur = () => {
+      lebarRef.current = el.clientWidth || 1;
     };
-    hitung();
-    el.addEventListener('scroll', hitung, { passive: true });
-    window.addEventListener('resize', hitung);
+    ukur();
+    const ro = new ResizeObserver(ukur);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  /* Halaman undangan tidak boleh membuat dokumen ikut tergulir. */
+  useEffect(() => {
+    const asal = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      el.removeEventListener('scroll', hitung);
-      window.removeEventListener('resize', hitung);
+      document.body.style.overflow = asal;
     };
+  }, []);
+
+  /* Geser dengan jari: kunci arah dulu supaya gulir tegak di dalam halaman tetap enak. */
+  const mulaiGeser = useCallback((e: React.PointerEvent) => {
+    if (kurangi) return;
+    mulaiSentuh.current = { x: e.clientX, y: e.clientY };
+    arah.current = null;
+    setMenarik(true);
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  }, [kurangi]);
+
+  const gerakGeser = useCallback(
+    (e: React.PointerEvent) => {
+      const m = mulaiSentuh.current;
+      if (!m) return;
+      const dx = e.clientX - m.x;
+      const dy = e.clientY - m.y;
+      if (!arah.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        arah.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (arah.current !== 'x') return;
+      const total = totalRef.current;
+      const diAwal = halamanAktif === 0 && dx > 0;
+      const diAkhir = halamanAktif === total - 1 && dx < 0;
+      setGeser(diAwal || diAkhir ? dx * 0.28 : dx);
+    },
+    [halamanAktif],
+  );
+
+  const lepasGeser = useCallback(
+    (e: React.PointerEvent) => {
+      const m = mulaiSentuh.current;
+      const dx = m ? e.clientX - m.x : 0;
+      const w = lebarRef.current || 1;
+      const horizontal = arah.current === 'x';
+      mulaiSentuh.current = null;
+      arah.current = null;
+      setMenarik(false);
+      setGeser(0);
+      if (!horizontal) return;
+      let target = halamanAktif;
+      if (dx < -w * 0.18) target += 1;
+      else if (dx > w * 0.18) target -= 1;
+      keHalaman(target);
+    },
+    [halamanAktif, keHalaman],
+  );
+
+  useEffect(() => {
+    const el = trek.current;
+    if (!el) return;
+    const tombol = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') setHalamanAktif((i) => Math.min(i + 1, totalRef.current - 1));
+      if (e.key === 'ArrowLeft') setHalamanAktif((i) => Math.max(i - 1, 0));
+    };
+    el.addEventListener('keydown', tombol);
+    return () => el.removeEventListener('keydown', tombol);
   }, []);
 
   const adaProfil = Boolean(acara.quoteTeks || acara.mempelai1.nama || acara.mempelai2.nama);
@@ -170,6 +251,10 @@ export default function TemaBiru(props: Props) {
                 {nama}
                 <span style={{ color: 'var(--tb-rose)', fontSize: '0.5em', marginLeft: 6 }}>♥</span>
               </h1>
+            </motion.div>
+
+            <motion.div variants={muncul}>
+              <HitungMundur mulai={sesi1?.mulai} />
             </motion.div>
 
             <motion.div className="tb-route" variants={muncul}>
@@ -419,7 +504,12 @@ export default function TemaBiru(props: Props) {
                 {acara.galeri.map((src, i) => (
                   <figure key={`${src}-${i}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`} loading="lazy" />
+                    <img
+                      src={`/api/gambar?u=${encodeURIComponent(src)}`}
+                      alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <figcaption>{acara.galeriKeterangan[i] || `Momen ${i + 1}`}</figcaption>
                   </figure>
                 ))}
@@ -613,11 +703,11 @@ export default function TemaBiru(props: Props) {
   });
 
   const totalHalaman = halaman.length;
+  totalRef.current = totalHalaman;
 
   return (
-    <main className={`tb${tegak ? ' tb-tegak' : ''}${mulai ? ' tb-mulai' : ''}`}>
-      {/* Pintu masuk: satu ketukan untuk fullscreen + kunci landscape,
-          karena browser tidak mengizinkannya tanpa sentuhan pengguna. */}
+    <main className={`tb${mulai ? ' tb-mulai' : ''}`}>
+      {/* Pintu masuk: satu ketukan, tanpa kunci orientasi. */}
       {!mulai && (
         <div className="tb-buka">
           <span className="tb-buka-eyebrow">Undangan pernikahan</span>
@@ -629,34 +719,36 @@ export default function TemaBiru(props: Props) {
           <button type="button" className="tb-tombol tb-tombol-isi tb-buka-tombol" onClick={bukaUndangan}>
             <IkonPesawat size={14} /> Buka undangan
           </button>
-          <p className="tb-buka-catatan">Undangan dibuka dalam posisi mendatar, seperti boarding pass.</p>
+          <p className="tb-buka-catatan">Bisa dibaca tegak maupun mendatar — geser untuk pindah halaman.</p>
         </div>
       )}
 
-      {/* HP masih portrait dan kunci orientasi tidak tersedia (mis. iOS Safari). */}
-      <div className="tb-putar" role="status">
-        <svg className="tb-putar-ikon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-          <path d="M10.5 5.2h3" />
-        </svg>
-        <p className="tb-putar-judul">Putar HP-mu</p>
-        <p className="tb-putar-teks">
-          Undangan ini dibaca dalam posisi mendatar (landscape), lalu geser ke samping untuk membuka halaman berikutnya.
-        </p>
-        <button type="button" className="tb-putar-lewati" onClick={() => setTegak(true)}>
-          Lanjut baca dalam posisi tegak
-        </button>
-      </div>
-
-      <p className="tb-hint">Pratinjau HP landscape · geser ke samping atau tekan panah</p>
+      <div
+        className="tb-orb tb-orb-a"
+        style={{ transform: `translate3d(${geser * -0.08}px, 0, 0)` }}
+        aria-hidden
+      />
+      <div
+        className="tb-orb tb-orb-b"
+        style={{ transform: `translate3d(${geser * 0.12}px, 0, 0)` }}
+        aria-hidden
+      />
       <div className="tb-layar">
         <div
-          className="tb-sheet"
+          className={`tb-sheet${menarik ? ' tb-sheet-tarik' : ''}`}
           ref={trek}
           tabIndex={0}
           role="region"
           aria-roledescription="korsel"
           aria-label={`Undangan ${nama}`}
+          onPointerDown={mulaiGeser}
+          onPointerMove={gerakGeser}
+          onPointerUp={lepasGeser}
+          onPointerCancel={lepasGeser}
+          style={{
+            transform: `translate3d(calc(${-halamanAktif * 100}% + ${geser}px), 0, 0)`,
+            transition: menarik ? 'none' : 'transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
         >
           {halaman.map((h, i) => (
             <section
@@ -669,6 +761,14 @@ export default function TemaBiru(props: Props) {
               <div className="tb-isi">{h.isi}</div>
             </section>
           ))}
+        </div>
+
+        <div className="tb-progres" aria-hidden>
+          <span
+            style={{
+              width: `${Math.min(100, Math.max(4, ((halamanAktif + -geser / (lebarRef.current || 1)) / Math.max(1, totalHalaman - 1)) * 100))}%`,
+            }}
+          />
         </div>
 
         <nav className="tb-nav" aria-label="Navigasi halaman undangan">
