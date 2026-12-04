@@ -16,9 +16,10 @@ export async function GET() {
       where project_id = $1 and dihapus_pada is null order by nama`,
     [s.projectId],
   );
+  const dasar = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   const csv = keCsv([
     ['nama', 'kuota', 'kategori', 'link'],
-    ...baris.map((b) => [b.nama, b.kuota, b.kategori || '', `/u/${b.token}`]),
+    ...baris.map((b) => [b.nama, b.kuota, b.kategori || '', `${dasar}/u/${b.token}`]),
   ]);
   return new NextResponse(csv, {
     headers: {

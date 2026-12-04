@@ -1,6 +1,8 @@
 /* Satu pintu untuk panggilan Bot API: timeout, retry 429/5xx, dan pemecahan
    pesan > 4096 karakter (batas Telegram). Dipakai bot dan notifikasi. */
 
+export type HasilTelegram = { ok?: boolean; result?: { message_id: number }; description?: string };
+
 export type OpsiKirim = { timeoutMs?: number; maksPercobaan?: number; fetchImpl?: typeof fetch };
 
 export function pecahPesan(teks: string, batas = 4000): string[] {
@@ -17,10 +19,10 @@ export function pecahPesan(teks: string, batas = 4000): string[] {
   return bagian;
 }
 
-async function panggil(metode: string, isi: Record<string, unknown>, token: string, opsi: OpsiKirim): Promise<{ ok?: boolean } | null> {
+async function panggil(metode: string, isi: Record<string, unknown>, token: string, opsi: OpsiKirim): Promise<HasilTelegram | null> {
   const f = opsi.fetchImpl || fetch;
   const maks = opsi.maksPercobaan ?? 3;
-  let terakhir: { ok?: boolean } | null = null;
+  let terakhir: HasilTelegram | null = null;
   for (let i = 0; i < maks; i++) {
     const ctrl = new AbortController();
     const jam = setTimeout(() => ctrl.abort(), opsi.timeoutMs ?? 8000);
@@ -31,7 +33,7 @@ async function panggil(metode: string, isi: Record<string, unknown>, token: stri
         body: JSON.stringify(isi),
         signal: ctrl.signal,
       });
-      const data = (await r.json().catch(() => ({}))) as { ok?: boolean; parameters?: { retry_after?: number } };
+      const data = (await r.json().catch(() => ({}))) as HasilTelegram & { parameters?: { retry_after?: number } };
       if (data?.ok) return data;
       // 429: hormati retry_after, jangan mengulang terlalu cepat.
       if (r.status === 429) {
@@ -99,10 +101,43 @@ export async function kirimPesan(
   token: string,
   isi: { chat_id: number | string; text: string; parse_mode?: string; reply_markup?: unknown },
   opsi: OpsiKirim = {},
-): Promise<{ ok?: boolean } | null> {
-  let hasil: { ok?: boolean } | null = null;
+): Promise<HasilTelegram | null> {
+  let hasil: HasilTelegram | null = null;
   for (const potong of pecahPesan(isi.text)) {
     hasil = await panggil('sendMessage', { ...isi, text: potong }, token, opsi);
   }
   return hasil;
+}
+
+type IsiSalin = { chat_id: number | string; from_chat_id: number | string; message_id: number };
+
+export function teruskanPesan(token: string, isi: IsiSalin, opsi: OpsiKirim = {}): Promise<HasilTelegram | null> {
+  return panggil('forwardMessage', isi, token, opsi);
+}
+
+export function salinPesan(token: string, isi: IsiSalin, opsi: OpsiKirim = {}): Promise<HasilTelegram | null> {
+  return panggil('copyMessage', isi, token, opsi);
+}
+
+/* Kirim berkas teks (mis. CSV) sebagai dokumen: multipart, tanpa retry. */
+export async function kirimDokumen(
+  token: string,
+  isi: { chat_id: number | string; namaBerkas: string; isi: string; caption?: string },
+  opsi: OpsiKirim = {},
+): Promise<HasilTelegram | null> {
+  const f = opsi.fetchImpl || fetch;
+  const ctrl = new AbortController();
+  const jam = setTimeout(() => ctrl.abort(), opsi.timeoutMs ?? 15000);
+  try {
+    const fd = new FormData();
+    fd.append('chat_id', String(isi.chat_id));
+    if (isi.caption) fd.append('caption', isi.caption);
+    fd.append('document', new Blob([isi.isi], { type: 'text/csv' }), isi.namaBerkas);
+    const r = await f(`https://api.telegram.org/bot${token}/sendDocument`, { method: 'POST', body: fd, signal: ctrl.signal });
+    return (await r.json().catch(() => ({}))) as HasilTelegram;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(jam);
+  }
 }

@@ -8,7 +8,9 @@ import { kirimPesan, jawabCallback, editPesan } from './telegram-api.ts';
 import { menuUtama, submenu, judulSubmenu, GRUP, HAPUS_KEYBOARD, perintahDariMenu, type PeranMenu } from './menu.ts';
 import { setujui, mintaRevisi } from './persetujuan.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
-import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
+import { teruskanKeAdmin, balasAdmin } from './relay.ts';
+import { kirimLinkTamu } from './link-tamu.ts';
+import { sudahLunas, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
   update_id: number;
@@ -24,6 +26,11 @@ export type Update = {
     from?: { id: number; first_name?: string };
     text?: string;
     photo?: { file_id: string }[];
+    document?: { file_id: string };
+    caption?: string;
+    reply_to_message?: { message_id: number };
+    video?: { file_id: string };
+    voice?: { file_id: string };
   };
 };
 
@@ -192,6 +199,36 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   );
   if (!baru) return { dibalas: false, alasan: 'update ganda' };
 
+  /* Relay admin <-> klien. Perintah (teks diawali '/', atau tombol menu) tidak ikut. */
+  const teksMentah = (pesan.text || '').trim();
+  const adalahPerintah = (perintahDariMenu(teksMentah) ?? teksMentah).startsWith('/');
+  if (!adalahPerintah) {
+    if (deps.adminTgId !== undefined && pesan.from.id === deps.adminTgId) {
+      if (pesan.reply_to_message) {
+        await balasAdmin(deps, pesan);
+        return { dibalas: true };
+      }
+    } else if (await peranBot(deps, pesan.from.id) === 'klien') {
+      const pid = await proyekKlien(deps, pesan.from.id);
+      if (pid !== null && await sudahLunas(deps.db, pid)) {
+        const adaIsi = Boolean(pesan.text || pesan.photo?.length || pesan.document || pesan.video || pesan.voice);
+        if (adaIsi) {
+          const [o] = await deps.db.query<{ kode: string | null }>(
+            `select kode from orders where project_id = $1 order by dibuat_pada desc limit 1`, [pid],
+          );
+          const acara = await ambilAcara(deps.db, pid).catch(() => null);
+          const namaAcara = acara?.draft?.nama1 || acara?.draft?.nama2
+            ? [acara.draft.nama1, acara.draft.nama2].filter(Boolean).join(' & ') : (pesan.from.first_name || '');
+          const ok = await teruskanKeAdmin(deps, pesan, { projectId: pid, kode: o?.kode, nama: namaAcara });
+          await kirim(deps, pesan.chat.id, ok
+            ? 'Pesan diteruskan ke admin ✅'
+            : 'Pesan belum bisa diteruskan ke admin. Coba lagi sebentar lagi.');
+          return { dibalas: true };
+        }
+      }
+    }
+  }
+
   // Bukti transfer berupa foto: simpan ke pesanan yang masih menunggu bayar (dicari lewat tg_id).
   if (pesan.photo?.length) {
     const o = await pesananAktif(deps.db, pesan.from.id);
@@ -314,6 +351,17 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
 
   if (PERINTAH_ADMIN_SAJA.includes(perintah) && peran === 'klien') {
     await kirim(deps, pesan.chat.id, DIKERJAKAN_ADMIN);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/link' && peran === 'klien') {
+    const projectId = await proyekKlien(deps, pesan.from.id);
+    const acara = projectId === null ? null : await ambilAcara(deps.db, projectId);
+    if (projectId === null || !acara?.publishedAt) {
+      await kirim(deps, pesan.chat.id, 'Daftar link tersedia setelah undangan diterbitkan.');
+      return { dibalas: true };
+    }
+    await kirimLinkTamu({ db: deps.db, botToken: deps.botToken, appUrl: deps.appUrl, fetchImpl: deps.fetchImpl }, projectId);
     return { dibalas: true };
   }
 
