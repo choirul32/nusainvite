@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import type { Acara, Sesi } from '@/lib/undangan';
 
@@ -58,6 +59,61 @@ function sisaWaktu(mulai?: string): number {
   return new Date(mulai).getTime() - Date.now();
 }
 
+/* Berkas kalender (.ics) dibuat di peramban — tanpa server, tanpa dependensi. */
+function unduhKalender(nama: string, sesi: Sesi[]) {
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = (t: string) => t.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+  const baris = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nusainvite//ID', 'CALSCALE:GREGORIAN'];
+  for (const s of sesi) {
+    const awal = new Date(s.mulai);
+    if (Number.isNaN(awal.getTime())) continue;
+    const akhir = new Date(awal.getTime() + 3 * 3_600_000);
+    baris.push(
+      'BEGIN:VEVENT',
+      `UID:${s.id}@nusainvite`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(awal)}`,
+      `DTEND:${fmt(akhir)}`,
+      `SUMMARY:${esc(`${s.nama} — ${nama}`)}`,
+      `LOCATION:${esc(s.lokasi || '')}`,
+      'END:VEVENT',
+    );
+  }
+  baris.push('END:VCALENDAR');
+  const url = URL.createObjectURL(new Blob([baris.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'undangan.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* Confetti ringan: potongan kertas jatuh dari atas, hilang sendiri. */
+function Confetti() {
+  const warna = ['#004483', '#e0527a', '#f0b429', '#2e9e5b', '#7aa7e0'];
+  const potong = Array.from({ length: 36 }, (_, i) => ({
+    i,
+    x: (i * 97) % 100,
+    d: 0.9 + ((i * 37) % 10) / 10,
+    tunda: ((i * 13) % 6) / 10,
+    putar: ((i * 53) % 720) - 360,
+    warna: warna[i % warna.length],
+  }));
+  return (
+    <div className="tb-confetti" aria-hidden>
+      {potong.map((p) => (
+        <motion.span
+          key={p.i}
+          style={{ left: `${p.x}%`, background: p.warna }}
+          initial={{ y: -20, opacity: 1, rotate: 0 }}
+          animate={{ y: '100vh', opacity: [1, 1, 0], rotate: p.putar }}
+          transition={{ duration: p.d + 1.2, delay: p.tunda, ease: 'easeIn' }}
+        />
+      ))}
+    </div>
+  );
+}
+
 /* Hitung mundur: angka bergerak tiap detik — interaksi ringan tanpa menambah dependensi. */
 function HitungMundur({ mulai }: { mulai?: string }) {
   const [sisa, setSisa] = useState<number | null>(null);
@@ -91,6 +147,7 @@ function HitungMundur({ mulai }: { mulai?: string }) {
 export default function TemaBiru(props: Props) {
   const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks } = props;
   const kurangi = useReducedMotion();
+  const router = useRouter();
   const trek = useRef<HTMLDivElement>(null);
   const [halamanAktif, setHalamanAktif] = useState(0);
   const [mulai, setMulai] = useState(false);
@@ -100,6 +157,46 @@ export default function TemaBiru(props: Props) {
   const lebarRef = useRef(1);
   const mulaiSentuh = useRef<{ x: number; y: number } | null>(null);
   const arah = useRef<'x' | 'y' | null>(null);
+  const [kirim, setKirim] = useState(false);
+  const [hasilRsvp, setHasilRsvp] = useState<{ ok: boolean; teks: string } | null>(
+    statusRsvp ? { ok: statusRsvp === 'ok', teks: statusRsvp === 'ok' ? 'RSVP tersimpan. Terima kasih!' : decodeURIComponent(statusRsvp) } : null,
+  );
+  const [pesta, setPesta] = useState(0);
+  const [tersalin, setTersalin] = useState(false);
+
+  const kirimRsvp = useCallback(
+    async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      if (kirim) return;
+      setKirim(true);
+      try {
+        const r = await fetch('/api/rsvp', { method: 'POST', body: new FormData(e.currentTarget), headers: { 'x-rsvp-json': '1' } });
+        const j = (await r.json().catch(() => ({}))) as { ok?: boolean; galat?: string };
+        if (j.ok) {
+          setHasilRsvp({ ok: true, teks: 'RSVP tersimpan. Terima kasih!' });
+          setPesta((n) => n + 1);
+          router.refresh();
+        } else {
+          setHasilRsvp({ ok: false, teks: j.galat || 'Gagal menyimpan. Coba lagi.' });
+        }
+      } catch {
+        setHasilRsvp({ ok: false, teks: 'Koneksi bermasalah. Coba lagi.' });
+      } finally {
+        setKirim(false);
+      }
+    },
+    [kirim, router],
+  );
+
+  const salinRekening = useCallback(async (teks: string) => {
+    try {
+      await navigator.clipboard.writeText(teks);
+      setTersalin(true);
+      setTimeout(() => setTersalin(false), 2000);
+    } catch {
+      setHasilRsvp({ ok: false, teks: 'Tidak bisa menyalin otomatis — tekan lama nomornya.' });
+    }
+  }, []);
 
   /* Satu ketukan: masuk ke undangan. Tidak ada kunci orientasi — portrait dan
      landscape sama-sama nyaman, jadi tamu tidak terjebak miring. */
@@ -174,7 +271,7 @@ export default function TemaBiru(props: Props) {
   const muncul: Variants = kurangi
     ? { tampil: { opacity: 1, y: 0 } }
     : {
-        sembunyi: { opacity: 0, y: 18 },
+        sembunyi: { opacity: 0.3, y: 14 },
         tampil: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0, 0, 1] } },
       };
 
@@ -224,10 +321,10 @@ export default function TemaBiru(props: Props) {
   /* Geser dengan jari: kunci arah dulu supaya gulir tegak di dalam halaman tetap enak. */
   const mulaiGeser = useCallback((e: React.PointerEvent) => {
     if (kurangi) return;
+    /* Sentuhan di tombol, tautan, atau isian form tidak boleh jadi geseran. */
+    if ((e.target as HTMLElement).closest('button, a, input, select, textarea, label')) return;
     mulaiSentuh.current = { x: e.clientX, y: e.clientY };
     arah.current = null;
-    setMenarik(true);
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   }, [kurangi]);
 
   const gerakGeser = useCallback(
@@ -238,6 +335,11 @@ export default function TemaBiru(props: Props) {
       const dy = e.clientY - m.y;
       if (!arah.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
         arah.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        /* Tangkap pointer hanya setelah pasti geser mendatar, supaya klik tetap sampai ke tombol. */
+        if (arah.current === 'x') {
+          setMenarik(true);
+          (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+        }
       }
       if (arah.current !== 'x') return;
       const total = totalRef.current;
@@ -288,12 +390,18 @@ export default function TemaBiru(props: Props) {
   const indeksRsvp = total - 1;
 
   const halaman: { kunci: string; judul: string; isi: React.ReactNode }[] = [];
+  /* Animasi masuk diputar ulang tiap halaman jadi aktif (dan baru setelah undangan dibuka),
+     bukan sekali saat dimuat — kalau tidak, halaman 2+ selesai beranimasi di luar layar. */
+  const aktifSaatIni = () => ({
+    initial: 'sembunyi' as const,
+    animate: mulai && halaman.length === halamanAktif ? ('tampil' as const) : ('sembunyi' as const),
+  });
 
   halaman.push({
     kunci: 'tiket',
     judul: 'Boarding pass',
     isi: (
-      <motion.div className="tb-ticket" variants={wadah} initial="sembunyi" animate="tampil">
+      <motion.div className="tb-ticket" variants={wadah} {...aktifSaatIni()}>
         <div className="tb-main">
           <div className="tb-band">
             <span className="tb-band-title">
@@ -467,7 +575,7 @@ export default function TemaBiru(props: Props) {
       kunci: 'profil',
       judul: 'Itinerary & profil',
       isi: (
-        <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate="tampil">
+        <motion.div className="tb-seksi" variants={muncul} {...aktifSaatIni()}>
           <div className="tb-band">
             <span className="tb-band-title"><IkonKalender /> Itinerary &amp; Profil</span>
             <span className="tb-band-meta">KTL ✈ MRT</span>
@@ -523,13 +631,16 @@ export default function TemaBiru(props: Props) {
               </p>
             )}
 
-            {acara.mapsUrl && (
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {acara.mapsUrl && (
                 <a className="tb-tombol" href={acara.mapsUrl} target="_blank" rel="noopener noreferrer">
                   <IkonPin /> Buka Google Maps
                 </a>
-              </div>
-            )}
+              )}
+              <button type="button" className="tb-tombol" onClick={() => unduhKalender(nama, sesi)}>
+                <IkonKalender /> Simpan ke kalender
+              </button>
+            </div>
           </div>
         </motion.div>
       ),
@@ -541,7 +652,7 @@ export default function TemaBiru(props: Props) {
       kunci: 'kisah',
       judul: 'Kisah & galeri',
       isi: (
-        <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate="tampil">
+        <motion.div className="tb-seksi" variants={muncul} {...aktifSaatIni()}>
           <div className="tb-band">
             <span className="tb-band-title">Flight Log · Kisah Cinta &amp; Galeri</span>
             <span className="tb-band-meta">
@@ -597,7 +708,7 @@ export default function TemaBiru(props: Props) {
     kunci: 'lokasi',
     judul: 'Lokasi & protokol',
     isi: (
-      <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate="tampil">
+      <motion.div className="tb-seksi" variants={muncul} {...aktifSaatIni()}>
         <div className="tb-band">
           <span className="tb-band-title">Panduan Lokasi &amp; Protokol</span>
           <span className="tb-band-meta">GATE KTL</span>
@@ -663,7 +774,7 @@ export default function TemaBiru(props: Props) {
       kunci: 'amplop',
       judul: 'Amplop digital',
       isi: (
-        <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate="tampil">
+        <motion.div className="tb-seksi" variants={muncul} {...aktifSaatIni()}>
           <div className="tb-band">
             <span className="tb-band-title"><IkonBank /> Amplop Digital</span>
             <span className="tb-band-meta">TANDA KASIH</span>
@@ -674,6 +785,9 @@ export default function TemaBiru(props: Props) {
                 <div className="tb-info-label">Transfer Bank</div>
                 <div className="tb-info-nilai">{acara.rekening.bank}</div>
                 <div className="tb-rekening-nomor">{acara.rekening.nomor}</div>
+                <button type="button" className="tb-tombol tb-salin" onClick={() => salinRekening(acara.rekening!.nomor)}>
+                  {tersalin ? '✓ Tersalin' : 'Salin nomor'}
+                </button>
                 {acara.rekening.atasNama && <div className="tb-info-sub">a.n. {acara.rekening.atasNama}</div>}
               </div>
             )}
@@ -697,17 +811,25 @@ export default function TemaBiru(props: Props) {
     kunci: 'rsvp',
     judul: 'Konfirmasi RSVP',
     isi: (
-      <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate="tampil">
+      <motion.div className="tb-seksi" variants={muncul} {...aktifSaatIni()}>
         <div className="tb-band">
           <span className="tb-band-title">Check-in &amp; Konfirmasi RSVP</span>
           <span className="tb-badge" style={{ background: 'var(--tb-primary)', color: '#fff' }}>{guest.kategori || 'VIP'}</span>
         </div>
         <div className="tb-seksi-isi">
-          {statusRsvp === 'ok' && <div className="tb-pesan-ok">RSVP tersimpan. Terima kasih!</div>}
-          {statusRsvp && statusRsvp !== 'ok' && <div className="tb-pesan-err">{decodeURIComponent(statusRsvp)}</div>}
+          {hasilRsvp && (
+            <motion.div
+              className={hasilRsvp.ok ? 'tb-pesan-ok' : 'tb-pesan-err'}
+              role="status"
+              initial={kurangi ? undefined : { opacity: 0, scale: 0.96 }}
+              animate={kurangi ? undefined : { opacity: 1, scale: 1 }}
+            >
+              {hasilRsvp.ok ? '✓ ' : ''}{hasilRsvp.teks}
+            </motion.div>
+          )}
 
           {!kadaluarsa ? (
-            <form action="/api/rsvp" method="post">
+            <form action="/api/rsvp" method="post" onSubmit={kirimRsvp}>
               <input type="hidden" name="token" value={token} />
               {sesi.map((s) => {
                 const r = rsvp[s.id];
@@ -732,9 +854,15 @@ export default function TemaBiru(props: Props) {
                   </fieldset>
                 );
               })}
-              <button type="submit" className="tb-tombol tb-tombol-isi tb-tombol-blok" style={{ padding: '13px 16px', fontSize: 13 }}>
-                Kirim konfirmasi
-              </button>
+              <motion.button
+                type="submit"
+                disabled={kirim}
+                className="tb-tombol tb-tombol-isi tb-tombol-blok"
+                style={{ padding: '13px 16px', fontSize: 13 }}
+                whileTap={kurangi ? undefined : { scale: 0.97 }}
+              >
+                {kirim ? 'Mengirim…' : 'Kirim konfirmasi'}
+              </motion.button>
               {batasTeks && <p className="tb-teks" style={{ marginTop: 8 }}>Bisa diubah sampai {batasTeks}.</p>}
             </form>
           ) : (
@@ -835,6 +963,7 @@ export default function TemaBiru(props: Props) {
         style={{ transform: `translate3d(${geser * 0.12}px, 0, 0)` }}
         aria-hidden
       />
+      {pesta > 0 && !kurangi && <Confetti key={pesta} />}
       <div className="tb-layar">
         <div
           className={`tb-sheet${menarik ? ' tb-sheet-tarik' : ''}`}

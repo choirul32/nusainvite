@@ -670,3 +670,8 @@
 .tb-keluar:active { transform: scale(0.97); }
 .tb-keluar:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: 2px; }
 .tb-keluar-aktif { background: var(--tb-primary); color: #fff; border-color: var(--tb-primary); }
+
+/* Confetti setelah RSVP & tombol salin */
+.tb-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+.tb-confetti span { position: absolute; top: 0; width: 8px; height: 12px; border-radius: 2px; }
+.tb-salin { align-self: flex-start; margin-top: 6px; }

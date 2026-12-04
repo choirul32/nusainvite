@@ -27,7 +27,9 @@ export async function POST(req: Request) {
   const host = req.headers.get('host') || '';
   if (asal && !asal.endsWith(host)) return gagal('origin tidak cocok', 403);
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return NextResponse.redirect(new URL('/u/tidak-valid', req.url), 303);
-  if (dibatasi(token)) return NextResponse.redirect(new URL(`/u/${token}?rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`, req.url), 303);
+  const terlaluSering = dibatasi(token);
+  if (terlaluSering && req.headers.get('x-rsvp-json') === '1') return NextResponse.json({ ok: false, galat: 'Terlalu sering. Coba lagi sebentar.' }, { status: 429 });
+  if (terlaluSering) return NextResponse.redirect(new URL(`/u/${token}?rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`, req.url), 303);
 
   const db = await getDb();
   let terakhirGalat = '';
@@ -48,6 +50,11 @@ export async function POST(req: Request) {
   }
 
   catatLog(terakhirGalat ? 'warn' : 'info', 'rsvp', { galat: terakhirGalat || undefined });
+
+  /* Klien undangan mengirim lewat fetch (tanpa muat ulang halaman) dan minta JSON. */
+  if (req.headers.get('x-rsvp-json') === '1') {
+    return NextResponse.json(terakhirGalat ? { ok: false, galat: terakhirGalat } : { ok: true }, { status: terakhirGalat ? 400 : 200 });
+  }
 
   const url = terakhirGalat
     ? new URL(`/u/${token}?rsvp=${encodeURIComponent(terakhirGalat)}`, req.url)
