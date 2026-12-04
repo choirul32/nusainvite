@@ -21,10 +21,15 @@ console.log(`BOT: @${me.result.username} siap (long polling)`);
 
 await api('setMyCommands', {
   commands: [
-    { command: 'start', description: 'Buka dashboard' },
+    { command: 'start', description: 'Menu utama' },
     { command: 'rekap', description: 'Angka RSVP dan check-in' },
-    { command: 'tamu', description: 'Tambah tamu: /tamu Nama | kuota' },
-    { command: 'terbit', description: 'Terbitkan perubahan (pemilik)' },
+    { command: 'link', description: 'Tautan undangan tamu' },
+    { command: 'pengingat', description: 'Teks untuk tamu yang belum jawab' },
+    { command: 'notif', description: 'Atur notifikasi' },
+    { command: 'status', description: 'Status pesanan' },
+    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
+    { command: 'template', description: 'Template dan harga' },
+    { command: 'pesan', description: 'Buat pesanan' },
     { command: 'bantuan', description: 'Daftar perintah' },
   ],
 });

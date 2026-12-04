@@ -1,7 +1,7 @@
 export const metadata = { title: 'Masuk — Nusainvite' };
 export const dynamic = 'force-dynamic';
 
-/* Pintu masuk untuk pemilik/petugas yang membuka dashboard di browser biasa
+/* Pintu masuk untuk admin/petugas yang membuka dashboard di browser biasa
    (bukan Mini App Telegram). Kodenya didapat dari perintah /masuk di bot. */
 export default async function Masuk({ searchParams }: {
   searchParams: Promise<{ kode?: string; err?: string }>;

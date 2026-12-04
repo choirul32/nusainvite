@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../lib/db.ts';
-import { ambilAcara, simpanDraft, terbitkan, tambahSesi, hapusSesi } from '../lib/acara.ts';
+import { ambilAcara, simpanDraft, ubahTema, terbitkan, tambahSesi, hapusSesi } from '../lib/acara.ts';
 import { checkinScope } from '../lib/checkin-scope.ts';
 
 const pg = new PGlite();
@@ -94,4 +94,14 @@ test('sesi dengan waktu tidak sah ditolak', async () => {
   await siapkan();
   const h = await tambahSesi(db, 1, { nama: 'Sesi', mulai: 'bukan tanggal' });
   assert.equal(h.ok, false);
+});
+
+test('ubahTema hanya menulis draft dan baru berlaku setelah diterbitkan', async () => {
+  await siapkan();
+  assert.deepEqual(await ubahTema(db, 1, 'biru'), { ok: true });
+  const [p] = await db.query<{ draft: unknown; terbit: unknown }>(`select draft_config draft, published_config terbit from projects where id = 1`);
+  assert.equal((p.draft as { tema?: string }).tema, 'biru');
+  assert.equal((p.terbit as { tema?: string }).tema, undefined, 'published_config tidak disentuh');
+  assert.equal((await ubahTema(db, 1, 'ungu' as never)).ok, false);
+  assert.equal((await ubahTema(db, 999, 'biru')).ok, false);
 });

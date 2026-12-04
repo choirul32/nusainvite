@@ -1,8 +1,5 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { sesiSah } from '@/lib/anggota';
-import { getDb, dbSiap } from '@/lib/db';
+import { sesiAdmin } from '@/lib/pengelola';
 import { tambahTamu } from '@/lib/tamu';
 import { validasiTamuCsv, keCsv } from '@/lib/csv';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -10,19 +7,10 @@ import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
-async function sesiPemilik() {
-  const c = await cookies();
-  const s = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  return s && s.peran === 'pemilik' ? s : null;
-}
-
 export async function GET() {
-  if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'database belum siap' }, { status: 503 });
-  const s = await sesiPemilik();
-  if (!s) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai pemilik' }, { status: 401 });
-
-  const db = await getDb();
-  if (!(await sesiSah(db, s))) return NextResponse.json({ ok: false, alasan: 'akses sudah dicabut' }, { status: 401 });
+  const a = await sesiAdmin();
+  if (!a) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai admin' }, { status: 401 });
+  const { sesi: s, db } = a;
   const baris = await db.query<{ nama: string; kuota: number; token: string; kategori: string }>(
     `select nama, kuota, token, kategori from guests
       where project_id = $1 and dihapus_pada is null order by nama`,
@@ -42,9 +30,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'database belum siap' }, { status: 503 });
-  const s = await sesiPemilik();
-  if (!s) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai pemilik' }, { status: 401 });
+  const a = await sesiAdmin();
+  if (!a) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai admin' }, { status: 401 });
+  const { sesi: s, db } = a;
 
   const asal = req.headers.get('origin') || '';
   if (asal && !asal.endsWith(req.headers.get('host') || '')) {
@@ -55,10 +43,6 @@ export async function POST(req: Request) {
 
   const fd = await req.formData();
   const aksi = String(fd.get('aksi') || '');
-  const db = await getDb();
-  if (!(await sesiSah(db, s))) {
-    return NextResponse.json({ ok: false, alasan: 'akses sudah dicabut' }, { status: 401 });
-  }
 
   if (aksi === 'impor') {
     const berkas = fd.get('berkas');
@@ -108,7 +92,7 @@ export async function POST(req: Request) {
     await db.query(
       `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id, detail)
        values ($1::bigint, $2::bigint, 'tamu.hapusdata', 'guests', $3, $4::text::jsonb)`,
-      [s.projectId, s.tgId, id, JSON.stringify({ alasan: 'permintaan pemilik' })],
+      [s.projectId, s.tgId, id, JSON.stringify({ alasan: 'permintaan admin' })],
     );
     catatLog('info', 'tamu.hapusdata', { projectId: s.projectId, aktor: s.tgId });
     return NextResponse.redirect(new URL('/app?tab=tamu&ok=' + encodeURIComponent('Data tamu dihapus permanen'), req.url), 303);

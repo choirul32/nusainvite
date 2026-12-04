@@ -5,7 +5,7 @@ export type Template = { id: string; kode: string; nama: string; deskripsi: stri
 export type StatusPesanan = 'menunggu_bayar' | 'menunggu_verifikasi' | 'lunas' | 'batal';
 export type Pesanan = {
   id: string; kode: string; status: StatusPesanan; harga: number;
-  projectId: string; templateKode: string | null; templateNama: string | null;
+  tgId: string | null; projectId: string | null; templateKode: string | null; templateNama: string | null;
   buktiFileId: string | null;
 };
 
@@ -24,21 +24,18 @@ function kodeBayar(): string {
 
 export type HasilPesan = { ok: true; pesanan: Pesanan } | { ok: false; alasan: string };
 
-/* Pesan satu template: buat project (masih kosong) + anggota pemilik + order menunggu bayar. */
+/* Pesan satu template: hanya membuat order menunggu bayar. Project + anggota klien
+   baru dibuat saat admin menandai lunas (lihat tandaiLunas). */
 export async function buatPesanan(db: Db, input: { tgId: number; nama: string; kodeTemplate: string }): Promise<HasilPesan> {
   const [t] = await db.query<{ id: string; kode: string; nama: string; harga: number }>(
     `select id::text, kode, nama, harga from templates where kode = $1 and aktif`, [input.kodeTemplate],
   );
   if (!t) return { ok: false, alasan: 'template tidak ditemukan' };
 
-  const [p] = await db.query<{ id: string }>(
-    `insert into projects (owner_tg_id, draft_config, template_id) values ($1, '{}'::jsonb, $2) returning id::text`,
-    [input.tgId, t.id],
-  );
-  await db.query(
-    `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'pemilik')`,
-    [p.id, input.tgId, (input.nama || '').slice(0, 80)],
-  );
+  const aktif = await db.query(`select 1 from orders where tg_id = $1 and status <> 'batal' limit 1`, [input.tgId]);
+  if (aktif.length > 0) return { ok: false, alasan: 'kamu sudah punya pesanan aktif. Cek /status' };
+  const klien = await db.query(`select 1 from members where tg_id = $1 and peran in ('klien','pemilik') limit 1`, [input.tgId]);
+  if (klien.length > 0) return { ok: false, alasan: 'kamu sudah punya acara. Satu akun Telegram untuk satu acara' };
 
   // Kode unik; ulangi kalau kebetulan bentrok.
   let kode = kodeBayar();
@@ -49,28 +46,27 @@ export async function buatPesanan(db: Db, input: { tgId: number; nama: string; k
   }
 
   const [o] = await db.query<Pesanan>(
-    `insert into orders (project_id, template_id, kode, harga)
-     values ($1, $2, $3, $4)
-     returning id::text, kode, status, harga, project_id::text as "projectId", null::text as "templateKode", null::text as "templateNama", bukti_file_id as "buktiFileId"`,
-    [p.id, t.id, kode, t.harga],
+    `insert into orders (tg_id, nama, template_id, kode, harga)
+     values ($1, $2, $3, $4, $5)
+     returning id::text, kode, status, harga, tg_id::text as "tgId", project_id::text as "projectId", null::text as "templateKode", null::text as "templateNama", bukti_file_id as "buktiFileId"`,
+    [input.tgId, (input.nama || '').slice(0, 80), t.id, kode, t.harga],
   );
   await db.query(
-    `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values ($1::bigint, $2::bigint, 'pesanan.buat', 'orders', $3)`,
-    [p.id, input.tgId, o.id],
+    `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values (null, $1::bigint, 'pesanan.buat', 'orders', $2)`,
+    [input.tgId, o.id],
   );
   return { ok: true, pesanan: { ...o, templateKode: t.kode, templateNama: t.nama } };
 }
 
-const KOLOM = `o.id::text, o.kode, o.status, o.harga, o.project_id::text as "projectId",
+const KOLOM = `o.id::text, o.kode, o.status, o.harga, o.tg_id::text as "tgId", o.project_id::text as "projectId",
                t.kode as "templateKode", t.nama as "templateNama", o.bukti_file_id as "buktiFileId"`;
 
 export async function pesananAktif(db: Db, tgId: number): Promise<Pesanan | null> {
   const r = await db.query<Pesanan>(
     `select ${KOLOM} from orders o
-       join members m on m.project_id = o.project_id and m.peran = 'pemilik'
        left join templates t on t.id = o.template_id
-      where m.tg_id = $1 and o.status <> 'batal'
-      order by o.dibuat_pada desc limit 1`,
+      where o.tg_id = $1 and o.status <> 'batal'
+      order by o.dibuat_pada desc, o.id desc limit 1`,
     [tgId],
   );
   return r[0] || null;
@@ -102,20 +98,57 @@ export async function simpanBukti(db: Db, kode: string, fileId: string): Promise
   return { ok: true };
 }
 
-/* Verifikasi manual oleh admin: tandai lunas dan catat siapa yang memverifikasi. */
-export async function tandaiLunas(db: Db, kode: string, adminTgId: number): Promise<{ ok: boolean; alasan?: string }> {
-  const o = await cariPesanan(db, kode);
-  if (!o) return { ok: false, alasan: 'pesanan tidak ditemukan' };
-  if (o.status === 'lunas') return { ok: false, alasan: 'sudah lunas' };
-  await db.query(
-    `update orders set status = 'lunas', dibayar_pada = now(), diverifikasi_oleh = $2 where kode = $1`,
-    [o.kode, adminTgId],
+/* Pastikan order punya project + anggota klien. Order lama (dari /pesan versi lama) yang
+   sudah punya project dipakai ulang; order baru mendapat project kosong. Idempoten. */
+async function pastikanProyek(db: Db, orderId: string): Promise<{ projectId: string; klienTgId: number } | null> {
+  const [o] = await db.query<{ tg_id: string | null; nama: string; template_id: string | null; project_id: string | null }>(
+    `select tg_id::text, nama, template_id::text, project_id::text from orders where id = $1`, [orderId],
   );
+  if (!o || !o.tg_id) return null;
+  let projectId = o.project_id;
+  if (!projectId) {
+    const [p] = await db.query<{ id: string }>(
+      `insert into projects (owner_tg_id, draft_config, template_id) values ($1, '{}'::text::jsonb, $2) returning id::text`,
+      [o.tg_id, o.template_id],
+    );
+    projectId = p.id;
+    await db.query(`update orders set project_id = $2 where id = $1`, [orderId, projectId]);
+  }
+  await db.query(
+    `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'klien')
+     on conflict (project_id, tg_id) do update set peran = 'klien'`,
+    [projectId, o.tg_id, o.nama || ''],
+  );
+  return { projectId, klienTgId: Number(o.tg_id) };
+}
+
+export type HasilLunas =
+  | { ok: true; projectId: number; klienTgId: number }
+  | { ok: false; alasan: string };
+
+/* Verifikasi manual oleh admin: klaim atomik status lunas, lalu siapkan project + anggota klien. */
+export async function tandaiLunas(db: Db, kode: string, adminTgId: number): Promise<HasilLunas> {
+  const [klaim] = await db.query<{ id: string }>(
+    `update orders set status = 'lunas', dibayar_pada = now(), diverifikasi_oleh = $2
+      where upper(kode) = upper($1) and status <> 'lunas' returning id::text`,
+    [kode, adminTgId],
+  );
+  let orderId: string;
+  if (klaim) {
+    orderId = klaim.id;
+  } else {
+    const o = await cariPesanan(db, kode);
+    if (!o) return { ok: false, alasan: 'pesanan tidak ditemukan' };
+    if (o.projectId) return { ok: false, alasan: 'sudah lunas' };
+    orderId = o.id; // lunas tetapi project belum ada: lengkapi
+  }
+  const hasil = await pastikanProyek(db, orderId);
+  if (!hasil) return { ok: false, alasan: 'pesanan tidak punya pemesan' };
   await db.query(
     `insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values ($1::bigint, $2::bigint, 'pesanan.lunas', 'orders', $3)`,
-    [o.projectId, adminTgId, o.id],
+    [hasil.projectId, adminTgId, orderId],
   );
-  return { ok: true };
+  return { ok: true, projectId: Number(hasil.projectId), klienTgId: hasil.klienTgId };
 }
 
 export async function tandaiBatal(db: Db, kode: string, adminTgId: number, catatan?: string): Promise<{ ok: boolean; alasan?: string }> {

@@ -12,7 +12,7 @@ export function tokenBot(): string | null {
 
 async function pemilik(db: Db, projectId: string | number): Promise<number | null> {
   const [m] = await db.query<{ tg_id: string }>(
-    `select tg_id::text from members where project_id = $1 and peran = 'pemilik' order by id limit 1`,
+    `select tg_id::text from members where project_id = $1 and peran in ('klien','pemilik') order by id limit 1`,
     [projectId],
   );
   return m ? Number(m.tg_id) : null;

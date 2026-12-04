@@ -1,7 +1,4 @@
-import { cookies } from 'next/headers';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { sesiSah } from '@/lib/anggota';
-import { getDb, dbSiap } from '@/lib/db';
+import { sesiAdmin } from '@/lib/pengelola';
 import { gagal, berhasil } from '@/lib/http';
 import { validasiUnggahan, namaBerkasBaru, pathSimpan } from '@/lib/unggah';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -12,18 +9,14 @@ export const dynamic = 'force-dynamic';
 const BUCKET = 'acara';
 
 /* Unggah foto acara ke bucket privat Supabase Storage.
-   Yang bisa mengunggah hanya pemilik/petugas acara; hasilnya tautan bertanda tangan
+   Yang bisa mengunggah hanya admin; hasilnya tautan bertanda tangan
    berlaku 10 menit, bukan URL publik permanen. */
 export async function POST(req: Request) {
   if (!pembatas.unggah.coba(`unggah:${kunciIp(req)}`).boleh) return gagal('Terlalu banyak unggahan. Coba lagi sebentar.', 429);
 
-  const c = await cookies();
-  const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  if (!sesi) return gagal('Belum masuk', 401);
-  if (!dbSiap()) return gagal('Database belum dikonfigurasi', 503);
-
-  const db = await getDb();
-  if (!(await sesiSah(db, sesi))) return gagal('Akses ke acara ini sudah dicabut', 401);
+  const s = await sesiAdmin();
+  if (!s) return gagal('Belum masuk sebagai admin', 401);
+  const { sesi, db } = s;
 
   const tipe = req.headers.get('content-type') || '';
   if (!tipe.includes('multipart/form-data')) return gagal('Kirim berkas lewat form multipart', 415);

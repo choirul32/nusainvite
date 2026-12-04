@@ -1,11 +1,13 @@
 import type { Db } from './db';
 import type { Sesi } from './session';
+import { adminTgId } from './admin.ts';
 
-export type Anggota = { projectId: number; nama: string; peran: 'pemilik' | 'petugas' };
+export type PeranAnggota = 'pemilik' | 'klien' | 'petugas';
+export type Anggota = { projectId: number; nama: string; peran: PeranAnggota };
 
 /* Anggota pada satu acara tertentu (dipakai saat menukar kode masuk). */
 export async function anggotaDi(db: Db, tgId: number, projectId: number): Promise<Anggota | null> {
-  const [a] = await db.query<{ nama: string; peran: 'pemilik' | 'petugas' }>(
+  const [a] = await db.query<{ nama: string; peran: PeranAnggota }>(
     `select nama, peran from members where tg_id = $1 and project_id = $2 limit 1`,
     [tgId, projectId],
   );
@@ -13,20 +15,45 @@ export async function anggotaDi(db: Db, tgId: number, projectId: number): Promis
   return { projectId, nama: a.nama, peran: a.peran };
 }
 
-/* Sesi cookie hanya sah kalau anggota masih terdaftar dengan peran yang sama.
-   Setiap route/page memanggil ini, sehingga mencabut anggota dari members
-   langsung mematikan sesinya tanpa menunggu cookie kedaluwarsa. */
-export async function sesiSah(db: Db, sesi: Sesi | null | undefined): Promise<Sesi | null> {
+/* Sesi cookie hanya sah kalau identitasnya masih berlaku:
+   - admin: ID cocok dengan ADMIN_TG_ID (projectId 0 = belum memilih acara, atau acaranya ada);
+   - petugas: masih terdaftar di members untuk acara itu.
+   Peran lain (termasuk cookie lama 'pemilik') ditolak. Setiap route/page memanggil ini,
+   sehingga mencabut petugas langsung mematikan sesinya tanpa menunggu cookie kedaluwarsa. */
+export async function sesiSah(db: Db, sesi: Sesi | null | undefined, admin: number | null = adminTgId()): Promise<Sesi | null> {
   if (!sesi) return null;
-  const a = await anggotaDi(db, sesi.tgId, sesi.projectId);
-  if (!a || a.peran !== sesi.peran) return null;
-  return sesi;
+  if (sesi.peran === 'admin') {
+    if (admin === null || sesi.tgId !== admin) return null;
+    if (sesi.projectId === 0) return sesi;
+    const [p] = await db.query<{ n: string }>(`select count(*)::text n from projects where id = $1`, [sesi.projectId]);
+    return p && p.n !== '0' ? sesi : null;
+  }
+  if (sesi.peran === 'petugas') {
+    const a = await anggotaDi(db, sesi.tgId, sesi.projectId);
+    return a && a.peran === 'petugas' ? sesi : null;
+  }
+  return null;
 }
 
-export type BarisAnggota = { tgId: number; nama: string; peran: 'pemilik' | 'petugas'; dibuat: string };
+/* Identitas yang boleh dibuat sesi dari kode/initData. projectIdKode = acara tujuan kode
+   (null untuk kode admin). Selain admin dan petugas terdaftar: null. */
+export async function identitasMasuk(
+  db: Db,
+  tgId: number,
+  projectIdKode: number | null,
+): Promise<{ peran: 'admin' | 'petugas'; projectId: number; nama: string } | null> {
+  const admin = adminTgId();
+  if (admin !== null && tgId === admin) return { peran: 'admin', projectId: 0, nama: 'Admin' };
+  if (projectIdKode === null) return null;
+  const a = await anggotaDi(db, tgId, projectIdKode);
+  if (!a || a.peran !== 'petugas') return null;
+  return { peran: 'petugas', projectId: projectIdKode, nama: a.nama };
+}
+
+export type BarisAnggota = { tgId: number; nama: string; peran: PeranAnggota; dibuat: string };
 
 export async function daftarAnggota(db: Db, projectId: number): Promise<BarisAnggota[]> {
-  const rows = await db.query<{ tg_id: string; nama: string; peran: 'pemilik' | 'petugas'; created_at: string }>(
+  const rows = await db.query<{ tg_id: string; nama: string; peran: PeranAnggota; created_at: string }>(
     `select tg_id::text, nama, peran, created_at::text from members where project_id = $1 order by peran, nama`,
     [projectId],
   );
@@ -48,7 +75,7 @@ export async function tambahAnggota(
   if (!p || p.n === '0') return { ok: false, alasan: 'acara tidak ditemukan' };
 
   const [ada] = await db.query<{ peran: string }>(`select peran from members where project_id = $1 and tg_id = $2`, [projectId, tgId]);
-  if (ada?.peran === 'pemilik') return { ok: false, alasan: 'ID ini sudah menjadi pemilik acara' };
+  if (ada && ada.peran !== 'petugas') return { ok: false, alasan: 'ID ini adalah klien acara ini, bukan petugas' };
 
   const [row] = await db.query<{ tg_id: string; nama: string; peran: 'petugas'; created_at: string }>(
     `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'petugas')
@@ -70,7 +97,7 @@ export async function hapusAnggota(db: Db, projectId: number, tgId: number): Pro
   if (!Number.isFinite(id)) return { ok: false, alasan: 'ID Telegram tidak valid' };
   const [a] = await db.query<{ peran: string }>(`select peran from members where project_id = $1 and tg_id = $2`, [projectId, id]);
   if (!a) return { ok: false, alasan: 'anggota tidak ditemukan di acara ini' };
-  if (a.peran === 'pemilik') return { ok: false, alasan: 'pemilik acara tidak bisa dicabut' };
+  if (a.peran !== 'petugas') return { ok: false, alasan: 'klien acara tidak bisa dicabut lewat sini' };
 
   await db.query(`delete from members where project_id = $1 and tg_id = $2`, [projectId, id]);
   await db.query(
@@ -83,7 +110,7 @@ export async function hapusAnggota(db: Db, projectId: number, tgId: number): Pro
 /* Identitas dari initData Telegram hanya berguna kalau ID-nya terdaftar di members.
    Satu ID bisa terdaftar di beberapa acara; MVP memakai acara terbaru. */
 export async function cariAnggota(db: Db, tgId: number): Promise<Anggota | null> {
-  const [a] = await db.query<{ project_id: string; nama: string; peran: 'pemilik' | 'petugas' }>(
+  const [a] = await db.query<{ project_id: string; nama: string; peran: PeranAnggota }>(
     `select m.project_id::text, m.nama, m.peran
        from members m join projects p on p.id = m.project_id
       where m.tg_id = $1

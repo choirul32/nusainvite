@@ -1,8 +1,5 @@
-import { getDb } from '@/lib/db';
-import { sesiSah } from '@/lib/anggota';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { cookies } from 'next/headers';
-import { checkin } from '@/lib/undangan';
+import { sesiCheckin } from '@/lib/pengelola';
+import { checkinScope } from '@/lib/checkin-scope';
 import { redirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -13,10 +10,9 @@ export default async function HalamanCheckin({
 }: { params: Promise<{ token: string }>; searchParams: Promise<{ sesi?: string }> }) {
   const { token } = await params;
   const { sesi } = await searchParams;
-  const c = await cookies();
-  const db = await getDb();
-  const sesiLogin = await sesiSah(db, bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || ''));
-  if (!sesiLogin) redirect('/app');
+  const login = await sesiCheckin();
+  if (!login) redirect('/app');
+  const { db, sesi: sesiLogin } = login;
 
   if (!sesi) {
     return (
@@ -27,7 +23,7 @@ export default async function HalamanCheckin({
     );
   }
 
-  const hasil = await checkin(db, { qrToken: token, sessionId: sesi, petugasTgId: sesiLogin.tgId });
+  const hasil = await checkinScope(db, { projectId: sesiLogin.projectId, qrToken: token, sessionId: sesi, petugasTgId: sesiLogin.tgId });
 
   return (
     <main style={{ maxWidth: 420, margin: '0 auto', padding: '32px 18px' }}>

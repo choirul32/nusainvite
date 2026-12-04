@@ -15,6 +15,7 @@ export const DAFTAR_TABEL = [
   'templates',
   'orders',
   'login_codes',
+  'relay_pesan',
 ] as const;
 
 export type NamaTabel = (typeof DAFTAR_TABEL)[number];

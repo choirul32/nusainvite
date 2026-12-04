@@ -1,8 +1,5 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { sesiSah } from '@/lib/anggota';
-import { getDb, dbSiap } from '@/lib/db';
+import { sesiAdmin } from '@/lib/pengelola';
 import { tamuBelumJawab, statusPengingat, catatPengingat } from '@/lib/pengingat';
 
 export const dynamic = 'force-dynamic';
@@ -12,14 +9,9 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const balik = (q: string) => NextResponse.redirect(new URL(`/app?tab=ringkasan&${q}`, req.url), 303);
 
-  const c = await cookies();
-  const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  if (!sesi) return NextResponse.redirect(new URL('/app', req.url), 303);
-  if (sesi.peran !== 'pemilik') return balik('err=' + encodeURIComponent('Hanya pemilik yang bisa mengirim pengingat'));
-  if (!dbSiap()) return balik('err=' + encodeURIComponent('Database belum siap'));
-
-  const db = await getDb();
-  if (!(await sesiSah(db, sesi))) return balik('err=' + encodeURIComponent('Akses sudah dicabut'));
+  const s = await sesiAdmin();
+  if (!s) return NextResponse.redirect(new URL('/app', req.url), 303);
+  const { sesi, db } = s;
 
   const daftar = await tamuBelumJawab(db, sesi.projectId, process.env.APP_URL || '', 500);
   if (daftar.length === 0) return balik('ok=' + encodeURIComponent('Semua tamu sudah menjawab RSVP'));

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getDb, dbSiap } from '@/lib/db';
 import { tukarKodeMasuk } from '@/lib/kode-masuk';
-import { anggotaDi } from '@/lib/anggota';
+import { identitasMasuk } from '@/lib/anggota';
 import { NAMA_COOKIE, tandatanganiSesi } from '@/lib/session';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 import { catatLog } from '@/lib/log';
@@ -46,18 +46,19 @@ export async function POST(req: Request) {
     return gagal('Kode salah, sudah dipakai, atau kedaluwarsa', 401);
   }
 
-  // Kode hanya berlaku untuk anggota yang masih terdaftar di acara itu.
-  const anggota = await anggotaDi(db, hasil.tgId, hasil.projectId);
-  if (!anggota) return gagal('Akses ke acara ini sudah dicabut', 403);
+  // Hanya admin atau petugas yang masih terdaftar di acara kode itu yang boleh masuk.
+  const id = await identitasMasuk(db, hasil.tgId, hasil.projectId);
+  if (!id) return gagal('Dashboard dikelola admin Nusainvite.', 403);
 
-  catatLog('info', 'masuk.kode', { projectId: hasil.projectId, peran: anggota.peran });
+  catatLog('info', 'masuk.kode', { projectId: id.projectId, peran: id.peran });
 
+  const tujuan = id.peran === 'admin' ? '/app/semua' : '/app?tab=checkin';
   const res = json
-    ? NextResponse.json({ ok: true, peran: anggota.peran, projectId: hasil.projectId })
-    : NextResponse.redirect(new URL('/app', req.url), 303);
+    ? NextResponse.json({ ok: true, peran: id.peran, projectId: id.projectId, tujuan })
+    : NextResponse.redirect(new URL(tujuan, req.url), 303);
   res.cookies.set(
     NAMA_COOKIE,
-    tandatanganiSesi({ tgId: hasil.tgId, nama: anggota.nama, projectId: hasil.projectId, peran: anggota.peran }, secret),
+    tandatanganiSesi({ tgId: hasil.tgId, nama: id.nama, projectId: id.projectId, peran: id.peran }, secret),
     { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 30 * 86400 },
   );
   return res;

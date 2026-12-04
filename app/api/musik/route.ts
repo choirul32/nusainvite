@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sesiPengelola } from '@/lib/pengelola';
+import { sesiAdmin } from '@/lib/pengelola';
 import { ambilAcara, simpanMusik, hapusMusik } from '@/lib/acara';
 import { periksaMusik, pathMusik, pathMusikSah, BATAS_MUSIK_BYTE } from '@/lib/unggah';
 import { storageSiap, unggahObjek, hapusObjek, alirkanBerkas } from '@/lib/storage';
@@ -8,9 +8,9 @@ import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
-/* Pratinjau musik draft untuk pemilik/petugas di dashboard (tamu memakai /u/<token>/musik). */
+/* Pratinjau musik draft untuk admin di dashboard (tamu memakai /u/<token>/musik). */
 export async function GET(req: Request) {
-  const s = await sesiPengelola();
+  const s = await sesiAdmin();
   if (!s) return new Response('', { status: 401 });
   const a = await ambilAcara(s.db, s.sesi.projectId);
   const path = a?.draft.musik_path;
@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   return alirkanBerkas(path, req.headers.get('range'));
 }
 
-/* Unggah / hapus musik latar. Hanya pemilik. Berkas dikirim lewat form biasa dan dibaca penuh
+/* Unggah / hapus musik latar. Hanya admin. Berkas dikirim lewat form biasa dan dibaca penuh
    di server (maks 4 MB), jadi isi bisa diperiksa sebelum disimpan. */
 export async function POST(req: Request) {
   const balik = (q: string) => NextResponse.redirect(new URL(`/app?tab=acara&${q}`, req.url), 303);
@@ -28,9 +28,8 @@ export async function POST(req: Request) {
   const host = req.headers.get('host') || '';
   if (asal && !asal.endsWith(host)) return new Response('origin tidak cocok', { status: 403 });
 
-  const s = await sesiPengelola();
+  const s = await sesiAdmin();
   if (!s) return NextResponse.redirect(new URL('/app', req.url), 303);
-  if (s.sesi.peran !== 'pemilik') return err('Hanya pemilik yang bisa mengubah musik');
   if (!pembatas.unggah.coba(`musik:${kunciIp(req)}`).boleh) return err('Terlalu banyak unggahan. Coba lagi sebentar.');
   if (!storageSiap()) return err('Penyimpanan berkas belum dikonfigurasi di server');
 

@@ -20,7 +20,7 @@ const deps: BotDeps = {
   paymentInfo: 'Transfer QRIS ke toko Nusainvite',
   fetchImpl: (async (url: string, opt: { body: string }) => {
     terkirim.push({ url: String(url), body: JSON.parse(opt.body) });
-    return { ok: true, json: async () => ({ ok: true }) } as never;
+    return { ok: true, json: async () => ({ ok: true, result: { message_id: 1 } }) } as never;
   }) as never,
 };
 
@@ -30,11 +30,11 @@ function pesan(text: string, from = 900, updateId = id++): Update {
 }
 
 async function siapkan() {
-  await pg.exec(`truncate bot_updates, rsvp, checkins, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
+  await pg.exec(`truncate bot_updates, login_codes, rsvp, checkins, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
   await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config, published_at)
     values (1, 900, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now())`);
   await db.query(`insert into event_sessions (id, project_id, nama, mulai) values (1, 1, 'Resepsi', now())`);
-  await db.query(`insert into members (project_id, tg_id, nama, peran) values (1, 900, 'Rani', 'pemilik'), (1, 901, 'Rio', 'petugas')`);
+  await db.query(`insert into members (project_id, tg_id, nama, peran) values (1, 900, 'Rani', 'klien'), (1, 901, 'Rio', 'petugas')`);
   terkirim = [];
   await pg.exec(`select setval(pg_get_serial_sequence('projects','id'), (select coalesce(max(id),1) from projects))`);
   await pg.exec(`select setval(pg_get_serial_sequence('event_sessions','id'), (select coalesce(max(id),1) from event_sessions))`);
@@ -50,78 +50,6 @@ test('/notif menampilkan pengaturan dan bisa diubah pemilik', async () => {
   assert.match(terkirim[1].body.text, /Rekap harian: <b>mati<\/b>/);
   const [p1] = await db.query<{ notif: unknown }>(`select notif from projects where id = 1`);
   assert.deepEqual(p1.notif, { rekap: false, rsvp: true });
-});
-
-test('/notif ditolak untuk petugas dan format salah', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/notif rekap off', 901));
-  assert.match(terkirim[0].body.text, /Hanya pemilik/);
-
-  await tanganiUpdate(deps, pesan('/notif rekap'));
-  assert.match(terkirim[1].body.text, /Format:/);
-});
-
-test('/tema mengganti tema di draft dan versi terbit', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/tema biru'));
-  assert.match(terkirim[0].body.text, /Tema diganti ke <b>biru<\/b>/);
-  const [p1] = await db.query<{ draft: unknown; terbit: unknown }>(
-    `select draft_config draft, published_config terbit from projects where id = 1`,
-  );
-  assert.equal((p1.draft as { tema?: string }).tema, 'biru');
-  assert.equal((p1.terbit as { tema?: string }).tema, 'biru');
-  assert.equal((p1.terbit as { nama1?: string }).nama1, 'Rani', 'nama tidak hilang');
-});
-
-test('/tema menolak pilihan asing dan bukan pemilik', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/tema ungu'));
-  assert.match(terkirim[0].body.text, /Pilihan tema/);
-
-  await tanganiUpdate(deps, pesan('/tema biru', 901));
-  assert.match(terkirim[1].body.text, /Hanya pemilik/);
-});
-
-test('/start pemilik mengirim menu inline (bukan keyboard)', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/start'));
-
-  const inline = terkirim.find((t) => {
-    const rm = t.body.reply_markup as { inline_keyboard?: { text: string; callback_data?: string }[][] } | undefined;
-    return Boolean(rm?.inline_keyboard?.some((baris) => baris.some((b) => (b.callback_data || '').startsWith('menu:'))));
-  });
-  assert.ok(inline, 'tidak ada menu inline');
-
-  const rm = inline.body.reply_markup as { inline_keyboard: { text: string; callback_data: string }[][] };
-  const label = rm.inline_keyboard.flat().map((b) => b.text);
-  assert.ok(label.includes('👥 Tamu'), `label: ${label.join(', ')}`);
-  assert.ok(label.includes('📊 Rekap'));
-  assert.ok(label.includes('🎨 Tampilan'));
-
-  const adaReplyKeyboard = terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard));
-  assert.equal(adaReplyKeyboard, false, 'menu tetap tidak boleh memakai reply keyboard');
-  assert.ok(terkirim.some((t) => Boolean((t.body.reply_markup as { remove_keyboard?: boolean })?.remove_keyboard)), 'keyboard lama dibersihkan');
-});
-
-test('nav:acara membuka submenu dengan tombol kembali', async () => {
-  await siapkan();
-  const h = await tanganiUpdate(deps, {
-    update_id: 910,
-    callback_query: { id: 'cb-2', data: 'nav:acara', from: { id: 900, first_name: 'Rani' }, message: { message_id: 6, chat: { id: 55 } } },
-  });
-  assert.equal(h.dibalas, true);
-  const msg = terkirim.find((t) => /Acara/.test(t.body.text) && Boolean((t.body.reply_markup as { inline_keyboard?: unknown })?.inline_keyboard));
-  assert.ok(msg, 'submenu tidak terkirim');
-  const labels = (msg.body.reply_markup as { inline_keyboard: { text: string }[][] }).inline_keyboard.flat().map((b) => b.text);
-  assert.ok(labels.includes('📅 Tambah sesi'));
-  assert.ok(labels.some((l) => l.includes('Menu utama')), 'tidak ada tombol kembali');
-});
-
-test('balasan ke pemilik otomatis menyertakan menu', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/rekap'));
-  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { callback_data?: string }[][] } | undefined;
-  assert.ok(rm?.inline_keyboard?.flat().some((b) => (b.callback_data || '').startsWith('nav:')), 'menu tidak ikut di balasan');
 });
 
 test('balasan ke non-anggota tidak menyertakan menu', async () => {
@@ -161,13 +89,6 @@ test('nav:utama mengembalikan menu kategori', async () => {
   assert.ok(terkirim.some((t) => /Pilih kategori/.test(t.body.text)));
 });
 
-test('/buat untuk pemilik yang sudah punya acara memberi arahan, bukan error', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/buat'));
-  assert.doesNotMatch(terkirim[0].body.text, /tidak dikenal/);
-  assert.match(terkirim[0].body.text, /sudah punya acara/);
-});
-
 test('ketukan tombol menu diolah sebagai perintah', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('📊 Rekap'));
@@ -193,100 +114,6 @@ test('/start dari pengguna baru mengarah ke katalog', async () => {
   assert.match(terkirim[0].body.text, /\/template/);
 });
 
-test('/start anggota mengirim tombol Mini App', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/start', 900));
-  assert.match(terkirim[0].body.text, /pemilik/);
-  const kb = terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] };
-  assert.equal(kb.inline_keyboard[0][0].web_app.url, 'https://nusainvite.test/app');
-});
-
-test('/start tanpa HTTPS mengirim tautan teks, bukan tombol web_app', async () => {
-  await siapkan();
-  await tanganiUpdate({ ...deps, appUrl: 'http://localhost:3000' }, pesan('/start', 900));
-  assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/app/);
-  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { web_app?: unknown }[][] } | undefined;
-  const adaWebApp = (rm?.inline_keyboard || []).flat().some((b) => b.web_app);
-  assert.equal(adaWebApp, false, 'tanpa HTTPS tidak boleh ada tombol web_app');
-});
-
-test('/rekap mengirim angka dari database', async () => {
-  await siapkan();
-  const [g] = await db.query<{ id: string }>(
-    `insert into guests (project_id, nama, kuota, token, qr_token) values (1, 'Budi', 2, $1, $2) returning id::text`,
-    ['a'.repeat(40), 'q'.repeat(40)],
-  );
-  await db.query(`insert into rsvp (guest_id, session_id, status, jumlah_orang) values ($1, 1, 'hadir', 2)`, [g.id]);
-  await tanganiUpdate(deps, pesan('/rekap', 901));
-  assert.match(terkirim[0].body.text, /Diundang 1/);
-  assert.match(terkirim[0].body.text, /Akan datang 2 orang/);
-});
-
-test('/masuk mengirim kode sekali pakai dan tautan halaman masuk', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/masuk', 901));
-  const teks = terkirim[0].body.text;
-  const kode = teks.match(/<code>([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})<\/code>/)?.[1];
-  assert.ok(kode, 'kode masuk ada di balasan');
-  assert.match(teks, /nusainvite\.test\/masuk/);
-  const [baris] = await db.query<{ dipakai_pada: string | null }>(
-    `select dipakai_pada::text from login_codes where tg_id = 901`,
-  );
-  assert.equal(baris.dipakai_pada, null, 'kode belum terpakai saat baru dikirim');
-});
-
-test('/tamu menambah tamu dan mengirim link pribadi', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/tamu Budi Santoso | 2'));
-  assert.match(terkirim[0].body.text, /Budi Santoso/);
-  assert.match(terkirim[0].body.text, /https:\/\/nusainvite\.test\/u\//);
-  const [g] = await db.query<{ nama: string; kuota: number }>(`select nama, kuota from guests`);
-  assert.equal(g.nama, 'Budi Santoso');
-  assert.equal(g.kuota, 2);
-});
-
-test('/buat membuat acara baru dan menjadikan pengirim pemilik', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/buat Rani & Dimas', 4242));
-  assert.match(terkirim[0].body.text, /dibuat/);
-  const [m] = await db.query<{ peran: string; project_id: string }>(`select peran, project_id::text from members where tg_id = 4242`);
-  assert.equal(m.peran, 'pemilik');
-  const [p] = await db.query<{ draft_config: { nama1: string } }>(`select draft_config from projects where id = $1`, [m.project_id]);
-  assert.equal(p.draft_config.nama1, 'Rani');
-});
-
-test('/buat dengan format salah tidak membuat apa pun', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/buat Rani', 4243));
-  assert.match(terkirim[0].body.text, /Format/);
-  const r = await db.query(`select 1 from projects where owner_tg_id = 4243`);
-  assert.equal(r.length, 0);
-});
-
-test('/sesi menambah sesi dengan waktu WIB', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/sesi Ngunduh | 2027-02-21 10:00 | Rumah'));
-  assert.match(terkirim[0].body.text, /Ngunduh/);
-  const [s2] = await db.query<{ mulai: string; lokasi: string }>(
-    `select mulai::text, lokasi from event_sessions where nama = 'Ngunduh'`);
-  assert.ok(s2, 'sesi tersimpan');
-  assert.match(s2.mulai, /2027-02-21 03:00:00\+00/);
-});
-
-test('/sesi tanpa waktu dijawab format, tidak error', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/sesi Resepsi'));
-  assert.match(terkirim[0].body.text, /YYYY-MM-DD/);
-});
-
-test('petugas tidak bisa menambah tamu atau menerbitkan', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/tamu Seseorang', 901));
-  assert.match(terkirim[0].body.text, /Hanya pemilik/);
-  await tanganiUpdate(deps, pesan('/terbit', 901));
-  assert.match(terkirim[1].body.text, /Hanya pemilik/);
-});
-
 test('update ganda tidak diproses dua kali', async () => {
   await siapkan();
   const u = pesan('/rekap', 900, 77);
@@ -297,29 +124,11 @@ test('update ganda tidak diproses dua kali', async () => {
   assert.equal(terkirim.length, 1);
 });
 
-test('nama tamu berisi tag di-escape', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/tamu Budi <b>x</b> | 1'));
-  assert.ok(!/<b>x/.test(terkirim[0].body.text));
-  assert.match(terkirim[0].body.text, /&lt;b&gt;/);
-});
-
 test('/template menampilkan template dan harganya', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/template', 12345));
   assert.match(terkirim[0].body.text, /Boarding Pass/);
   assert.match(terkirim[0].body.text, /49\.000/);
-});
-
-test('/pesan membuat project, anggota pemilik, dan order menunggu bayar', async () => {
-  await siapkan();
-  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
-  assert.match(terkirim[0].body.text, /NI-[A-Z0-9]{5}/);
-  const [m] = await db.query<{ project_id: string; peran: string }>(`select project_id::text, peran from members where tg_id = 4321`);
-  assert.equal(m.peran, 'pemilik');
-  const [o] = await db.query<{ status: string; harga: number }>(`select status, harga from orders where project_id = $1`, [m.project_id]);
-  assert.equal(o.status, 'menunggu_bayar');
-  assert.equal(o.harga, 49000);
 });
 
 test('bukti transfer berupa foto menyimpan file_id dan memberitahu admin', async () => {
@@ -336,38 +145,201 @@ test('bukti transfer berupa foto menyimpan file_id dan memberitahu admin', async
   assert.ok(terkirim.some((x) => x.body.chat_id === 777 && /NI-/.test(x.body.text)));
 });
 
-test('/lunas hanya admin, lalu undangan boleh terbit', async () => {
+
+const menuLabel = (t: { body: { reply_markup?: unknown } }) =>
+  ((t.body.reply_markup as { inline_keyboard?: { text: string }[][] })?.inline_keyboard || []).flat().map((b) => b.text);
+const adaWebApp = (t: { body: { reply_markup?: unknown } }) =>
+  ((t.body.reply_markup as { inline_keyboard?: { web_app?: unknown }[][] })?.inline_keyboard || []).flat().some((b) => b.web_app);
+
+test('/notif menampilkan pengaturan klien dan format salah ditangani', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/notif rekap'));
+  assert.match(terkirim[0].body.text, /Format:/);
+});
+
+test('/notif ditolak untuk petugas', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/notif rekap off', 901));
+  assert.match(terkirim[0].body.text, /untuk klien/);
+  const [p1] = await db.query<{ notif: unknown }>(`select notif from projects where id = 1`);
+  assert.deepEqual(p1.notif, {}, 'petugas tidak mengubah pengaturan');
+});
+
+test('klien mengirim /terbit, /tema, /tamu, /sesi, /petugas, /buat, /masuk: ditolak sopan', async () => {
+  await siapkan();
+  for (const c of ['/terbit', '/tema biru', '/tamu Budi | 2', '/sesi X | 2027-01-01 10:00', '/petugas 123456', '/buat A & B', '/masuk']) {
+    terkirim = [];
+    await tanganiUpdate(deps, pesan(c));
+    assert.match(terkirim[0].body.text, /Bagian ini dikerjakan admin\. Kirim pesan biasa di chat ini/, c);
+  }
+  const [{ n }] = await db.query<{ n: string }>(`select count(*)::text n from login_codes`);
+  assert.equal(n, '0');
+  const [{ g }] = await db.query<{ g: string }>(`select count(*)::text g from guests`);
+  assert.equal(g, '0');
+});
+
+test('/start klien: sapaan + menu klien tanpa tombol dashboard', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/start'));
+  assert.ok(terkirim.every((t) => !adaWebApp(t)), 'klien tidak boleh dapat web_app');
+  const label = terkirim.flatMap(menuLabel);
+  assert.ok(label.includes('📊 Rekap') && label.includes('🔗 Link tamu'), label.join(', '));
+  assert.ok(!label.some((l) => /dashboard/i.test(l)));
+  assert.ok(!terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard)));
+});
+
+test('/start admin dan petugas mendapat tombol web_app + petunjuk /masuk', async () => {
+  await siapkan();
+  for (const id of [777, 901]) {
+    terkirim = [];
+    await tanganiUpdate(deps, pesan('/start', id));
+    assert.equal(terkirim[0].body.reply_markup && (terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] }).inline_keyboard[0][0].web_app.url, 'https://nusainvite.test/app');
+    assert.match(terkirim[0].body.text, /\/masuk/);
+  }
+});
+
+test('/start tanpa HTTPS mengirim tautan teks, bukan tombol web_app', async () => {
+  await siapkan();
+  await tanganiUpdate({ ...deps, appUrl: 'http://localhost:3000' }, pesan('/start', 777));
+  assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/app/);
+  assert.equal(terkirim.some(adaWebApp), false);
+});
+
+test('nav:grup lama kembali ke menu utama tanpa error', async () => {
+  await siapkan();
+  const h = await tanganiUpdate(deps, {
+    update_id: 910,
+    callback_query: { id: 'cb-2', data: 'nav:acara', from: { id: 900, first_name: 'Rani' }, message: { message_id: 6, chat: { id: 55 } } },
+  });
+  assert.equal(h.dibalas, true);
+  assert.ok(terkirim.some((t) => menuLabel(t).includes('📊 Rekap')));
+});
+
+test('balasan ke klien otomatis menyertakan menu', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/rekap'));
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { callback_data?: string }[][] } | undefined;
+  assert.ok(rm?.inline_keyboard?.flat().some((b) => (b.callback_data || '').startsWith('menu:')), 'menu tidak ikut di balasan');
+});
+
+test('/rekap klien mengirim angka dari database', async () => {
+  await siapkan();
+  const [g] = await db.query<{ id: string }>(
+    `insert into guests (project_id, nama, kuota, token, qr_token) values (1, 'Budi', 2, $1, $2) returning id::text`,
+    ['a'.repeat(40), 'q'.repeat(40)],
+  );
+  await db.query(`insert into rsvp (guest_id, session_id, status, jumlah_orang) values ($1, 1, 'hadir', 2)`, [g.id]);
+  await tanganiUpdate(deps, pesan('/rekap', 900));
+  assert.match(terkirim[0].body.text, /Diundang 1/);
+  assert.match(terkirim[0].body.text, /Akan datang 2 orang/);
+});
+
+test('/masuk petugas mendapat kode untuk acaranya', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/masuk', 901));
+  const teks = terkirim[0].body.text;
+  assert.ok(teks.match(/<code>([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})<\/code>/)?.[1], 'kode masuk ada di balasan');
+  assert.match(teks, /nusainvite\.test\/masuk/);
+  const [baris] = await db.query<{ dipakai_pada: string | null; project_id: string }>(
+    `select dipakai_pada::text, project_id::text from login_codes where tg_id = 901`);
+  assert.equal(baris.dipakai_pada, null);
+  assert.equal(baris.project_id, '1');
+});
+
+test('/masuk admin mendapat kode dengan project null', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/masuk', 777));
+  assert.match(terkirim[0].body.text, /<code>[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}<\/code>/);
+  const [baris] = await db.query<{ project_id: string | null }>(`select project_id::text from login_codes where tg_id = 777`);
+  assert.equal(baris.project_id, null);
+});
+
+test('/masuk dari pengguna tak dikenal ditolak sopan', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/masuk', 5555));
+  assert.match(terkirim[0].body.text, /hanya untuk admin dan petugas/);
+  const r = await db.query(`select 1 from login_codes`);
+  assert.equal(r.length, 0);
+});
+
+test('/pesan hanya membuat order: tanpa project dan anggota', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  assert.match(terkirim[0].body.text, /NI-[A-Z0-9]{5}/);
+  const [o] = await db.query<{ status: string; harga: number; tg_id: string; project_id: string | null }>(
+    `select status, harga, tg_id::text, project_id::text from orders`);
+  assert.equal(o.status, 'menunggu_bayar');
+  assert.equal(o.harga, 49000);
+  assert.equal(o.tg_id, '4321');
+  assert.equal(o.project_id, null);
+  assert.equal((await db.query(`select 1 from members where tg_id = 4321`)).length, 0);
+  assert.equal((await db.query(`select 1 from projects where owner_tg_id = 4321`)).length, 0);
+});
+
+test('/pesan ditolak bila sudah punya pesanan aktif atau sudah klien', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  terkirim = [];
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
+  assert.match(terkirim[0].body.text, /pesanan aktif/);
+  await tanganiUpdate(deps, pesan('/pesan boarding-pass', 900));
+  assert.match(terkirim[1].body.text, /sudah punya acara/);
+  assert.equal((await db.query(`select 1 from orders`)).length, 1);
+});
+
+test('/lunas hanya admin; membuat project + member klien + mengisi orders.project_id; dua kali tidak menggandakan', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
   const [o] = await db.query<{ kode: string }>(`select kode from orders`);
-  const [m] = await db.query<{ project_id: string }>(`select project_id::text from members where tg_id = 4321`);
 
   terkirim = [];
   await tanganiUpdate(deps, pesan(`/lunas ${o.kode}`, 4321));
   assert.match(terkirim[0].body.text, /hanya untuk admin/i);
+  assert.equal((await db.query(`select 1 from projects where owner_tg_id = 4321`)).length, 0);
 
   terkirim = [];
   await tanganiUpdate(deps, pesan(`/lunas ${o.kode}`, 777));
   assert.match(terkirim[0].body.text, /lunas/);
-  const [o2] = await db.query<{ status: string }>(`select status from orders`);
-  assert.equal(o2.status, 'lunas');
+  const notif = terkirim.find((t) => t.body.chat_id === 4321);
+  assert.ok(notif, 'klien diberi tahu');
+  assert.match(notif.body.text, /diterima ✅/);
+  assert.match(notif.body.text, /Admin akan menyiapkan undanganmu/);
 
-  // sekarang pemilik bisa melengkapi dan menerbitkan
-  const pid = m.project_id;
-  await db.query(`update projects set draft_config = '{"nama1":"Rani","nama2":"Dimas"}'::jsonb where id = $1`, [pid]);
-  await db.query(`insert into event_sessions (project_id, nama, mulai) values ($1, 'Resepsi', now())`, [pid]);
+  const [o2] = await db.query<{ status: string; project_id: string }>(`select status, project_id::text from orders`);
+  assert.equal(o2.status, 'lunas');
+  const [m] = await db.query<{ project_id: string; peran: string }>(`select project_id::text, peran from members where tg_id = 4321`);
+  assert.equal(m.peran, 'klien');
+  assert.equal(m.project_id, o2.project_id);
+  const [p] = await db.query<{ owner_tg_id: string; template_id: string | null }>(`select owner_tg_id::text, template_id::text from projects where id = $1`, [o2.project_id]);
+  assert.equal(p.owner_tg_id, '4321');
+  assert.ok(p.template_id);
+
   terkirim = [];
-  await tanganiUpdate(deps, pesan('/terbit', 4321));
-  assert.match(terkirim[0].body.text, /diterbitkan/i);
+  await tanganiUpdate(deps, pesan(`/lunas ${o.kode}`, 777));
+  assert.match(terkirim[0].body.text, /sudah lunas/);
+  assert.equal((await db.query(`select 1 from projects where owner_tg_id = 4321`)).length, 1);
+  assert.equal((await db.query(`select 1 from members where tg_id = 4321`)).length, 1);
 });
 
-test('sebelum lunas, /terbit ditolak', async () => {
+test('/lunas pesanan data lama (project sudah ada) memakai ulang project dan menjadikan klien', async () => {
+  await siapkan();
+  await db.query(`insert into projects (id, owner_tg_id, draft_config) values (50, 4400, '{}'::jsonb)`);
+  await db.query(`insert into members (project_id, tg_id, nama, peran) values (50, 4400, 'Lama', 'pemilik')`);
+  await db.query(`insert into orders (project_id, tg_id, nama, kode, harga) values (50, 4400, 'Lama', 'NI-LAMA2', 49000)`);
+  await tanganiUpdate(deps, pesan('/lunas NI-LAMA2', 777));
+  const [o] = await db.query<{ status: string; project_id: string }>(`select status, project_id::text from orders where kode = 'NI-LAMA2'`);
+  assert.equal(o.status, 'lunas');
+  assert.equal(o.project_id, '50');
+  assert.equal((await db.query(`select 1 from projects where owner_tg_id = 4400`)).length, 1);
+  const [m] = await db.query<{ peran: string }>(`select peran from members where tg_id = 4400 and project_id = 50`);
+  assert.equal(m.peran, 'klien');
+});
+
+test('/tolak memberi tahu pemesan lewat tg_id pesanan', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
-  const [m] = await db.query<{ project_id: string }>(`select project_id::text from members where tg_id = 4321`);
-  await db.query(`update projects set draft_config = '{"nama1":"Rani","nama2":"Dimas"}'::jsonb where id = $1`, [m.project_id]);
-  await db.query(`insert into event_sessions (project_id, nama, mulai) values ($1, 'Resepsi', now())`, [m.project_id]);
+  const [o] = await db.query<{ kode: string }>(`select kode from orders`);
   terkirim = [];
-  await tanganiUpdate(deps, pesan('/terbit', 4321));
-  assert.match(terkirim[0].body.text, /belum lunas/i);
+  await tanganiUpdate(deps, pesan(`/tolak ${o.kode}`, 777));
+  assert.ok(terkirim.some((t) => t.body.chat_id === 4321 && /dibatalkan/.test(t.body.text)));
 });

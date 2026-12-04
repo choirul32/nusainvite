@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { sesiSah } from '@/lib/anggota';
+import { sesiCheckin } from '@/lib/pengelola';
 import { checkinScope } from '@/lib/checkin-scope';
-import { getDb, dbSiap } from '@/lib/db';
+import { getDb } from '@/lib/db';
 import { gagal } from '@/lib/http';
 import { catatLog } from '@/lib/log';
 import { catatMetrik } from '@/lib/metrik';
@@ -12,10 +10,9 @@ import { pembatas, kunciIp } from '@/lib/rate-limit';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
-  const c = await cookies();
-  const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  if (!sesi) return gagal('Belum masuk', 401);
-  if (!dbSiap()) return gagal('Database belum dikonfigurasi', 503);
+  const s = await sesiCheckin();
+  if (!s) return gagal('Belum masuk', 401);
+  const { sesi } = s;
 
   if (!pembatas.checkin.coba(`checkin:${sesi.projectId}:${kunciIp(req)}`).boleh) {
     return gagal('Terlalu banyak permintaan. Coba lagi sebentar.', 429);
@@ -35,9 +32,7 @@ export async function POST(req: Request) {
   }
 
   const hasil = await (async () => {
-    const db = await getDb();
-    if (!(await sesiSah(db, sesi))) return { ok: false as const, alasan: 'akses sudah dicabut' };
-    return checkinScope(db, {
+    return checkinScope(s.db, {
       projectId: sesi.projectId,
       sessionId: String(body.sessionId || ''),
       petugasTgId: sesi.tgId,

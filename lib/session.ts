@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-export type Sesi = { tgId: number; nama: string; projectId: number; peran: 'pemilik' | 'petugas'; exp: number };
+export type Sesi = { tgId: number; nama: string; projectId: number; peran: 'admin' | 'petugas'; exp: number };
 
 const b64 = (b: Buffer) => b.toString('base64url');
 

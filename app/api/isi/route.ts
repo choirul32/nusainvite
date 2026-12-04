@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sesiPengelola } from '@/lib/pengelola';
+import { sesiAdmin } from '@/lib/pengelola';
 import { ambilAcara } from '@/lib/acara';
 import { rakitIsi, simpanIsi, indeksHapusFoto, DAFTAR_SLOT, SLOT_FOTO, type FotoTunggal, type SlotFoto } from '@/lib/isi';
 import { periksaFoto, pathFoto, pathFotoSah, BATAS_FOTO_BYTE, MAKS_FOTO } from '@/lib/unggah';
@@ -9,7 +9,7 @@ import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
-/* Simpan "Isi undangan" (teks + foto) ke draft. Hanya pemilik. Satu formulir multipart:
+/* Simpan "Isi undangan" (teks + foto) ke draft. Hanya admin. Satu formulir multipart:
    teks, centang hapus, satu foto galeri baru, dan foto sampul/mempelai (dikecilkan di browser
    supaya seluruh body muat di batas 4,5 MB Vercel). */
 export async function POST(req: Request) {
@@ -20,9 +20,8 @@ export async function POST(req: Request) {
   const host = req.headers.get('host') || '';
   if (asal && !asal.endsWith(host)) return new Response('origin tidak cocok', { status: 403 });
 
-  const s = await sesiPengelola();
+  const s = await sesiAdmin();
   if (!s) return NextResponse.redirect(new URL('/app', req.url), 303);
-  if (s.sesi.peran !== 'pemilik') return err('Hanya pemilik yang bisa mengubah isi undangan');
   if (!pembatas.unggah.coba(`isi:${kunciIp(req)}`).boleh) return err('Terlalu banyak permintaan. Coba lagi sebentar.');
 
   const f = await req.formData().catch(() => null);

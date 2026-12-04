@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { Db } from './db';
 
-/* Kode masuk sekali pakai untuk pemilik/petugas yang membuka web di luar Mini App.
+/* Kode masuk sekali pakai untuk admin/petugas yang membuka web di luar Mini App.
    Alurnya: bot membuat kode (hanya hash yang disimpan) -> pengguna menempel kode di
    /masuk -> kode ditukar jadi cookie sesi -> kode langsung hangus. */
 
@@ -29,7 +29,7 @@ export type KodeMasuk = { kode: string; kedaluwarsaPada: string };
    supaya hanya tautan terakhir di chat yang berlaku. */
 export async function buatKodeMasuk(
   db: Db,
-  opsi: { tgId: number; projectId: number; umurMenit?: number; acak?: () => string; sekarang?: number },
+  opsi: { tgId: number; projectId: number | null; umurMenit?: number; acak?: () => string; sekarang?: number },
 ): Promise<KodeMasuk> {
   const umur = opsi.umurMenit ?? UMUR_KODE_MENIT;
   const kode = (opsi.acak ?? acakKode)();
@@ -50,9 +50,9 @@ export async function buatKodeMasuk(
 export async function tukarKodeMasuk(
   db: Db,
   kode: string,
-): Promise<{ tgId: number; projectId: number } | null> {
+): Promise<{ tgId: number; projectId: number | null } | null> {
   if (normalisasiKode(kode).length < 6) return null;
-  const [baris] = await db.query<{ tg_id: string; project_id: string }>(
+  const [baris] = await db.query<{ tg_id: string; project_id: string | null }>(
     `update login_codes
         set dipakai_pada = now()
       where kode_hash = $1 and dipakai_pada is null and kedaluwarsa_pada > now()
@@ -60,5 +60,5 @@ export async function tukarKodeMasuk(
     [hashKode(kode)],
   );
   if (!baris) return null;
-  return { tgId: Number(baris.tg_id), projectId: Number(baris.project_id) };
+  return { tgId: Number(baris.tg_id), projectId: baris.project_id === null ? null : Number(baris.project_id) };
 }

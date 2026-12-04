@@ -126,47 +126,22 @@ export async function ubahSesi(
   return { ok: true };
 }
 
-/* Buat acara pertama untuk pemilik baru (dipanggil dari bot /buat).
-   Hasil: project + anggota pemilik; sesi dan penerbitan menyusul lewat /sesi dan /terbit. */
-
 /* Pilih tema tampilan undangan. Langsung berlaku untuk draft dan versi terbit,
    supaya pemilik tidak perlu menerbitkan ulang hanya untuk ganti tampilan. */
 export async function ubahTema(db: Db, projectId: number, tema: 'boarding' | 'biru'): Promise<HasilSimpan> {
   if (!['boarding', 'biru'].includes(tema)) return { ok: false, alasan: 'tema tidak dikenal' };
-  const [p] = await db.query<{ draft: unknown; terbit: unknown }>(
-    `select draft_config draft, published_config terbit from projects where id = $1`, [projectId],
+  const [p] = await db.query<{ draft: unknown }>(
+    `select draft_config draft from projects where id = $1`, [projectId],
   );
   if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
 
+  /* Hanya draft: tema baru berlaku untuk tamu setelah admin menerbitkan. */
   const draft = { ...(bacaJson<Record<string, unknown>>(p.draft) ?? {}), tema };
-  const terbitLama = bacaJson<Record<string, unknown>>(p.terbit);
-  const terbit = terbitLama ? { ...terbitLama, tema } : null;
-
-  await db.query(`update projects set draft_config = $2::text::jsonb, published_config = $3::text::jsonb where id = $1`,
-    [projectId, JSON.stringify(draft), terbit ? JSON.stringify(terbit) : null]);
+  await db.query(`update projects set draft_config = $2::text::jsonb where id = $1`,
+    [projectId, JSON.stringify(draft)]);
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.tema', 'projects', $1::text, $2::text::jsonb)`,
     [projectId, JSON.stringify({ tema })]);
   return { ok: true };
-}
-
-export async function buatAcara(
-  db: Db,
-  input: { tgId: number; nama: string; nama1: string; nama2: string },
-): Promise<{ ok: true; projectId: number } | { ok: false; alasan: string }> {
-  const nama1 = input.nama1.trim().slice(0, 60);
-  const nama2 = input.nama2.trim().slice(0, 60);
-  if (nama1.length < 1 || nama2.length < 1) return { ok: false, alasan: 'tulis dua nama, contoh: /buat Rani & Dimas' };
-
-  const [p] = await db.query<{ id: string }>(
-    `insert into projects (owner_tg_id, draft_config) values ($1, $2::text::jsonb) returning id::text`,
-    [input.tgId, JSON.stringify({ nama1, nama2 })],
-  );
-  await db.query(
-    `insert into members (project_id, tg_id, nama, peran) values ($1, $2, $3, 'pemilik')`,
-    [p.id, input.tgId, (input.nama || '').slice(0, 80)],
-  );
-  await db.query(`insert into audit (project_id, aktor_tg_id, aksi, entitas, entitas_id) values ($1::bigint, $2::bigint, 'acara.buat', 'projects', $1::text)`, [p.id, input.tgId]);
-  return { ok: true, projectId: Number(p.id) };
 }
 
 export type BarisAudit = { aksi: string; entitas: string; waktu: string; aktor: string | null };

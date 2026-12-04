@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-/* Beranda publik: pintu masuk pemilik/petugas. Tamu tidak lewat sini —
-   mereka membuka tautan pribadi /u/<token> yang dikirim pemilik. */
+/* Beranda publik: pintu masuk admin/petugas. Tamu tidak lewat sini —
+   mereka membuka tautan pribadi /u/<token> yang dikirim klien. */
 export default function Beranda() {
   const bot = process.env.NEXT_PUBLIC_TELEGRAM_BOT || 'NusaInviteBot';
   return (
@@ -33,7 +33,7 @@ export default function Beranda() {
         </div>
 
         <p style={{ color: '#8B98B0', fontSize: 13, marginTop: 26, lineHeight: 1.6 }}>
-          Tamu tidak perlu masuk: buka tautan undangan yang dikirim pemilik acara. Punya kode masuk?{' '}
+          Tamu tidak perlu masuk: buka tautan undangan yang dikirim tuan rumah acara. Punya kode masuk?{' '}
           <Link href="/masuk" style={{ color: '#F2A93B' }}>Tempel di halaman masuk</Link>.
         </p>
       </div>

@@ -38,20 +38,14 @@ if (!wh.ok) { console.error('setWebhook gagal:', wh.description); process.exit(1
 const cmd = await api('setMyCommands', {
   commands: [
     { command: 'start', description: 'Menu utama' },
-    { command: 'masuk', description: 'Kode masuk dashboard web' },
     { command: 'rekap', description: 'Angka RSVP dan check-in' },
-    { command: 'buat', description: 'Buat acara: /buat Rani & Dimas' },
-    { command: 'sesi', description: 'Tambah sesi: Nama | YYYY-MM-DD HH:mm | Lokasi' },
-    { command: 'tamu', description: 'Tambah tamu: /tamu Nama | kuota' },
-    { command: 'terbit', description: 'Terbitkan perubahan (pemilik)' },
-    { command: 'tema', description: 'Ganti tampilan undangan' },
-    { command: 'petugas', description: 'Undang/cabut petugas check-in' },
+    { command: 'link', description: 'Tautan undangan tamu' },
     { command: 'pengingat', description: 'Teks untuk tamu yang belum jawab' },
     { command: 'notif', description: 'Atur notifikasi' },
+    { command: 'status', description: 'Status pesanan' },
+    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
     { command: 'template', description: 'Template dan harga' },
     { command: 'pesan', description: 'Buat pesanan' },
-    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
-    { command: 'status', description: 'Status pesanan' },
     { command: 'bantuan', description: 'Daftar perintah' },
   ],
 });

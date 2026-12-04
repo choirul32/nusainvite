@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { sesiPengelola } from '@/lib/pengelola';
+import { sesiAdmin } from '@/lib/pengelola';
 import { ambilAcara } from '@/lib/acara';
 import { susunAcara } from '@/lib/undangan';
 import { formatWaktu } from '@/lib/waktu';
@@ -11,10 +11,10 @@ import '../../ui.css';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Pratinjau undangan', robots: { index: false, follow: false } };
 
-/* Pratinjau untuk pemilik: undangan seperti yang akan dilihat tamu, tetapi dari DRAFT
+/* Pratinjau untuk admin: undangan seperti yang akan dilihat tamu, tetapi dari DRAFT
    (belum perlu diterbitkan). Tamu contoh, RSVP tidak dikirim. */
 export default async function Pratinjau() {
-  const s = await sesiPengelola();
+  const s = await sesiAdmin();
   if (!s) {
     return (
       <main className="nx-wrap" style={{ paddingTop: 40 }}>

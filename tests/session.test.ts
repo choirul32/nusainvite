@@ -5,17 +5,17 @@ import { tandatanganiSesi, bacaSesi } from '../lib/session.ts';
 const SECRET = 'rahasia-uji-32-byte-0123456789abc';
 
 test('sesi sah bisa dibaca kembali', () => {
-  const t = tandatanganiSesi({ tgId: 42, nama: 'Rani', projectId: 7, peran: 'pemilik' }, SECRET);
+  const t = tandatanganiSesi({ tgId: 42, nama: 'Rani', projectId: 7, peran: 'admin' }, SECRET);
   const s = bacaSesi(t, SECRET);
   assert.ok(s);
   assert.equal(s!.tgId, 42);
-  assert.equal(s!.peran, 'pemilik');
+  assert.equal(s!.peran, 'admin');
 });
 
 test('sesi yang diubah ditolak', () => {
   const t = tandatanganiSesi({ tgId: 42, nama: 'Rani', projectId: 7, peran: 'petugas' }, SECRET);
   const [isi, sig] = t.split('.');
-  const palsu = Buffer.from(JSON.stringify({ tgId: 42, nama: 'Rani', projectId: 7, peran: 'pemilik', exp: 9999999999 })).toString('base64url');
+  const palsu = Buffer.from(JSON.stringify({ tgId: 42, nama: 'Rani', projectId: 7, peran: 'admin', exp: 9999999999 })).toString('base64url');
   assert.equal(bacaSesi(`${palsu}.${sig}`, SECRET), null);
 });
 

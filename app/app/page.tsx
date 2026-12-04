@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { getDb, dbSiap } from '@/lib/db';
@@ -29,12 +30,13 @@ export default async function MiniApp({ searchParams }: {
   searchParams: Promise<{ tab?: string; q?: string; status?: string; sesi?: string; hal?: string; ok?: string; err?: string }>;
 }) {
   const p = await searchParams;
-  const tab = p.tab || 'ringkasan';
+  const tabMinta = p.tab || 'ringkasan';
   const q = p.q || '';
   const hal = Math.max(1, Math.floor(Number(p.hal)) || 1);
   const status = (p.status as '' | 'hadir' | 'tidak' | 'belum') || '';
   const c = await cookies();
   const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
+  const tab = sesi?.peran === 'petugas' ? 'checkin' : tabMinta;
 
   if (!sesi) {
     return (
@@ -79,20 +81,22 @@ export default async function MiniApp({ searchParams }: {
         </div>
         <div className="nx-card">
           <p className="nx-field-help" style={{ fontSize: 12 }}>
-            Minta pemilik menambahkanmu kembali, lalu kirim <span className="nx-code">/masuk</span> di bot Telegram.
+            Minta admin Nusainvite menambahkanmu kembali, lalu kirim <span className="nx-code">/masuk</span> di bot Telegram.
           </p>
         </div>
       </main>
     );
   }
 
+  if (sesi.peran === 'admin' && sesi.projectId === 0) redirect('/app/semua');
+
   const r = await ringkasan(db, sesi.projectId);
   const sesiId = p.sesi || r.sesi[r.sesi.length - 1]?.id || '';
   const acara = tab === 'ringkasan' ? await ambilAcara(db, sesi.projectId) : null;
-  const belumJawab = tab === 'ringkasan' && sesi.peran === 'pemilik'
+  const belumJawab = tab === 'ringkasan' && sesi.peran === 'admin'
     ? await tamuBelumJawab(db, sesi.projectId, process.env.APP_URL || '', 500)
     : [];
-  const pengingat = tab === 'ringkasan' && sesi.peran === 'pemilik'
+  const pengingat = tab === 'ringkasan' && sesi.peran === 'admin'
     ? await statusPengingat(db, sesi.projectId)
     : null;
   const namaAcara = [acara?.draft.nama1, acara?.draft.nama2].filter(Boolean).join(' & ') || 'acara ini';
@@ -112,8 +116,9 @@ export default async function MiniApp({ searchParams }: {
         <div className="nx-title">{sesi.nama || 'Pengelola acara'}</div>
         <div className="nx-sub">Dashboard acara · perubahan langsung tersimpan</div>
         <div className="nx-head-meta">
-          <span className="nx-chip">{sesi.peran === 'pemilik' ? 'Pemilik' : 'Petugas'}</span>
+          <span className="nx-chip">{sesi.peran === 'admin' ? 'Admin' : 'Petugas'}</span>
           <span>ACARA #{sesi.projectId}</span>
+          {sesi.peran === 'admin' && <Link href="/app/semua" style={{ color: 'inherit' }}>Ganti acara</Link>}
         </div>
       </header>
 
@@ -203,7 +208,7 @@ export default async function MiniApp({ searchParams }: {
             </Kotak>
           )}
 
-          {sesi.peran === 'pemilik' && (
+          {sesi.peran === 'admin' && (
             <Kotak judul="Pengingat tamu" catatan={`${belumJawab.length} belum menjawab`}>
               {belumJawab.length === 0 ? (
                 <div className="nx-field-help" style={{ fontSize: 12 }}>
@@ -261,7 +266,7 @@ export default async function MiniApp({ searchParams }: {
           <DaftarTamu
             rows={halamanTamu.slice(0, PER_HALAMAN)}
             adaFilter={Boolean(q || status)}
-            bisaHapus={sesi.peran === 'pemilik'}
+            bisaHapus={sesi.peran === 'admin'}
           />
           {(hal > 1 || halamanTamu.length > PER_HALAMAN) && (
             <nav className="nx-chips" style={{ justifyContent: 'space-between', alignItems: 'center' }} aria-label="Halaman daftar tamu">
@@ -277,7 +282,7 @@ export default async function MiniApp({ searchParams }: {
 
           </div>
           <aside className="nx-split-side">
-          {sesi.peran === 'pemilik' && (
+          {sesi.peran === 'admin' && (
             <>
               <Kotak judul="Tambah tamu" id="tambah-tamu">
                 <form method="post" action="/api/tamu" style={{ display: 'grid', gap: 6 }}>
@@ -368,6 +373,7 @@ export default async function MiniApp({ searchParams }: {
       {tab === 'acara' && <LayarAcara projectId={sesi.projectId} peran={sesi.peran} />}
       </div>
 
+      {sesi.peran === 'admin' && (
       <nav className="nx-nav" aria-label="Navigasi utama">
         {tabs.map((t) => (
           <Link key={t.kunci} href={`/app?tab=${t.kunci}`} className={tab === t.kunci ? 'nx-on' : undefined}>
@@ -378,16 +384,17 @@ export default async function MiniApp({ searchParams }: {
           </Link>
         ))}
       </nav>
+      )}
     </main>
   );
 }
 
-async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pemilik' | 'petugas' }) {
+async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'admin' | 'petugas' }) {
   const a = await ambilAcara(await getDb(), projectId);
   if (!a) return <p style={{ fontSize: 12, marginTop: 12 }}>Acara tidak ditemukan.</p>;
   const audit = await daftarAudit(await getDb(), projectId, 8);
   const petugas = await daftarAnggota(await getDb(), projectId);
-  const bisa = peran === 'pemilik';
+  const bisa = peran === 'admin';
   const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
   const d = a.draft;
@@ -399,7 +406,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
     <>
       <Kotak judul="Isi undangan" catatan={a.publishedAt ? 'tampil di tamu setelah diterbitkan' : 'belum terbit'} id="isi-undangan">
         {!bisa ? (
-          <div className="nx-field-help" style={{ fontSize: 12 }}>Hanya pemilik yang bisa mengubah isi undangan.</div>
+          <div className="nx-field-help" style={{ fontSize: 12 }}>Hanya admin yang bisa mengubah isi undangan.</div>
         ) : (
           <form method="post" action="/api/isi" encType="multipart/form-data" className="nx-isi">
             <div className="nx-isi-aksi">
@@ -573,9 +580,9 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
           <div key={m.tgId} className="nx-row">
             <div>
               <div className="nx-item-name">{m.nama || `ID ${m.tgId}`}</div>
-              <div className="nx-item-meta">{m.peran === 'pemilik' ? 'Pemilik' : 'Petugas check-in'} · ID {m.tgId}</div>
+              <div className="nx-item-meta">{m.peran === 'petugas' ? 'Petugas check-in' : 'Klien'} · ID {m.tgId}</div>
             </div>
-            {bisa && m.peran !== 'pemilik' && (
+            {bisa && m.peran === 'petugas' && (
               <form method="post" action="/api/anggota">
                 <input type="hidden" name="aksi" value="cabut" />
                 <input type="hidden" name="tgId" value={m.tgId} />
@@ -592,7 +599,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
             <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Undang petugas</button>
           </form>
         )}
-        <p className="nx-field-help">Petugas hanya bisa check-in. Minta dia kirim /start ke bot untuk melihat ID Telegram-nya.</p>
+        <p className="nx-field-help">Petugas masuk lewat /masuk di bot dan hanya melihat halaman check-in.</p>
       </Kotak>
 
       <Kotak judul="Musik latar" catatan={a.draft.musik_path ? 'terpasang' : 'belum ada'}>
