@@ -22,7 +22,8 @@
     "cadangkan": "node --env-file=.env.local scripts/cadangkan.ts",
     "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts",
     "uptime": "node --env-file=.env.local scripts/uptime.ts",
-    "cek:kontras": "node scripts/cek-kontras.ts"
+    "cek:kontras": "node scripts/cek-kontras.ts",
+    "webhook": "node --env-file=.env.production scripts/pasang-webhook.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

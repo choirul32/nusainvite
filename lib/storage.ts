@@ -13,14 +13,36 @@ function konfig() {
 
 export const storageSiap = () => konfig() !== null;
 
+/* Buat bucket privat bila belum ada (409 = sudah ada, dianggap berhasil). Batas 5 MB dan
+   daftar MIME mengikuti docs/ops/storage.md; isi berkas tetap divalidasi di lib/unggah.ts. */
+async function pastikanBucket(k: { url: string; kunci: string }): Promise<boolean> {
+  const r = await fetch(`${k.url}/storage/v1/bucket`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${k.kunci}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      id: BUCKET, name: BUCKET, public: false, file_size_limit: 5 * 1024 * 1024,
+      allowed_mime_types: ['image/jpeg', 'image/png', 'image/webp', 'audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/ogg'],
+    }),
+  }).catch(() => null);
+  if (!r) return false;
+  if (r.ok) return true;
+  const teks = await r.text().catch(() => '');
+  return r.status === 409 || /already exists|Duplicate/i.test(teks);
+}
+
 export async function unggahObjek(path: string, tipe: string, isi: Uint8Array): Promise<boolean> {
   const k = konfig();
   if (!k) return false;
-  const r = await fetch(`${k.url}/storage/v1/object/${BUCKET}/${path}`, {
+  const kirim = () => fetch(`${k.url}/storage/v1/object/${BUCKET}/${path}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${k.kunci}`, 'content-type': tipe, 'x-upsert': 'false', 'cache-control': 'max-age=31536000' },
     body: isi as BodyInit,
   }).catch(() => null);
+  let r = await kirim();
+  if (r && !r.ok) {
+    const teks = await r.text().catch(() => '');
+    if (/bucket not found/i.test(teks) && (await pastikanBucket(k))) r = await kirim();
+  }
   return Boolean(r?.ok);
 }
 

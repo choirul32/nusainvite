@@ -20,5 +20,10 @@
 ## Variabel lingkungan produksi
 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SESSION_SECRET`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `ADMIN_TG_ID`, `PAYMENT_INFO`, `APP_URL`.
 
+Database: integrasi Supabase–Vercel mengisi `POSTGRES_URL`; `lib/db.ts` memakainya bila `DATABASE_URL` kosong.
+Rekap harian: Vercel Cron `/api/cron/rekap` 08.30 WIB (`vercel.json`), butuh `CRON_SECRET`.
+Bucket `acara` dibuat otomatis (privat) pada unggahan pertama.
+
 ## Setelah deploy
-`curl "https://api.telegram.org/bot$TOKEN/setWebhook" -d url=https://<domain>/api/telegram -d secret_token=$RAHASIA`
+- `https://<domain>/api/health?db=1` → `ok: true`, `hilang: []`, semua migrasi tercantum.
+- `npm run webhook` (membaca `.env.production`): setWebhook + setMyCommands. `npm run webhook -- --lepas` untuk kembali ke long polling (`npm run bot`).
