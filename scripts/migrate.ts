@@ -4,8 +4,17 @@ import postgres from 'postgres';
 
 /* Jalankan migrasi SQL berurutan dan catat di schema_migrations.
    Pakai: node --env-file=.env.local scripts/migrate.ts */
-const url = process.env.DATABASE_URL;
-if (!url) { console.error('DATABASE_URL belum diset'); process.exit(1); }
+/* --jika-produksi: dipakai build Vercel (npm run vercel-build). Hanya build Production yang
+   punya env database dari integrasi Supabase; build Preview dilewati. */
+if (process.argv.includes('--jika-produksi') && process.env.VERCEL_ENV !== 'production') {
+  console.log('migrasi dilewati (bukan build produksi)');
+  process.exit(0);
+}
+const mentah = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+if (!mentah) { console.error('DATABASE_URL belum diset'); process.exit(1); }
+const u = new URL(mentah);
+u.searchParams.delete('supa');
+const url = u.toString();
 
 const sql = postgres(url, { prepare: false, max: 1, connect_timeout: 20 });
 const dir = path.join(process.cwd(), 'supabase', 'migrations');

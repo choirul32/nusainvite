@@ -23,7 +23,8 @@
     "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts",
     "uptime": "node --env-file=.env.local scripts/uptime.ts",
     "cek:kontras": "node scripts/cek-kontras.ts",
-    "webhook": "node --env-file=.env.production scripts/pasang-webhook.ts"
+    "webhook": "node --env-file=.env.production scripts/pasang-webhook.ts",
+    "vercel-build": "node scripts/migrate.ts --jika-produksi && next build"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
