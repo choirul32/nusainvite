@@ -7,3 +7,4 @@ node_modules/
 *.tsbuildinfo
 cadangan
 public/axe.min.js
+.vercel

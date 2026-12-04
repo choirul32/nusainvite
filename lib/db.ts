@@ -8,8 +8,23 @@ export type Db = { query<T = Record<string, unknown>>(sql: string, params?: unkn
    sedangkan PGlite hanya boleh punya SATU instance per direktori data. */
 const g = globalThis as unknown as { __db?: Promise<Db> };
 
+/* DATABASE_URL diutamakan; POSTGRES_URL diisi otomatis oleh integrasi Supabase–Vercel
+   (pooler transaksi, aman karena prepare: false). Parameter "supa" khusus Supavisor dibuang
+   supaya tidak dikirim driver sebagai parameter sesi. */
+export function urlDb(): string | undefined {
+  const url = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL || process.env.POSTGRES_URL;
+  if (!url) return undefined;
+  try {
+    const u = new URL(url);
+    u.searchParams.delete('supa');
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 export function dbSiap(): boolean {
-  return Boolean(process.env.DATABASE_URL || process.env.SUPABASE_DB_URL) ||
+  return Boolean(urlDb()) ||
     (process.env.ALLOW_PGLITE_DEV === '1' && process.env.NODE_ENV !== 'production');
 }
 
@@ -34,7 +49,7 @@ export function bacaJson<T>(nilai: unknown): T | null {
 }
 
 async function buatKlien(): Promise<Db> {
-  const url = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL;
+  const url = urlDb();
   if (url) {
     const sql = postgres(url, { prepare: false, max: 1, idle_timeout: 20 });
     return {

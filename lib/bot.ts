@@ -471,7 +471,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       return { dibalas: true };
     }
     const [namaSesi, waktuMentah, lokasi] = argumen.split('|').map((x) => (x || '').trim());
-    const m = waktuMentah.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})$/);
+    const m = (waktuMentah || '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})$/);
     if (!m) {
       await kirim(deps, pesan.chat.id, 'Waktu harus <code>YYYY-MM-DD HH:mm</code> (WIB).');
       return { dibalas: true };

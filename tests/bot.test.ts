@@ -273,6 +273,12 @@ test('/sesi menambah sesi dengan waktu WIB', async () => {
   assert.match(s2.mulai, /2027-02-21 03:00:00\+00/);
 });
 
+test('/sesi tanpa waktu dijawab format, tidak error', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/sesi Resepsi'));
+  assert.match(terkirim[0].body.text, /YYYY-MM-DD/);
+});
+
 test('petugas tidak bisa menambah tamu atau menerbitkan', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/tamu Seseorang', 901));
