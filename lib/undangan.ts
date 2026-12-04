@@ -48,6 +48,46 @@ type Baris = {
   published_at: string | null;
 };
 
+/* Ubah konfigurasi (jsonb draft/terbit) menjadi data siap tampil. Dipakai undangan tamu dan pratinjau pemilik. */
+export function susunAcara(konfig: Record<string, unknown>): Acara {
+  return {
+    nama1: String(konfig.nama1 || ''),
+    nama2: String(konfig.nama2 || ''),
+    batasRsvp: konfig.batas_rsvp ? String(konfig.batas_rsvp) : null,
+    terbit: true,
+    tema: konfig.tema === 'biru' ? 'biru' : 'boarding',
+    tagline: String(konfig.tagline || 'The Wedding of'),
+    quoteTeks: String(konfig.quote_teks || ''),
+    quoteSumber: String(konfig.quote_sumber || ''),
+    mempelai1: { nama: String((konfig.mempelai1 as ProfilMempelai)?.nama || konfig.nama1 || ''), ortu: String((konfig.mempelai1 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai1 as ProfilMempelai)?.ig || '') },
+    mempelai2: { nama: String((konfig.mempelai2 as ProfilMempelai)?.nama || konfig.nama2 || ''), ortu: String((konfig.mempelai2 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai2 as ProfilMempelai)?.ig || '') },
+    dresscode: String(konfig.dresscode || ''),
+    mapsUrl: String(konfig.maps_url || ''),
+    liveUrl: String(konfig.live_url || ''),
+    galeri: Array.isArray(konfig.galeri) ? (konfig.galeri as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
+    galeriKeterangan: Array.isArray(konfig.galeri_keterangan) ? (konfig.galeri_keterangan as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
+    kisah: Array.isArray(konfig.kisah)
+      ? (konfig.kisah as Record<string, unknown>[])
+          .filter((k) => k && typeof k === 'object')
+          .slice(0, 4)
+          .map((k) => ({ tahun: String(k.tahun || ''), judul: String(k.judul || ''), teks: String(k.teks || '') }))
+      : [],
+    protokol: String(konfig.protokol || ''),
+    parkir: String(konfig.parkir || ''),
+    turut: Array.isArray(konfig.turut) ? (konfig.turut as string[]).filter((x) => typeof x === 'string').slice(0, 10) : [],
+    quotePenutup: String(konfig.quote_penutup || ''),
+    videoUrl: String(konfig.video_url || ''),
+    musikLabel: String(konfig.musik_label || ''),
+    musikPath: String(konfig.musik_path || ''),
+    rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
+      bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
+      nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),
+      atasNama: String((konfig.rekening as Record<string, unknown>).atasNama || ''),
+    } : null,
+    kadoAlamat: String(konfig.kado_alamat || ''),
+  };
+}
+
 /* Ambil undangan berdasarkan token link pribadi. Hanya versi terbit yang boleh tampil. */
 export async function ambilUndangan(db: Db, token: string): Promise<Undangan | null> {
   const [g] = await db.query<Baris>(
@@ -82,42 +122,7 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
   return {
     projectId: g.project_id,
     guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
-    acara: {
-      nama1: String(konfig.nama1 || ''),
-      nama2: String(konfig.nama2 || ''),
-      batasRsvp: konfig.batas_rsvp ? String(konfig.batas_rsvp) : null,
-      terbit: true,
-      tema: konfig.tema === 'biru' ? 'biru' : 'boarding',
-      tagline: String(konfig.tagline || 'The Wedding of'),
-      quoteTeks: String(konfig.quote_teks || ''),
-      quoteSumber: String(konfig.quote_sumber || ''),
-      mempelai1: { nama: String((konfig.mempelai1 as ProfilMempelai)?.nama || konfig.nama1 || ''), ortu: String((konfig.mempelai1 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai1 as ProfilMempelai)?.ig || '') },
-      mempelai2: { nama: String((konfig.mempelai2 as ProfilMempelai)?.nama || konfig.nama2 || ''), ortu: String((konfig.mempelai2 as ProfilMempelai)?.ortu || ''), ig: String((konfig.mempelai2 as ProfilMempelai)?.ig || '') },
-      dresscode: String(konfig.dresscode || ''),
-      mapsUrl: String(konfig.maps_url || ''),
-      liveUrl: String(konfig.live_url || ''),
-      galeri: Array.isArray(konfig.galeri) ? (konfig.galeri as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
-      galeriKeterangan: Array.isArray(konfig.galeri_keterangan) ? (konfig.galeri_keterangan as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
-      kisah: Array.isArray(konfig.kisah)
-        ? (konfig.kisah as Record<string, unknown>[])
-            .filter((k) => k && typeof k === 'object')
-            .slice(0, 4)
-            .map((k) => ({ tahun: String(k.tahun || ''), judul: String(k.judul || ''), teks: String(k.teks || '') }))
-        : [],
-      protokol: String(konfig.protokol || ''),
-      parkir: String(konfig.parkir || ''),
-      turut: Array.isArray(konfig.turut) ? (konfig.turut as string[]).filter((x) => typeof x === 'string').slice(0, 10) : [],
-      quotePenutup: String(konfig.quote_penutup || ''),
-      videoUrl: String(konfig.video_url || ''),
-      musikLabel: String(konfig.musik_label || ''),
-      musikPath: String(konfig.musik_path || ''),
-      rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
-        bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
-        nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),
-        atasNama: String((konfig.rekening as Record<string, unknown>).atasNama || ''),
-      } : null,
-      kadoAlamat: String(konfig.kado_alamat || ''),
-    },
+    acara: susunAcara(konfig),
     sesi,
     rsvp,
   };

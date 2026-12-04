@@ -1,4 +1,4 @@
-import { pathMusikSah } from './unggah.ts';
+import { pathBerkasSah } from './unggah.ts';
 
 /* Akses Supabase Storage dari server (service role). Bucket `acara` privat: browser tidak
    pernah menerima tautan Supabase; berkas dialirkan lewat route kita (docs/ops/storage.md). */
@@ -46,17 +46,17 @@ async function urlBertanda(path: string, detik: number): Promise<string | null> 
   return j?.signedURL ? `${k.url}/storage/v1${j.signedURL}` : null;
 }
 
-/* Alirkan musik ke browser. Tautan bertanda tangan dibuat per permintaan (60 dtk) dan tidak
+/* Alirkan musik/foto ke browser. Tautan bertanda tangan dibuat per permintaan (60 dtk) dan tidak
    pernah dikirim ke klien. Header Range diteruskan supaya audio bisa di-seek / dimulai cepat. */
-export async function alirkanMusik(path: string, range: string | null): Promise<Response> {
-  if (!pathMusikSah(path)) return new Response('', { status: 404 });
+export async function alirkanBerkas(path: string, range: string | null): Promise<Response> {
+  if (!pathBerkasSah(path)) return new Response('', { status: 404 });
   const tanda = await urlBertanda(path, 60);
   if (!tanda) return new Response('', { status: 404 });
   const r = await fetch(tanda, { headers: range ? { range } : {} }).catch(() => null);
   if (!r || (!r.ok && r.status !== 206)) return new Response('', { status: 404 });
 
   const h = new Headers({
-    'content-type': r.headers.get('content-type') || 'audio/mpeg',
+    'content-type': r.headers.get('content-type') || 'application/octet-stream',
     'accept-ranges': 'bytes',
     'cache-control': 'private, max-age=3600',
     'x-content-type-options': 'nosniff',

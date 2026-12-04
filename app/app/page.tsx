@@ -9,6 +9,7 @@ import { isoKeInputWib } from '@/lib/waktu';
 import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import { ringkasMetrik } from '@/lib/metrik';
 import ScanQR from './ScanQR';
+import FotoInput from './FotoInput';
 import '../ui.css';
 
 export const dynamic = 'force-dynamic';
@@ -389,7 +390,110 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
   const bisa = peran === 'pemilik';
   const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
+  const d = a.draft;
+  const galeri = (d.galeri ?? []).filter((x): x is string => typeof x === 'string').slice(0, 6);
+  const kisah = (i: number) => d.kisah?.[i];
+  const tarikan = (kunci: string) => (d as unknown as Record<string, string | undefined>)[kunci] ?? '';
+
   return (
+    <>
+      <Kotak judul="Isi undangan" catatan={a.publishedAt ? 'tampil di tamu setelah diterbitkan' : 'belum terbit'} id="isi-undangan">
+        {!bisa ? (
+          <div className="nx-field-help" style={{ fontSize: 12 }}>Hanya pemilik yang bisa mengubah isi undangan.</div>
+        ) : (
+          <form method="post" action="/api/isi" encType="multipart/form-data" className="nx-isi">
+            <div className="nx-isi-aksi">
+              <Link className="nx-btn nx-btn-soft" href="/app/pratinjau" target="_blank" style={{ textDecoration: 'none' }}>Lihat pratinjau ↗</Link>
+              <span className="nx-field-help">Pratinjau memakai versi draft. Simpan dulu, lalu terbitkan agar tamu melihatnya.</span>
+            </div>
+
+            <fieldset>
+              <legend>Pembuka</legend>
+              <Field label="Tagline (di atas nama pasangan)"><input className="nx-input" name="tagline" maxLength={60} defaultValue={tarikan('tagline')} placeholder="The Wedding of" /></Field>
+              <Field label="Kutipan / ayat"><textarea className="nx-input" name="quote_teks" rows={3} maxLength={300} defaultValue={tarikan('quote_teks')} /></Field>
+              <Field label="Sumber kutipan"><input className="nx-input" name="quote_sumber" maxLength={80} defaultValue={tarikan('quote_sumber')} placeholder="QS Ar-Rum: 21" /></Field>
+            </fieldset>
+
+            <fieldset>
+              <legend>Mempelai</legend>
+              <div className="nx-isi-dua">
+                {([1, 2] as const).map((no) => {
+                  const m = no === 1 ? d.mempelai1 : d.mempelai2;
+                  return (
+                    <div key={no}>
+                      <div className="nx-label" style={{ marginTop: 0 }}>{no === 1 ? 'MEMPELAI PRIA' : 'MEMPELAI WANITA'}</div>
+                      <Field label="Nama lengkap"><input className="nx-input" name={`m${no}_nama`} maxLength={80} defaultValue={m?.nama ?? ''} /></Field>
+                      <Field label="Orang tua"><input className="nx-input" name={`m${no}_ortu`} maxLength={120} defaultValue={m?.ortu ?? ''} placeholder="Putra Bpk. A & Ibu B" /></Field>
+                      <Field label="Instagram"><input className="nx-input" name={`m${no}_ig`} maxLength={40} defaultValue={m?.ig ?? ''} placeholder="@nama" /></Field>
+                    </div>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Acara</legend>
+              <Field label="Dress code"><input className="nx-input" name="dresscode" maxLength={80} defaultValue={tarikan('dresscode')} /></Field>
+              <Field label="Tautan Google Maps (https://…)"><input className="nx-input" name="maps_url" type="url" maxLength={300} defaultValue={tarikan('maps_url')} /></Field>
+              <Field label="Tautan siaran langsung (https://…)"><input className="nx-input" name="live_url" type="url" maxLength={300} defaultValue={tarikan('live_url')} /></Field>
+              <Field label="Protokol / catatan untuk tamu"><textarea className="nx-input" name="protokol" rows={3} maxLength={400} defaultValue={tarikan('protokol')} /></Field>
+              <Field label="Info parkir"><textarea className="nx-input" name="parkir" rows={2} maxLength={200} defaultValue={tarikan('parkir')} /></Field>
+              <Field label="Turut mengundang (satu per baris, maks 10)"><textarea className="nx-input" name="turut" rows={3} defaultValue={(d.turut ?? []).join('\n')} /></Field>
+            </fieldset>
+
+            <fieldset>
+              <legend>Kisah cinta (maks 4)</legend>
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="nx-isi-kisah">
+                  <input className="nx-input" name={`kisah_tahun_${i}`} maxLength={10} defaultValue={kisah(i)?.tahun ?? ''} placeholder="Tahun" aria-label={`Kisah ${i + 1} tahun`} />
+                  <input className="nx-input" name={`kisah_judul_${i}`} maxLength={60} defaultValue={kisah(i)?.judul ?? ''} placeholder="Judul" aria-label={`Kisah ${i + 1} judul`} />
+                  <input className="nx-input" name={`kisah_teks_${i}`} maxLength={240} defaultValue={kisah(i)?.teks ?? ''} placeholder="Cerita singkat" aria-label={`Kisah ${i + 1} cerita`} />
+                </div>
+              ))}
+            </fieldset>
+
+            <fieldset>
+              <legend>Galeri foto ({galeri.length}/6)</legend>
+              {galeri.map((_, i) => (
+                <div key={i} className="nx-isi-foto">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/api/foto?n=${i}`} alt={`Foto ${i + 1}`} width={64} height={64} loading="lazy" />
+                  <input className="nx-input" name={`ket_${i}`} maxLength={60} defaultValue={d.galeri_keterangan?.[i] ?? ''} placeholder="Keterangan foto" aria-label={`Keterangan foto ${i + 1}`} />
+                  <label className="nx-field-help" style={{ whiteSpace: 'nowrap' }}><input type="checkbox" name="hapus_foto" value={i} /> Hapus</label>
+                </div>
+              ))}
+              {galeri.length < 6 ? (
+                <div style={{ marginTop: 8 }}>
+                  <div className="nx-label">TAMBAH FOTO (satu per simpan)</div>
+                  <FotoInput />
+                  <Field label="Keterangan foto baru"><input className="nx-input" name="ket_baru" maxLength={60} /></Field>
+                </div>
+              ) : (
+                <div className="nx-field-help">Galeri penuh. Centang &ldquo;Hapus&rdquo; untuk mengganti foto.</div>
+              )}
+              <div className="nx-field-help">JPG, PNG, atau WebP. Foto dikecilkan otomatis di browser.</div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Amplop digital</legend>
+              <div className="nx-isi-dua">
+                <Field label="Bank"><input className="nx-input" name="bank" maxLength={30} defaultValue={d.rekening?.bank ?? ''} placeholder="BCA" /></Field>
+                <Field label="Nomor rekening"><input className="nx-input" name="nomor" inputMode="numeric" maxLength={30} defaultValue={d.rekening?.nomor ?? ''} /></Field>
+              </div>
+              <Field label="Atas nama"><input className="nx-input" name="atas_nama" maxLength={60} defaultValue={d.rekening?.atasNama ?? ''} /></Field>
+              <Field label="Alamat kirim kado"><textarea className="nx-input" name="kado_alamat" rows={2} maxLength={240} defaultValue={tarikan('kado_alamat')} /></Field>
+            </fieldset>
+
+            <fieldset>
+              <legend>Penutup</legend>
+              <Field label="Kalimat penutup"><textarea className="nx-input" name="quote_penutup" rows={2} maxLength={200} defaultValue={tarikan('quote_penutup')} /></Field>
+            </fieldset>
+
+            <button className="nx-btn nx-btn-block nx-isi-simpan" type="submit">Simpan isi undangan</button>
+          </form>
+        )}
+      </Kotak>
+
     <div className="nx-masonry">
       <Kotak judul="Detail acara" catatan={a.publishedAt ? `terbit ${jam(a.publishedAt)}` : 'belum terbit'}>
         <form method="post" action="/api/acara">
@@ -538,6 +642,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
         ))}
       </Kotak>
     </div>
+    </>
   );
 }
 

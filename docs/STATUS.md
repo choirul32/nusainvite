@@ -56,6 +56,24 @@ akibatnya nama pasangan kosong di undangan dan `/terbit` menolak dengan
 "lengkapi nama pasangan". Sekarang dinormalkan lewat `bacaJson()` di `lib/db.ts`
 dan ada tes regresinya (`tests/db-json.test.ts`).
 
+## Pembaruan 4 Desember 2026
+
+| Fitur | Bukti |
+| --- | --- |
+| Isi undangan dari dashboard (X.17) | Kartu "Isi undangan" di tab Acara: semua teks + galeri 6 foto. `lib/isi.ts`, `app/api/isi`, `tests/isi.test.ts` |
+| Pratinjau pemilik (X.03) | `/app/pratinjau` — tampilan draft dengan tamu contoh |
+| Musik latar | Unggah di dashboard, pemutar di undangan (`lib/storage.ts`, `app/api/musik`) |
+| Dashboard responsif untuk web | Sidebar + dua kolom di layar lebar; tampilan HP tidak berubah (`.nx-dash` di `app/ui.css`) |
+| RSVP tanpa reload, kalender, salin rekening, lightbox, tilt tiket | `TemaBiru.tsx` |
+| Perbaikan | Zona waktu WIB di form sesi/RSVP, check-in per sesi, paginasi tamu, lint hijau, `npm test` lintas OS |
+
+Semua unggahan (musik dan foto) memakai bucket privat `acara`, path `<project>/0/<uuid>.<ext>`, jenis berkas dicek dari isi,
+dan dialirkan lewat route kita (tautan Supabase tidak pernah sampai ke browser). **Bucket asli belum dibuat**, jadi semuanya
+baru diuji dengan storage tiruan.
+
+Masih belum: foto sampul/foto per mempelai (X.01), katalog template bergambar (X.15), UI ganti tema di dashboard
+(sekarang lewat `/tema` di bot), pratinjau untuk tema `boarding`.
+
 ## Yang tersisa dan butuh kamu (tidak bisa dikerjakan dari dalam repo)
 
 Semua langkahnya sudah ditulis rinci di **`docs/qa/uji-manual.md`**:

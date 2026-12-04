@@ -1,0 +1,134 @@
+import type { Db } from './db.ts';
+import { MAKS_FOTO } from './unggah.ts';
+
+/* Isi undangan yang diisi pemilik dari dashboard. Semua nilai masuk ke draft_config dengan kunci
+   yang sama dengan yang dibaca lib/undangan.ts (susunAcara). Tamu baru melihatnya setelah terbit. */
+
+export type HasilIsi =
+  | { ok: true; set: Record<string, unknown>; hapus: string[]; dibuang: string[] }
+  | { ok: false; alasan: string };
+
+const satuBaris = (v: unknown, maks: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, maks);
+const banyakBaris = (v: unknown, maks: number) =>
+  String(v ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trimEnd()).join('\n').trim().slice(0, maks);
+
+/* Tautan hanya boleh https:// (menolak javascript:, data:, http:). '' = kosong, null = tidak sah. */
+function tautan(v: unknown, maks = 300): string | null {
+  const s = String(v ?? '').trim();
+  if (!s) return '';
+  if (s.length > maks) return null;
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+const INSTAGRAM = /^@?[A-Za-z0-9._]{1,30}$/;
+const NOMOR_REKENING = /^[0-9][0-9 .-]{3,29}$/;
+
+/* Indeks foto yang dicentang untuk dihapus (hanya yang masih ada di daftar). */
+export function indeksHapusFoto(f: FormData, jumlah: number): number[] {
+  const ada = new Set<number>();
+  for (const v of f.getAll('hapus_foto')) {
+    const n = Number(v);
+    if (Number.isInteger(n) && n >= 0 && n < jumlah) ada.add(n);
+  }
+  return [...ada];
+}
+
+/* Rakit perubahan dari formulir "Isi undangan". `fotoBaruPath` = path foto yang baru diunggah
+   (atau null). Murni, tanpa jaringan/DB, supaya mudah diuji. */
+export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string | null): HasilIsi {
+  const set: Record<string, unknown> = {};
+  const hapus: string[] = [];
+  const taruh = (kunci: string, nilai: unknown) => {
+    const kosong = nilai === '' || nilai == null || (Array.isArray(nilai) && nilai.length === 0);
+    if (kosong) hapus.push(kunci);
+    else set[kunci] = nilai;
+  };
+
+  taruh('tagline', satuBaris(f.get('tagline'), 60));
+  taruh('quote_teks', banyakBaris(f.get('quote_teks'), 300));
+  taruh('quote_sumber', satuBaris(f.get('quote_sumber'), 80));
+  taruh('dresscode', satuBaris(f.get('dresscode'), 80));
+  taruh('protokol', banyakBaris(f.get('protokol'), 400));
+  taruh('parkir', banyakBaris(f.get('parkir'), 200));
+  taruh('quote_penutup', banyakBaris(f.get('quote_penutup'), 200));
+  taruh('kado_alamat', banyakBaris(f.get('kado_alamat'), 240));
+
+  for (const [kunci, label] of [['maps_url', 'Tautan Google Maps'], ['live_url', 'Tautan siaran langsung']] as const) {
+    const t = tautan(f.get(kunci));
+    if (t === null) return { ok: false, alasan: `${label} harus berupa alamat https:// yang sah` };
+    taruh(kunci, t);
+  }
+
+  for (const [no, kunci] of [[1, 'mempelai1'], [2, 'mempelai2']] as const) {
+    const nama = satuBaris(f.get(`m${no}_nama`), 80);
+    const ortu = satuBaris(f.get(`m${no}_ortu`), 120);
+    let ig = satuBaris(f.get(`m${no}_ig`), 40);
+    if (ig && !INSTAGRAM.test(ig)) return { ok: false, alasan: `Instagram mempelai ${no}: hanya huruf, angka, titik, dan garis bawah` };
+    if (ig && !ig.startsWith('@')) ig = `@${ig}`;
+    taruh(kunci, nama || ortu || ig ? { nama, ortu, ig } : '');
+  }
+
+  const turut = String(f.get('turut') ?? '').split(/\r?\n/).map((l) => satuBaris(l, 80)).filter(Boolean);
+  if (turut.length > 10) return { ok: false, alasan: 'Turut mengundang maksimal 10 baris' };
+  taruh('turut', turut);
+
+  const kisah: { tahun: string; judul: string; teks: string }[] = [];
+  for (let i = 0; i < 4; i++) {
+    const tahun = satuBaris(f.get(`kisah_tahun_${i}`), 10);
+    const judul = satuBaris(f.get(`kisah_judul_${i}`), 60);
+    const teks = banyakBaris(f.get(`kisah_teks_${i}`), 240);
+    if (!tahun && !judul && !teks) continue;
+    if (!judul) return { ok: false, alasan: `Kisah ${i + 1} perlu judul` };
+    kisah.push({ tahun, judul, teks });
+  }
+  taruh('kisah', kisah);
+
+  const bank = satuBaris(f.get('bank'), 30);
+  const nomor = satuBaris(f.get('nomor'), 30);
+  const atasNama = satuBaris(f.get('atas_nama'), 60);
+  if (bank || nomor || atasNama) {
+    if (!nomor || !NOMOR_REKENING.test(nomor)) return { ok: false, alasan: 'Nomor rekening hanya boleh angka, spasi, titik, atau strip (4–30 karakter)' };
+    if (!bank) return { ok: false, alasan: 'Nama bank wajib diisi bila ada nomor rekening' };
+    taruh('rekening', { bank, nomor, atasNama });
+  } else {
+    taruh('rekening', '');
+  }
+
+  /* Galeri: hapus yang dicentang, perbarui keterangan, tambahkan foto baru di akhir. */
+  const buang = new Set(indeksHapusFoto(f, galeriLama.length));
+  const galeri: string[] = [];
+  const ket: string[] = [];
+  const dibuang: string[] = [];
+  galeriLama.forEach((src, i) => {
+    if (buang.has(i)) dibuang.push(src);
+    else { galeri.push(src); ket.push(satuBaris(f.get(`ket_${i}`), 60)); }
+  });
+  if (fotoBaruPath) {
+    if (galeri.length >= MAKS_FOTO) return { ok: false, alasan: `Galeri maksimal ${MAKS_FOTO} foto. Hapus satu dulu.` };
+    galeri.push(fotoBaruPath);
+    ket.push(satuBaris(f.get('ket_baru'), 60));
+  }
+  taruh('galeri', galeri);
+  taruh('galeri_keterangan', ket.some(Boolean) ? ket : []);
+
+  return { ok: true, set, hapus, dibuang };
+}
+
+export async function simpanIsi(db: Db, projectId: number, isi: { set: Record<string, unknown>; hapus: string[] }): Promise<{ ok: boolean; alasan?: string }> {
+  const [p] = await db.query<{ id: string }>(`select id::text from projects where id = $1`, [projectId]);
+  if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  await db.query(
+    `update projects
+        set draft_config = (coalesce(draft_config, '{}'::jsonb) || $2::text::jsonb)
+                           - ARRAY(select jsonb_array_elements_text($3::text::jsonb))
+      where id = $1`,
+    [projectId, JSON.stringify(isi.set), JSON.stringify(isi.hapus)],
+  );
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'isi.simpan', 'projects', ($1::bigint)::text)`, [projectId]);
+  return { ok: true };
+}

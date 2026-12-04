@@ -536,3 +536,27 @@
   .nx-dash .nx-hero { padding: 20px 22px; }
   .nx-dash .nx-badge { font-size: 11px; }
 }
+
+/* ---------- formulir "Isi undangan" ---------- */
+.nx-isi fieldset { border: 1px solid var(--nx-line); border-radius: 12px; padding: 4px 12px 12px; margin: 0 0 12px; min-width: 0; }
+.nx-isi legend { font-size: 11.5px; font-weight: 800; padding: 0 6px; letter-spacing: 0.02em; }
+.nx-isi textarea.nx-input { resize: vertical; font-family: inherit; line-height: 1.45; }
+.nx-isi-aksi { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.nx-isi-dua { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+.nx-isi-kisah { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ece8dc; }
+.nx-isi-kisah:first-of-type { border-top: 0; padding-top: 0; }
+.nx-isi-foto { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #f1eee6; }
+.nx-isi-foto:first-of-type { border-top: 0; }
+.nx-isi-foto img { width: 64px; height: 64px; object-fit: cover; border-radius: 9px; background: #efece2; }
+.nx-isi-simpan { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 8px 20px -10px rgba(20, 35, 59, 0.6); }
+@media (min-width: 640px) {
+  .nx-isi-dua { grid-template-columns: 1fr 1fr; }
+  .nx-isi-kisah { grid-template-columns: 90px 1fr 1.6fr; }
+}
+@media (min-width: 960px) {
+  .nx-dash .nx-isi { columns: 2; column-gap: 18px; }
+  .nx-dash .nx-isi fieldset { break-inside: avoid; }
+  .nx-dash .nx-isi .nx-isi-aksi, .nx-dash .nx-isi .nx-isi-simpan { column-span: all; }
+  .nx-dash .nx-isi-simpan { bottom: 16px; }
+  .nx-dash .nx-isi-dua { grid-template-columns: 1fr; }
+}

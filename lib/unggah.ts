@@ -86,3 +86,38 @@ export function pathMusik(projectId: number, ekstensi: string, acak: () => strin
 
 const POLA_PATH_MUSIK = /^\d+\/0\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|m4a|ogg)$/;
 export const pathMusikSah = (p: unknown): p is string => typeof p === 'string' && POLA_PATH_MUSIK.test(p);
+
+/* ---- Foto galeri ----
+   Batas 3,5 MB per foto: body fungsi Vercel maks 4,5 MB termasuk field formulir lain.
+   Dashboard mengecilkan foto di browser dulu, jadi batas ini jarang tersentuh. */
+export const BATAS_FOTO_BYTE = 3_500_000;
+export const MAKS_FOTO = 6;
+
+/* Jenis ditentukan dari isi berkas (JPEG FF D8 FF, PNG 89 50 4E 47, WebP RIFF....WEBP). */
+export function deteksiGambar(k: Uint8Array): TipeDiizinkan | null {
+  if (k.length < 12) return null;
+  if (k[0] === 0xff && k[1] === 0xd8 && k[2] === 0xff) return 'image/jpeg';
+  if (k[0] === 0x89 && k[1] === 0x50 && k[2] === 0x4e && k[3] === 0x47) return 'image/png';
+  if (k[0] === 0x52 && k[1] === 0x49 && k[2] === 0x46 && k[3] === 0x46 && k[8] === 0x57 && k[9] === 0x45 && k[10] === 0x42 && k[11] === 0x50) return 'image/webp';
+  return null;
+}
+
+export function periksaFoto(isi: Uint8Array, nama?: string | null): HasilValidasi {
+  if (!String(nama || '').trim()) return { ok: false, alasan: 'Berkas tidak punya nama' };
+  if (isi.length === 0) return { ok: false, alasan: 'Berkas kosong' };
+  if (isi.length > BATAS_FOTO_BYTE) {
+    return { ok: false, alasan: `Foto maksimal ${(BATAS_FOTO_BYTE / 1_000_000).toFixed(1)} MB (berkas ini ${(isi.length / 1_000_000).toFixed(1)} MB)` };
+  }
+  const tipe = deteksiGambar(isi.subarray(0, 12));
+  if (!tipe) return { ok: false, alasan: 'Hanya gambar JPG, PNG, atau WebP yang boleh diunggah' };
+  return { ok: true, ekstensi: EKSTENSI[tipe], tipe, ukuran: isi.length };
+}
+
+export function pathFoto(projectId: number, ekstensi: string, acak: () => string = () => crypto.randomUUID()): string {
+  return `${projectId}/0/${acak()}.${ekstensi}`;
+}
+
+const POLA_PATH_FOTO = /^\d+\/0\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/;
+export const pathFotoSah = (p: unknown): p is string => typeof p === 'string' && POLA_PATH_FOTO.test(p);
+/* Berkas milik acara di storage yang boleh dialirkan/dihapus aplikasi (musik atau foto). */
+export const pathBerkasSah = (p: unknown): p is string => pathMusikSah(p) || pathFotoSah(p);

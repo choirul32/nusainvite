@@ -18,6 +18,8 @@ type Props = {
   batasTeks: string | null;
   musikUrl: string | null;
   musikLabel: string;
+  /* Pratinjau pemilik: data draft, RSVP tidak dikirim, foto lewat /api/foto. */
+  pratinjau?: boolean;
 };
 
 const IkonPesawat = ({ size = 16 }: { size?: number }) => (
@@ -147,7 +149,9 @@ function HitungMundur({ mulai }: { mulai?: string }) {
 }
 
 export default function TemaBiru(props: Props) {
-  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel } = props;
+  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false } = props;
+  /* Foto galeri dilayani server (storage privat / proksi), bukan URL asli dari config. */
+  const urlFoto = (i: number) => (pratinjau ? `/api/foto?n=${i}` : `/u/${token}/foto/${i}`);
   const kurangi = useReducedMotion();
   const router = useRouter();
   const trek = useRef<HTMLDivElement>(null);
@@ -202,6 +206,10 @@ export default function TemaBiru(props: Props) {
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       if (kirim) return;
+      if (pratinjau) {
+        setHasilRsvp({ ok: true, teks: 'Pratinjau: konfirmasi tidak dikirim.' });
+        return;
+      }
       setKirim(true);
       try {
         const r = await fetch('/api/rsvp', { method: 'POST', body: new FormData(e.currentTarget), headers: { 'x-rsvp-json': '1' } });
@@ -219,7 +227,7 @@ export default function TemaBiru(props: Props) {
         setKirim(false);
       }
     },
-    [kirim, router],
+    [kirim, router, pratinjau],
   );
 
   const salinRekening = useCallback(async (teks: string) => {
@@ -743,7 +751,7 @@ export default function TemaBiru(props: Props) {
                     <button type="button" className="tb-foto" onClick={() => setFoto(i)} aria-label={`Perbesar: ${acara.galeriKeterangan[i] || `Momen ${i + 1}`}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={`/api/gambar?u=${encodeURIComponent(src)}`}
+                        src={urlFoto(i)}
                         alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`}
                         loading="lazy"
                         decoding="async"
@@ -1083,7 +1091,7 @@ export default function TemaBiru(props: Props) {
               onClick={(e) => e.stopPropagation()}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/gambar?u=${encodeURIComponent(acara.galeri[foto])}`} alt={acara.galeriKeterangan[foto] || `Momen ${foto + 1}`} />
+              <img src={urlFoto(foto)} alt={acara.galeriKeterangan[foto] || `Momen ${foto + 1}`} />
               <figcaption>{acara.galeriKeterangan[foto] || `Momen ${foto + 1}`} · {foto + 1}/{jumlahFoto}</figcaption>
             </motion.figure>
             {jumlahFoto > 1 && (

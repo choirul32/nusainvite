@@ -25,3 +25,15 @@ export function isoKeInputWib(iso: string | null | undefined): string {
   );
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
+
+/** Tanggal + jam dalam bahasa Indonesia untuk tampilan tamu, mis. "Sab, 20 Feb 2027, 09.00". */
+export function formatWaktu(iso: string, zona: string): string {
+  try {
+    return new Intl.DateTimeFormat('id-ID', {
+      weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZone: zona || 'Asia/Jakarta',
+    }).format(new Date(String(iso).trim().replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00')));
+  } catch {
+    return iso;
+  }
+}

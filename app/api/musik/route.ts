@@ -1,23 +1,12 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
-import { sesiSah } from '@/lib/anggota';
+import { sesiPengelola } from '@/lib/pengelola';
 import { ambilAcara, simpanMusik, hapusMusik } from '@/lib/acara';
-import { getDb, dbSiap } from '@/lib/db';
 import { periksaMusik, pathMusik, pathMusikSah, BATAS_MUSIK_BYTE } from '@/lib/unggah';
-import { storageSiap, unggahObjek, hapusObjek, alirkanMusik } from '@/lib/storage';
+import { storageSiap, unggahObjek, hapusObjek, alirkanBerkas } from '@/lib/storage';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
-
-async function sesiPengelola() {
-  const c = await cookies();
-  const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
-  if (!sesi || !dbSiap()) return null;
-  const db = await getDb();
-  return (await sesiSah(db, sesi)) ? { sesi, db } : null;
-}
 
 /* Pratinjau musik draft untuk pemilik/petugas di dashboard (tamu memakai /u/<token>/musik). */
 export async function GET(req: Request) {
@@ -26,7 +15,7 @@ export async function GET(req: Request) {
   const a = await ambilAcara(s.db, s.sesi.projectId);
   const path = a?.draft.musik_path;
   if (!path) return new Response('', { status: 404 });
-  return alirkanMusik(path, req.headers.get('range'));
+  return alirkanBerkas(path, req.headers.get('range'));
 }
 
 /* Unggah / hapus musik latar. Hanya pemilik. Berkas dikirim lewat form biasa dan dibaca penuh

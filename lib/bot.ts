@@ -400,8 +400,8 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     if (!pilihan) {
       await kirim(deps, pesan.chat.id,
         '<b>Tema undangan</b>\n' +
-        '• <code>boarding</code> — tiket navy/amber (bawaan)\n' +
-        '• <code>biru</code> — boarding pass terang dengan animasi\n\n' +
+        '• <code>biru</code> — <b>Boarding Pass</b> lengkap: terang, animasi, galeri, kisah, amplop digital, musik (disarankan)\n' +
+        '• <code>boarding</code> — tiket klasik navy/amber, lebih sederhana (tanpa galeri dan musik)\n\n' +
         'Ubah: <code>/tema biru</code> atau <code>/tema boarding</code>');
       return { dibalas: true };
     }

@@ -9,6 +9,7 @@ const config: NextConfig = {
       { source: '/u/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
       /* Musik latar: boleh di-cache di browser tamu (privat) supaya lagu yang berulang tidak diunduh lagi. */
       { source: '/u/:token/musik', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
+      { source: '/u/:token/foto/:n', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
       { source: '/:path*', headers: [
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

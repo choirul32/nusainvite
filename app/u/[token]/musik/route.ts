@@ -1,5 +1,5 @@
 import { ambilUndangan } from '@/lib/undangan';
-import { alirkanMusik } from '@/lib/storage';
+import { alirkanBerkas } from '@/lib/storage';
 import { getDb, dbSiap } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -11,5 +11,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token) || !dbSiap()) return new Response('', { status: 404 });
   const u = await ambilUndangan(await getDb(), token).catch(() => null);
   if (!u?.acara.musikPath) return new Response('', { status: 404 });
-  return alirkanMusik(u.acara.musikPath, req.headers.get('range'));
+  return alirkanBerkas(u.acara.musikPath, req.headers.get('range'));
 }

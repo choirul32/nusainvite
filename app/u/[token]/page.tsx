@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ambilUndangan } from '@/lib/undangan';
 import { catatMetrik } from '@/lib/metrik';
+import { formatWaktu } from '@/lib/waktu';
 import TemaBiru from './TemaBiru';
 import '../../tema-biru.css';
 import { getDb, dbSiap } from '@/lib/db';
@@ -168,17 +169,6 @@ export default async function HalamanTamu({
       </footer>
     </main>
   );
-}
-
-function formatWaktu(iso: string, zona: string) {
-  try {
-    return new Intl.DateTimeFormat('id-ID', {
-      weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
-      hour: '2-digit', minute: '2-digit', timeZone: zona || 'Asia/Jakarta',
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
 }
 
 function Pesan({ judul, isi }: { judul: string; isi: string }) {

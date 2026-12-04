@@ -5,6 +5,12 @@ import { waktuWibKeIso } from './waktu.ts';
 export type KonfigurasiAcara = {
   nama1: string; nama2: string; batas_rsvp?: string | null; peta?: string | null;
   musik_path?: string; musik_label?: string;
+  tagline?: string; quote_teks?: string; quote_sumber?: string; quote_penutup?: string;
+  mempelai1?: { nama: string; ortu: string; ig: string }; mempelai2?: { nama: string; ortu: string; ig: string };
+  dresscode?: string; maps_url?: string; live_url?: string; protokol?: string; parkir?: string; kado_alamat?: string;
+  turut?: string[]; kisah?: { tahun: string; judul: string; teks: string }[];
+  rekening?: { bank: string; nomor: string; atasNama: string };
+  galeri?: string[]; galeri_keterangan?: string[]; tema?: string;
 };
 export type Acara = {
   projectId: number;
