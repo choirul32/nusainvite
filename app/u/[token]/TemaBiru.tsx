@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, useReducedMotion, type Variants } from 'motion/react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type Variants } from 'motion/react';
 import type { Acara, Sesi } from '@/lib/undangan';
 
 type Props = {
@@ -163,6 +163,37 @@ export default function TemaBiru(props: Props) {
   );
   const [pesta, setPesta] = useState(0);
   const [tersalin, setTersalin] = useState(false);
+  const [foto, setFoto] = useState<number | null>(null);
+
+  /* Tilt tiket mengikuti kursor (hanya mouse; sentuhan dipakai untuk geser). */
+  const miringX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const miringY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const miringTiket = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (kurangi || e.pointerType !== 'mouse') return;
+      const r = e.currentTarget.getBoundingClientRect();
+      miringY.set(((e.clientX - r.left) / r.width - 0.5) * 6);
+      miringX.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
+    },
+    [kurangi, miringX, miringY],
+  );
+  const lepasMiring = useCallback(() => {
+    miringX.set(0);
+    miringY.set(0);
+  }, [miringX, miringY]);
+
+  /* Lightbox: Esc menutup, panah kiri/kanan berpindah foto. */
+  const jumlahFoto = acara.galeri.length;
+  useEffect(() => {
+    if (foto === null) return;
+    const tombol = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFoto(null);
+      if (e.key === 'ArrowRight') setFoto((i) => (i === null ? i : (i + 1) % jumlahFoto));
+      if (e.key === 'ArrowLeft') setFoto((i) => (i === null ? i : (i - 1 + jumlahFoto) % jumlahFoto));
+    };
+    window.addEventListener('keydown', tombol);
+    return () => window.removeEventListener('keydown', tombol);
+  }, [foto, jumlahFoto]);
 
   const kirimRsvp = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
@@ -373,6 +404,7 @@ export default function TemaBiru(props: Props) {
     const el = trek.current;
     if (!el) return;
     const tombol = (e: KeyboardEvent) => {
+      if (document.querySelector('.tb-lightbox')) return; // panah dipakai lightbox
       if (e.key === 'ArrowRight') setHalamanAktif((i) => Math.min(i + 1, totalRef.current - 1));
       if (e.key === 'ArrowLeft') setHalamanAktif((i) => Math.max(i - 1, 0));
     };
@@ -401,7 +433,14 @@ export default function TemaBiru(props: Props) {
     kunci: 'tiket',
     judul: 'Boarding pass',
     isi: (
-      <motion.div className="tb-ticket" variants={wadah} {...aktifSaatIni()}>
+      <motion.div
+        className="tb-ticket"
+        variants={wadah}
+        {...aktifSaatIni()}
+        onPointerMove={miringTiket}
+        onPointerLeave={lepasMiring}
+        style={{ rotateX: miringX, rotateY: miringY, transformPerspective: 900 }}
+      >
         <div className="tb-main">
           <div className="tb-band">
             <span className="tb-band-title">
@@ -680,13 +719,15 @@ export default function TemaBiru(props: Props) {
               <div className="tb-galeri">
                 {acara.galeri.map((src, i) => (
                   <figure key={`${src}-${i}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/api/gambar?u=${encodeURIComponent(src)}`}
-                      alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <button type="button" className="tb-foto" onClick={() => setFoto(i)} aria-label={`Perbesar: ${acara.galeriKeterangan[i] || `Momen ${i + 1}`}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/api/gambar?u=${encodeURIComponent(src)}`}
+                        alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
                     <figcaption>{acara.galeriKeterangan[i] || `Momen ${i + 1}`}</figcaption>
                   </figure>
                 ))}
@@ -964,6 +1005,49 @@ export default function TemaBiru(props: Props) {
         aria-hidden
       />
       {pesta > 0 && !kurangi && <Confetti key={pesta} />}
+      <AnimatePresence>
+        {foto !== null && acara.galeri[foto] && (
+          <motion.div
+            className="tb-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Galeri foto"
+            initial={kurangi ? undefined : { opacity: 0 }}
+            animate={kurangi ? undefined : { opacity: 1 }}
+            exit={kurangi ? undefined : { opacity: 0 }}
+            onClick={() => setFoto(null)}
+          >
+            <button type="button" className="tb-lightbox-tutup" onClick={() => setFoto(null)} aria-label="Tutup">✕</button>
+            {jumlahFoto > 1 && (
+              <button
+                type="button"
+                className="tb-lightbox-panah tb-lightbox-kiri"
+                onClick={(e) => { e.stopPropagation(); setFoto((foto - 1 + jumlahFoto) % jumlahFoto); }}
+                aria-label="Foto sebelumnya"
+              >‹</button>
+            )}
+            <motion.figure
+              key={foto}
+              className="tb-lightbox-foto"
+              initial={kurangi ? undefined : { opacity: 0, scale: 0.94 }}
+              animate={kurangi ? undefined : { opacity: 1, scale: 1 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/api/gambar?u=${encodeURIComponent(acara.galeri[foto])}`} alt={acara.galeriKeterangan[foto] || `Momen ${foto + 1}`} />
+              <figcaption>{acara.galeriKeterangan[foto] || `Momen ${foto + 1}`} · {foto + 1}/{jumlahFoto}</figcaption>
+            </motion.figure>
+            {jumlahFoto > 1 && (
+              <button
+                type="button"
+                className="tb-lightbox-panah tb-lightbox-kanan"
+                onClick={(e) => { e.stopPropagation(); setFoto((foto + 1) % jumlahFoto); }}
+                aria-label="Foto berikutnya"
+              >›</button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="tb-layar">
         <div
           className={`tb-sheet${menarik ? ' tb-sheet-tarik' : ''}`}
