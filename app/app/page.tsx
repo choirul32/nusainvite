@@ -14,6 +14,7 @@ import '../ui.css';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Dashboard' };
 
+const PER_HALAMAN = 50;
 const angka = (n: number) => new Intl.NumberFormat('id-ID').format(n);
 
 const tabs: { kunci: string; label: string; ikon: React.ReactNode }[] = [
@@ -24,11 +25,12 @@ const tabs: { kunci: string; label: string; ikon: React.ReactNode }[] = [
 ];
 
 export default async function MiniApp({ searchParams }: {
-  searchParams: Promise<{ tab?: string; q?: string; status?: string; sesi?: string; ok?: string; err?: string }>;
+  searchParams: Promise<{ tab?: string; q?: string; status?: string; sesi?: string; hal?: string; ok?: string; err?: string }>;
 }) {
   const p = await searchParams;
   const tab = p.tab || 'ringkasan';
   const q = p.q || '';
+  const hal = Math.max(1, Math.floor(Number(p.hal)) || 1);
   const status = (p.status as '' | 'hadir' | 'tidak' | 'belum') || '';
   const c = await cookies();
   const sesi = bacaSesi(c.get(NAMA_COOKIE)?.value, process.env.SESSION_SECRET || '');
@@ -96,6 +98,10 @@ export default async function MiniApp({ searchParams }: {
   const metrik = tab === 'ringkasan' ? await ringkasMetrik(db, sesi.projectId, 7) : null;
   const dijawab = r.hadir + r.tidak;
   const persen = r.diundang > 0 ? Math.round((dijawab / r.diundang) * 100) : 0;
+  /* Ambil satu baris lebih untuk tahu apakah masih ada halaman berikutnya. */
+  const halamanTamu = tab === 'tamu'
+    ? await daftarTamu(db, sesi.projectId, q, PER_HALAMAN + 1, status, '', (hal - 1) * PER_HALAMAN)
+    : [];
   const riwayat = sesiId ? await daftarCheckin(db, sesi.projectId, sesiId) : [];
 
   return (
@@ -247,11 +253,21 @@ export default async function MiniApp({ searchParams }: {
           </div>
 
           <DaftarTamu
-            rows={await daftarTamu(db, sesi.projectId, q, 50, status)}
+            rows={halamanTamu.slice(0, PER_HALAMAN)}
             adaFilter={Boolean(q || status)}
             bisaHapus={sesi.peran === 'pemilik'}
           />
-          <p className="nx-field-help">Menampilkan maksimal 50 tamu.</p>
+          {(hal > 1 || halamanTamu.length > PER_HALAMAN) && (
+            <nav className="nx-chips" style={{ justifyContent: 'space-between', alignItems: 'center' }} aria-label="Halaman daftar tamu">
+              {hal > 1 ? (
+                <Link className="nx-pill" href={`/app?tab=tamu&q=${encodeURIComponent(q)}&status=${status}&hal=${hal - 1}`}>← Sebelumnya</Link>
+              ) : <span />}
+              <span className="nx-field-help">Halaman {hal}</span>
+              {halamanTamu.length > PER_HALAMAN ? (
+                <Link className="nx-pill" href={`/app?tab=tamu&q=${encodeURIComponent(q)}&status=${status}&hal=${hal + 1}`}>Berikutnya →</Link>
+              ) : <span />}
+            </nav>
+          )}
 
           {sesi.peran === 'pemilik' && (
             <>

@@ -95,3 +95,13 @@ test('status tamu bisa dihitung per sesi (check-in Akad tak terpengaruh jawaban 
   const hadirAkad = await daftarTamu(db, 1, '', 50, 'hadir', '1');
   assert.deepEqual(hadirAkad.map((t) => t.nama), ['Budi Santoso']);
 });
+
+test('daftar tamu bisa dipaging dengan urutan stabil', async () => {
+  await siapkan();
+  const nama = (r: { nama: string }[]) => r.map((t) => t.nama);
+  const semua = nama(await daftarTamu(db, 1, '', 50));
+  assert.equal(semua.length, 3);
+  assert.deepEqual(nama(await daftarTamu(db, 1, '', 2, '', '', 0)), semua.slice(0, 2));
+  assert.deepEqual(nama(await daftarTamu(db, 1, '', 2, '', '', 2)), semua.slice(2));
+  assert.deepEqual(await daftarTamu(db, 1, '', 2, '', '', 4), []);
+});
