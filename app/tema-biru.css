@@ -696,3 +696,8 @@
 .tb-musik:hover { background: #fff; }
 .tb-musik:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: 2px; }
 .tb-musik-aktif { background: var(--tb-primary); color: #fff; border-color: var(--tb-primary); }
+
+/* Foto sampul (layar pembuka) dan foto mempelai */
+.tb-buka-foto { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 10px 24px -12px rgba(0, 68, 131, 0.55); }
+.tb-profil-foto { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #fff; box-shadow: 0 4px 10px -6px rgba(0, 68, 131, 0.5); }
+@media (max-height: 480px) { .tb-buka-foto { width: 56px; height: 56px; border-width: 2px; } }

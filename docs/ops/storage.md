@@ -30,6 +30,10 @@ Bucket ini tidak menyimpan bukti transfer. Bukti transfer adalah berkas Telegram
 | Penayangan | `/u/<token>/musik` (tamu) dan `/api/musik` (pratinjau pemilik) mengalirkan berkas dengan dukungan Range; tautan Supabase tidak pernah sampai ke browser |
 | Hapus | Objek lama dihapus saat diganti/dilepas **hanya bila tidak dipakai versi terbit**; saat terbit, lagu terbit sebelumnya disapu bila sudah tidak dipakai |
 
+## Foto undangan
+
+Foto galeri (maks 6), sampul, dan satu foto per mempelai memakai pola path yang sama (`<project_id>/0/<uuid>.<jpg\|png\|webp>`), maksimal 3,5 MB, jenis dicek dari isi berkas. Dashboard mengecilkan foto di browser dulu (sampul 1200 px, mempelai 800 px, galeri 1600 px). Dialirkan lewat `/u/<token>/foto/<indeks\|sampul\|m1\|m2>` (tamu) dan `/api/foto?n=…` (pratinjau draft). Penyapuan objek yatim berlaku seperti musik.
+
 ## Struktur path
 
 ```

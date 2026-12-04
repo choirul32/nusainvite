@@ -151,7 +151,7 @@ function HitungMundur({ mulai }: { mulai?: string }) {
 export default function TemaBiru(props: Props) {
   const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false } = props;
   /* Foto galeri dilayani server (storage privat / proksi), bukan URL asli dari config. */
-  const urlFoto = (i: number) => (pratinjau ? `/api/foto?n=${i}` : `/u/${token}/foto/${i}`);
+  const urlFoto = (i: number | 'sampul' | 'm1' | 'm2') => (pratinjau ? `/api/foto?n=${i}` : `/u/${token}/foto/${i}`);
   const kurangi = useReducedMotion();
   const router = useRouter();
   const trek = useRef<HTMLDivElement>(null);
@@ -661,7 +661,7 @@ export default function TemaBiru(props: Props) {
 
             <div className="tb-dua">
               <div className="tb-kartu">
-                <IkonOrang />
+                {acara.fotoMempelai1 ? <img className="tb-profil-foto" src={urlFoto('m1')} alt={`Foto ${acara.mempelai1.nama || acara.nama1}`} loading="lazy" /> : <IkonOrang />}
                 <div>
                   <div className="tb-info-label">Mempelai Pria</div>
                   <div className="tb-info-nilai">{acara.mempelai1.nama || acara.nama1}</div>
@@ -670,7 +670,7 @@ export default function TemaBiru(props: Props) {
                 </div>
               </div>
               <div className="tb-kartu">
-                <IkonOrang rose />
+                {acara.fotoMempelai2 ? <img className="tb-profil-foto" src={urlFoto('m2')} alt={`Foto ${acara.mempelai2.nama || acara.nama2}`} loading="lazy" /> : <IkonOrang rose />}
                 <div>
                   <div className="tb-info-label">Mempelai Wanita</div>
                   <div className="tb-info-nilai">{acara.mempelai2.nama || acara.nama2}</div>
@@ -977,6 +977,7 @@ export default function TemaBiru(props: Props) {
       {/* Pintu masuk bertahap: putar HP → tombol Buka → layar penuh mendatar. */}
       {!mulai && (
         <div className="tb-buka">
+          {acara.fotoSampul && <img className="tb-buka-foto" src={urlFoto('sampul')} alt="" />}
           <span className="tb-buka-eyebrow">Undangan pernikahan</span>
           <h1 className="tb-display tb-buka-nama">{nama}</h1>
           <div className="tb-buka-tamu">

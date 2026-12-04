@@ -161,3 +161,40 @@ test('terbit menyapu foto yang dibuang dari versi terbit, bukan yang masih dipak
   assert.deepEqual(await terbitkanDanSapuMusik(db, 1, hapus), { ok: true });
   assert.deepEqual(dihapus, [B]);
 });
+
+test('foto tunggal (sampul/mempelai): ganti, hapus, dan dibiarkan', () => {
+  const S1 = F('1'), M1 = F('2'), M1b = F('3');
+  // Ganti foto mempelai 1 (lama M1 -> baru M1b), sampul dibiarkan, m2 dicentang hapus tapi tidak ada.
+  const r = rakitIsi(form({ hapus_m2: '1' }), [], null, { lama: { sampul: S1, m1: M1 }, baru: { m1: M1b } });
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.equal(r.set.foto_mempelai1, M1b);
+  assert.equal('foto_sampul' in r.set, false, 'sampul tak disentuh');
+  assert.equal(r.hapus.includes('foto_sampul'), false);
+  assert.ok(r.hapus.includes('foto_mempelai2'));
+  assert.deepEqual(r.dibuang, [M1]);
+
+  const hapusSampul = rakitIsi(form({ hapus_sampul: '1' }), [], null, { lama: { sampul: S1 }, baru: {} });
+  assert.ok(hapusSampul.ok && hapusSampul.hapus.includes('foto_sampul') && JSON.stringify(hapusSampul.dibuang) === JSON.stringify([S1]));
+
+  const sama = rakitIsi(form({}), [], null, { lama: { sampul: S1 }, baru: { sampul: S1 } });
+  assert.ok(sama.ok && sama.dibuang.length === 0);
+});
+
+test('susunAcara membaca foto sampul dan mempelai; terbit menyapu foto tunggal yang diganti', async () => {
+  const db = await dbBaru();
+  const S1 = F('1'), S2 = F('2');
+  await db.query(`update projects set published_config = $1::text::jsonb, draft_config = $1::text::jsonb where id = 1`, [JSON.stringify({ nama1: 'A', nama2: 'B', foto_sampul: S1, foto_mempelai1: F('4') })]);
+  const acara = susunAcara((await ambilAcara(db, 1))!.draft as unknown as Record<string, unknown>);
+  assert.equal(acara.fotoSampul, S1);
+  assert.equal(acara.fotoMempelai1, F('4'));
+  assert.equal(acara.fotoMempelai2, '');
+
+  const dihapus: string[] = [];
+  const r = rakitIsi(form({}), [], null, { lama: { sampul: S1 }, baru: { sampul: S2 } });
+  assert.ok(r.ok);
+  if (r.ok) await simpanIsi(db, 1, r);
+  assert.equal(((await ambilAcara(db, 1))!.draft as unknown as Record<string, string>).foto_sampul, S2);
+  await terbitkanDanSapuMusik(db, 1, async (p) => { dihapus.push(p); return true; });
+  assert.deepEqual(dihapus, [S1], 'hanya sampul lama yang disapu; mempelai1 tetap');
+});

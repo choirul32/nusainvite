@@ -412,6 +412,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
               <Field label="Tagline (di atas nama pasangan)"><input className="nx-input" name="tagline" maxLength={60} defaultValue={tarikan('tagline')} placeholder="The Wedding of" /></Field>
               <Field label="Kutipan / ayat"><textarea className="nx-input" name="quote_teks" rows={3} maxLength={300} defaultValue={tarikan('quote_teks')} /></Field>
               <Field label="Sumber kutipan"><input className="nx-input" name="quote_sumber" maxLength={80} defaultValue={tarikan('quote_sumber')} placeholder="QS Ar-Rum: 21" /></Field>
+              <SlotFotoForm slot="sampul" label="Foto sampul (layar pembuka)" ada={Boolean(tarikan('foto_sampul'))} maksSisi={1200} />
             </fieldset>
 
             <fieldset>
@@ -425,6 +426,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
                       <Field label="Nama lengkap"><input className="nx-input" name={`m${no}_nama`} maxLength={80} defaultValue={m?.nama ?? ''} /></Field>
                       <Field label="Orang tua"><input className="nx-input" name={`m${no}_ortu`} maxLength={120} defaultValue={m?.ortu ?? ''} placeholder="Putra Bpk. A & Ibu B" /></Field>
                       <Field label="Instagram"><input className="nx-input" name={`m${no}_ig`} maxLength={40} defaultValue={m?.ig ?? ''} placeholder="@nama" /></Field>
+                      <SlotFotoForm slot={no === 1 ? 'm1' : 'm2'} label="Foto" ada={Boolean(tarikan(no === 1 ? 'foto_mempelai1' : 'foto_mempelai2'))} maksSisi={800} />
                     </div>
                   );
                 })}
@@ -495,6 +497,19 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
       </Kotak>
 
     <div className="nx-masonry">
+      <Kotak judul="Tampilan undangan">
+        <form method="post" action="/api/tema">
+          {([['biru', 'Boarding Pass', 'Lengkap: animasi, galeri, kisah, amplop digital, musik, foto sampul dan mempelai.'], ['boarding', 'Klasik', 'Tiket navy/amber yang sederhana (tanpa galeri, musik, dan foto).']] as const).map(([k, nama, ket]) => (
+            <label key={k} className="nx-radio" style={{ alignItems: 'flex-start' }}>
+              <input type="radio" name="tema" value={k} defaultChecked={(d.tema === 'biru' ? 'biru' : 'boarding') === k} disabled={!bisa} style={{ marginTop: 3 }} />
+              <span><b>{nama}</b><span className="nx-field-help" style={{ display: 'block', marginTop: 1 }}>{ket}</span></span>
+            </label>
+          ))}
+          {bisa && <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Terapkan tampilan</button>}
+        </form>
+        <p className="nx-field-help">Berlaku langsung, tanpa perlu menerbitkan ulang.</p>
+      </Kotak>
+
       <Kotak judul="Detail acara" catatan={a.publishedAt ? `terbit ${jam(a.publishedAt)}` : 'belum terbit'}>
         <form method="post" action="/api/acara">
           <input type="hidden" name="aksi" value="draft" />
@@ -643,6 +658,23 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
       </Kotak>
     </div>
     </>
+  );
+}
+
+/* Satu foto tunggal (sampul / mempelai): pratinjau kecil, hapus, dan pilih foto baru. */
+function SlotFotoForm({ slot, label, ada, maksSisi }: { slot: 'sampul' | 'm1' | 'm2'; label: string; ada: boolean; maksSisi: number }) {
+  return (
+    <div className="nx-isi-slot">
+      <div className="nx-label">{label.toUpperCase()}</div>
+      {ada && (
+        <div className="nx-isi-foto" style={{ gridTemplateColumns: '64px 1fr' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/api/foto?n=${slot}`} alt={label} width={64} height={64} loading="lazy" />
+          <label className="nx-field-help"><input type="checkbox" name={`hapus_${slot}`} value="1" /> Hapus foto ini</label>
+        </div>
+      )}
+      <FotoInput nama={`foto_${slot}`} maksSisi={maksSisi} label={`Pilih ${label.toLowerCase()}`} />
+    </div>
   );
 }
 

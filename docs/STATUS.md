@@ -71,8 +71,10 @@ Semua unggahan (musik dan foto) memakai bucket privat `acara`, path `<project>/0
 dan dialirkan lewat route kita (tautan Supabase tidak pernah sampai ke browser). **Bucket asli belum dibuat**, jadi semuanya
 baru diuji dengan storage tiruan.
 
-Masih belum: foto sampul/foto per mempelai (X.01), katalog template bergambar (X.15), UI ganti tema di dashboard
-(sekarang lewat `/tema` di bot), pratinjau untuk tema `boarding`.
+Foto sampul dan foto per mempelai juga sudah bisa diunggah (tampil di layar pembuka dan kartu profil), dan tampilan undangan
+bisa diganti dari dashboard (kartu "Tampilan undangan", sama dengan `/tema` di bot).
+
+Masih belum: katalog template bergambar (X.15), pratinjau untuk tema `boarding`.
 
 ## Yang tersisa dan butuh kamu (tidak bisa dikerjakan dari dalam repo)
 

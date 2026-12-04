@@ -8,6 +8,12 @@ export type HasilIsi =
   | { ok: true; set: Record<string, unknown>; hapus: string[]; dibuang: string[] }
   | { ok: false; alasan: string };
 
+/* Foto tunggal: sampul dan satu foto per mempelai. Kunci config -> slot di URL (/u/<token>/foto/<slot>). */
+export const SLOT_FOTO = { sampul: 'foto_sampul', m1: 'foto_mempelai1', m2: 'foto_mempelai2' } as const;
+export type SlotFoto = keyof typeof SLOT_FOTO;
+export const DAFTAR_SLOT = Object.keys(SLOT_FOTO) as SlotFoto[];
+export type FotoTunggal = { lama: Partial<Record<SlotFoto, string>>; baru: Partial<Record<SlotFoto, string>> };
+
 const satuBaris = (v: unknown, maks: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, maks);
 const banyakBaris = (v: unknown, maks: number) =>
   String(v ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trimEnd()).join('\n').trim().slice(0, maks);
@@ -40,7 +46,7 @@ export function indeksHapusFoto(f: FormData, jumlah: number): number[] {
 
 /* Rakit perubahan dari formulir "Isi undangan". `fotoBaruPath` = path foto yang baru diunggah
    (atau null). Murni, tanpa jaringan/DB, supaya mudah diuji. */
-export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string | null): HasilIsi {
+export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string | null, tunggal: FotoTunggal = { lama: {}, baru: {} }): HasilIsi {
   const set: Record<string, unknown> = {};
   const hapus: string[] = [];
   const taruh = (kunci: string, nilai: unknown) => {
@@ -115,6 +121,20 @@ export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string
   }
   taruh('galeri', galeri);
   taruh('galeri_keterangan', ket.some(Boolean) ? ket : []);
+
+  /* Foto tunggal: yang baru menggantikan, yang dicentang dihapus, sisanya dibiarkan apa adanya. */
+  for (const slot of DAFTAR_SLOT) {
+    const kunci = SLOT_FOTO[slot];
+    const lama = tunggal.lama[slot];
+    const baru = tunggal.baru[slot];
+    if (baru) {
+      set[kunci] = baru;
+      if (lama && lama !== baru) dibuang.push(lama);
+    } else if (f.get(`hapus_${slot}`)) {
+      hapus.push(kunci);
+      if (lama) dibuang.push(lama);
+    }
+  }
 
   return { ok: true, set, hapus, dibuang };
 }

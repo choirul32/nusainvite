@@ -5,7 +5,7 @@ import { pathBerkasSah } from './unggah.ts';
 
 /* Berkas storage (musik + foto galeri) yang dipakai sebuah versi konfigurasi. */
 const berkasDipakai = (k?: KonfigurasiAcara | null): Set<string> =>
-  new Set([k?.musik_path, ...(k?.galeri ?? [])].filter(pathBerkasSah));
+  new Set([k?.musik_path, k?.foto_sampul, k?.foto_mempelai1, k?.foto_mempelai2, ...(k?.galeri ?? [])].filter(pathBerkasSah));
 
 /* Terbitkan lalu hapus berkas versi terbit sebelumnya yang sudah tidak dipakai (musik lama,
    foto yang dibuang) — kalau tidak, tiap perubahan meninggalkan objek yatim di storage.

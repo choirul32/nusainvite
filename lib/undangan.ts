@@ -29,6 +29,9 @@ export type Acara = {
   videoUrl: string;
   musikLabel: string;
   musikPath: string;
+  fotoSampul: string;
+  fotoMempelai1: string;
+  fotoMempelai2: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;
   kadoAlamat: string;
 };
@@ -79,6 +82,9 @@ export function susunAcara(konfig: Record<string, unknown>): Acara {
     videoUrl: String(konfig.video_url || ''),
     musikLabel: String(konfig.musik_label || ''),
     musikPath: String(konfig.musik_path || ''),
+    fotoSampul: String(konfig.foto_sampul || ''),
+    fotoMempelai1: String(konfig.foto_mempelai1 || ''),
+    fotoMempelai2: String(konfig.foto_mempelai2 || ''),
     rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
       bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
       nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),

@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 /* Pilih foto lalu kecilkan di browser sebelum dikirim: foto HP 5–10 MB menjadi < 1 MB (maks sisi 1600 px, JPEG).
    Server tetap memeriksa jenis dan ukuran; ini hanya supaya muat di batas body 4,5 MB Vercel. */
-export default function FotoInput({ nama = 'foto_baru', maksSisi = 1600 }: { nama?: string; maksSisi?: number }) {
+export default function FotoInput({ nama = 'foto_baru', maksSisi = 1600, label = 'Foto baru' }: { nama?: string; maksSisi?: number; label?: string }) {
   const [info, setInfo] = useState('');
 
   async function ubah(e: React.ChangeEvent<HTMLInputElement>) {
@@ -37,7 +37,7 @@ export default function FotoInput({ nama = 'foto_baru', maksSisi = 1600 }: { nam
 
   return (
     <>
-      <input type="file" name={nama} accept="image/jpeg,image/png,image/webp" onChange={ubah} style={{ fontSize: 12, width: '100%' }} aria-label="Foto baru" />
+      <input type="file" name={nama} accept="image/jpeg,image/png,image/webp" onChange={ubah} style={{ fontSize: 12, width: '100%' }} aria-label={label} />
       {info && <div className="nx-field-help" role="status">{info}</div>}
     </>
   );
