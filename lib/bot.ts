@@ -6,6 +6,7 @@ import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
 import { tamuBelumJawab, teksPengingat } from './pengingat.ts';
 import { kirimPesan, jawabCallback, editPesan } from './telegram-api.ts';
 import { menuUtama, submenu, judulSubmenu, GRUP, HAPUS_KEYBOARD, perintahDariMenu, type PeranMenu } from './menu.ts';
+import { setujui, mintaRevisi } from './persetujuan.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
@@ -140,6 +141,33 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
         return { dibalas: true };
       }
       await gantiMenu('<b>Menu Nusainvite</b>', menuUtama(peranCb));
+      return { dibalas: true };
+    }
+
+    /* Persetujuan pratinjau dari klien: setuju:<pid>:<hash16> atau revisi:<pid>. */
+    const mSetuju = /^setuju:(\d+):([0-9a-f]{16})$/.exec(data);
+    const mRevisi = /^revisi:(\d+)$/.exec(data);
+    if (mSetuju || mRevisi) {
+      const pid = Number((mSetuju || mRevisi)![1]);
+      const h = mSetuju
+        ? await setujui(deps.db, { projectId: pid, tgId: cb.from.id, hashAwal: mSetuju[2] })
+        : await mintaRevisi(deps.db, { projectId: pid, tgId: cb.from.id });
+      if (!h.ok) {
+        await kirim(deps, chatId, esc(h.alasan));
+        return { dibalas: true };
+      }
+      const [pr] = await deps.db.query<{ kode: string | null }>(
+        `select (select o.kode from orders o where o.project_id = $1 order by o.dibuat_pada desc limit 1) as kode`, [pid],
+      ).catch(() => [] as { kode: string | null }[]);
+      const acara = await ambilAcara(deps.db, pid).catch(() => null);
+      const label = [pr?.kode, acara ? `${acara.draft.nama1} & ${acara.draft.nama2}` : ''].filter(Boolean).join(' / ');
+      if (mSetuju) {
+        await kirim(deps, chatId, 'Terima kasih! Undangan akan diterbitkan admin.');
+        if (deps.adminTgId) await kirim(deps, deps.adminTgId, `Klien menyetujui pratinjau acara #${pid} (${esc(label)}).`);
+      } else {
+        await kirim(deps, chatId, 'Tulis bagian yang perlu diubah di chat ini.');
+        if (deps.adminTgId) await kirim(deps, deps.adminTgId, `Klien meminta revisi pratinjau acara #${pid} (${esc(label)}).`);
+      }
       return { dibalas: true };
     }
 

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { setujuiDraft } from './setuju-helper.ts';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../lib/db.ts';
 import { ambilAcara, simpanDraft, ubahTema, terbitkan, tambahSesi, hapusSesi } from '../lib/acara.ts';
@@ -38,6 +39,7 @@ test('draft disimpan tanpa mengubah versi terbit', async () => {
 test('terbit menyalin draft ke versi terbit', async () => {
   await siapkan();
   await simpanDraft(db, 1, { nama1: 'Rani A.', nama2: 'Dimas B.' });
+  await setujuiDraft(db, 1);
   assert.deepEqual(await terbitkan(db, 1), { ok: true });
   const a = await ambilAcara(db, 1);
   assert.equal(a!.terbit!.nama1, 'Rani A.');

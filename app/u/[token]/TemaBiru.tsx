@@ -20,6 +20,8 @@ type Props = {
   musikLabel: string;
   /* Pratinjau pemilik: data draft, RSVP tidak dikirim, foto lewat /api/foto. */
   pratinjau?: boolean;
+  /* Pratinjau klien lewat /p/<token>: foto draft dibuka dengan token ini, tanpa sesi. */
+  pratinjauToken?: string;
 };
 
 const IkonPesawat = ({ size = 16 }: { size?: number }) => (
@@ -149,9 +151,9 @@ function HitungMundur({ mulai }: { mulai?: string }) {
 }
 
 export default function TemaBiru(props: Props) {
-  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false } = props;
+  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false, pratinjauToken } = props;
   /* Foto galeri dilayani server (storage privat / proksi), bukan URL asli dari config. */
-  const urlFoto = (i: number | 'sampul' | 'm1' | 'm2') => (pratinjau ? `/api/foto?n=${i}` : `/u/${token}/foto/${i}`);
+  const urlFoto = (i: number | 'sampul' | 'm1' | 'm2') => (pratinjau ? `/api/foto?n=${i}${pratinjauToken ? `&p=${pratinjauToken}` : ''}` : `/u/${token}/foto/${i}`);
   const kurangi = useReducedMotion();
   const router = useRouter();
   const trek = useRef<HTMLDivElement>(null);

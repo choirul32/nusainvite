@@ -1,0 +1,158 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { bacaJson, type Db } from './db.ts';
+import { ambilAcara, type Acara } from './acara.ts';
+import { kirimPesan } from './telegram-api.ts';
+
+/* Persetujuan klien atas pratinjau. Yang diterbitkan harus persis versi yang disetujui:
+   hash dihitung dari draft + sesi, jadi perubahan apa pun membatalkan persetujuan. */
+
+export type StatusPersetujuan = 'belum' | 'menunggu' | 'revisi' | 'disetujui' | 'berubah';
+export type HasilPersetujuan = { ok: true } | { ok: false; alasan: string };
+
+/* JSON dengan kunci diurutkan rekursif, supaya hash tidak bergantung urutan kunci jsonb. */
+function stabil(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(stabil);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, stabil((v as Record<string, unknown>)[k])]));
+  }
+  return v;
+}
+
+export async function hashDraft(db: Db, projectId: number): Promise<string | null> {
+  const [p] = await db.query<{ draft_config: unknown }>(`select draft_config from projects where id = $1`, [projectId]);
+  if (!p) return null;
+  const sesi = await db.query<{ id: string; nama: string; mulai: string; lokasi: string }>(
+    `select id::text, nama, mulai::text, lokasi from event_sessions where project_id = $1 order by mulai, id`,
+    [projectId],
+  );
+  const draft = bacaJson<Record<string, unknown>>(p.draft_config) ?? {};
+  const isi = JSON.stringify(stabil({ d: draft, s: sesi.map((x) => ({ id: x.id, nama: x.nama, mulai: x.mulai, lokasi: x.lokasi })) }));
+  return createHash('sha256').update(isi).digest('hex');
+}
+
+export async function pastikanTokenPratinjau(db: Db, projectId: number): Promise<string> {
+  const baru = randomBytes(32).toString('base64url');
+  const [u] = await db.query<{ pratinjau_token: string }>(
+    `update projects set pratinjau_token = $2 where id = $1 and pratinjau_token is null returning pratinjau_token`,
+    [projectId, baru],
+  );
+  if (u) return u.pratinjau_token;
+  const [p] = await db.query<{ pratinjau_token: string | null }>(`select pratinjau_token from projects where id = $1`, [projectId]);
+  if (!p?.pratinjau_token) throw new Error('acara tidak ditemukan');
+  return p.pratinjau_token;
+}
+
+export async function acaraDariTokenPratinjau(db: Db, token: string): Promise<Acara | null> {
+  if (!/^[A-Za-z0-9_-]{32,64}$/.test(token || '')) return null;
+  const [p] = await db.query<{ id: string }>(`select id::text from projects where pratinjau_token = $1`, [token]);
+  if (!p) return null;
+  return ambilAcara(db, Number(p.id));
+}
+
+type BarisStatus = {
+  pratinjau_hash: string | null; setuju_hash: string | null;
+  dikirim: string | null; revisi_lebih_baru: boolean | null;
+};
+const ambilStatus = async (db: Db, projectId: number) => (await db.query<BarisStatus>(
+  `select pratinjau_hash, setuju_hash, pratinjau_dikirim_pada::text as dikirim,
+          (revisi_pada is not null and pratinjau_dikirim_pada is not null and revisi_pada > pratinjau_dikirim_pada) as revisi_lebih_baru
+     from projects where id = $1`,
+  [projectId],
+))[0];
+
+export async function statusPersetujuan(db: Db, projectId: number): Promise<StatusPersetujuan> {
+  const p = await ambilStatus(db, projectId);
+  if (!p) return 'belum';
+  const kini = await hashDraft(db, projectId);
+  if (p.setuju_hash && p.setuju_hash === kini) return 'disetujui';
+  if (!p.dikirim) return 'belum';
+  if (p.revisi_lebih_baru) return 'revisi';
+  if (p.pratinjau_hash === kini) return 'menunggu';
+  return 'berubah';
+}
+
+export async function bolehTerbit(db: Db, projectId: number): Promise<boolean> {
+  const p = await ambilStatus(db, projectId);
+  const kini = await hashDraft(db, projectId);
+  return !!p?.setuju_hash && p.setuju_hash === kini;
+}
+
+async function adalahKlien(db: Db, projectId: number, tgId: number): Promise<boolean> {
+  const r = await db.query(
+    `select 1 from members where project_id = $1 and tg_id = $2 and peran in ('klien','pemilik')`,
+    [projectId, tgId],
+  );
+  return r.length > 0;
+}
+
+export async function setujui(db: Db, a: { projectId: number; tgId: number; hashAwal: string }): Promise<HasilPersetujuan> {
+  if (!(await adalahKlien(db, a.projectId, a.tgId))) return { ok: false, alasan: 'Kamu bukan pemilik acara ini.' };
+  const p = await ambilStatus(db, a.projectId);
+  if (!p?.pratinjau_hash || !p.dikirim) return { ok: false, alasan: 'Belum ada pratinjau yang dikirim.' };
+  if (!a.hashAwal || a.hashAwal.length < 16 || p.pratinjau_hash.slice(0, 16) !== a.hashAwal.slice(0, 16)) {
+    return { ok: false, alasan: 'Pratinjau ini sudah tidak berlaku. Tunggu pratinjau baru dari admin.' };
+  }
+  if (p.revisi_lebih_baru) return { ok: false, alasan: 'Kamu sudah meminta revisi. Tunggu pratinjau baru dari admin.' };
+  if ((await hashDraft(db, a.projectId)) !== p.pratinjau_hash) {
+    return { ok: false, alasan: 'Pratinjau sudah berubah, tunggu pratinjau baru dari admin.' };
+  }
+  await db.query(`update projects set setuju_hash = $2, setuju_pada = now() where id = $1`, [a.projectId, p.pratinjau_hash]);
+  await db.query(
+    `insert into audit (project_id, aksi, entitas, entitas_id, aktor_tg_id) values ($1::bigint, 'acara.setuju', 'projects', $1::text, $2)`,
+    [a.projectId, a.tgId],
+  );
+  return { ok: true };
+}
+
+/* Revisi mencabut persetujuan lama: terbit berikutnya butuh pratinjau dan setuju ulang. */
+export async function mintaRevisi(db: Db, a: { projectId: number; tgId: number }): Promise<HasilPersetujuan> {
+  if (!(await adalahKlien(db, a.projectId, a.tgId))) return { ok: false, alasan: 'Kamu bukan pemilik acara ini.' };
+  await db.query(`update projects set revisi_pada = now(), setuju_hash = null, setuju_pada = null where id = $1`, [a.projectId]);
+  await db.query(
+    `insert into audit (project_id, aksi, entitas, entitas_id, aktor_tg_id) values ($1::bigint, 'acara.revisi', 'projects', $1::text, $2)`,
+    [a.projectId, a.tgId],
+  );
+  return { ok: true };
+}
+
+const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
+
+export async function kirimPratinjau(
+  d: { db: Db; botToken: string; appUrl: string; fetchImpl?: typeof fetch },
+  projectId: number,
+): Promise<HasilPersetujuan> {
+  const [k] = await d.db.query<{ tg_id: string }>(
+    `select tg_id::text from members where project_id = $1 and peran in ('klien','pemilik') order by id limit 1`,
+    [projectId],
+  );
+  if (!k) return { ok: false, alasan: 'Acara ini belum punya klien di Telegram.' };
+  const hash = await hashDraft(d.db, projectId);
+  if (!hash) return { ok: false, alasan: 'acara tidak ditemukan' };
+  const token = await pastikanTokenPratinjau(d.db, projectId);
+  const link = `${d.appUrl}/p/${token}`;
+  const hash16 = hash.slice(0, 16);
+
+  /* Simpan hash sebelum kirim, supaya tombol Setuju yang cepat diketuk sudah punya pembanding. */
+  await d.db.query(
+    `update projects set pratinjau_hash = $2, pratinjau_dikirim_pada = now(), revisi_pada = null where id = $1`,
+    [projectId, hash],
+  );
+  await d.db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.kirim_pratinjau', 'projects', $1::text)`, [projectId]);
+  const r = await kirimPesan(d.botToken, {
+    chat_id: Number(k.tg_id),
+    parse_mode: 'HTML',
+    text: `Pratinjau undangan siap 👀\nBuka: ${esc(link)}\n\nPeriksa nama, jadwal, lokasi, dan foto. Kalau sudah benar ketuk <b>Setuju</b>; kalau ada yang perlu diubah ketuk <b>Minta revisi</b>.`,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Buka pratinjau', url: link }],
+        [
+          { text: '✅ Setuju', callback_data: `setuju:${projectId}:${hash16}` },
+          { text: '✏️ Minta revisi', callback_data: `revisi:${projectId}` },
+        ],
+      ],
+    },
+  }, { fetchImpl: d.fetchImpl });
+  if (!r?.ok) return { ok: false, alasan: 'Pesan ke klien gagal terkirim lewat Telegram.' };
+
+  return { ok: true };
+}

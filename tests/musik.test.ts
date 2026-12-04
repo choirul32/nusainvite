@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { setujuiDraft } from './setuju-helper.ts';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../lib/db.ts';
 import { deteksiMusik, periksaMusik, pathMusik, pathMusikSah, BATAS_MUSIK_BYTE } from '../lib/unggah.ts';
@@ -86,16 +87,19 @@ test('terbit menyapu lagu terbit lama hanya bila sudah tidak dipakai', async () 
   const hapus = async (p: string) => { dihapus.push(p); return true; };
 
   // Terbit tanpa mengganti lagu: tidak ada yang dihapus.
+  await setujuiDraft(db, 1);
   assert.deepEqual(await terbitkanDanSapuMusik(db, 1, hapus), { ok: true });
   assert.deepEqual(dihapus, []);
 
   // Ganti ke B lalu terbit: A (terbit lama) disapu.
   await simpanMusik(db, 1, { path: B });
+  await setujuiDraft(db, 1);
   assert.deepEqual(await terbitkanDanSapuMusik(db, 1, hapus), { ok: true });
   assert.deepEqual(dihapus, [A]);
 
   // Lepas musik lalu terbit: B disapu.
   await hapusMusik(db, 1);
+  await setujuiDraft(db, 1);
   await terbitkanDanSapuMusik(db, 1, hapus);
   assert.deepEqual(dihapus, [A, B]);
 });

@@ -6,6 +6,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
 import { sesiSah, daftarAnggota } from '@/lib/anggota';
 import { ambilAcara, daftarAudit } from '@/lib/acara';
+import { statusPersetujuan, type StatusPersetujuan } from '@/lib/persetujuan';
 import { isoKeInputWib } from '@/lib/waktu';
 import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import { ringkasMetrik } from '@/lib/metrik';
@@ -395,6 +396,15 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
   const audit = await daftarAudit(await getDb(), projectId, 8);
   const petugas = await daftarAnggota(await getDb(), projectId);
   const bisa = peran === 'admin';
+  const statusSetuju = await statusPersetujuan(await getDb(), projectId);
+  const bolehTerbitKini = statusSetuju === 'disetujui';
+  const TEKS_SETUJU: Record<StatusPersetujuan, string> = {
+    belum: 'Belum dikirim ke klien.',
+    menunggu: 'Menunggu klien menyetujui pratinjau.',
+    revisi: 'Klien meminta revisi. Ubah lalu kirim pratinjau baru.',
+    disetujui: 'Disetujui klien. Siap diterbitkan.',
+    berubah: 'Draft berubah sejak pratinjau dikirim. Kirim pratinjau baru.',
+  };
   const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
   const d = a.draft;
@@ -636,6 +646,17 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
         )}
       </Kotak>
 
+      <Kotak judul="Persetujuan klien">
+        <div style={{ fontSize: 12, lineHeight: 1.7 }}>Status: <b>{TEKS_SETUJU[statusSetuju]}</b></div>
+        {bisa && (
+          <form method="post" action="/api/persetujuan" style={{ marginTop: 10 }}>
+            <input type="hidden" name="aksi" value="kirim" />
+            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit">Kirim pratinjau ke klien</button>
+          </form>
+        )}
+        <p className="nx-field-help">Perubahan apa pun pada draft membatalkan persetujuan dan perlu pratinjau baru.</p>
+      </Kotak>
+
       <Kotak judul="Penerbitan">
         <div style={{ fontSize: 12, lineHeight: 1.7 }}>
           Status: <b>{a.publishedAt ? 'Terbit' : 'Belum terbit'}</b>
@@ -645,9 +666,10 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
         {bisa && (
           <form method="post" action="/api/acara" style={{ marginTop: 10 }}>
             <input type="hidden" name="aksi" value="terbit" />
-            <button className="nx-btn nx-btn-ghost nx-btn-block" type="submit">Terbitkan perubahan</button>
+            <button className="nx-btn nx-btn-ghost nx-btn-block" type="submit" disabled={!bolehTerbitKini}>Terbitkan perubahan</button>
           </form>
         )}
+        {bisa && !bolehTerbitKini && <p className="nx-field-help">Belum bisa terbit: klien harus menyetujui versi draft ini lewat pratinjau.</p>}
         <p className="nx-field-help">Draft tidak terlihat tamu sampai diterbitkan.</p>
       </Kotak>
 

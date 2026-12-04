@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { sesiAdmin } from '@/lib/pengelola';
 import { ambilAcara, simpanMusik, hapusMusik } from '@/lib/acara';
+import { getDb } from '@/lib/db';
+import { acaraDariTokenPratinjau } from '@/lib/persetujuan';
 import { periksaMusik, pathMusik, pathMusikSah, BATAS_MUSIK_BYTE } from '@/lib/unggah';
 import { storageSiap, unggahObjek, hapusObjek, alirkanBerkas } from '@/lib/storage';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -10,9 +12,16 @@ export const dynamic = 'force-dynamic';
 
 /* Pratinjau musik draft untuk admin di dashboard (tamu memakai /u/<token>/musik). */
 export async function GET(req: Request) {
-  const s = await sesiAdmin();
-  if (!s) return new Response('', { status: 401 });
-  const a = await ambilAcara(s.db, s.sesi.projectId);
+  const tokenP = new URL(req.url).searchParams.get('p');
+  let a;
+  if (tokenP) {
+    a = await acaraDariTokenPratinjau(await getDb(), tokenP);
+    if (!a) return new Response('', { status: 404 });
+  } else {
+    const s = await sesiAdmin();
+    if (!s) return new Response('', { status: 401 });
+    a = await ambilAcara(s.db, s.sesi.projectId);
+  }
   const path = a?.draft.musik_path;
   if (!path) return new Response('', { status: 404 });
   return alirkanBerkas(path, req.headers.get('range'));

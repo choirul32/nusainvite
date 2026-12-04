@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { setujuiDraft } from './setuju-helper.ts';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../lib/db.ts';
 import { rakitIsi, simpanIsi, indeksHapusFoto } from '../lib/isi.ts';
@@ -158,6 +159,7 @@ test('terbit menyapu foto yang dibuang dari versi terbit, bukan yang masih dipak
   const r = rakitIsi(form({ hapus_foto: '1' }), [A, B], C);
   assert.ok(r.ok);
   if (r.ok) await simpanIsi(db, 1, r);
+  await setujuiDraft(db, 1);
   assert.deepEqual(await terbitkanDanSapuMusik(db, 1, hapus), { ok: true });
   assert.deepEqual(dihapus, [B]);
 });
@@ -195,6 +197,7 @@ test('susunAcara membaca foto sampul dan mempelai; terbit menyapu foto tunggal y
   assert.ok(r.ok);
   if (r.ok) await simpanIsi(db, 1, r);
   assert.equal(((await ambilAcara(db, 1))!.draft as unknown as Record<string, string>).foto_sampul, S2);
+  await setujuiDraft(db, 1);
   await terbitkanDanSapuMusik(db, 1, async (p) => { dihapus.push(p); return true; });
   assert.deepEqual(dihapus, [S1], 'hanya sampul lama yang disapu; mempelai1 tetap');
 });

@@ -1,6 +1,7 @@
 import { bacaJson, type Db } from './db.ts';
 import { sudahLunas } from './pesanan.ts';
 import { waktuWibKeIso } from './waktu.ts';
+import { bolehTerbit } from './persetujuan.ts';
 
 export type KonfigurasiAcara = {
   nama1: string; nama2: string; batas_rsvp?: string | null; peta?: string | null;
@@ -72,6 +73,7 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
   const draft = bacaJson<KonfigurasiAcara>(p.draft_config);
   if (!draft?.nama1 || !draft?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };
+  if (!(await bolehTerbit(db, projectId))) return { ok: false, alasan: 'klien belum menyetujui versi draft ini — kirim pratinjau dulu' };
 
   await db.query(
     `update projects set published_config = draft_config, published_at = now() where id = $1`,
