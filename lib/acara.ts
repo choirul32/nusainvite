@@ -1,5 +1,6 @@
 import { bacaJson, type Db } from './db.ts';
 import { sudahLunas } from './pesanan.ts';
+import { waktuWibKeIso } from './waktu.ts';
 
 export type KonfigurasiAcara = {
   nama1: string; nama2: string; batas_rsvp?: string | null; peta?: string | null;
@@ -35,7 +36,8 @@ export async function ambilAcara(db: Db, projectId: number): Promise<Acara | nul
 export type HasilSimpan = { ok: true } | { ok: false; alasan: string };
 
 /* Simpan draft. Tamu tetap melihat published_config sampai /terbit dipanggil (ADR-05). */
-export async function simpanDraft(db: Db, projectId: number, input: { nama1: string; nama2: string; batasRsvp?: string | null }): Promise<HasilSimpan> {
+export async function simpanDraft(db: Db, projectId: number, masukan: { nama1: string; nama2: string; batasRsvp?: string | null }): Promise<HasilSimpan> {
+  const input = { ...masukan, batasRsvp: masukan.batasRsvp ? waktuWibKeIso(masukan.batasRsvp) : masukan.batasRsvp };
   const nama1 = input.nama1.trim().slice(0, 60);
   const nama2 = input.nama2.trim().slice(0, 60);
   if (nama1.length < 1 || nama2.length < 1) return { ok: false, alasan: 'nama kedua mempelai wajib diisi' };
@@ -74,10 +76,11 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
 export async function tambahSesi(db: Db, projectId: number, input: { nama: string; mulai: string; lokasi?: string; zona?: string }): Promise<HasilSimpan> {
   const nama = input.nama.trim().slice(0, 40);
   if (!nama) return { ok: false, alasan: 'nama sesi wajib' };
-  if (Number.isNaN(Date.parse(input.mulai))) return { ok: false, alasan: 'waktu sesi tidak sah' };
+  const mulai = waktuWibKeIso(input.mulai);
+  if (Number.isNaN(Date.parse(mulai))) return { ok: false, alasan: 'waktu sesi tidak sah' };
   await db.query(
     `insert into event_sessions (project_id, nama, mulai, lokasi, zona) values ($1, $2, $3, $4, $5)`,
-    [projectId, nama, input.mulai, (input.lokasi || '').slice(0, 120), input.zona || 'Asia/Jakarta'],
+    [projectId, nama, mulai, (input.lokasi || '').slice(0, 120), input.zona || 'Asia/Jakarta'],
   );
   await db.query(`insert into audit (project_id, aksi, entitas) values ($1::bigint, 'sesi.tambah', 'event_sessions')`, [projectId]);
   return { ok: true };
@@ -102,7 +105,7 @@ export async function ubahSesi(
 ): Promise<HasilSimpan> {
   const nama = String(input.nama || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (nama.length < 2) return { ok: false, alasan: 'nama sesi terlalu pendek' };
-  const kapan = new Date(String(input.mulai || ''));
+  const kapan = new Date(waktuWibKeIso(String(input.mulai || '')));
   if (Number.isNaN(kapan.getTime())) return { ok: false, alasan: 'waktu sesi tidak valid' };
 
   const [s] = await db.query<{ id: string }>(

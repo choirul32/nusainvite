@@ -80,3 +80,18 @@ test('hanya ID Telegram terdaftar yang dikenali', async () => {
   assert.equal((await cariAnggota(db, 901))?.peran, 'petugas');
   assert.equal(await cariAnggota(db, 12345), null);
 });
+
+test('status tamu bisa dihitung per sesi (check-in Akad tak terpengaruh jawaban Resepsi)', async () => {
+  await siapkan();
+  // Budi hadir di Akad (lama), lalu berubah jadi tidak hadir di Resepsi (terbaru).
+  await db.query(`insert into rsvp (guest_id, session_id, status, jumlah_orang, diubah_pada) values (1, 1, 'hadir', 2, now() - interval '1 day')`);
+  await db.query(`update rsvp set status = 'tidak', jumlah_orang = 0, diubah_pada = now() where guest_id = 1 and session_id = 2`);
+
+  const budi = async (sesi: string) => (await daftarTamu(db, 1, 'budi', 10, '', sesi))[0].status;
+  assert.equal(await budi(''), 'tidak', 'tanpa sesi: jawaban terbaru di sesi mana pun');
+  assert.equal(await budi('1'), 'hadir', 'Akad: hadir');
+  assert.equal(await budi('2'), 'tidak', 'Resepsi: tidak');
+
+  const hadirAkad = await daftarTamu(db, 1, '', 50, 'hadir', '1');
+  assert.deepEqual(hadirAkad.map((t) => t.nama), ['Budi Santoso']);
+});

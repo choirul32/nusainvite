@@ -155,6 +155,7 @@ export default function TemaBiru(props: Props) {
   const [menarik, setMenarik] = useState(false);
   const totalRef = useRef(1);
   const lebarRef = useRef(1);
+  const [lebar, setLebar] = useState(1);
   const mulaiSentuh = useRef<{ x: number; y: number } | null>(null);
   const arah = useRef<'x' | 'y' | null>(null);
   const [kirim, setKirim] = useState(false);
@@ -333,6 +334,7 @@ export default function TemaBiru(props: Props) {
     if (!el) return;
     const ukur = () => {
       lebarRef.current = el.clientWidth || 1;
+      setLebar(el.clientWidth || 1);
     };
     ukur();
     const ro = new ResizeObserver(ukur);
@@ -938,7 +940,10 @@ export default function TemaBiru(props: Props) {
   });
 
   const totalHalaman = halaman.length;
-  totalRef.current = totalHalaman;
+  /* Ref hanya dibaca dari event handler, jadi disinkronkan di efek, bukan saat render. */
+  useEffect(() => {
+    totalRef.current = totalHalaman;
+  }, [totalHalaman]);
 
   return (
     <main className={`tb${mulai ? ' tb-mulai' : ''}`}>
@@ -1081,7 +1086,7 @@ export default function TemaBiru(props: Props) {
         <div className="tb-progres" aria-hidden>
           <span
             style={{
-              width: `${Math.min(100, Math.max(4, ((halamanAktif + -geser / (lebarRef.current || 1)) / Math.max(1, totalHalaman - 1)) * 100))}%`,
+              width: `${Math.min(100, Math.max(4, ((halamanAktif + -geser / lebar) / Math.max(1, totalHalaman - 1)) * 100))}%`,
             }}
           />
         </div>

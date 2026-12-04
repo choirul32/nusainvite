@@ -5,6 +5,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { ringkasan, daftarTamu, daftarCheckin } from '@/lib/dashboard';
 import { sesiSah, daftarAnggota } from '@/lib/anggota';
 import { ambilAcara, daftarAudit } from '@/lib/acara';
+import { isoKeInputWib } from '@/lib/waktu';
 import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import { ringkasMetrik } from '@/lib/metrik';
 import ScanQR from './ScanQR';
@@ -315,7 +316,7 @@ export default async function MiniApp({ searchParams }: {
               <input className="nx-input" name="q" defaultValue={q} placeholder="Nama tamu" />
               <button className="nx-btn" type="submit">Cari</button>
             </form>
-            {(await daftarTamu(db, sesi.projectId, q, 10)).map((t) => (
+            {(await daftarTamu(db, sesi.projectId, q, 10, '', sesiId)).map((t) => (
               <form key={t.id} method="post" action="/api/checkin" className="nx-row" style={{ margin: 0 }}>
                 <input type="hidden" name="sessionId" value={sesiId} />
                 <input type="hidden" name="guestId" value={t.id} />
@@ -356,7 +357,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
   const audit = await daftarAudit(await getDb(), projectId, 8);
   const petugas = await daftarAnggota(await getDb(), projectId);
   const bisa = peran === 'pemilik';
-  const tgl = (iso?: string | null) => (iso ? iso.slice(0, 16) : '');
+  const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
   return (
     <>
@@ -365,7 +366,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
           <input type="hidden" name="aksi" value="draft" />
           <Field label="Nama mempelai 1"><input className="nx-input" name="nama1" defaultValue={a.draft.nama1} disabled={!bisa} /></Field>
           <Field label="Nama mempelai 2"><input className="nx-input" name="nama2" defaultValue={a.draft.nama2} disabled={!bisa} /></Field>
-          <Field label="Batas ubah RSVP"><input className="nx-input" type="datetime-local" name="batas_rsvp" defaultValue={tgl(a.draft.batas_rsvp)} disabled={!bisa} /></Field>
+          <Field label="Batas ubah RSVP (WIB)"><input className="nx-input" type="datetime-local" name="batas_rsvp" defaultValue={tgl(a.draft.batas_rsvp)} disabled={!bisa} /></Field>
           {bisa && <button className="nx-btn nx-btn-block" type="submit" style={{ marginTop: 8 }}>Simpan draft</button>}
         </form>
       </Kotak>
@@ -399,7 +400,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
                   <input type="hidden" name="aksi" value="ubah" />
                   <input type="hidden" name="id" value={s.id} />
                   <Field label="Nama sesi"><input className="nx-input" name="nama" defaultValue={s.nama} required /></Field>
-                  <Field label="Mulai"><input className="nx-input" type="datetime-local" name="mulai" defaultValue={s.mulai.slice(0, 16)} required /></Field>
+                  <Field label="Mulai (WIB)"><input className="nx-input" type="datetime-local" name="mulai" defaultValue={isoKeInputWib(s.mulai)} required /></Field>
                   <Field label="Lokasi"><input className="nx-input" name="lokasi" defaultValue={s.lokasi || ''} /></Field>
                   <button className="nx-btn nx-btn-soft nx-btn-block" type="submit">Simpan perubahan</button>
                 </form>
@@ -411,7 +412,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
           <form method="post" action="/api/sesi" style={{ borderTop: '1px solid #f1eee6', paddingTop: 8, marginTop: 4 }}>
             <input type="hidden" name="aksi" value="tambah" />
             <Field label="Nama sesi"><input className="nx-input" name="nama" placeholder="Resepsi" required /></Field>
-            <Field label="Mulai"><input className="nx-input" type="datetime-local" name="mulai" required /></Field>
+            <Field label="Mulai (WIB)"><input className="nx-input" type="datetime-local" name="mulai" required /></Field>
             <Field label="Lokasi"><input className="nx-input" name="lokasi" placeholder="Gedung Serbaguna" /></Field>
             <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Tambah sesi</button>
           </form>

@@ -62,17 +62,19 @@ export type BarisTamu = {
   id: string; nama: string; kategori: string; kuota: number; status: 'hadir' | 'tidak' | null; dibuka: boolean;
 };
 
-export async function daftarTamu(db: Db, projectId: number, cari = '', batas = 50, status: '' | 'hadir' | 'tidak' | 'belum' = ''): Promise<BarisTamu[]> {
+/* Dengan sessionId, status dihitung untuk sesi itu saja (mis. check-in Akad tidak terpengaruh jawaban Resepsi).
+   Tanpa sessionId, status = jawaban RSVP terbaru di sesi mana pun. */
+export async function daftarTamu(db: Db, projectId: number, cari = '', batas = 50, status: '' | 'hadir' | 'tidak' | 'belum' = '', sessionId = ''): Promise<BarisTamu[]> {
   const rows = await db.query<{ id: string; nama: string; kategori: string; kuota: number; status: 'hadir' | 'tidak' | null; dibuka: string | null }>(
     `select g.id::text, g.nama, g.kategori, g.kuota, g.dibuka_pada as dibuka,
-            (select r.status from rsvp r where r.guest_id = g.id order by r.diubah_pada desc limit 1) as status
+            (select r.status from rsvp r where r.guest_id = g.id and ($5 = '' or r.session_id::text = $5) order by r.diubah_pada desc limit 1) as status
        from guests g
       where g.project_id = $1 and g.dihapus_pada is null
         and ($2 = '' or g.nama ilike '%' || $2 || '%' or g.kategori ilike '%' || $2 || '%')
-        and ($4 = '' or coalesce((select r.status from rsvp r where r.guest_id = g.id order by r.diubah_pada desc limit 1), 'belum') = $4)
+        and ($4 = '' or coalesce((select r.status from rsvp r where r.guest_id = g.id and ($5 = '' or r.session_id::text = $5) order by r.diubah_pada desc limit 1), 'belum') = $4)
       order by g.nama
       limit $3`,
-    [projectId, cari, batas, status],
+    [projectId, cari, batas, status, sessionId],
   );
   return rows.map((x) => ({ id: x.id, nama: x.nama, kategori: x.kategori, kuota: x.kuota, status: x.status, dibuka: !!x.dibuka }));
 }
