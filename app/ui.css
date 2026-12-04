@@ -453,3 +453,86 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- dashboard di web ----------
+   Dashboard dibuka di browser desktop; undangan tamu tetap HP-first. Semua aturan di sini
+   dibatasi ke .nx-dash supaya halaman tamu (yang juga memakai .nx-wrap) tidak ikut berubah.
+   Di HP, .nx-konten/.nx-split/.nx-masonry tidak punya gaya sehingga tampilan lama tetap. */
+@media (min-width: 640px) {
+  .nx-dash { max-width: 760px; }
+  .nx-dash .nx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .nx-dash {
+    max-width: 1240px;
+    padding: 28px 32px 48px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas: 'head konten' 'nav konten';
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+  .nx-dash > .nx-head { grid-area: head; }
+  .nx-dash > .nx-konten { grid-area: konten; min-width: 0; }
+  .nx-dash > .nx-konten > :first-child { margin-top: 0; }
+
+  /* Navigasi pindah dari bar bawah ke sidebar */
+  .nx-dash > .nx-nav {
+    grid-area: nav;
+    position: sticky;
+    top: 24px;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: auto;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 8px;
+    background: #fff;
+    backdrop-filter: none;
+    border: 1px solid var(--nx-line);
+    border-radius: 16px;
+  }
+  .nx-dash > .nx-nav a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 11px 12px;
+    font-size: 13.5px;
+  }
+  .nx-dash > .nx-nav a:hover { background: #f8f6f0; }
+  .nx-dash > .nx-nav a.nx-on { background: #f4f1ea; }
+  .nx-dash > .nx-nav svg { width: 19px; height: 19px; }
+
+  /* Dua kolom: daftar/pemindai di kiri, form di kanan */
+  .nx-dash .nx-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .nx-dash .nx-split-main > :first-child,
+  .nx-dash .nx-split-side > :first-child { margin-top: 11px; }
+  .nx-dash .nx-split-side > .nx-card:first-child { margin-top: 11px; }
+
+  /* Kartu bertumpuk jadi dua kolom (tinggi berbeda-beda, jadi pakai kolom CSS) */
+  .nx-dash .nx-masonry { columns: 2; column-gap: 18px; }
+  .nx-dash .nx-masonry > .nx-card { break-inside: avoid; margin-top: 0; margin-bottom: 14px; }
+  .nx-dash .nx-masonry { margin-top: 11px; }
+
+  /* Skala huruf sedikit naik untuk layar lebar */
+  .nx-dash .nx-row,
+  .nx-dash .nx-item { font-size: 13.5px; }
+  .nx-dash .nx-item-meta,
+  .nx-dash .nx-row-muted { font-size: 12px; }
+  .nx-dash .nx-card-title { font-size: 14px; }
+  .nx-dash .nx-card-note { font-size: 12px; }
+  .nx-dash .nx-input { font-size: 14px; }
+  .nx-dash .nx-btn { font-size: 13.5px; }
+  .nx-dash .nx-field-help { font-size: 12px; }
+  .nx-dash .nx-label { font-size: 11.5px; }
+  .nx-dash .nx-tile-label { font-size: 10px; }
+  .nx-dash .nx-tile-num { font-size: 28px; }
+  .nx-dash .nx-hero-num { font-size: 40px; }
+  .nx-dash .nx-hero { padding: 20px 22px; }
+  .nx-dash .nx-badge { font-size: 11px; }
+}

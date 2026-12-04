@@ -105,7 +105,7 @@ export default async function MiniApp({ searchParams }: {
   const riwayat = sesiId ? await daftarCheckin(db, sesi.projectId, sesiId) : [];
 
   return (
-    <main className="nx-wrap">
+    <main className="nx-wrap nx-dash">
       <header className="nx-head">
         <div className="nx-eyebrow">NUSAINVITE · BOARDING PASS</div>
         <div className="nx-title">{sesi.nama || 'Pengelola acara'}</div>
@@ -116,6 +116,7 @@ export default async function MiniApp({ searchParams }: {
         </div>
       </header>
 
+      <div className="nx-konten">
       {p.ok && <div className="nx-msg nx-msg-ok">{p.ok}</div>}
       {p.err && <div className="nx-msg nx-msg-err">{p.err}</div>}
 
@@ -164,6 +165,7 @@ export default async function MiniApp({ searchParams }: {
             </div>
           )}
 
+          <div className="nx-masonry">
           <Kotak judul="Rekap per sesi" catatan={`${r.sudahCheckin} check-in`}>
             {r.sesi.length === 0 ? (
               <div className="nx-empty">
@@ -233,11 +235,14 @@ export default async function MiniApp({ searchParams }: {
               )}
             </Kotak>
           )}
+          </div>
         </>
       )}
 
       {tab === 'tamu' && (
         <>
+          <div className="nx-split">
+          <div className="nx-split-main">
           <form method="get" action="/app" style={{ display: 'flex', gap: 7, marginTop: 11 }}>
             <input type="hidden" name="tab" value="tamu" />
             <input className="nx-input" name="q" defaultValue={q} placeholder="Cari nama atau kategori" />
@@ -269,6 +274,8 @@ export default async function MiniApp({ searchParams }: {
             </nav>
           )}
 
+          </div>
+          <aside className="nx-split-side">
           {sesi.peran === 'pemilik' && (
             <>
               <Kotak judul="Tambah tamu" id="tambah-tamu">
@@ -297,11 +304,14 @@ export default async function MiniApp({ searchParams }: {
               </Kotak>
             </>
           )}
+          </aside>
+          </div>
         </>
       )}
 
       {tab === 'checkin' && (
-        <>
+        <div className="nx-split">
+          <div className="nx-split-main">
           <form method="get" action="/app" style={{ marginTop: 11 }}>
             <input type="hidden" name="tab" value="checkin" />
             <label className="nx-label" htmlFor="sesi-pilih">SESI CHECK-IN</label>
@@ -325,6 +335,8 @@ export default async function MiniApp({ searchParams }: {
           )}
           {sesiId && <div className="nx-card"><ScanQR sessionId={sesiId} /></div>}
 
+          </div>
+          <aside className="nx-split-side">
           <Kotak judul="Cari nama manual">
             <form method="get" action="/app" style={{ display: 'flex', gap: 7, marginBottom: 4 }}>
               <input type="hidden" name="tab" value="checkin" />
@@ -348,10 +360,12 @@ export default async function MiniApp({ searchParams }: {
           </Kotak>
 
           <RiwayatCheckin rows={riwayat} />
-        </>
+          </aside>
+        </div>
       )}
 
       {tab === 'acara' && <LayarAcara projectId={sesi.projectId} peran={sesi.peran} />}
+      </div>
 
       <nav className="nx-nav" aria-label="Navigasi utama">
         {tabs.map((t) => (
@@ -376,7 +390,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
   const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
   return (
-    <>
+    <div className="nx-masonry">
       <Kotak judul="Detail acara" catatan={a.publishedAt ? `terbit ${jam(a.publishedAt)}` : 'belum terbit'}>
         <form method="post" action="/api/acara">
           <input type="hidden" name="aksi" value="draft" />
@@ -523,7 +537,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
           </div>
         ))}
       </Kotak>
-    </>
+    </div>
   );
 }
 
