@@ -61,6 +61,8 @@ export default async function HalamanTamu({
         statusRsvp={statusRsvp}
         kadaluarsa={kadaluarsa}
         hadir={hadir}
+        musikUrl={u.acara.musikPath ? `/u/${token}/musik` : null}
+        musikLabel={u.acara.musikLabel}
         waktu={waktu}
         batasTeks={u.acara.batasRsvp ? formatWaktu(u.acara.batasRsvp, 'Asia/Jakarta') : null}
       />

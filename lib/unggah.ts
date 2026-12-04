@@ -45,3 +45,44 @@ export function namaBerkasBaru(ekstensi: string, acak: () => string = () => cryp
 export function pathSimpan(projectId: number, namaBerkas: string): string {
   return `${projectId}/${namaBerkas}`;
 }
+
+/* ---- Musik latar undangan ----
+   Batas 4 MB: fungsi serverless Vercel menolak body di atas 4,5 MB, jadi berkas yang lebih
+   besar tidak akan pernah sampai ke route. (MP3 128 kbps ≈ 4 menit.) */
+export const BATAS_MUSIK_BYTE = 4 * 1000 * 1000;
+export type TipeMusik = 'audio/mpeg' | 'audio/mp4' | 'audio/ogg';
+const EKSTENSI_MUSIK: Record<TipeMusik, string> = { 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg' };
+
+/* Jenis ditentukan dari isi berkas (tanda di awal), bukan dari MIME/nama kiriman browser. */
+export function deteksiMusik(kepala: Uint8Array): TipeMusik | null {
+  if (kepala.length < 4) return null;
+  const [a, b, c, d] = kepala;
+  if (a === 0x4f && b === 0x67 && c === 0x67 && d === 0x53) return 'audio/ogg'; // OggS
+  if (kepala.length >= 8 && kepala[4] === 0x66 && kepala[5] === 0x74 && kepala[6] === 0x79 && kepala[7] === 0x70) return 'audio/mp4'; // ftyp
+  if (a === 0x49 && b === 0x44 && c === 0x33) return 'audio/mpeg'; // ID3
+  if (a === 0xff && (b & 0xe0) === 0xe0 && ((b >> 3) & 3) !== 1 && ((b >> 1) & 3) !== 0) return 'audio/mpeg'; // frame MP3
+  return null;
+}
+
+export type HasilMusik =
+  | { ok: true; tipe: TipeMusik; ekstensi: string; ukuran: number }
+  | { ok: false; alasan: string };
+
+export function periksaMusik(isi: Uint8Array, nama?: string | null): HasilMusik {
+  if (!String(nama || '').trim()) return { ok: false, alasan: 'Berkas tidak punya nama' };
+  if (isi.length === 0) return { ok: false, alasan: 'Berkas kosong' };
+  if (isi.length > BATAS_MUSIK_BYTE) {
+    return { ok: false, alasan: `Ukuran maksimal ${(BATAS_MUSIK_BYTE / 1_000_000).toFixed(0)} MB (berkas ini ${(isi.length / 1_000_000).toFixed(1)} MB). Kecilkan jadi MP3 128 kbps atau potong lagunya.` };
+  }
+  const tipe = deteksiMusik(isi.subarray(0, 12));
+  if (!tipe) return { ok: false, alasan: 'Hanya berkas musik MP3, M4A, atau OGG yang boleh diunggah' };
+  return { ok: true, tipe, ekstensi: EKSTENSI_MUSIK[tipe], ukuran: isi.length };
+}
+
+/* Path musik: <project_id>/0/<uuid>.<ext> (0 = milik acara, bukan tamu; lihat docs/ops/storage.md). */
+export function pathMusik(projectId: number, ekstensi: string, acak: () => string = () => crypto.randomUUID()): string {
+  return `${projectId}/0/${acak()}.${ekstensi}`;
+}
+
+const POLA_PATH_MUSIK = /^\d+\/0\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|m4a|ogg)$/;
+export const pathMusikSah = (p: unknown): p is string => typeof p === 'string' && POLA_PATH_MUSIK.test(p);

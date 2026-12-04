@@ -3,7 +3,8 @@ import { cariAnggota } from './anggota.ts';
 import { ringkasan } from './dashboard.ts';
 import { ubahTema, ambilAcara } from './acara.ts';
 import { ambilOpsi, setOpsi, jadikanTeks } from './opsi-notif.ts';
-import { terbitkan, buatAcara, tambahSesi } from './acara.ts';
+import { buatAcara, tambahSesi } from './acara.ts';
+import { terbitkanDanSapuMusik } from './terbit.ts';
 import { tambahTamu } from './tamu.ts';
 import { tamuBelumJawab, teksPengingat } from './pengingat.ts';
 import { kirimPesan, jawabCallback, editPesan } from './telegram-api.ts';
@@ -489,7 +490,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       await kirim(deps, pesan.chat.id, 'Hanya pemilik yang bisa menerbitkan acara.');
       return { dibalas: true };
     }
-    const h = await terbitkan(deps.db, anggota.projectId);
+    const h = await terbitkanDanSapuMusik(deps.db, anggota.projectId);
     await kirim(deps, pesan.chat.id, h.ok ? 'Perubahan diterbitkan. Tamu sekarang melihat versi terbaru.' : `Belum bisa diterbitkan: ${esc(h.alasan)}`);
     return { dibalas: true };
   }

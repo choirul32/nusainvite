@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { bacaSesi, NAMA_COOKIE } from '@/lib/session';
 import { sesiSah } from '@/lib/anggota';
-import { simpanDraft, terbitkan } from '@/lib/acara';
+import { simpanDraft } from '@/lib/acara';
+import { terbitkanDanSapuMusik } from '@/lib/terbit';
 import { getDb, dbSiap } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
   }
 
   if (aksi === 'terbit') {
-    const h = await terbitkan(db, sesi.projectId);
+    const h = await terbitkanDanSapuMusik(db, sesi.projectId);
     return NextResponse.redirect(new URL(`/app?tab=acara&${h.ok ? 'ok=Perubahan%20diterbitkan' : 'err=' + encodeURIComponent(h.alasan)}`, req.url), 303);
   }
 

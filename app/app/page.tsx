@@ -462,6 +462,40 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'pem
         <p className="nx-field-help">Petugas hanya bisa check-in. Minta dia kirim /start ke bot untuk melihat ID Telegram-nya.</p>
       </Kotak>
 
+      <Kotak judul="Musik latar" catatan={a.draft.musik_path ? 'terpasang' : 'belum ada'}>
+        {a.draft.musik_path ? (
+          <>
+            <div className="nx-item-name">{a.draft.musik_label || 'Tanpa judul'}</div>
+            <div className="nx-item-meta">
+              {a.draft.musik_path === a.terbit?.musik_path ? 'Sudah terbit' : 'Belum diterbitkan — tamu belum mendengarnya'}
+            </div>
+            <audio controls preload="none" src="/api/musik" style={{ width: '100%', marginTop: 8 }} />
+            {bisa && (
+              <form method="post" action="/api/musik" encType="multipart/form-data" style={{ marginTop: 6 }}>
+                <input type="hidden" name="aksi" value="hapus" />
+                <button className="nx-btn-danger" type="submit">Lepas musik</button>
+              </form>
+            )}
+          </>
+        ) : (
+          <div className="nx-field-help" style={{ fontSize: 12 }}>
+            Belum ada musik. Lagu diputar di undangan setelah tamu menekan &ldquo;Buka undangan&rdquo;.
+          </div>
+        )}
+        {bisa && (
+          <form method="post" action="/api/musik" encType="multipart/form-data" style={{ borderTop: '1px solid #f1eee6', paddingTop: 8, marginTop: 8 }}>
+            <input type="hidden" name="aksi" value="unggah" />
+            <Field label="Judul lagu (opsional)"><input className="nx-input" name="label" maxLength={80} placeholder="Mis. Perfect — Ed Sheeran" /></Field>
+            <label htmlFor="berkas-musik" className="nx-field-help" style={{ display: 'block', margin: '6px 0 4px' }}>Berkas musik</label>
+            <input id="berkas-musik" type="file" name="berkas" accept=".mp3,.m4a,.ogg,audio/mpeg,audio/mp4,audio/ogg" required style={{ fontSize: 12, width: '100%' }} />
+            <div className="nx-field-help">MP3, M4A, atau OGG · maks 4 MB (MP3 128 kbps ≈ 4 menit). Pastikan kamu berhak memakai lagunya.</div>
+            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>
+              {a.draft.musik_path ? 'Ganti musik' : 'Unggah musik'}
+            </button>
+          </form>
+        )}
+      </Kotak>
+
       <Kotak judul="Penerbitan">
         <div style={{ fontSize: 12, lineHeight: 1.7 }}>
           Status: <b>{a.publishedAt ? 'Terbit' : 'Belum terbit'}</b>

@@ -62,7 +62,7 @@ Disusun 3 Desember 2026 berdasarkan kode saat ini (`app/u/[token]/page.tsx`, `li
 | Galeri foto (prewedding) | ⬜ | Supabase Storage; jaga halaman < 3 MB |
 | Video (link YouTube) | ⬜ | |
 | Kisah cinta (timeline: tahun + cerita) | ⬜ | |
-| Musik latar + tombol mute | ⬜ | |
+| Musik latar + tombol mute | ✅ | Diunggah pemilik di dashboard › Acara › Musik latar (MP3/M4A/OGG, maks 4 MB). Mulai setelah tamu menekan Buka; `preload=none` supaya halaman tetap ringan |
 | Ucapan & doa dari tamu | ⬜ | PRD: ditunda |
 | Amplop digital: bank, no. rekening, atas nama, QRIS | ⬜ | Sangat umum di Indonesia |
 | Alamat kirim kado | ⬜ | |

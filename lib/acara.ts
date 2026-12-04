@@ -4,6 +4,7 @@ import { waktuWibKeIso } from './waktu.ts';
 
 export type KonfigurasiAcara = {
   nama1: string; nama2: string; batas_rsvp?: string | null; peta?: string | null;
+  musik_path?: string; musik_label?: string;
 };
 export type Acara = {
   projectId: number;
@@ -170,4 +171,39 @@ export async function daftarAudit(db: Db, projectId: number, batas = 8): Promise
       where a.project_id = $1 order by a.waktu desc limit $2`,
     [projectId, batas],
   );
+}
+
+/* Musik latar: path objek di storage disimpan di draft (berlaku untuk tamu setelah diterbitkan,
+   seperti data acara lain). `lama` hanya diisi bila objek lama boleh dihapus — yaitu tidak
+   lagi dipakai versi terbit, supaya undangan yang sudah terbit tidak kehilangan musiknya. */
+export async function simpanMusik(
+  db: Db,
+  projectId: number,
+  input: { path: string; label?: string },
+): Promise<{ ok: true; lama: string | null } | { ok: false; alasan: string }> {
+  const [p] = await db.query<{ lama: string | null; terbit: string | null }>(
+    `select draft_config->>'musik_path' as lama, published_config->>'musik_path' as terbit from projects where id = $1`,
+    [projectId],
+  );
+  if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  await db.query(
+    `update projects set draft_config = coalesce(draft_config, '{}'::jsonb) || $2::text::jsonb where id = $1`,
+    [projectId, JSON.stringify({ musik_path: input.path, musik_label: String(input.label || '').trim().slice(0, 80) })],
+  );
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'musik.ganti', 'storage', $2)`, [projectId, input.path]);
+  return { ok: true, lama: p.lama && p.lama !== p.terbit && p.lama !== input.path ? p.lama : null };
+}
+
+export async function hapusMusik(db: Db, projectId: number): Promise<{ ok: true; lama: string | null } | { ok: false; alasan: string }> {
+  const [p] = await db.query<{ lama: string | null; terbit: string | null }>(
+    `select draft_config->>'musik_path' as lama, published_config->>'musik_path' as terbit from projects where id = $1`,
+    [projectId],
+  );
+  if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  await db.query(
+    `update projects set draft_config = (coalesce(draft_config, '{}'::jsonb) - 'musik_path') - 'musik_label' where id = $1`,
+    [projectId],
+  );
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'musik.hapus', 'storage', $2)`, [projectId, p.lama || '']);
+  return { ok: true, lama: p.lama && p.lama !== p.terbit ? p.lama : null };
 }

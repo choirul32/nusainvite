@@ -28,6 +28,7 @@ export type Acara = {
   quotePenutup: string;
   videoUrl: string;
   musikLabel: string;
+  musikPath: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;
   kadoAlamat: string;
 };
@@ -109,6 +110,7 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
       quotePenutup: String(konfig.quote_penutup || ''),
       videoUrl: String(konfig.video_url || ''),
       musikLabel: String(konfig.musik_label || ''),
+      musikPath: String(konfig.musik_path || ''),
       rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
         bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
         nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),

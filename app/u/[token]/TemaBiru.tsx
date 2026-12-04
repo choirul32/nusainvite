@@ -16,6 +16,8 @@ type Props = {
   hadir: boolean;
   waktu: Record<string, string>;
   batasTeks: string | null;
+  musikUrl: string | null;
+  musikLabel: string;
 };
 
 const IkonPesawat = ({ size = 16 }: { size?: number }) => (
@@ -145,7 +147,7 @@ function HitungMundur({ mulai }: { mulai?: string }) {
 }
 
 export default function TemaBiru(props: Props) {
-  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks } = props;
+  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel } = props;
   const kurangi = useReducedMotion();
   const router = useRouter();
   const trek = useRef<HTMLDivElement>(null);
@@ -232,7 +234,23 @@ export default function TemaBiru(props: Props) {
 
   /* Satu ketukan: masuk ke undangan. Tidak ada kunci orientasi — portrait dan
      landscape sama-sama nyaman, jadi tamu tidak terjebak miring. */
-  const bukaUndangan = useCallback(() => setMulai(true), []);
+  /* Musik: hanya bisa mulai dari sentuhan pengguna (aturan autoplay), jadi dipicu dari tombol Buka. */
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [musikJalan, setMusikJalan] = useState(false);
+  const mulaiMusik = useCallback(() => {
+    audioRef.current?.play().catch(() => setMusikJalan(false));
+  }, []);
+  const ketukMusik = useCallback(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (a.paused) a.play().catch(() => setMusikJalan(false));
+    else a.pause();
+  }, []);
+
+  const bukaUndangan = useCallback(() => {
+    setMulai(true);
+    mulaiMusik();
+  }, [mulaiMusik]);
 
   /* Mode mendatar: minta layar penuh lalu kunci orientasi. Keduanya hanya boleh
      dipicu sentuhan pengguna, dan tidak semua peramban mendukung (iOS Safari
@@ -262,6 +280,7 @@ export default function TemaBiru(props: Props) {
 
   const masukMendatar = useCallback(async () => {
     setMulai(true);
+    mulaiMusik();
     try {
       const el = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
       if (!document.fullscreenElement && el.requestFullscreen) {
@@ -281,7 +300,7 @@ export default function TemaBiru(props: Props) {
           : 'Peramban ini belum mengizinkan kunci mendatar. Putar HP-mu manual — tampilannya sudah menyesuaikan.',
       );
     }
-  }, []);
+  }, [mulaiMusik]);
 
   const keluarMendatar = useCallback(async () => {
     try {
@@ -991,6 +1010,31 @@ export default function TemaBiru(props: Props) {
         >
           {mendatar ? '✕ Keluar' : '⤢ Layar penuh'}
         </button>
+      )}
+
+      {musikUrl && (
+        <>
+          <audio
+            ref={audioRef}
+            src={musikUrl}
+            loop
+            preload="none"
+            onPlay={() => setMusikJalan(true)}
+            onPause={() => setMusikJalan(false)}
+          />
+          {mulai && (
+            <button
+              type="button"
+              className={`tb-musik${musikJalan ? ' tb-musik-aktif' : ''}`}
+              onClick={ketukMusik}
+              aria-pressed={musikJalan}
+              aria-label={musikJalan ? 'Jeda musik latar' : 'Putar musik latar'}
+              title={musikLabel || undefined}
+            >
+              {musikJalan ? '♪ Jeda' : '♪ Putar'}
+            </button>
+          )}
+        </>
       )}
 
       {mulai && pesanMode && (

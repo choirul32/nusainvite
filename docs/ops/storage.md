@@ -19,6 +19,17 @@ Bucket `acara` adalah satu-satunya tempat berkas pengguna. Bucket bersifat priva
 
 Bucket ini tidak menyimpan bukti transfer. Bukti transfer adalah berkas Telegram (`orders.bukti_file_id`), bukan objek Storage.
 
+## Musik latar
+
+| Hal | Aturan |
+| --- | --- |
+| Path | `<project_id>/0/<uuid>.<mp3\|m4a\|ogg>` (tingkat guest = `0`, milik acara) |
+| Ukuran | Maksimal 4 MB: fungsi serverless Vercel menolak body di atas 4,5 MB, jadi berkas lebih besar tidak pernah sampai |
+| Validasi | Jenis dari isi berkas (OggS, `ftyp`, ID3/frame MP3), bukan dari MIME atau nama berkas |
+| Unggah | Hanya pemilik, lewat dashboard (`/api/musik`); disimpan ke `draft_config.musik_path`, berlaku untuk tamu setelah terbit |
+| Penayangan | `/u/<token>/musik` (tamu) dan `/api/musik` (pratinjau pemilik) mengalirkan berkas dengan dukungan Range; tautan Supabase tidak pernah sampai ke browser |
+| Hapus | Objek lama dihapus saat diganti/dilepas **hanya bila tidak dipakai versi terbit**; saat terbit, lagu terbit sebelumnya disapu bila sudah tidak dipakai |
+
 ## Struktur path
 
 ```

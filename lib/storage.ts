@@ -1,0 +1,69 @@
+import { pathMusikSah } from './unggah.ts';
+
+/* Akses Supabase Storage dari server (service role). Bucket `acara` privat: browser tidak
+   pernah menerima tautan Supabase; berkas dialirkan lewat route kita (docs/ops/storage.md). */
+
+const BUCKET = 'acara';
+
+function konfig() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const kunci = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return url && kunci ? { url, kunci } : null;
+}
+
+export const storageSiap = () => konfig() !== null;
+
+export async function unggahObjek(path: string, tipe: string, isi: Uint8Array): Promise<boolean> {
+  const k = konfig();
+  if (!k) return false;
+  const r = await fetch(`${k.url}/storage/v1/object/${BUCKET}/${path}`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${k.kunci}`, 'content-type': tipe, 'x-upsert': 'false', 'cache-control': 'max-age=31536000' },
+    body: isi as BodyInit,
+  }).catch(() => null);
+  return Boolean(r?.ok);
+}
+
+export async function hapusObjek(path: string): Promise<boolean> {
+  const k = konfig();
+  if (!k) return false;
+  const r = await fetch(`${k.url}/storage/v1/object/${BUCKET}/${path}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${k.kunci}` },
+  }).catch(() => null);
+  return Boolean(r?.ok);
+}
+
+async function urlBertanda(path: string, detik: number): Promise<string | null> {
+  const k = konfig();
+  if (!k) return null;
+  const r = await fetch(`${k.url}/storage/v1/object/sign/${BUCKET}/${path}`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${k.kunci}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ expiresIn: detik }),
+  }).catch(() => null);
+  const j = (await r?.json().catch(() => ({}))) as { signedURL?: string } | undefined;
+  return j?.signedURL ? `${k.url}/storage/v1${j.signedURL}` : null;
+}
+
+/* Alirkan musik ke browser. Tautan bertanda tangan dibuat per permintaan (60 dtk) dan tidak
+   pernah dikirim ke klien. Header Range diteruskan supaya audio bisa di-seek / dimulai cepat. */
+export async function alirkanMusik(path: string, range: string | null): Promise<Response> {
+  if (!pathMusikSah(path)) return new Response('', { status: 404 });
+  const tanda = await urlBertanda(path, 60);
+  if (!tanda) return new Response('', { status: 404 });
+  const r = await fetch(tanda, { headers: range ? { range } : {} }).catch(() => null);
+  if (!r || (!r.ok && r.status !== 206)) return new Response('', { status: 404 });
+
+  const h = new Headers({
+    'content-type': r.headers.get('content-type') || 'audio/mpeg',
+    'accept-ranges': 'bytes',
+    'cache-control': 'private, max-age=3600',
+    'x-content-type-options': 'nosniff',
+  });
+  for (const k of ['content-length', 'content-range']) {
+    const v = r.headers.get(k);
+    if (v) h.set(k, v);
+  }
+  return new Response(r.body, { status: r.status, headers: h });
+}
