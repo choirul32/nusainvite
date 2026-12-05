@@ -38,6 +38,7 @@ const tekan = (data: string, from: number, msg: Partial<NonNullable<NonNullable<
 const dari = (metode: string) => panggilan.filter((p) => p.metode === metode);
 const label = (p?: Panggilan) => (p?.body.reply_markup?.inline_keyboard ?? []).flat().map((b) => b.text);
 const data = (p?: Panggilan) => (p?.body.reply_markup?.inline_keyboard ?? []).flat().map((b) => b.callback_data);
+const semuaLabelKe = (chat: number) => dari('sendMessage').filter((p) => p.body.chat_id === chat).flatMap(label);
 const terakhirKe = (chat: number) => dari('sendMessage').filter((p) => p.body.chat_id === chat).at(-1);
 
 async function siapkan() {
@@ -238,4 +239,49 @@ test('mode uji: tombol 🧪 di menu admin, berganti jadi Kembali ke admin saat m
   panggilan = [];
   await tanganiUpdate(deps, teks(ADMIN, '/menu'));
   assert.ok(!label(dari('sendMessage')[0]).some((l) => l.startsWith('🧪')), 'tanpa flag tidak ada tombol uji');
+});
+
+test('pesan ulang: ditolak selama acara berjalan, boleh setelah acara selesai, bukti foto tidak diteruskan sebagai relay', async () => {
+  await siapkan();
+  await db.query(`insert into orders (tg_id, nama, kode, harga, project_id, status) values (${KLIEN}, 'Rani', 'NI-LAMA1', 1000, 1, 'lunas')`);
+  await db.query(`insert into event_sessions (project_id, nama, mulai) values (1, 'Akad', now() + interval '10 days')`);
+
+  await tanganiUpdate(deps, teks(KLIEN, '/pesan boarding-pass'));
+  assert.match(String(terakhirKe(KLIEN)!.body.text), /acara yang belum selesai/);
+  panggilan = [];
+  await tanganiUpdate(deps, teks(KLIEN, '/start'));
+  assert.ok(!semuaLabelKe(KLIEN).includes('🖼 Pesan acara baru'));
+
+  // acara lama sudah lewat
+  await db.query(`update event_sessions set mulai = now() - interval '3 days' where project_id = 1`);
+  panggilan = [];
+  await tanganiUpdate(deps, teks(KLIEN, '/start'));
+  assert.ok(semuaLabelKe(KLIEN).includes('🖼 Pesan acara baru'));
+
+  await tanganiUpdate(deps, teks(KLIEN, '/pesan boarding-pass'));
+  const [baru] = await db.query<{ kode: string }>(`select kode from orders where tg_id = $1 and status = 'menunggu_bayar'`, [KLIEN]);
+  assert.ok(baru, 'pesanan kedua dibuat');
+  panggilan = [];
+  await tanganiUpdate(deps, teks(KLIEN, '/menu'));
+  assert.ok(semuaLabelKe(KLIEN).includes('💳 Bayar'));
+
+  panggilan = [];
+  await tanganiUpdate(deps, pesan(KLIEN, { photo: [{ file_id: 'bukti-2' }] }));
+  assert.equal(dari('forwardMessage').length, 0, 'foto bukti tidak dianggap pesan relay');
+  assert.equal(dari('sendPhoto')[0].body.chat_id, ADMIN);
+
+  await tanganiUpdate(deps, teks(ADMIN, `/lunas ${baru.kode}`));
+  const [o] = await db.query<{ project_id: string }>(`select project_id::text from orders where kode = $1`, [baru.kode]);
+  assert.notEqual(o.project_id, '1', 'pesanan kedua mendapat acara baru');
+  panggilan = [];
+  await tanganiUpdate(deps, teks(KLIEN, 'Data acara kedua'));
+  const [r] = await db.query<{ project_id: string }>(`select project_id::text from relay_pesan order by id desc limit 1`);
+  assert.equal(r.project_id, o.project_id, 'relay memakai acara terbaru');
+});
+
+test('pesan ulang ditolak selama masih ada pesanan menunggu bayar', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
+  await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
+  assert.match(String(terakhirKe(TAMU)!.body.text), /pesanan aktif \(NI-/);
 });

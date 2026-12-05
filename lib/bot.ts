@@ -14,7 +14,7 @@ import { modeKlienAktif, setModeKlien, adaPetaRelay } from './mode-uji.ts';
 import { pasangPerintahChat } from './perintah-bot.ts';
 import { daftarAcaraAktif, teksAcaraAktif, tombolAcaraAktif } from './acara-aktif.ts';
 import {
-  sudahLunas, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal,
+  sudahLunas, punyaAcaraBerjalan, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal,
   type Pesanan,
 } from './pesanan.ts';
 
@@ -74,11 +74,17 @@ async function menuUntuk(deps: BotDeps, tgId: number) {
   const peran = await peranBot(deps, tgId);
   const uji = await infoUji(deps, tgId);
   let bayar = false;
-  if (peran === 'tamu') {
-    const o = await pesananAktif(deps.db, tgId).catch(() => null);
-    bayar = Boolean(o && (o.status === 'menunggu_bayar' || o.status === 'menunggu_verifikasi'));
+  let pesanLagi = false;
+  if (peran === 'tamu' || peran === 'klien') {
+    bayar = await adaPesananMenunggu(deps, tgId);
+    if (peran === 'klien' && !bayar) pesanLagi = !(await punyaAcaraBerjalan(deps.db, tgId).catch(() => true));
   }
-  return menuUtama(peran, { bayar, uji: uji ? (uji.modeKlien ? 'keAdmin' : 'keKlien') : undefined });
+  return menuUtama(peran, { bayar, pesanLagi, uji: uji ? (uji.modeKlien ? 'keAdmin' : 'keKlien') : undefined });
+}
+
+async function adaPesananMenunggu(deps: BotDeps, tgId: number): Promise<boolean> {
+  const o = await pesananAktif(deps.db, tgId).catch(() => null);
+  return Boolean(o && (o.status === 'menunggu_bayar' || o.status === 'menunggu_verifikasi'));
 }
 
 /* Daftar perintah "/" di chat ini mengikuti peran terkini. Gagal pun tidak mengganggu balasan. */
@@ -368,7 +374,8 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       await balasAdmin(deps, pesan);
       return { dibalas: true };
     }
-    if ((!asliAdmin || modeKlien) && await peranBot(deps, pesan.from.id) === 'klien') {
+    const fotoBukti = Boolean(pesan.photo?.length) && await adaPesananMenunggu(deps, pesan.from.id);
+    if ((!asliAdmin || modeKlien) && !fotoBukti && await peranBot(deps, pesan.from.id) === 'klien') {
       const pid = await proyekKlien(deps, pesan.from.id);
       if (pid !== null && await sudahLunas(deps.db, pid)) {
         const adaIsi = Boolean(pesan.text || pesan.photo?.length || pesan.document || pesan.video || pesan.voice);

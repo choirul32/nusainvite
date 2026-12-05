@@ -33,10 +33,12 @@ export const MENU_UTAMA: Record<PeranMenu, ItemMenu[][]> = {
 
 /* Tombol tambahan yang bergantung keadaan pengguna. */
 export type OpsiMenu = {
-  bayar?: boolean;              // tamu dengan pesanan belum lunas
+  bayar?: boolean;              // ada pesanan belum lunas
+  pesanLagi?: boolean;          // klien yang acara terakhirnya sudah selesai
   uji?: 'keKlien' | 'keAdmin';  // hanya bila ALLOW_TEST_MODE=1 dan pengirimnya admin asli
 };
 const TOMBOL_BAYAR: ItemMenu = { label: '💳 Bayar', perintah: '/bayar' };
+const TOMBOL_PESAN_LAGI: ItemMenu = { label: '🖼 Pesan acara baru', perintah: '/template' };
 const TOMBOL_UJI = {
   keKlien: { label: '🧪 Mode klien', perintah: '/modeklien' },
   keAdmin: { label: '🧪 Kembali ke admin', perintah: '/modeadmin' },
@@ -53,6 +55,9 @@ function tombol(i: ItemMenu) {
 export function menuUtama(peran: PeranMenu, opsi: OpsiMenu = {}) {
   const baris = MENU_UTAMA[peran].map((b) => [...b]);
   if (opsi.bayar && peran === 'tamu') baris[0].push(TOMBOL_BAYAR);
+  if (peran === 'klien' && (opsi.pesanLagi || opsi.bayar)) {
+    baris.push([...(opsi.pesanLagi ? [TOMBOL_PESAN_LAGI] : []), ...(opsi.bayar ? [TOMBOL_BAYAR] : [])]);
+  }
   if (opsi.uji) baris.push([TOMBOL_UJI[opsi.uji]]);
   return { inline_keyboard: baris.map((b) => b.map(tombol)) };
 }
@@ -89,6 +94,7 @@ const PETA = new Map(
       { label: '🔑 Masuk dashboard', perintah: '/masuk' },
       { label: '💳 Pesan', perintah: '/template' },
       TOMBOL_BAYAR,
+      TOMBOL_PESAN_LAGI,
     ])
     .filter((i): i is ItemMenu & { perintah: string } => Boolean(i.perintah))
     .map((i) => [i.label, i.perintah] as const),

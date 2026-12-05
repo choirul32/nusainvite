@@ -24,6 +24,21 @@ function kodeBayar(): string {
 
 export type HasilPesan = { ok: true; pesanan: Pesanan } | { ok: false; alasan: string };
 
+/* Acara dianggap selesai 1 hari setelah sesi terakhirnya dimulai (sama dengan "acara aktif" admin).
+   Acara tanpa sesi = masih disiapkan, jadi belum selesai. Pesanan lunas tanpa acara juga dihitung berjalan. */
+export async function punyaAcaraBerjalan(db: Db, tgId: number): Promise<boolean> {
+  const [r] = await db.query<{ ada: number }>(
+    `select 1 as ada from members m
+      where m.tg_id = $1 and m.peran in ('klien','pemilik')
+        and coalesce((select max(s.mulai) from event_sessions s where s.project_id = m.project_id) < now() - interval '1 day', false) = false
+     union all
+     select 1 from orders where tg_id = $1 and status = 'lunas' and project_id is null
+     limit 1`,
+    [tgId],
+  );
+  return Boolean(r);
+}
+
 /* Pesan satu template: hanya membuat order menunggu bayar. Project + anggota klien
    baru dibuat saat admin menandai lunas (lihat tandaiLunas). */
 export async function buatPesanan(db: Db, input: { tgId: number; nama: string; kodeTemplate: string }): Promise<HasilPesan> {
@@ -32,10 +47,13 @@ export async function buatPesanan(db: Db, input: { tgId: number; nama: string; k
   );
   if (!t) return { ok: false, alasan: 'template tidak ditemukan' };
 
-  const aktif = await db.query(`select 1 from orders where tg_id = $1 and status <> 'batal' limit 1`, [input.tgId]);
-  if (aktif.length > 0) return { ok: false, alasan: 'kamu sudah punya pesanan aktif. Cek /status' };
-  const klien = await db.query(`select 1 from members where tg_id = $1 and peran in ('klien','pemilik') limit 1`, [input.tgId]);
-  if (klien.length > 0) return { ok: false, alasan: 'kamu sudah punya acara. Satu akun Telegram untuk satu acara' };
+  const [menunggu] = await db.query<{ kode: string }>(
+    `select kode from orders where tg_id = $1 and status in ('menunggu_bayar','menunggu_verifikasi') limit 1`, [input.tgId],
+  );
+  if (menunggu) return { ok: false, alasan: `kamu sudah punya pesanan aktif (${menunggu.kode}). Cek /status` };
+  if (await punyaAcaraBerjalan(db, input.tgId)) {
+    return { ok: false, alasan: 'kamu sudah punya acara yang belum selesai. Pesan lagi bisa setelah acara itu berlangsung' };
+  }
 
   // Kode unik; ulangi kalau kebetulan bentrok.
   let kode = kodeBayar();
