@@ -3,6 +3,8 @@ import { sesiAdmin } from '@/lib/pengelola';
 import { tambahAnggota, hapusAnggota } from '@/lib/anggota';
 import { gagal, berhasil } from '@/lib/http';
 import { catatLog } from '@/lib/log';
+import { sinkronPerintah } from '@/lib/bot';
+import { modeUjiDiizinkan } from '@/lib/mode-uji';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +43,14 @@ export async function POST(req: Request) {
       : aksi === 'cabut'
         ? await hapusAnggota(db, sesi.projectId, Number(tgId))
         : { ok: false as const, alasan: 'aksi tidak dikenal' };
+
+  // Daftar "/" petugas ikut berubah (tambah: daftar petugas, cabut: kembali ke tamu).
+  if (hasil.ok && process.env.TELEGRAM_BOT_TOKEN && Number(tgId) > 0) {
+    await sinkronPerintah({
+      db, appUrl: process.env.APP_URL || '', botToken: process.env.TELEGRAM_BOT_TOKEN,
+      adminTgId: process.env.ADMIN_TG_ID ? Number(process.env.ADMIN_TG_ID) : undefined, allowTestMode: modeUjiDiizinkan(),
+    }, Number(tgId)).catch(() => undefined);
+  }
 
   catatLog(hasil.ok ? 'info' : 'warn', `anggota.${aksi}`, { projectId: sesi.projectId, aktor: sesi.tgId, ok: hasil.ok });
 

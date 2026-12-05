@@ -117,6 +117,22 @@ export async function mintaRevisi(db: Db, a: { projectId: number; tgId: number }
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
 
+/* Teks + tombol pratinjau; dipakai saat admin mengirim dan saat klien membuka /pratinjau. */
+export function isiPratinjau(link: string, projectId: number, hash16: string) {
+  return {
+    text: `Pratinjau undangan siap 👀\nBuka: ${esc(link)}\n\nPeriksa nama, jadwal, lokasi, dan foto. Kalau sudah benar ketuk <b>Setuju</b>; kalau ada yang perlu diubah ketuk <b>Minta revisi</b>.`,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Buka pratinjau', url: link }],
+        [
+          { text: '✅ Setuju', callback_data: `setuju:${projectId}:${hash16}` },
+          { text: '✏️ Minta revisi', callback_data: `revisi:${projectId}` },
+        ],
+      ],
+    },
+  };
+}
+
 export async function kirimPratinjau(
   d: { db: Db; botToken: string; appUrl: string; fetchImpl?: typeof fetch },
   projectId: number,
@@ -138,20 +154,8 @@ export async function kirimPratinjau(
     [projectId, hash],
   );
   await d.db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.kirim_pratinjau', 'projects', $1::text)`, [projectId]);
-  const r = await kirimPesan(d.botToken, {
-    chat_id: Number(k.tg_id),
-    parse_mode: 'HTML',
-    text: `Pratinjau undangan siap 👀\nBuka: ${esc(link)}\n\nPeriksa nama, jadwal, lokasi, dan foto. Kalau sudah benar ketuk <b>Setuju</b>; kalau ada yang perlu diubah ketuk <b>Minta revisi</b>.`,
-    reply_markup: {
-      inline_keyboard: [
-        [{ text: 'Buka pratinjau', url: link }],
-        [
-          { text: '✅ Setuju', callback_data: `setuju:${projectId}:${hash16}` },
-          { text: '✏️ Minta revisi', callback_data: `revisi:${projectId}` },
-        ],
-      ],
-    },
-  }, { fetchImpl: d.fetchImpl });
+  const r = await kirimPesan(d.botToken, { chat_id: Number(k.tg_id), parse_mode: 'HTML', ...isiPratinjau(link, projectId, hash16) },
+    { fetchImpl: d.fetchImpl });
   if (!r?.ok) return { ok: false, alasan: 'Pesan ke klien gagal terkirim lewat Telegram.' };
 
   return { ok: true };

@@ -13,30 +13,48 @@ export type PeranMenu = 'admin' | 'klien' | 'petugas' | 'tamu';
 export const MENU_UTAMA: Record<PeranMenu, ItemMenu[][]> = {
   klien: [
     [{ label: '📊 Rekap', perintah: '/rekap' }, { label: '🔗 Link tamu', perintah: '/link' }],
+    [{ label: '👁 Pratinjau', perintah: '/pratinjau' }, { label: '💬 Hubungi admin', perintah: '/hubungi' }],
     [{ label: '🔔 Pengingat', perintah: '/pengingat' }, { label: '🔕 Notifikasi', perintah: '/notif' }],
     [{ label: '📦 Status', perintah: '/status' }, { label: '❓ Bantuan', perintah: '/bantuan' }],
   ],
   admin: [
-    [{ label: '🧾 Pesanan', perintah: '/pesanan' }, { label: '🔑 Masuk dashboard', perintah: '/masuk' }],
-    [{ label: '❓ Bantuan', perintah: '/bantuan' }],
+    [{ label: '🧾 Pesanan', perintah: '/pesanan' }, { label: '📅 Acara aktif', perintah: '/acara' }],
+    [{ label: '🔑 Masuk dashboard', perintah: '/masuk' }, { label: '❓ Bantuan', perintah: '/bantuan' }],
   ],
   petugas: [
     [{ label: '🔑 Masuk halaman check-in', perintah: '/masuk' }],
     [{ label: '❓ Bantuan', perintah: '/bantuan' }],
   ],
   tamu: [
-    [{ label: '🖼 Template', perintah: '/template' }, { label: '💳 Pesan', perintah: '/pesan boarding-pass' }],
+    [{ label: '🖼 Template', perintah: '/template' }],
     [{ label: '📦 Status pesanan', perintah: '/status' }, { label: '❓ Bantuan', perintah: '/bantuan' }],
   ],
 };
+
+/* Tombol tambahan yang bergantung keadaan pengguna. */
+export type OpsiMenu = {
+  bayar?: boolean;              // tamu dengan pesanan belum lunas
+  uji?: 'keKlien' | 'keAdmin';  // hanya bila ALLOW_TEST_MODE=1 dan pengirimnya admin asli
+};
+const TOMBOL_BAYAR: ItemMenu = { label: '💳 Bayar', perintah: '/bayar' };
+const TOMBOL_UJI = {
+  keKlien: { label: '🧪 Mode klien', perintah: '/modeklien' },
+  keAdmin: { label: '🧪 Kembali ke admin', perintah: '/modeadmin' },
+} satisfies Record<string, ItemMenu>;
+
+/* Tombol kecil di bawah balasan biasa: memanggil menu sebagai pesan baru. */
+export const MENU_KECIL = { inline_keyboard: [[{ text: '« Menu', callback_data: 'nav:baru' }]] };
 
 function tombol(i: ItemMenu) {
   const cb = i.grup ? `nav:${i.grup}` : i.perintah ? `menu:${i.perintah}` : 'noop';
   return { text: i.label, callback_data: cb };
 }
 
-export function menuUtama(peran: PeranMenu) {
-  return { inline_keyboard: MENU_UTAMA[peran].map((baris) => baris.map(tombol)) };
+export function menuUtama(peran: PeranMenu, opsi: OpsiMenu = {}) {
+  const baris = MENU_UTAMA[peran].map((b) => [...b]);
+  if (opsi.bayar && peran === 'tamu') baris[0].push(TOMBOL_BAYAR);
+  if (opsi.uji) baris.push([TOMBOL_UJI[opsi.uji]]);
+  return { inline_keyboard: baris.map((b) => b.map(tombol)) };
 }
 
 export function submenu(grupId: string) {
@@ -69,6 +87,8 @@ const PETA = new Map(
       { label: '👤 Petugas', perintah: '/petugas' },
       { label: '🖼 Template', perintah: '/template' },
       { label: '🔑 Masuk dashboard', perintah: '/masuk' },
+      { label: '💳 Pesan', perintah: '/template' },
+      TOMBOL_BAYAR,
     ])
     .filter((i): i is ItemMenu & { perintah: string } => Boolean(i.perintah))
     .map((i) => [i.label, i.perintah] as const),

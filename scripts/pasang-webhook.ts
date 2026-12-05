@@ -2,10 +2,13 @@
    Pakai: npm run webhook            (membaca .env.production)
           npm run webhook -- --lepas (hapus webhook, kembali ke long polling `npm run bot`)
    Telegram hanya mengizinkan satu cara: selama webhook terpasang, `npm run bot` akan gagal (409). */
-const token = process.env.TELEGRAM_BOT_TOKEN;
+import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/perintah-bot.ts';
+
+const tokenEnv = process.env.TELEGRAM_BOT_TOKEN;
 const appUrl = (process.env.APP_URL || '').replace(/\/$/, '');
 const rahasia = process.env.TELEGRAM_WEBHOOK_SECRET;
-if (!token) { console.error('TELEGRAM_BOT_TOKEN belum diisi'); process.exit(1); }
+if (!tokenEnv) { console.error('TELEGRAM_BOT_TOKEN belum diisi'); process.exit(1); }
+const token: string = tokenEnv;
 
 const api = async (metode: string, isi: object = {}) => {
   const r = await fetch(`https://api.telegram.org/bot${token}/${metode}`, {
@@ -35,42 +38,14 @@ const wh = await api('setWebhook', {
 });
 if (!wh.ok) { console.error('setWebhook gagal:', wh.description); process.exit(1); }
 
-const cmd = await api('setMyCommands', {
-  commands: [
-    { command: 'start', description: 'Menu utama' },
-    { command: 'rekap', description: 'Angka RSVP dan check-in' },
-    { command: 'link', description: 'Tautan undangan tamu' },
-    { command: 'pengingat', description: 'Teks untuk tamu yang belum jawab' },
-    { command: 'notif', description: 'Atur notifikasi' },
-    { command: 'status', description: 'Status pesanan' },
-    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
-    { command: 'template', description: 'Template dan harga' },
-    { command: 'pesan', description: 'Buat pesanan' },
-    { command: 'bantuan', description: 'Daftar perintah' },
-  ],
-});
-
-/* Mode uji: tampilkan /modeklien & /modeadmin di menu "/" khusus chat admin. */
+/* Daftar "/" bawaan = perintah tamu; admin dapat daftar sendiri (+ mode uji bila ALLOW_TEST_MODE=1).
+   Klien dan petugas dipasang otomatis oleh bot saat perannya berubah. */
+const cmd = (await pasangPerintahBawaan(token)) ?? { ok: false, description: 'tidak ada respons' };
 const admin = Number(process.env.ADMIN_TG_ID) || 0;
 if (admin) {
-  const lingkup = { type: 'chat', chat_id: admin };
-  const uji = process.env.ALLOW_TEST_MODE === '1'
-    ? await api('setMyCommands', {
-      scope: lingkup,
-      commands: [
-        { command: 'modeklien', description: '🧪 Uji: jadi klien' },
-        { command: 'modeadmin', description: '🧪 Uji: kembali admin' },
-        { command: 'pesanan', description: 'Pesanan menunggu' },
-        { command: 'lunas', description: 'Tandai lunas: /lunas NI-XXXXX' },
-        { command: 'start', description: 'Menu utama' },
-        { command: 'rekap', description: 'Angka RSVP dan check-in' },
-        { command: 'link', description: 'Tautan undangan tamu' },
-        { command: 'pesan', description: 'Buat pesanan' },
-        { command: 'bantuan', description: 'Daftar perintah' },
-      ],
-    })
-    : await api('deleteMyCommands', { scope: lingkup });
-  console.log(`Menu mode uji admin: ${process.env.ALLOW_TEST_MODE === '1' ? 'dipasang' : 'dilepas'} (${uji.ok ? 'ok' : uji.description})`);
+  const uji = process.env.ALLOW_TEST_MODE === '1' ? { modeKlien: false } : undefined;
+  const ok = await pasangPerintahChat(token, admin, 'admin', uji);
+  console.log(`Perintah admin: ${ok ? 'ok' : 'gagal'}${uji ? ' (dengan mode uji)' : ''}`);
 }
 
 const info = await api('getWebhookInfo');
@@ -79,4 +54,3 @@ console.log(`Bot @${nama} → ${i.url}`);
 console.log(`Perintah terdaftar: ${cmd.ok ? 'ya' : `gagal (${cmd.description})`}`);
 console.log(`Update tertunda: ${i.pending_update_count}${i.last_error_message ? ` · error terakhir: ${i.last_error_message}` : ''}`);
 
-export {};

@@ -52,11 +52,11 @@ test('/notif menampilkan pengaturan dan bisa diubah pemilik', async () => {
   assert.deepEqual(p1.notif, { rekap: false, rsvp: true });
 });
 
-test('balasan ke non-anggota tidak menyertakan menu', async () => {
+test('balasan biasa hanya membawa tombol kecil « Menu, bukan menu penuh', async () => {
   await siapkan();
-  await tanganiUpdate(deps, pesan('/template', 999));
-  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: unknown } | undefined;
-  assert.equal(Boolean(rm?.inline_keyboard), false);
+  await tanganiUpdate(deps, pesan('/status', 999));
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { text: string; callback_data?: string }[][] } | undefined;
+  assert.deepEqual(rm?.inline_keyboard?.flat().map((b) => b.callback_data), ['nav:baru']);
 });
 
 test('navigasi menu menukar isi pesan, bukan mengirim balon baru', async () => {
@@ -142,7 +142,12 @@ test('bukti transfer berupa foto menyimpan file_id dan memberitahu admin', async
   const [o] = await db.query<{ status: string; bukti_file_id: string }>(`select status, bukti_file_id from orders`);
   assert.equal(o.status, 'menunggu_verifikasi');
   assert.equal(o.bukti_file_id, 'foto-bukti-1');
-  assert.ok(terkirim.some((x) => x.body.chat_id === 777 && /NI-/.test(x.body.text)));
+  const kartu = terkirim.find((x) => x.url.endsWith('sendPhoto'))!;
+  const b = kartu.body as unknown as { chat_id: number; photo: string; caption: string; reply_markup: { inline_keyboard: { callback_data: string }[][] } };
+  assert.equal(b.chat_id, 777);
+  assert.equal(b.photo, 'foto-bukti-1');
+  assert.match(b.caption, /NI-/);
+  assert.deepEqual(b.reply_markup.inline_keyboard.flat().map((x) => x.callback_data.slice(0, 6)), ['psn:l:', 'psn:t:']);
 });
 
 
@@ -215,11 +220,14 @@ test('nav:grup lama kembali ke menu utama tanpa error', async () => {
   assert.ok(terkirim.some((t) => menuLabel(t).includes('📊 Rekap')));
 });
 
-test('balasan ke klien otomatis menyertakan menu', async () => {
+test('balasan ke klien membawa « Menu; /bantuan membawa menu penuh', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/rekap'));
   const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { callback_data?: string }[][] } | undefined;
-  assert.ok(rm?.inline_keyboard?.flat().some((b) => (b.callback_data || '').startsWith('menu:')), 'menu tidak ikut di balasan');
+  assert.ok(rm?.inline_keyboard?.flat().some((b) => b.callback_data === 'nav:baru'), '« Menu tidak ikut di balasan');
+  terkirim = [];
+  await tanganiUpdate(deps, pesan('/bantuan'));
+  assert.ok(menuLabel(terkirim[0]).includes('📊 Rekap'));
 });
 
 test('/rekap klien mengirim angka dari database', async () => {

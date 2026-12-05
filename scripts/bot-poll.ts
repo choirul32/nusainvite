@@ -2,6 +2,7 @@ import { getDb } from '../lib/db.ts';
 import { tanganiUpdate, type Update } from '../lib/bot.ts';
 import { kirimRekapHarian } from '../lib/rekap-harian.ts';
 import { modeUjiDiizinkan } from '../lib/mode-uji.ts';
+import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/perintah-bot.ts';
 
 /* Mode pengembangan: ambil update dengan long polling, tanpa perlu domain/HTTPS.
    Jalankan: npm run bot
@@ -23,20 +24,8 @@ const me = await api('getMe');
 if (!me.ok) { console.error('Token ditolak Telegram:', me.description); process.exit(1); }
 console.log(`BOT: @${me.result.username} siap (long polling)`);
 
-await api('setMyCommands', {
-  commands: [
-    { command: 'start', description: 'Menu utama' },
-    { command: 'rekap', description: 'Angka RSVP dan check-in' },
-    { command: 'link', description: 'Tautan undangan tamu' },
-    { command: 'pengingat', description: 'Teks untuk tamu yang belum jawab' },
-    { command: 'notif', description: 'Atur notifikasi' },
-    { command: 'status', description: 'Status pesanan' },
-    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
-    { command: 'template', description: 'Template dan harga' },
-    { command: 'pesan', description: 'Buat pesanan' },
-    { command: 'bantuan', description: 'Daftar perintah' },
-  ],
-});
+await pasangPerintahBawaan(token);
+if (adminTgId) await pasangPerintahChat(token, adminTgId, 'admin', allowTestMode ? { modeKlien: false } : undefined);
 
 let offset = 0;
 let jalan = true;

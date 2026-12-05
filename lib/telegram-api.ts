@@ -54,6 +54,12 @@ async function panggil(metode: string, isi: Record<string, unknown>, token: stri
   return terakhir;
 }
 
+/* Panggilan Bot API apa saja (sendPhoto, editMessageCaption, setMyCommands, ...)
+   dengan timeout dan retry yang sama. */
+export function panggilBot(token: string, metode: string, isi: Record<string, unknown>, opsi: OpsiKirim = {}): Promise<HasilTelegram | null> {
+  return panggil(metode, isi, token, opsi).catch(() => null);
+}
+
 /* Wajib dipanggil setelah callback_query, agar tombol tidak berputar terus. */
 export async function jawabCallback(
   token: string,
