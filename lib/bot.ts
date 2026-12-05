@@ -10,6 +10,7 @@ import { setujui, mintaRevisi } from './persetujuan.ts';
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { teruskanKeAdmin, balasAdmin } from './relay.ts';
 import { kirimLinkTamu } from './link-tamu.ts';
+import { modeKlienAktif, setModeKlien, adaPetaRelay } from './mode-uji.ts';
 import { sudahLunas, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal } from './pesanan.ts';
 
 export type Update = {
@@ -41,6 +42,8 @@ export type BotDeps = {
   fetchImpl?: typeof fetch;
   adminTgId?: number;
   paymentInfo?: string;
+  /* ALLOW_TEST_MODE=1: izinkan /modeklien dan /modeadmin untuk admin. */
+  allowTestMode?: boolean;
 };
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
@@ -48,7 +51,7 @@ const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&a
 
 /* Peran pengirim untuk menu dan teks. Admin dari env, sisanya dari tabel members. */
 export async function peranBot(deps: BotDeps, tgId: number): Promise<PeranMenu> {
-  if (deps.adminTgId !== undefined && tgId === deps.adminTgId) return 'admin';
+  if (deps.adminTgId !== undefined && tgId === deps.adminTgId && !(await modeKlienAktif(deps, tgId))) return 'admin';
   const a = await cariAnggota(deps.db, tgId).catch(() => null);
   if (!a) return 'tamu';
   return a.peran === 'petugas' ? 'petugas' : 'klien';
@@ -202,13 +205,16 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   /* Relay admin <-> klien. Perintah (teks diawali '/', atau tombol menu) tidak ikut. */
   const teksMentah = (pesan.text || '').trim();
   const adalahPerintah = (perintahDariMenu(teksMentah) ?? teksMentah).startsWith('/');
+  const asliAdmin = deps.adminTgId !== undefined && pesan.from.id === deps.adminTgId;
+  const modeKlien = asliAdmin && await modeKlienAktif(deps, pesan.from.id);
   if (!adalahPerintah) {
-    if (deps.adminTgId !== undefined && pesan.from.id === deps.adminTgId) {
-      if (pesan.reply_to_message) {
-        await balasAdmin(deps, pesan);
-        return { dibalas: true };
-      }
-    } else if (await peranBot(deps, pesan.from.id) === 'klien') {
+    const balasanRelay = asliAdmin && pesan.reply_to_message
+      && (!modeKlien || await adaPetaRelay(deps.db, pesan.reply_to_message.message_id));
+    if (balasanRelay) {
+      await balasAdmin(deps, pesan);
+      return { dibalas: true };
+    }
+    if ((!asliAdmin || modeKlien) && await peranBot(deps, pesan.from.id) === 'klien') {
       const pid = await proyekKlien(deps, pesan.from.id);
       if (pid !== null && await sudahLunas(deps.db, pid)) {
         const adaIsi = Boolean(pesan.text || pesan.photo?.length || pesan.document || pesan.video || pesan.voice);
@@ -258,6 +264,22 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   const argumen = sisa.join(' ').trim();
   const peran = await peranBot(deps, pesan.from.id);
   const nama = pesan.from.first_name;
+
+  if (perintah === '/modeklien' || perintah === '/modeadmin') {
+    // Mode uji: di produksi (tanpa ALLOW_TEST_MODE=1) dan untuk selain admin, diabaikan.
+    if (!deps.allowTestMode || !asliAdmin) return { dibalas: false, alasan: 'mode uji mati' };
+    const aktif = perintah === '/modeklien';
+    await setModeKlien(deps, pesan.from.id, aktif);
+    const peranBaru = await peranBot(deps, pesan.from.id);
+    await kirim(deps, pesan.chat.id, aktif
+      ? '🧪 <b>Mode klien aktif.</b>\n' +
+        `Pesanmu sekarang diperlakukan sebagai <b>${peranBaru}</b>. Pesan terusan untuk admin tetap masuk ke chat ini; ` +
+        'reply pesan terusan itu untuk menjawab sebagai admin.\n' +
+        '<code>/pesanan</code>, <code>/lunas</code>, <code>/tolak</code> tetap bisa dipakai.\n' +
+        'Kembali: <code>/modeadmin</code>'
+      : 'Mode admin aktif kembali.');
+    return { dibalas: true };
+  }
 
   if (perintah === '/start') {
     // Deep link: /start <token tamu> atau /start NI-XXXXX
@@ -465,7 +487,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   }
 
   if (perintah === '/pesanan' || perintah === '/lunas' || perintah === '/tolak') {
-    if (peran !== 'admin') {
+    if (peran !== 'admin' && !asliAdmin) {
       await kirim(deps, pesan.chat.id, 'Perintah ini hanya untuk admin.');
       return { dibalas: true };
     }

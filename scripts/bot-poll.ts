@@ -1,6 +1,7 @@
 import { getDb } from '../lib/db.ts';
 import { tanganiUpdate, type Update } from '../lib/bot.ts';
 import { kirimRekapHarian } from '../lib/rekap-harian.ts';
+import { modeUjiDiizinkan } from '../lib/mode-uji.ts';
 
 /* Mode pengembangan: ambil update dengan long polling, tanpa perlu domain/HTTPS.
    Jalankan: npm run bot
@@ -10,6 +11,9 @@ const appUrl = process.env.APP_URL || 'http://localhost:3000';
 if (!token) { console.error('TELEGRAM_BOT_TOKEN belum diset di .env.local'); process.exit(1); }
 
 const db = await getDb();
+const adminTgId = process.env.ADMIN_TG_ID ? Number(process.env.ADMIN_TG_ID) : undefined;
+const allowTestMode = modeUjiDiizinkan();
+if (allowTestMode) console.log('MODE UJI aktif: admin boleh /modeklien dan /modeadmin');
 const api = (metode: string, isi?: object) =>
   fetch(`https://api.telegram.org/bot${token}/${metode}`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(isi || {}),
@@ -64,7 +68,7 @@ while (jalan) {
     }
     for (const u of r.result as Update[]) {
       offset = Math.max(offset, u.update_id + 1);
-      const h = await tanganiUpdate({ db, appUrl, botToken: token }, u);
+      const h = await tanganiUpdate({ db, appUrl, botToken: token, adminTgId, paymentInfo: process.env.PAYMENT_INFO, allowTestMode }, u);
       if (h.dibalas) console.log('balas update', u.update_id, 'dari', u.message?.from?.id ?? '');
     }
     await cekRekap();

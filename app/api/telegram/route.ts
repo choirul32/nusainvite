@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { modeUjiDiizinkan } from '@/lib/mode-uji';
 import { tanganiUpdate } from '@/lib/bot';
 import { getDb, dbSiap } from '@/lib/db';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
     botToken: process.env.TELEGRAM_BOT_TOKEN || '',
     adminTgId: process.env.ADMIN_TG_ID ? Number(process.env.ADMIN_TG_ID) : undefined,
     paymentInfo: process.env.PAYMENT_INFO,
+    allowTestMode: modeUjiDiizinkan(),
   }, update as never);
 
   return NextResponse.json({ ok: true, ...hasil });
