@@ -191,7 +191,7 @@ async function ubahKartu(deps: BotDeps, chatId: number, pesanId: number, foto: b
   if (h === 'gagal') await kirim(deps, chatId, teks, kb ?? null);
 }
 
-async function kabariKlienLunas(deps: BotDeps, kode: string, klienTgId: number) {
+export async function kabariKlienLunas(deps: BotDeps, kode: string, klienTgId: number) {
   await kirim(deps, klienTgId,
     `Pembayaran <b>${esc(kode.toUpperCase())}</b> diterima ✅\n\n` +
     'Kirim data acara (nama mempelai, jadwal & lokasi), foto, dan daftar tamu (teks per baris \'Nama | kuota\' atau berkas CSV/Excel) di chat ini. Admin akan menyiapkan undanganmu.',
@@ -199,9 +199,27 @@ async function kabariKlienLunas(deps: BotDeps, kode: string, klienTgId: number) 
   await sinkronPerintah(deps, klienTgId);
 }
 
-async function kabariPemesanBatal(deps: BotDeps, kode: string) {
+export async function kabariPemesanBatal(deps: BotDeps, kode: string) {
   const o = await cariPesanan(deps.db, kode);
   if (o?.tgId) await kirim(deps, Number(o.tgId), `Pesanan <b>${esc(o.kode)}</b> dibatalkan. Hubungi admin kalau ada pertanyaan.`, 'menu');
+}
+
+/* Lunas/Tolak dari dashboard web: hasil dan pemberitahuan sama dengan tombol di bot. */
+export async function prosesPesananAdmin(
+  deps: BotDeps, aksi: 'lunas' | 'tolak', kode: string, aktorTgId: number,
+): Promise<{ ok: boolean; pesan: string }> {
+  if (aksi === 'lunas') {
+    const h = await tandaiLunas(deps.db, kode, aktorTgId);
+    if (!h.ok) return { ok: false, pesan: `${kode}: ${h.alasan}` };
+    await kabariKlienLunas(deps, kode, h.klienTgId).catch(() => undefined);
+    return { ok: true, pesan: `${kode.toUpperCase()} ditandai lunas. Klien sudah diberi tahu.` };
+  }
+  const o = await cariPesanan(deps.db, kode);
+  if (o?.status === 'lunas') return { ok: false, pesan: `${kode}: sudah lunas, tidak bisa ditolak` };
+  const h = await tandaiBatal(deps.db, kode, aktorTgId);
+  if (!h.ok) return { ok: false, pesan: `${kode}: ${h.alasan}` };
+  await kabariPemesanBatal(deps, kode).catch(() => undefined);
+  return { ok: true, pesan: `${kode.toUpperCase()} dibatalkan. Pemesan sudah diberi tahu.` };
 }
 
 /* ---------- Notifikasi klien: tombol ON/OFF ---------- */
@@ -465,10 +483,12 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
 
     if (peran === 'admin' || peran === 'petugas') {
       const https = deps.appUrl.startsWith('https://');
-      const tombol = https ? { inline_keyboard: [[{ text: 'Buka dashboard', web_app: { url: `${deps.appUrl}/app` } }]] } : null;
+      // Admin mendarat di beranda (daftar acara); petugas langsung ke check-in.
+      const tujuan = `${deps.appUrl}${peran === 'admin' ? '/app/semua' : '/app'}`;
+      const tombol = https ? { inline_keyboard: [[{ text: 'Buka dashboard', web_app: { url: tujuan } }]] } : null;
       await kirim(deps, pesan.chat.id,
         `Halo ${esc(nama)}! Kamu masuk sebagai <b>${peran}</b>.\n\n` +
-        (https ? 'Ketuk tombol di bawah untuk membuka halaman web.\n' : `Buka: ${esc(deps.appUrl)}/app\n`) +
+        (https ? 'Ketuk tombol di bawah untuk membuka halaman web.\n' : `Buka: ${esc(tujuan)}\n`) +
         'Di browser biasa, kirim <code>/masuk</code> untuk mendapat kode masuk.', tombol);
       await kirim(deps, pesan.chat.id, '<b>Menu Nusainvite</b>\nPilih kategori:', 'menu');
       await kirim(deps, pesan.chat.id, 'Menu keyboard lama dimatikan — semua tombol ada di dalam chat.', HAPUS_KEYBOARD);

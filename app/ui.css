@@ -563,3 +563,104 @@
 
 .nx-isi-slot { margin-top: 8px; }
 .nx-isi-slot .nx-isi-foto { border-top: 0; padding-top: 2px; }
+
+/* ---------- Tahap 1 UI dashboard: header status, toast, langkah, chip bagian, beranda ---------- */
+.nx-head-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; position: relative; z-index: 1; }
+.nx-head-kecil { font-size: 10.5px; color: #a9b6cc; }
+.nx-ganti-acara {
+  position: relative; z-index: 1; display: inline-block; margin-top: 11px; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font-size: 11.5px; font-weight: 700; text-decoration: none;
+}
+.nx-ganti-acara:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* Lencana status (dipakai di header gelap dan kartu terang; semua kontras ≥ 4.5:1) */
+.nx-lencana { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+.nx-lencana-abu { background: #eef0f4; color: #3d4760; }
+.nx-lencana-kuning { background: #fdf3e1; color: #7a4f08; }
+.nx-lencana-merah { background: #fbe7e1; color: #9d3a24; }
+.nx-lencana-hijau { background: #e4f2e6; color: #1f6b3a; }
+.nx-lencana-biru { background: #e6eefb; color: #1f4a8a; }
+.nx-card .nx-chip, .nx-list .nx-chip { color: #7a4f08; background: #fdf3e1; border-color: #f3d9a8; }
+
+/* Notifikasi kecil setelah simpan: di atas navigasi bawah, hilang sendiri */
+.nx-toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 40;
+  max-width: min(440px, calc(100vw - 26px)); padding: 10px 14px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 24px -12px rgba(20, 35, 59, 0.55);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.nx-toast-ok { background: #1f6b3a; color: #fff; }
+.nx-toast-err { background: #9d3a24; color: #fff; }
+.nx-toast-pergi { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+@media (min-width: 960px) { .nx-toast { bottom: 28px; } }
+
+/* Kartu yang baru disimpan disorot sebentar */
+.nx-sorot { animation: nx-sorot 1.6s ease; }
+@keyframes nx-sorot { 0%, 40% { box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.55); } 100% { box-shadow: none; } }
+
+/* Langkah acara */
+.nx-langkah { list-style: none; margin: 4px 0 0; padding: 0; }
+.nx-langkah li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 7px 0; border-top: 1px solid #f1eee6; }
+.nx-langkah li:first-child { border-top: 0; }
+.nx-langkah a { color: inherit; text-decoration: none; font-size: 12.5px; }
+.nx-langkah-ket { display: block; font-size: 11px; color: var(--nx-muted); margin-top: 1px; }
+.nx-langkah-opsi { font-weight: 400; color: var(--nx-muted); font-size: 11px; }
+.nx-langkah-tanda {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; border: 1.5px solid var(--nx-line); color: var(--nx-muted); margin-top: 1px;
+}
+.nx-langkah-selesai .nx-langkah-tanda { background: #1f6b3a; border-color: #1f6b3a; color: #fff; }
+.nx-langkah-selesai b { color: var(--nx-muted); }
+.nx-langkah-sekarang .nx-langkah-tanda { border-color: var(--nx-amber); background: #fdf3e1; box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.25); }
+.nx-langkah-sekarang a b { color: var(--nx-navy); }
+.nx-langkah-lewati .nx-langkah-tanda { border-style: dashed; }
+
+/* Chip sub-bagian tab Acara. Tanpa JS semua bagian tampil; dengan JS hanya yang aktif. */
+.nx-chips-bagian {
+  position: sticky; top: 0; z-index: 6; margin: 11px -13px 0; padding: 8px 13px;
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  background: rgba(250, 249, 245, 0.95); backdrop-filter: blur(8px);
+}
+.nx-chips-bagian::-webkit-scrollbar { display: none; }
+.nx-chips-bagian .nx-pill { white-space: nowrap; text-decoration: none; }
+.nx-bagian[data-aktif] > [data-bagian] { display: none; }
+.nx-bagian[data-aktif='detail'] > [data-bagian='detail'],
+.nx-bagian[data-aktif='isi'] > [data-bagian='isi'],
+.nx-bagian[data-aktif='tampilan'] > [data-bagian='tampilan'],
+.nx-bagian[data-aktif='petugas'] > [data-bagian='petugas'],
+.nx-bagian[data-aktif='terbit'] > [data-bagian='terbit'] { display: block; }
+.nx-catatan-tema { background: #fdf3e1; color: #7a4f08; border-radius: 10px; padding: 9px 11px; font-size: 11.5px; }
+@media (min-width: 960px) {
+  .nx-chips-bagian { margin: 0 0 4px; padding: 8px 0; top: 0; }
+  .nx-dash .nx-bagian[data-aktif] > .nx-masonry[data-bagian] { display: none; }
+  .nx-dash .nx-bagian[data-aktif='detail'] > .nx-masonry[data-bagian='detail'],
+  .nx-dash .nx-bagian[data-aktif='tampilan'] > .nx-masonry[data-bagian='tampilan'],
+  .nx-dash .nx-bagian[data-aktif='petugas'] > .nx-masonry[data-bagian='petugas'],
+  .nx-dash .nx-bagian[data-aktif='terbit'] > .nx-masonry[data-bagian='terbit'] { display: block; }
+}
+
+/* Beranda admin */
+.nx-pesanan { display: grid; gap: 10px; }
+.nx-pesanan-kartu { display: grid; grid-template-columns: 84px 1fr; gap: 11px; padding: 10px; border: 1px solid var(--nx-line); border-radius: 13px; background: #fffdf8; }
+.nx-bukti { display: block; width: 84px; height: 108px; border-radius: 10px; overflow: hidden; background: #efece2; }
+.nx-bukti img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nx-bukti-kosong { display: grid; place-items: center; text-align: center; font-size: 10.5px; color: var(--nx-muted); padding: 6px; }
+.nx-pesanan-isi { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nx-pesanan-aksi { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+.nx-pesanan-aksi form { margin: 0; }
+.nx-pesanan-aksi .nx-btn { font-size: 12px; padding: 8px 12px; }
+.nx-acara-baris { margin: 0; }
+.nx-acara-tombol {
+  width: 100%; display: grid; gap: 4px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: 11px 12px; border: 1px solid var(--nx-line); border-radius: 13px; background: #fff; margin-top: 8px;
+}
+.nx-acara-tombol:hover { border-color: #cfc8b6; background: #fffdf8; }
+.nx-acara-tombol:disabled { opacity: 0.6; }
+.nx-acara-mendesak .nx-acara-tombol { border-left: 4px solid var(--nx-amber); }
+.nx-acara-atas, .nx-acara-bawah { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nx-acara-aksi { font-size: 11.5px; font-weight: 700; color: var(--nx-navy); }
+@media (min-width: 960px) {
+  .nx-beranda { grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: 'head konten'; }
+  .nx-beranda .nx-pesanan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

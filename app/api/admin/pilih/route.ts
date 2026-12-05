@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sesiAdminBebas } from '@/lib/pengelola';
 import { NAMA_COOKIE, tandatanganiSesi } from '@/lib/session';
+import { tautanBagian } from '@/lib/langkah-acara';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,10 @@ export async function POST(req: Request) {
   const ada = await s.db.query(`select 1 from projects where id = $1`, [projectId]);
   if (ada.length === 0) return balik('err=' + encodeURIComponent('Acara tidak ditemukan'));
 
-  const res = NextResponse.redirect(new URL('/app', req.url), 303);
+  // "ke": bagian tujuan dari beranda (mis. acara:terbit). Hanya nilai dari daftar ini yang diterima.
+  const ke = String(f?.get('ke') ?? '');
+  const tujuan = /^(ringkasan|tamu|checkin|acara(:(detail|isi|tampilan|petugas|terbit))?)$/.test(ke) ? tautanBagian(ke) : '/app';
+  const res = NextResponse.redirect(new URL(tujuan, req.url), 303);
   res.cookies.set(
     NAMA_COOKIE,
     tandatanganiSesi({ tgId: s.sesi.tgId, nama: s.sesi.nama, projectId, peran: 'admin' }, secret),

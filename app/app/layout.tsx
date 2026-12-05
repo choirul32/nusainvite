@@ -1,7 +1,9 @@
 import Script from 'next/script';
+import Pembantu from './Pembantu';
 
-/* Mini App: muat SDK Telegram (tersedia hanya di dalam Telegram), hormati safe area,
-   dan ikuti tema terang/gelap klien. Kalau dibuka di browser biasa, SDK tidak melakukan apa-apa. */
+/* Mini App: muat SDK Telegram (tersedia hanya di dalam Telegram) dan hormati safe area.
+   Tampilan dikunci terang: warna tema Telegram (mode gelap) sengaja tidak dipakai supaya
+   nuansa boarding pass dan kontras tetap konsisten. */
 export default function LayoutMiniApp({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
@@ -10,6 +12,7 @@ export default function LayoutMiniApp({ children }: { children: React.ReactNode 
       paddingLeft: 'env(safe-area-inset-left)',
       paddingRight: 'env(safe-area-inset-right)',
       minHeight: '100dvh',
+      colorScheme: 'light',
     }}>
       <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
       <Script id="tg-siap" strategy="afterInteractive">{`
@@ -18,13 +21,10 @@ export default function LayoutMiniApp({ children }: { children: React.ReactNode 
           if (!tg) return;
           tg.ready();
           tg.expand();
-          try {
-            var t = tg.themeParams || {};
-            if (t.bg_color) document.body.style.background = t.bg_color;
-            if (t.text_color) document.body.style.color = t.text_color;
-          } catch (e) {}
+          try { tg.setHeaderColor && tg.setHeaderColor('#14233b'); tg.setBackgroundColor && tg.setBackgroundColor('#faf9f5'); } catch (e) {}
         })();
       `}</Script>
+      <Pembantu />
       {children}
     </div>
   );

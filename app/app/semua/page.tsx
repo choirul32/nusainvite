@@ -1,85 +1,110 @@
 import { redirect } from 'next/navigation';
 import { sesiAdminBebas } from '@/lib/pengelola';
-import { daftarAcaraAdmin, pesananBelumLunas } from '@/lib/admin';
+import { daftarBeranda } from '@/lib/beranda';
+import { pesananMenunggu } from '@/lib/pesanan';
 import '../../ui.css';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Semua acara' };
+export const metadata = { title: 'Beranda admin' };
 
 const rupiah = (n: number) => `Rp ${new Intl.NumberFormat('id-ID').format(n)}`;
-
-function tanggalWib(iso: string | null) {
-  if (!iso) return 'Belum ada sesi';
-  try {
-    return new Intl.DateTimeFormat('id-ID', {
-      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta',
-    }).format(new Date(iso)) + ' WIB';
-  } catch { return iso; }
-}
-
 const LABEL_BAYAR: Record<string, string> = {
-  menunggu_bayar: 'Menunggu bayar', menunggu_verifikasi: 'Menunggu verifikasi', lunas: 'Lunas', batal: 'Batal',
+  menunggu_bayar: 'Menunggu bayar', menunggu_verifikasi: 'Bukti sudah dikirim', lunas: 'Lunas', batal: 'Batal',
 };
 
-export default async function SemuaAcara() {
+/* Beranda admin: pesanan yang perlu diverifikasi, lalu semua acara dari yang paling mendesak. */
+export default async function Beranda({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
   const s = await sesiAdminBebas();
   if (!s) redirect('/masuk');
+  const p = await searchParams;
 
-  const acara = await daftarAcaraAdmin(s.db);
-  const belumLunas = await pesananBelumLunas(s.db);
+  const [acara, pesanan] = await Promise.all([daftarBeranda(s.db), pesananMenunggu(s.db)]);
+  const perluTindakan = acara.filter((a) => a.prioritas <= 2).length;
+  const urutPesanan = [...pesanan].sort((x, y) => Number(Boolean(y.buktiFileId)) - Number(Boolean(x.buktiFileId)));
 
   return (
-    <main className="nx-wrap nx-dash">
+    <main className="nx-wrap nx-dash nx-beranda">
       <header className="nx-head">
         <div className="nx-eyebrow">NUSAINVITE · ADMIN</div>
-        <div className="nx-title">Semua acara</div>
-        <div className="nx-sub">{acara.length} acara · pilih satu untuk dikelola</div>
+        <div className="nx-title">Beranda</div>
+        <div className="nx-head-status">
+          <span className="nx-chip">{acara.length} acara</span>
+          {pesanan.length > 0 && <span className="nx-lencana nx-lencana-kuning">{pesanan.length} pesanan menunggu</span>}
+          {perluTindakan > 0 && <span className="nx-lencana nx-lencana-merah">{perluTindakan} perlu tindakan</span>}
+        </div>
       </header>
 
       <div className="nx-konten">
-        <section className="nx-card">
-          <div className="nx-card-title"><span>Acara</span><span className="nx-card-note">{acara.length} acara</span></div>
-          {acara.length === 0 && <div className="nx-field-help" style={{ fontSize: 12 }}>Belum ada acara.</div>}
-          <div className="nx-list">
-            {acara.map((a) => {
-              const nama = a.nama1 && a.nama2 ? `${a.nama1} & ${a.nama2}` : (a.nama1 || a.nama2 || '(belum diisi)');
-              const status = a.terbit ? 'Terbit' : a.disetujui ? 'Disetujui' : a.pratinjauDikirim ? 'Menunggu setuju klien' : 'Draft';
-              const dipilih = a.projectId === s.sesi.projectId;
-              return (
-                <div key={a.projectId} className="nx-item" style={{ flexWrap: 'wrap', gap: 8, ...(dipilih ? { background: '#fcf6e6' } : {}) }}>
-                  <div style={{ minWidth: 0, flex: '1 1 180px' }}>
-                    <div className="nx-item-name" style={{ overflowWrap: 'anywhere' }}>{nama}</div>
-                    <div className="nx-item-meta">
-                      #{a.projectId} · {a.kodePesanan || 'tanpa pesanan'} · {a.statusBayar ? LABEL_BAYAR[a.statusBayar] || a.statusBayar : '-'}
-                    </div>
-                    <div className="nx-item-meta">{tanggalWib(a.sesiPertama)}</div>
-                  </div>
-                  <span className="nx-badge nx-badge-belum">{status}</span>
-                  <form method="post" action="/api/admin/pilih" style={{ margin: 0 }}>
-                    <input type="hidden" name="projectId" value={a.projectId} />
-                    <button className={`nx-btn${dipilih ? ' nx-btn-soft' : ''}`} type="submit" style={{ fontSize: 11, padding: '7px 10px' }}>
-                      {dipilih ? 'Dipilih · Kelola' : 'Kelola'}
-                    </button>
-                  </form>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {(p.ok || p.err) && (
+          <div className={`nx-toast ${p.err ? 'nx-toast-err' : 'nx-toast-ok'}`} role="status">{p.err ? `⚠ ${p.err}` : `✓ ${p.ok}`}</div>
+        )}
 
-        <section className="nx-card">
-          <div className="nx-card-title"><span>Pesanan belum lunas</span><span className="nx-card-note">{belumLunas.length} pesanan</span></div>
-          {belumLunas.length === 0 && <div className="nx-field-help" style={{ fontSize: 12 }}>Tidak ada pesanan yang menunggu.</div>}
-          {belumLunas.map((o) => (
-            <div key={o.kode} className="nx-row" style={{ flexWrap: 'wrap', gap: 4 }}>
-              <div style={{ minWidth: 0 }}>
-                <div className="nx-item-name"><span className="nx-code">{o.kode}</span> {o.nama || '(tanpa nama)'}</div>
-                <div className="nx-item-meta">{LABEL_BAYAR[o.status] || o.status}</div>
-              </div>
-              <span className="nx-row-muted">{rupiah(o.harga)}</span>
+        {pesanan.length > 0 && (
+          <section className="nx-card" id="pesanan">
+            <div className="nx-card-title"><span>Pesanan menunggu</span><span className="nx-card-note">{pesanan.length} pesanan</span></div>
+            <div className="nx-pesanan">
+              {urutPesanan.map((o) => (
+                <div key={o.kode} className="nx-pesanan-kartu" id={`pesanan-${o.kode}`}>
+                  {o.buktiFileId ? (
+                    <a href={`/api/admin/bukti?kode=${o.kode}`} target="_blank" rel="noreferrer" className="nx-bukti">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/api/admin/bukti?kode=${o.kode}`} alt={`Bukti bayar ${o.kode}`} loading="lazy" />
+                    </a>
+                  ) : (
+                    <div className="nx-bukti nx-bukti-kosong">Belum ada bukti</div>
+                  )}
+                  <div className="nx-pesanan-isi">
+                    <div className="nx-item-name"><span className="nx-code">{o.kode}</span> {o.templateNama || '-'}</div>
+                    <div className="nx-item-meta">{rupiah(o.harga)} · {LABEL_BAYAR[o.status] || o.status}</div>
+                    <div className="nx-pesanan-aksi">
+                      <form method="post" action="/api/admin/pesanan" data-konfirmasi={`Tandai ${o.kode} lunas? Acara dibuat dan klien langsung diberi tahu.`}>
+                        <input type="hidden" name="aksi" value="lunas" />
+                        <input type="hidden" name="kode" value={o.kode} />
+                        <button className="nx-btn" type="submit" data-memuat="Memproses…">✅ Lunas</button>
+                      </form>
+                      <form method="post" action="/api/admin/pesanan" data-konfirmasi={`Tolak dan batalkan ${o.kode}? Pemesan diberi tahu.`}>
+                        <input type="hidden" name="aksi" value="tolak" />
+                        <input type="hidden" name="kode" value={o.kode} />
+                        <button className="nx-btn-danger" type="submit" data-memuat="Memproses…">❌ Tolak</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-          <p className="nx-field-help">Tandai lunas lewat /lunas KODE di bot.</p>
+          </section>
+        )}
+
+        <section className="nx-card" id="acara">
+          <div className="nx-card-title"><span>Acara</span><span className="nx-card-note">urut paling mendesak</span></div>
+          {acara.length === 0 && (
+            <div className="nx-empty">
+              <div className="nx-empty-icon">✈</div>
+              <div className="nx-empty-title">Belum ada acara</div>
+              <div className="nx-empty-text">Acara dibuat otomatis saat pesanan ditandai lunas.</div>
+            </div>
+          )}
+          <div className="nx-list">
+            {acara.map((a) => (
+              <form key={a.projectId} method="post" action="/api/admin/pilih" className={`nx-acara-baris${a.prioritas <= 2 ? ' nx-acara-mendesak' : ''}`}>
+                <input type="hidden" name="projectId" value={a.projectId} />
+                <input type="hidden" name="ke" value={a.bagian} />
+                <button type="submit" className="nx-acara-tombol" data-memuat="Membuka…">
+                  <span className="nx-acara-atas">
+                    <span className="nx-item-name">{a.nama}</span>
+                    <span className="nx-chip">{a.mundur}</span>
+                  </span>
+                  <span className="nx-item-meta">
+                    #{a.projectId}{a.kodePesanan ? ` · ${a.kodePesanan}` : ''} · {a.jumlahTamu} tamu
+                  </span>
+                  <span className="nx-acara-bawah">
+                    <span className={`nx-lencana nx-lencana-${a.status.nada}`}>{a.status.label}</span>
+                    <span className="nx-acara-aksi">{a.aksi} →</span>
+                  </span>
+                </button>
+              </form>
+            ))}
+          </div>
         </section>
       </div>
     </main>

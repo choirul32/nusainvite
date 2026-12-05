@@ -34,7 +34,7 @@ export default async function Pratinjau() {
         <div className="nx-head">
           <div className="nx-eyebrow">PRATINJAU</div>
           <div className="nx-title">Tema ini belum punya pratinjau</div>
-          <div className="nx-sub">Pratinjau tersedia untuk tema <b>biru</b> (boarding pass lengkap). Ganti lewat bot: <code>/tema biru</code>.</div>
+          <div className="nx-sub">Pratinjau saat ini hanya tersedia untuk tema <b>Boarding Pass</b>. Ganti tema di bagian <Link href="/app?tab=acara#b=tampilan">Tampilan &amp; Musik</Link>.</div>
         </div>
         <p style={{ marginTop: 14 }}><Link href="/app?tab=acara">← Kembali</Link></p>
       </main>

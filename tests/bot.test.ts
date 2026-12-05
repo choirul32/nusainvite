@@ -198,7 +198,8 @@ test('/start admin dan petugas mendapat tombol web_app + petunjuk /masuk', async
   for (const id of [777, 901]) {
     terkirim = [];
     await tanganiUpdate(deps, pesan('/start', id));
-    assert.equal(terkirim[0].body.reply_markup && (terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] }).inline_keyboard[0][0].web_app.url, 'https://nusainvite.test/app');
+    assert.equal(terkirim[0].body.reply_markup && (terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] }).inline_keyboard[0][0].web_app.url,
+      id === 777 ? 'https://nusainvite.test/app/semua' : 'https://nusainvite.test/app');
     assert.match(terkirim[0].body.text, /\/masuk/);
   }
 });

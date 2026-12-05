@@ -10,6 +10,7 @@ import { statusPersetujuan, type StatusPersetujuan } from '@/lib/persetujuan';
 import { isoKeInputWib } from '@/lib/waktu';
 import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import { ringkasMetrik } from '@/lib/metrik';
+import { faktaAcara, hitungLangkah, hitungMundur, statusAcara, wajibLengkap, tautanBagian, type FaktaAcara } from '@/lib/langkah-acara';
 import ScanQR from './ScanQR';
 import FotoInput from './FotoInput';
 import '../ui.css';
@@ -109,26 +110,34 @@ export default async function MiniApp({ searchParams }: {
     ? await daftarTamu(db, sesi.projectId, q, PER_HALAMAN + 1, status, '', (hal - 1) * PER_HALAMAN)
     : [];
   const riwayat = sesiId ? await daftarCheckin(db, sesi.projectId, sesiId) : [];
+  const fakta = await faktaAcara(db, sesi.projectId, acara);
+  const judulAcara = fakta ? [fakta.nama1, fakta.nama2].filter(Boolean).join(' & ') : '';
+  const lencana = fakta ? statusAcara(fakta) : null;
+  const mundur = fakta ? hitungMundur(fakta.sesi) : null;
 
   return (
     <main className="nx-wrap nx-dash">
       <header className="nx-head">
-        <div className="nx-eyebrow">NUSAINVITE · BOARDING PASS</div>
-        <div className="nx-title">{sesi.nama || 'Pengelola acara'}</div>
-        <div className="nx-sub">Dashboard acara · perubahan langsung tersimpan</div>
-        <div className="nx-head-meta">
-          <span className="nx-chip">{sesi.peran === 'admin' ? 'Admin' : 'Petugas'}</span>
-          <span>ACARA #{sesi.projectId}</span>
-          {sesi.peran === 'admin' && <Link href="/app/semua" style={{ color: 'inherit' }}>Ganti acara</Link>}
+        <div className="nx-eyebrow">NUSAINVITE · {sesi.peran === 'admin' ? 'ADMIN' : 'PETUGAS'} · ACARA #{sesi.projectId}</div>
+        <div className="nx-title">{judulAcara || 'Nama mempelai belum diisi'}</div>
+        <div className="nx-head-status">
+          {lencana && <span className={`nx-lencana nx-lencana-${lencana.nada}`}>{lencana.label}</span>}
+          {mundur && <span className="nx-chip">{mundur.label}</span>}
+          <span className="nx-head-kecil">{sesi.nama || 'Pengelola'}</span>
         </div>
+        {sesi.peran === 'admin' && (
+          <Link href="/app/semua" className="nx-ganti-acara">⇄ Semua acara</Link>
+        )}
       </header>
 
       <div className="nx-konten">
-      {p.ok && <div className="nx-msg nx-msg-ok">{p.ok}</div>}
-      {p.err && <div className="nx-msg nx-msg-err">{p.err}</div>}
+      {(p.ok || p.err) && (
+        <div className={`nx-toast ${p.err ? 'nx-toast-err' : 'nx-toast-ok'}`} role="status">{p.err ? `⚠ ${p.err}` : `✓ ${p.ok}`}</div>
+      )}
 
       {tab === 'ringkasan' && (
         <>
+          {sesi.peran === 'admin' && fakta && <KartuLangkah fakta={fakta} />}
           <section className="nx-hero">
             <div>
               <div className="nx-hero-label">TAMU DIUNDANG</div>
@@ -152,16 +161,13 @@ export default async function MiniApp({ searchParams }: {
                 <div className="nx-empty-icon">✈</div>
                 <div className="nx-empty-title">Acara masih kosong</div>
                 <div className="nx-empty-text">
-                  Mulai dari menambah tamu, lalu terbitkan undangan. Bisa juga lewat bot dengan perintah di bawah.
+                  Mulai dari menambah tamu, lalu kirim pratinjau ke klien dan terbitkan undangan.
                 </div>
                 <div className="nx-empty-actions">
                   <Link className="nx-btn nx-btn-amber" href="/app?tab=tamu" style={{ textDecoration: 'none' }}>Tambah tamu</Link>
                   <Link className="nx-btn nx-btn-soft" href="/app?tab=acara" style={{ textDecoration: 'none' }}>Atur acara</Link>
                 </div>
               </div>
-              <p className="nx-field-help">
-                Lewat bot: <span className="nx-code">/tamu Nama | 2</span> lalu <span className="nx-code">/terbit</span>
-              </p>
             </div>
           ) : (
             <div className="nx-tiles">
@@ -294,7 +300,7 @@ export default async function MiniApp({ searchParams }: {
                     <button className="nx-btn" type="submit" style={{ flex: 1 }}>Tambah</button>
                   </div>
                 </form>
-                <p className="nx-field-help">Link pribadi dibuat otomatis dan bisa dikirim dari bot.</p>
+                <p className="nx-field-help">Link undangan pribadi dibuat otomatis untuk setiap tamu.</p>
               </Kotak>
 
               <Kotak judul="Impor CSV">
@@ -408,126 +414,26 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
   const tgl = (iso?: string | null) => isoKeInputWib(iso);
 
   const d = a.draft;
+  const temaBiru = d.tema === 'biru';
+  const fakta = await faktaAcara(await getDb(), projectId, a);
+  const syarat = fakta ? wajibLengkap(fakta) : { ok: false, kurang: ['data acara'] };
   const galeri = (d.galeri ?? []).filter((x): x is string => typeof x === 'string').slice(0, 6);
   const kisah = (i: number) => d.kisah?.[i];
   const tarikan = (kunci: string) => (d as unknown as Record<string, string | undefined>)[kunci] ?? '';
 
+  const BAGIAN = [
+    ['detail', 'Detail & Sesi'], ['isi', 'Isi & Foto'], ['tampilan', 'Tampilan & Musik'], ['petugas', 'Petugas'], ['terbit', 'Persetujuan & Terbit'],
+  ] as const;
   return (
-    <>
-      <Kotak judul="Isi undangan" catatan={a.publishedAt ? 'tampil di tamu setelah diterbitkan' : 'belum terbit'} id="isi-undangan">
-        {!bisa ? (
-          <div className="nx-field-help" style={{ fontSize: 12 }}>Hanya admin yang bisa mengubah isi undangan.</div>
-        ) : (
-          <form method="post" action="/api/isi" encType="multipart/form-data" className="nx-isi">
-            <div className="nx-isi-aksi">
-              <Link className="nx-btn nx-btn-soft" href="/app/pratinjau" target="_blank" style={{ textDecoration: 'none' }}>Lihat pratinjau ↗</Link>
-              <span className="nx-field-help">Pratinjau memakai versi draft. Simpan dulu, lalu terbitkan agar tamu melihatnya.</span>
-            </div>
+    <div data-bagian-wrap className="nx-bagian">
+      <nav className="nx-chips nx-chips-bagian" aria-label="Bagian pengaturan acara">
+        {BAGIAN.map(([k, label]) => (
+          <a key={k} href={`#b=${k}`} data-chip={k} className="nx-pill">{label}</a>
+        ))}
+      </nav>
 
-            <fieldset>
-              <legend>Pembuka</legend>
-              <Field label="Tagline (di atas nama pasangan)"><input className="nx-input" name="tagline" maxLength={60} defaultValue={tarikan('tagline')} placeholder="The Wedding of" /></Field>
-              <Field label="Kutipan / ayat"><textarea className="nx-input" name="quote_teks" rows={3} maxLength={300} defaultValue={tarikan('quote_teks')} /></Field>
-              <Field label="Sumber kutipan"><input className="nx-input" name="quote_sumber" maxLength={80} defaultValue={tarikan('quote_sumber')} placeholder="QS Ar-Rum: 21" /></Field>
-              <SlotFotoForm slot="sampul" label="Foto sampul (layar pembuka)" ada={Boolean(tarikan('foto_sampul'))} maksSisi={1200} />
-            </fieldset>
-
-            <fieldset>
-              <legend>Mempelai</legend>
-              <div className="nx-isi-dua">
-                {([1, 2] as const).map((no) => {
-                  const m = no === 1 ? d.mempelai1 : d.mempelai2;
-                  return (
-                    <div key={no}>
-                      <div className="nx-label" style={{ marginTop: 0 }}>{no === 1 ? 'MEMPELAI PRIA' : 'MEMPELAI WANITA'}</div>
-                      <Field label="Nama lengkap"><input className="nx-input" name={`m${no}_nama`} maxLength={80} defaultValue={m?.nama ?? ''} /></Field>
-                      <Field label="Orang tua"><input className="nx-input" name={`m${no}_ortu`} maxLength={120} defaultValue={m?.ortu ?? ''} placeholder="Putra Bpk. A & Ibu B" /></Field>
-                      <Field label="Instagram"><input className="nx-input" name={`m${no}_ig`} maxLength={40} defaultValue={m?.ig ?? ''} placeholder="@nama" /></Field>
-                      <SlotFotoForm slot={no === 1 ? 'm1' : 'm2'} label="Foto" ada={Boolean(tarikan(no === 1 ? 'foto_mempelai1' : 'foto_mempelai2'))} maksSisi={800} />
-                    </div>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Acara</legend>
-              <Field label="Dress code"><input className="nx-input" name="dresscode" maxLength={80} defaultValue={tarikan('dresscode')} /></Field>
-              <Field label="Tautan Google Maps (https://…)"><input className="nx-input" name="maps_url" type="url" maxLength={300} defaultValue={tarikan('maps_url')} /></Field>
-              <Field label="Tautan siaran langsung (https://…)"><input className="nx-input" name="live_url" type="url" maxLength={300} defaultValue={tarikan('live_url')} /></Field>
-              <Field label="Protokol / catatan untuk tamu"><textarea className="nx-input" name="protokol" rows={3} maxLength={400} defaultValue={tarikan('protokol')} /></Field>
-              <Field label="Info parkir"><textarea className="nx-input" name="parkir" rows={2} maxLength={200} defaultValue={tarikan('parkir')} /></Field>
-              <Field label="Turut mengundang (satu per baris, maks 10)"><textarea className="nx-input" name="turut" rows={3} defaultValue={(d.turut ?? []).join('\n')} /></Field>
-            </fieldset>
-
-            <fieldset>
-              <legend>Kisah cinta (maks 4)</legend>
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="nx-isi-kisah">
-                  <input className="nx-input" name={`kisah_tahun_${i}`} maxLength={10} defaultValue={kisah(i)?.tahun ?? ''} placeholder="Tahun" aria-label={`Kisah ${i + 1} tahun`} />
-                  <input className="nx-input" name={`kisah_judul_${i}`} maxLength={60} defaultValue={kisah(i)?.judul ?? ''} placeholder="Judul" aria-label={`Kisah ${i + 1} judul`} />
-                  <input className="nx-input" name={`kisah_teks_${i}`} maxLength={240} defaultValue={kisah(i)?.teks ?? ''} placeholder="Cerita singkat" aria-label={`Kisah ${i + 1} cerita`} />
-                </div>
-              ))}
-            </fieldset>
-
-            <fieldset>
-              <legend>Galeri foto ({galeri.length}/6)</legend>
-              {galeri.map((_, i) => (
-                <div key={i} className="nx-isi-foto">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/foto?n=${i}`} alt={`Foto ${i + 1}`} width={64} height={64} loading="lazy" />
-                  <input className="nx-input" name={`ket_${i}`} maxLength={60} defaultValue={d.galeri_keterangan?.[i] ?? ''} placeholder="Keterangan foto" aria-label={`Keterangan foto ${i + 1}`} />
-                  <label className="nx-field-help" style={{ whiteSpace: 'nowrap' }}><input type="checkbox" name="hapus_foto" value={i} /> Hapus</label>
-                </div>
-              ))}
-              {galeri.length < 6 ? (
-                <div style={{ marginTop: 8 }}>
-                  <div className="nx-label">TAMBAH FOTO (satu per simpan)</div>
-                  <FotoInput />
-                  <Field label="Keterangan foto baru"><input className="nx-input" name="ket_baru" maxLength={60} /></Field>
-                </div>
-              ) : (
-                <div className="nx-field-help">Galeri penuh. Centang &ldquo;Hapus&rdquo; untuk mengganti foto.</div>
-              )}
-              <div className="nx-field-help">JPG, PNG, atau WebP. Foto dikecilkan otomatis di browser.</div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Amplop digital</legend>
-              <div className="nx-isi-dua">
-                <Field label="Bank"><input className="nx-input" name="bank" maxLength={30} defaultValue={d.rekening?.bank ?? ''} placeholder="BCA" /></Field>
-                <Field label="Nomor rekening"><input className="nx-input" name="nomor" inputMode="numeric" maxLength={30} defaultValue={d.rekening?.nomor ?? ''} /></Field>
-              </div>
-              <Field label="Atas nama"><input className="nx-input" name="atas_nama" maxLength={60} defaultValue={d.rekening?.atasNama ?? ''} /></Field>
-              <Field label="Alamat kirim kado"><textarea className="nx-input" name="kado_alamat" rows={2} maxLength={240} defaultValue={tarikan('kado_alamat')} /></Field>
-            </fieldset>
-
-            <fieldset>
-              <legend>Penutup</legend>
-              <Field label="Kalimat penutup"><textarea className="nx-input" name="quote_penutup" rows={2} maxLength={200} defaultValue={tarikan('quote_penutup')} /></Field>
-            </fieldset>
-
-            <button className="nx-btn nx-btn-block nx-isi-simpan" type="submit">Simpan isi undangan</button>
-          </form>
-        )}
-      </Kotak>
-
-    <div className="nx-masonry">
-      <Kotak judul="Tampilan undangan">
-        <form method="post" action="/api/tema">
-          {([['biru', 'Boarding Pass', 'Lengkap: animasi, galeri, kisah, amplop digital, musik, foto sampul dan mempelai.'], ['boarding', 'Klasik', 'Tiket navy/amber yang sederhana (tanpa galeri, musik, dan foto).']] as const).map(([k, nama, ket]) => (
-            <label key={k} className="nx-radio" style={{ alignItems: 'flex-start' }}>
-              <input type="radio" name="tema" value={k} defaultChecked={(d.tema === 'biru' ? 'biru' : 'boarding') === k} disabled={!bisa} style={{ marginTop: 3 }} />
-              <span><b>{nama}</b><span className="nx-field-help" style={{ display: 'block', marginTop: 1 }}>{ket}</span></span>
-            </label>
-          ))}
-          {bisa && <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Terapkan tampilan</button>}
-        </form>
-        <p className="nx-field-help">Berlaku langsung, tanpa perlu menerbitkan ulang.</p>
-      </Kotak>
-
-      <Kotak judul="Detail acara" catatan={a.publishedAt ? `terbit ${jam(a.publishedAt)}` : 'belum terbit'}>
+      <div data-bagian="detail" className="nx-masonry">
+      <Kotak id="kartu-detail" judul="Detail acara" catatan={a.publishedAt ? `terbit ${jam(a.publishedAt)}` : 'belum terbit'}>
         <form method="post" action="/api/acara">
           <input type="hidden" name="aksi" value="draft" />
           <Field label="Nama mempelai 1"><input className="nx-input" name="nama1" defaultValue={a.draft.nama1} disabled={!bisa} /></Field>
@@ -537,7 +443,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
         </form>
       </Kotak>
 
-      <Kotak judul="Sesi acara" catatan={`${a.sesi.length} sesi`}>
+      <Kotak id="kartu-sesi" judul="Sesi acara" catatan={`${a.sesi.length} sesi`}>
         {a.sesi.length === 0 && (
           <div className="nx-empty">
             <div className="nx-empty-title">Belum ada sesi</div>
@@ -552,7 +458,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
                 <div className="nx-item-meta">{jam(s.mulai)} · {s.lokasi || 'lokasi menyusul'}</div>
               </div>
               {bisa && (
-                <form method="post" action="/api/sesi">
+                <form method="post" action="/api/sesi" data-konfirmasi={`Hapus sesi ${s.nama}? RSVP dan check-in tamu untuk sesi ini ikut terhapus.`}>
                   <input type="hidden" name="aksi" value="hapus" />
                   <input type="hidden" name="id" value={s.id} />
                   <button className="nx-btn-danger" type="submit">Hapus</button>
@@ -584,8 +490,174 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
           </form>
         )}
       </Kotak>
+      </div>
 
-      <Kotak judul="Petugas" catatan={`${petugas.length} orang`}>
+      <div data-bagian="isi">
+      <Kotak judul="Isi undangan" catatan={a.publishedAt ? 'tampil di tamu setelah diterbitkan' : 'belum terbit'} id="isi-undangan">
+        {!bisa ? (
+          <div className="nx-field-help" style={{ fontSize: 12 }}>Hanya admin yang bisa mengubah isi undangan.</div>
+        ) : (
+          <form method="post" action="/api/isi" encType="multipart/form-data" className="nx-isi">
+            <div className="nx-isi-aksi">
+              <Link className="nx-btn nx-btn-soft" href="/app/pratinjau" target="_blank" style={{ textDecoration: 'none' }}>Lihat pratinjau ↗</Link>
+              <span className="nx-field-help">Pratinjau memakai versi draft. Simpan dulu, lalu terbitkan agar tamu melihatnya.</span>
+            </div>
+
+            <fieldset>
+              <legend>Pembuka</legend>
+              <Field label="Tagline (di atas nama pasangan)"><input className="nx-input" name="tagline" maxLength={60} defaultValue={tarikan('tagline')} placeholder="The Wedding of" /></Field>
+              <Field label="Kutipan / ayat"><textarea className="nx-input" name="quote_teks" rows={3} maxLength={300} defaultValue={tarikan('quote_teks')} /></Field>
+              <Field label="Sumber kutipan"><input className="nx-input" name="quote_sumber" maxLength={80} defaultValue={tarikan('quote_sumber')} placeholder="QS Ar-Rum: 21" /></Field>
+              {temaBiru && <SlotFotoForm slot="sampul" label="Foto sampul (layar pembuka)" ada={Boolean(tarikan('foto_sampul'))} maksSisi={1200} />}
+            </fieldset>
+
+            <fieldset>
+              <legend>Mempelai</legend>
+              <div className="nx-isi-dua">
+                {([1, 2] as const).map((no) => {
+                  const m = no === 1 ? d.mempelai1 : d.mempelai2;
+                  return (
+                    <div key={no}>
+                      <div className="nx-label" style={{ marginTop: 0 }}>{no === 1 ? 'MEMPELAI PRIA' : 'MEMPELAI WANITA'}</div>
+                      <Field label="Nama lengkap"><input className="nx-input" name={`m${no}_nama`} maxLength={80} defaultValue={m?.nama ?? ''} /></Field>
+                      <Field label="Orang tua"><input className="nx-input" name={`m${no}_ortu`} maxLength={120} defaultValue={m?.ortu ?? ''} placeholder="Putra Bpk. A & Ibu B" /></Field>
+                      <Field label="Instagram"><input className="nx-input" name={`m${no}_ig`} maxLength={40} defaultValue={m?.ig ?? ''} placeholder="@nama" /></Field>
+                      {temaBiru && <SlotFotoForm slot={no === 1 ? 'm1' : 'm2'} label="Foto" ada={Boolean(tarikan(no === 1 ? 'foto_mempelai1' : 'foto_mempelai2'))} maksSisi={800} />}
+                    </div>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Acara</legend>
+              <Field label="Dress code"><input className="nx-input" name="dresscode" maxLength={80} defaultValue={tarikan('dresscode')} /></Field>
+              <Field label="Tautan Google Maps (https://…)"><input className="nx-input" name="maps_url" type="url" maxLength={300} defaultValue={tarikan('maps_url')} /></Field>
+              <Field label="Tautan siaran langsung (https://…)"><input className="nx-input" name="live_url" type="url" maxLength={300} defaultValue={tarikan('live_url')} /></Field>
+              <Field label="Protokol / catatan untuk tamu"><textarea className="nx-input" name="protokol" rows={3} maxLength={400} defaultValue={tarikan('protokol')} /></Field>
+              <Field label="Info parkir"><textarea className="nx-input" name="parkir" rows={2} maxLength={200} defaultValue={tarikan('parkir')} /></Field>
+              <Field label="Turut mengundang (satu per baris, maks 10)"><textarea className="nx-input" name="turut" rows={3} defaultValue={(d.turut ?? []).join('\n')} /></Field>
+            </fieldset>
+
+            <fieldset>
+              <legend>Kisah cinta (maks 4)</legend>
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="nx-isi-kisah">
+                  <input className="nx-input" name={`kisah_tahun_${i}`} maxLength={10} defaultValue={kisah(i)?.tahun ?? ''} placeholder="Tahun" aria-label={`Kisah ${i + 1} tahun`} />
+                  <input className="nx-input" name={`kisah_judul_${i}`} maxLength={60} defaultValue={kisah(i)?.judul ?? ''} placeholder="Judul" aria-label={`Kisah ${i + 1} judul`} />
+                  <input className="nx-input" name={`kisah_teks_${i}`} maxLength={240} defaultValue={kisah(i)?.teks ?? ''} placeholder="Cerita singkat" aria-label={`Kisah ${i + 1} cerita`} />
+                </div>
+              ))}
+            </fieldset>
+
+            {temaBiru ? (
+            <fieldset>
+                <legend>Galeri foto ({galeri.length}/6)</legend>
+                {galeri.map((_, i) => (
+                  <div key={i} className="nx-isi-foto">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/api/foto?n=${i}`} alt={`Foto ${i + 1}`} width={64} height={64} loading="lazy" />
+                    <input className="nx-input" name={`ket_${i}`} maxLength={60} defaultValue={d.galeri_keterangan?.[i] ?? ''} placeholder="Keterangan foto" aria-label={`Keterangan foto ${i + 1}`} />
+                    <label className="nx-field-help" style={{ whiteSpace: 'nowrap' }}><input type="checkbox" name="hapus_foto" value={i} /> Hapus</label>
+                  </div>
+                ))}
+                {galeri.length < 6 ? (
+                  <div style={{ marginTop: 8 }}>
+                    <div className="nx-label">TAMBAH FOTO (satu per simpan)</div>
+                    <FotoInput />
+                    <Field label="Keterangan foto baru"><input className="nx-input" name="ket_baru" maxLength={60} /></Field>
+                  </div>
+                ) : (
+                  <div className="nx-field-help">Galeri penuh. Centang &ldquo;Hapus&rdquo; untuk mengganti foto.</div>
+                )}
+                <div className="nx-field-help">JPG, PNG, atau WebP. Foto dikecilkan otomatis di browser.</div>
+              </fieldset>
+            ) : (
+              <>
+              {/* Keterangan galeri tetap dikirim supaya tidak terhapus saat menyimpan di tema Klasik. */}
+              {galeri.map((_, i) => <input key={i} type="hidden" name={`ket_${i}`} value={d.galeri_keterangan?.[i] ?? ''} />)}
+              <p className="nx-field-help nx-catatan-tema">Foto sampul, foto mempelai, galeri, dan musik hanya tampil di tema <b>Boarding Pass</b>. Data yang sudah diunggah tetap tersimpan bila tema diganti.</p>
+              </>
+            )}
+
+            <fieldset>
+              <legend>Amplop digital</legend>
+              <div className="nx-isi-dua">
+                <Field label="Bank"><input className="nx-input" name="bank" maxLength={30} defaultValue={d.rekening?.bank ?? ''} placeholder="BCA" /></Field>
+                <Field label="Nomor rekening"><input className="nx-input" name="nomor" inputMode="numeric" maxLength={30} defaultValue={d.rekening?.nomor ?? ''} /></Field>
+              </div>
+              <Field label="Atas nama"><input className="nx-input" name="atas_nama" maxLength={60} defaultValue={d.rekening?.atasNama ?? ''} /></Field>
+              <Field label="Alamat kirim kado"><textarea className="nx-input" name="kado_alamat" rows={2} maxLength={240} defaultValue={tarikan('kado_alamat')} /></Field>
+            </fieldset>
+
+            <fieldset>
+              <legend>Penutup</legend>
+              <Field label="Kalimat penutup"><textarea className="nx-input" name="quote_penutup" rows={2} maxLength={200} defaultValue={tarikan('quote_penutup')} /></Field>
+            </fieldset>
+
+            <button className="nx-btn nx-btn-block nx-isi-simpan" type="submit">Simpan isi undangan</button>
+          </form>
+        )}
+      </Kotak>
+      </div>
+
+      <div data-bagian="tampilan" className="nx-masonry">
+      <Kotak judul="Tampilan undangan" id="kartu-tampilan">
+        <form method="post" action="/api/tema">
+          {([['biru', 'Boarding Pass', 'Lengkap: animasi, galeri, kisah, amplop digital, musik, foto sampul dan mempelai.'], ['boarding', 'Klasik', 'Tiket navy/amber yang sederhana (tanpa galeri, musik, dan foto).']] as const).map(([k, nama, ket]) => (
+            <label key={k} className="nx-radio" style={{ alignItems: 'flex-start' }}>
+              <input type="radio" name="tema" value={k} defaultChecked={(d.tema === 'biru' ? 'biru' : 'boarding') === k} disabled={!bisa} style={{ marginTop: 3 }} />
+              <span><b>{nama}</b><span className="nx-field-help" style={{ display: 'block', marginTop: 1 }}>{ket}</span></span>
+            </label>
+          ))}
+          {bisa && <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Terapkan tampilan</button>}
+        </form>
+        <p className="nx-field-help">Berlaku langsung, tanpa perlu menerbitkan ulang.</p>
+      </Kotak>
+
+      {temaBiru ? (
+  <Kotak id="kartu-musik" judul="Musik latar" catatan={a.draft.musik_path ? 'terpasang' : 'belum ada'}>
+          {a.draft.musik_path ? (
+            <>
+              <div className="nx-item-name">{a.draft.musik_label || 'Tanpa judul'}</div>
+              <div className="nx-item-meta">
+                {a.draft.musik_path === a.terbit?.musik_path ? 'Sudah terbit' : 'Belum diterbitkan — tamu belum mendengarnya'}
+              </div>
+              <audio controls preload="none" src="/api/musik" style={{ width: '100%', marginTop: 8 }} />
+              {bisa && (
+                <form method="post" action="/api/musik" encType="multipart/form-data" style={{ marginTop: 6 }}>
+                  <input type="hidden" name="aksi" value="hapus" />
+                  <button className="nx-btn-danger" type="submit">Lepas musik</button>
+                </form>
+              )}
+            </>
+          ) : (
+            <div className="nx-field-help" style={{ fontSize: 12 }}>
+              Belum ada musik. Lagu diputar di undangan setelah tamu menekan &ldquo;Buka undangan&rdquo;.
+            </div>
+          )}
+          {bisa && (
+            <form method="post" action="/api/musik" encType="multipart/form-data" style={{ borderTop: '1px solid #f1eee6', paddingTop: 8, marginTop: 8 }}>
+              <input type="hidden" name="aksi" value="unggah" />
+              <Field label="Judul lagu (opsional)"><input className="nx-input" name="label" maxLength={80} placeholder="Mis. Perfect — Ed Sheeran" /></Field>
+              <label htmlFor="berkas-musik" className="nx-field-help" style={{ display: 'block', margin: '6px 0 4px' }}>Berkas musik</label>
+              <input id="berkas-musik" type="file" name="berkas" accept=".mp3,.m4a,.ogg,audio/mpeg,audio/mp4,audio/ogg" required style={{ fontSize: 12, width: '100%' }} />
+              <div className="nx-field-help">MP3, M4A, atau OGG · maks 4 MB (MP3 128 kbps ≈ 4 menit). Pastikan kamu berhak memakai lagunya.</div>
+              <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>
+                {a.draft.musik_path ? 'Ganti musik' : 'Unggah musik'}
+              </button>
+            </form>
+          )}
+        </Kotak>
+      ) : (
+        <Kotak id="kartu-musik" judul="Musik latar" catatan="hanya tema Boarding Pass">
+          <p className="nx-field-help" style={{ fontSize: 12 }}>Tema Klasik tidak memutar musik. Ganti tema di kartu Tampilan untuk memakai musik latar.</p>
+        </Kotak>
+      )}
+      </div>
+
+      <div data-bagian="petugas" className="nx-masonry">
+      <Kotak id="kartu-petugas" judul="Petugas" catatan={`${petugas.length} orang`}>
         {petugas.map((m) => (
           <div key={m.tgId} className="nx-row">
             <div>
@@ -593,7 +665,7 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
               <div className="nx-item-meta">{m.peran === 'petugas' ? 'Petugas check-in' : 'Klien'} · ID {m.tgId}</div>
             </div>
             {bisa && m.peran === 'petugas' && (
-              <form method="post" action="/api/anggota">
+              <form method="post" action="/api/anggota" data-konfirmasi={`Cabut akses petugas ${m.nama || m.tgId}? Ia tidak bisa membuka halaman check-in lagi.`}>
                 <input type="hidden" name="aksi" value="cabut" />
                 <input type="hidden" name="tgId" value={m.tgId} />
                 <button className="nx-btn-danger" type="submit">Cabut</button>
@@ -611,60 +683,29 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
         )}
         <p className="nx-field-help">Petugas masuk lewat /masuk di bot dan hanya melihat halaman check-in.</p>
       </Kotak>
+      </div>
 
-      <Kotak judul="Musik latar" catatan={a.draft.musik_path ? 'terpasang' : 'belum ada'}>
-        {a.draft.musik_path ? (
-          <>
-            <div className="nx-item-name">{a.draft.musik_label || 'Tanpa judul'}</div>
-            <div className="nx-item-meta">
-              {a.draft.musik_path === a.terbit?.musik_path ? 'Sudah terbit' : 'Belum diterbitkan — tamu belum mendengarnya'}
-            </div>
-            <audio controls preload="none" src="/api/musik" style={{ width: '100%', marginTop: 8 }} />
-            {bisa && (
-              <form method="post" action="/api/musik" encType="multipart/form-data" style={{ marginTop: 6 }}>
-                <input type="hidden" name="aksi" value="hapus" />
-                <button className="nx-btn-danger" type="submit">Lepas musik</button>
-              </form>
-            )}
-          </>
-        ) : (
-          <div className="nx-field-help" style={{ fontSize: 12 }}>
-            Belum ada musik. Lagu diputar di undangan setelah tamu menekan &ldquo;Buka undangan&rdquo;.
-          </div>
-        )}
-        {bisa && (
-          <form method="post" action="/api/musik" encType="multipart/form-data" style={{ borderTop: '1px solid #f1eee6', paddingTop: 8, marginTop: 8 }}>
-            <input type="hidden" name="aksi" value="unggah" />
-            <Field label="Judul lagu (opsional)"><input className="nx-input" name="label" maxLength={80} placeholder="Mis. Perfect — Ed Sheeran" /></Field>
-            <label htmlFor="berkas-musik" className="nx-field-help" style={{ display: 'block', margin: '6px 0 4px' }}>Berkas musik</label>
-            <input id="berkas-musik" type="file" name="berkas" accept=".mp3,.m4a,.ogg,audio/mpeg,audio/mp4,audio/ogg" required style={{ fontSize: 12, width: '100%' }} />
-            <div className="nx-field-help">MP3, M4A, atau OGG · maks 4 MB (MP3 128 kbps ≈ 4 menit). Pastikan kamu berhak memakai lagunya.</div>
-            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>
-              {a.draft.musik_path ? 'Ganti musik' : 'Unggah musik'}
-            </button>
-          </form>
-        )}
-      </Kotak>
-
-      <Kotak judul="Persetujuan klien">
+      <div data-bagian="terbit" className="nx-masonry">
+      <Kotak judul="Persetujuan klien" id="kartu-persetujuan">
         <div style={{ fontSize: 12, lineHeight: 1.7 }}>Status: <b>{TEKS_SETUJU[statusSetuju]}</b></div>
         {bisa && (
           <form method="post" action="/api/persetujuan" style={{ marginTop: 10 }}>
             <input type="hidden" name="aksi" value="kirim" />
-            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit">Kirim pratinjau ke klien</button>
+            <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" disabled={!syarat.ok} data-memuat="Mengirim…">Kirim pratinjau ke klien</button>
           </form>
         )}
+        {bisa && !syarat.ok && <p className="nx-field-help">Lengkapi dulu: <b>{syarat.kurang.join(', ')}</b>.</p>}
         <p className="nx-field-help">Perubahan apa pun pada draft membatalkan persetujuan dan perlu pratinjau baru.</p>
       </Kotak>
 
-      <Kotak judul="Penerbitan">
+      <Kotak judul="Penerbitan" id="kartu-terbit">
         <div style={{ fontSize: 12, lineHeight: 1.7 }}>
           Status: <b>{a.publishedAt ? 'Terbit' : 'Belum terbit'}</b>
           {a.publishedAt && <span className="nx-row-muted"> · terakhir {jam(a.publishedAt)}</span>}
           {a.terbit && <div className="nx-row-muted">Tamu melihat: {a.terbit.nama1} &amp; {a.terbit.nama2}</div>}
         </div>
         {bisa && (
-          <form method="post" action="/api/acara" style={{ marginTop: 10 }}>
+          <form method="post" action="/api/acara" style={{ marginTop: 10 }} data-konfirmasi="Terbitkan sekarang? Tamu langsung melihat versi ini dan klien diberi tahu.">
             <input type="hidden" name="aksi" value="terbit" />
             <button className="nx-btn nx-btn-ghost nx-btn-block" type="submit" disabled={!bolehTerbitKini}>Terbitkan perubahan</button>
           </form>
@@ -685,8 +726,8 @@ async function LayarAcara({ projectId, peran }: { projectId: number; peran: 'adm
           </div>
         ))}
       </Kotak>
+      </div>
     </div>
-    </>
   );
 }
 
@@ -730,7 +771,7 @@ function DaftarTamu({ rows, adaFilter, bisaHapus }: {
           <div className="nx-empty-text">
             {adaFilter
               ? 'Coba kata kunci lain atau hapus filter status.'
-              : 'Tambahkan tamu satu per satu, impor CSV, atau pakai perintah /tamu di bot.'}
+              : 'Tambahkan tamu satu per satu atau impor CSV.'}
           </div>
           <div className="nx-empty-actions">
             {adaFilter ? (
@@ -751,7 +792,7 @@ function DaftarTamu({ rows, adaFilter, bisaHapus }: {
             <div className="nx-item-name">{t.nama}</div>
             <div className="nx-item-meta">{t.kategori || '—'} · kuota {t.kuota}{t.dibuka ? ' · dibuka' : ''}</div>
             {bisaHapus && (
-              <form method="post" action="/api/tamu" style={{ marginTop: 5 }}>
+              <form method="post" action="/api/tamu" style={{ marginTop: 5 }} data-konfirmasi={`Hapus permanen data ${t.nama}? Link undangannya ikut mati dan tidak bisa dikembalikan.`}>
                 <input type="hidden" name="aksi" value="hapusdata" />
                 <input type="hidden" name="id" value={t.id} />
                 <button className="nx-btn-danger" type="submit" title="Hapus data tamu ini permanen (UU PDP)">
@@ -811,4 +852,31 @@ function Kartu({ label, nilai, ket }: { label: string; nilai: string; ket: strin
 function jam(iso: string) {
   try { return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).format(new Date(iso)); }
   catch { return iso; }
+}
+
+/* Checklist alur acara di Ringkasan: langkah wajib pertama yang belum selesai disorot. */
+function KartuLangkah({ fakta }: { fakta: FaktaAcara }) {
+  const langkah = hitungLangkah(fakta);
+  const sekarang = langkah.find((l) => l.keadaan === 'sekarang');
+  const selesai = langkah.filter((l) => l.keadaan === 'selesai').length;
+  return (
+    <Kotak judul="Langkah acara" catatan={`${selesai}/${langkah.length} selesai`} id="langkah-acara">
+      <ol className="nx-langkah">
+        {langkah.map((l) => (
+          <li key={l.kunci} className={`nx-langkah-${l.keadaan}`}>
+            <span className="nx-langkah-tanda" aria-hidden>{l.keadaan === 'selesai' ? '✓' : l.keadaan === 'lewati' ? '–' : ''}</span>
+            <Link href={tautanBagian(l.bagian)}>
+              <b>{l.label}</b>{!l.wajib && <span className="nx-langkah-opsi"> · disarankan</span>}
+              <span className="nx-langkah-ket">{l.ket}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      {sekarang && (
+        <Link className="nx-btn nx-btn-amber nx-btn-block" href={tautanBagian(sekarang.bagian)} style={{ textDecoration: 'none', marginTop: 8 }}>
+          Lanjutkan: {sekarang.label} →
+        </Link>
+      )}
+    </Kotak>
+  );
 }
