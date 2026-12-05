@@ -115,7 +115,12 @@ const BANTUAN: Record<PeranMenu, string> = {
 };
 
 const DIKERJAKAN_ADMIN = 'Bagian ini dikerjakan admin. Kirim pesan biasa di chat ini untuk minta perubahan.';
-const PERINTAH_ADMIN_SAJA = ['/buat', '/sesi', '/tamu', '/terbit', '/tema', '/petugas', '/masuk'];
+/* Ejaan lain untuk perintah mode uji. */
+const ALIAS: Record<string, string> = {
+  '/modeclient': '/modeklien', '/mode_klien': '/modeklien', '/mode_client': '/modeklien', '/klien': '/modeklien',
+  '/mode_admin': '/modeadmin',
+};
+const PERINTAH_ADMIN_SAJA =['/buat', '/sesi', '/tamu', '/terbit', '/tema', '/petugas', '/masuk'];
 
 /* Proses satu update. Mengembalikan {dibalas} supaya tes bisa memastikan
    update ganda tidak dibalas dua kali. */
@@ -260,7 +265,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   const teksPerintah = perintahDariMenu(teks) ?? teks;
   if (!teksPerintah.startsWith('/')) return { dibalas: false, alasan: 'bukan perintah' };
   const [perintahMentah, ...sisa] = teksPerintah.split(/\s+/);
-  const perintah = perintahMentah.split('@')[0].toLowerCase();
+  const perintah = ALIAS[perintahMentah.split('@')[0].toLowerCase()] ?? perintahMentah.split('@')[0].toLowerCase();
   const argumen = sisa.join(' ').trim();
   const peran = await peranBot(deps, pesan.from.id);
   const nama = pesan.from.first_name;

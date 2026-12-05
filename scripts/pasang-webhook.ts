@@ -50,6 +50,29 @@ const cmd = await api('setMyCommands', {
   ],
 });
 
+/* Mode uji: tampilkan /modeklien & /modeadmin di menu "/" khusus chat admin. */
+const admin = Number(process.env.ADMIN_TG_ID) || 0;
+if (admin) {
+  const lingkup = { type: 'chat', chat_id: admin };
+  const uji = process.env.ALLOW_TEST_MODE === '1'
+    ? await api('setMyCommands', {
+      scope: lingkup,
+      commands: [
+        { command: 'modeklien', description: '🧪 Uji: jadi klien' },
+        { command: 'modeadmin', description: '🧪 Uji: kembali admin' },
+        { command: 'pesanan', description: 'Pesanan menunggu' },
+        { command: 'lunas', description: 'Tandai lunas: /lunas NI-XXXXX' },
+        { command: 'start', description: 'Menu utama' },
+        { command: 'rekap', description: 'Angka RSVP dan check-in' },
+        { command: 'link', description: 'Tautan undangan tamu' },
+        { command: 'pesan', description: 'Buat pesanan' },
+        { command: 'bantuan', description: 'Daftar perintah' },
+      ],
+    })
+    : await api('deleteMyCommands', { scope: lingkup });
+  console.log(`Menu mode uji admin: ${process.env.ALLOW_TEST_MODE === '1' ? 'dipasang' : 'dilepas'} (${uji.ok ? 'ok' : uji.description})`);
+}
+
 const info = await api('getWebhookInfo');
 const i = info.result as { url: string; pending_update_count: number; last_error_message?: string };
 console.log(`Bot @${nama} → ${i.url}`);

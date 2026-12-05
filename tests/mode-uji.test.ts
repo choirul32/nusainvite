@@ -169,3 +169,13 @@ test('mode klien: tombol setujui pratinjau bekerja dan notifikasi admin masuk ch
   const [p] = await db.query<{ setuju_hash: string | null }>(`select setuju_hash from projects where id = $1`, [pid]);
   assert.ok(p.setuju_hash);
 });
+
+test('ejaan /modeclient dan /mode_klien juga dikenali', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/modeclient' }));
+  assert.equal(await peranBot(deps, ADMIN), 'tamu');
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/mode_admin' }));
+  assert.equal(await peranBot(deps, ADMIN), 'admin');
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/mode_klien@nusainvite_bot' }));
+  assert.equal(await peranBot(deps, ADMIN), 'tamu');
+});
