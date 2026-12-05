@@ -48,15 +48,53 @@ export function bacaJson<T>(nilai: unknown): T | null {
   return null;
 }
 
+type KlienSql = { unsafe(teks: string, params: never[]): PromiseLike<unknown>; end(o?: { timeout?: number }): Promise<void> };
+
+/* Vercel (Fluid) membekukan instance di antara request; selama beku, pooler Supabase bisa
+   memutus koneksi tanpa sepengetahuan driver. Query berikutnya lalu menunggu selamanya di
+   koneksi mati (gejala: halaman undangan timeout 300 detik). Penangkalnya: batas waktu per
+   query; kalau lewat, klien lama dibuang dan dibuat baru. Query baca diulang sekali,
+   query tulis tidak (bisa saja sudah sampai ke server). */
+export function klienTahanMacet(buat: () => KlienSql, batasMs = 8000): Db {
+  let sql = buat();
+  const jalankan = async (teks: string, params: unknown[]) => {
+    const aktif = sql;
+    let jam: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        Promise.resolve(aktif.unsafe(teks, params as never[])),
+        new Promise<never>((_, tolak) => { jam = setTimeout(() => tolak(new GalatMacet()), batasMs); }),
+      ]);
+    } catch (e) {
+      if (e instanceof GalatMacet && sql === aktif) {
+        sql = buat();
+        aktif.end({ timeout: 0 }).catch(() => undefined);
+      }
+      throw e;
+    } finally {
+      clearTimeout(jam);
+    }
+  };
+  return {
+    async query<T>(teks: string, params: unknown[] = []) {
+      try {
+        return (await jalankan(teks, params)) as T[];
+      } catch (e) {
+        if (e instanceof GalatMacet && /^\s*select\b/i.test(teks)) return (await jalankan(teks, params)) as T[];
+        throw e;
+      }
+    },
+  };
+}
+
+class GalatMacet extends Error {
+  constructor() { super('Query database tidak menjawab; koneksi diganti'); }
+}
+
 async function buatKlien(): Promise<Db> {
   const url = urlDb();
   if (url) {
-    const sql = postgres(url, { prepare: false, max: 1, idle_timeout: 20 });
-    return {
-      async query<T>(teks: string, params: unknown[] = []) {
-        return (await sql.unsafe(teks, params as never[])) as unknown as T[];
-      },
-    };
+    return klienTahanMacet(() => postgres(url, { prepare: false, max: 3, idle_timeout: 20, connect_timeout: 5 }) as unknown as KlienSql);
   }
 
   /* Mode pengembangan tanpa Supabase: Postgres asli (PGlite, WASM) di .data/devdb.
