@@ -10,7 +10,7 @@ import { setujui, mintaRevisi, statusPersetujuan, hashDraft, pastikanTokenPratin
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { teruskanKeAdmin, balasAdmin } from './relay.ts';
 import { kirimLinkTamu } from './link-tamu.ts';
-import { modeKlienAktif, setModeKlien, adaPetaRelay } from './mode-uji.ts';
+import { modeKlienAktif, setModeKlien, adaPetaRelay, hapusDataUji } from './mode-uji.ts';
 import { pasangPerintahChat } from './perintah-bot.ts';
 import { daftarAcaraAktif, teksAcaraAktif, tombolAcaraAktif } from './acara-aktif.ts';
 import {
@@ -143,7 +143,7 @@ const DIKERJAKAN_ADMIN = 'Bagian ini dikerjakan admin. Kirim pesan biasa di chat
 /* Ejaan lain untuk perintah mode uji. */
 const ALIAS: Record<string, string> = {
   '/modeclient': '/modeklien', '/mode_klien': '/modeklien', '/mode_client': '/modeklien', '/klien': '/modeklien',
-  '/mode_admin': '/modeadmin',
+  '/mode_admin': '/modeadmin', '/reset_uji': '/resetuji', '/hapusuji': '/resetuji',
 };
 const PERINTAH_ADMIN_SAJA = ['/buat', '/sesi', '/tamu', '/terbit', '/tema', '/petugas', '/masuk'];
 
@@ -458,6 +458,17 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
         'Kembali: <code>/modeadmin</code>'
       : 'Mode admin aktif kembali.', 'menu');
     await sinkronPerintah(deps, pesan.from.id);
+    return { dibalas: true };
+  }
+
+  if (perintah === '/resetuji') {
+    // Mode uji saja: hapus acara + pesanan uji milik akun admin supaya bisa pesan ulang.
+    if (!deps.allowTestMode || !asliAdmin) return { dibalas: false, alasan: 'mode uji mati' };
+    const h = await hapusDataUji(deps.db, pesan.from.id);
+    await kirim(deps, pesan.chat.id,
+      `🧹 Data uji dihapus: ${h.acara} acara, ${h.pesanan} pesanan.
+` +
+      'Kamu bisa pesan ulang dari awal (<code>/modeklien</code> dulu kalau belum).', 'menu');
     return { dibalas: true };
   }
 

@@ -42,11 +42,12 @@ export const PERINTAH: Record<PeranMenu, Perintah[]> = {
 
 const UJI_KLIEN = { command: 'modeklien', description: '🧪 Uji: jadi klien' };
 const UJI_ADMIN = { command: 'modeadmin', description: '🧪 Uji: kembali admin' };
+const UJI_RESET = { command: 'resetuji', description: '🧹 Uji: hapus acara & pesanan uji' };
 
 /* Daftar untuk satu chat. uji: admin asli + ALLOW_TEST_MODE=1; modeKlien: sedang berperan klien. */
 export function daftarPerintah(peran: PeranMenu, uji?: { modeKlien: boolean }): Perintah[] {
   if (!uji) return PERINTAH[peran];
-  return uji.modeKlien ? [UJI_ADMIN, ...PERINTAH[peran]] : [UJI_KLIEN, ...PERINTAH[peran]];
+  return uji.modeKlien ? [UJI_ADMIN, UJI_RESET, ...PERINTAH[peran]] : [UJI_KLIEN, UJI_RESET, ...PERINTAH[peran]];
 }
 
 /* Pasang daftar per chat. Peran tamu tanpa mode uji: hapus daftar khusus, kembali ke bawaan. */

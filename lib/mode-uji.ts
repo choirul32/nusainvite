@@ -25,3 +25,19 @@ export async function adaPetaRelay(db: Db, adminMsgId: number): Promise<boolean>
   const [r] = await db.query<{ ada: number }>(`select 1 as ada from relay_pesan where admin_msg_id = $1`, [adminMsgId]);
   return Boolean(r);
 }
+
+/* /resetuji: hapus acara + pesanan yang dibuat akun admin saat berperan klien, supaya
+   bisa pesan ulang dari awal. Hanya acara yang pemiliknya admin DAN admin tercatat
+   sebagai klien di sana (acara klien asli tidak tersentuh). Tabel turunan ikut
+   terhapus lewat on delete cascade. File di storage tidak ikut dihapus. */
+export async function hapusDataUji(db: Db, tgId: number): Promise<{ acara: number; pesanan: number }> {
+  const pesanan = await db.query<{ id: string }>(`delete from orders where tg_id = $1 returning id::text as id`, [tgId]);
+  const acara = await db.query<{ id: string }>(
+    `delete from projects p
+      where p.owner_tg_id = $1
+        and exists (select 1 from members m where m.project_id = p.id and m.tg_id = $1 and m.peran = 'klien')
+     returning p.id::text as id`,
+    [tgId],
+  );
+  return { acara: acara.length, pesanan: pesanan.length };
+}

@@ -179,3 +179,30 @@ test('ejaan /modeclient dan /mode_klien juga dikenali', async () => {
   await tanganiUpdate(deps, pesan(ADMIN, { text: '/mode_klien@nusainvite_bot' }));
   assert.equal(await peranBot(deps, ADMIN), 'tamu');
 });
+
+test('/resetuji menghapus acara + pesanan uji admin saja, lalu admin bisa pesan ulang', async () => {
+  await siapkan();
+  // Acara klien asli (pemilik bukan admin) tidak boleh ikut terhapus.
+  await db.query(`insert into projects (id, owner_tg_id) overriding system value values (900, 123)`);
+  await db.query(`insert into members (project_id, tg_id, nama, peran) values (900, 123, 'Klien', 'klien'), (900, $1, 'Admin', 'petugas')`, [ADMIN]);
+  const pid = await jadiKlienLunas();
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/pesan boarding-pass' }));
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1 and status = 'menunggu_bayar'`, [ADMIN])).length, 0, 'diblokir acara berjalan');
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/resetuji' }));
+  assert.match(teksKe(ADMIN).at(-1)!, /1 acara, 1 pesanan/);
+  assert.equal((await db.query(`select 1 from projects where id = $1`, [pid])).length, 0);
+  assert.equal((await db.query(`select 1 from projects where id = 900`)).length, 1, 'acara klien asli utuh');
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/pesan boarding-pass' }));
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1`, [ADMIN])).length, 1, 'bisa pesan ulang');
+});
+
+test('/resetuji diabaikan tanpa ALLOW_TEST_MODE atau dari selain admin', async () => {
+  await siapkan();
+  await jadiKlienLunas();
+  await tanganiUpdate(produksi, pesan(ADMIN, { text: '/resetuji' }));
+  await tanganiUpdate(deps, pesan(123, { text: '/resetuji' }));
+  assert.equal((await db.query(`select 1 from projects`)).length, 1);
+});
