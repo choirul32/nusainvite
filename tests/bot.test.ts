@@ -54,7 +54,7 @@ test('/notif menampilkan pengaturan dan bisa diubah pemilik', async () => {
 
 test('balasan biasa hanya membawa tombol kecil « Menu, bukan menu penuh', async () => {
   await siapkan();
-  await tanganiUpdate(deps, pesan('/status', 999));
+  await tanganiUpdate(deps, pesan('/tanya', 999));
   const rm = terkirim[0].body.reply_markup as { inline_keyboard?: { text: string; callback_data?: string }[][] } | undefined;
   assert.deepEqual(rm?.inline_keyboard?.flat().map((b) => b.callback_data), ['nav:baru']);
 });
@@ -107,11 +107,12 @@ test('callback_query menu:rekap dijawab dan dijalankan', async () => {
   assert.ok(terkirim.some((t) => /Rekap acara/.test(t.body.text)));
 });
 
-test('/start dari pengguna baru mengarah ke katalog', async () => {
+test('/start dari pengguna baru: sambutan + tombol contoh, paket, tanya admin', async () => {
   await siapkan();
   const h = await tanganiUpdate(deps, pesan('/start', 12345));
   assert.equal(h.dibalas, true);
-  assert.match(terkirim[0].body.text, /\/template/);
+  const rm = terkirim[0].body.reply_markup as { inline_keyboard: { callback_data?: string }[][] };
+  assert.deepEqual(rm.inline_keyboard.flat().map((b) => b.callback_data), ['menu:/contoh', 'menu:/template', 'menu:/tanya']);
 });
 
 test('update ganda tidak diproses dua kali', async () => {
@@ -285,12 +286,12 @@ test('/pesan hanya membuat order: tanpa project dan anggota', async () => {
   assert.equal((await db.query(`select 1 from projects where owner_tg_id = 4321`)).length, 0);
 });
 
-test('/pesan ditolak bila sudah punya pesanan aktif atau sudah klien', async () => {
+test('/pesan paket yang sama tidak menggandakan pesanan; klien dengan acara berjalan ditolak', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
   terkirim = [];
   await tanganiUpdate(deps, pesan('/pesan boarding-pass', 4321));
-  assert.match(terkirim[0].body.text, /pesanan aktif/);
+  assert.match(terkirim[0].body.text, /Nomor pesanan/);
   await tanganiUpdate(deps, pesan('/pesan boarding-pass', 900));
   assert.match(terkirim[1].body.text, /sudah punya acara/);
   assert.equal((await db.query(`select 1 from orders`)).length, 1);
@@ -312,7 +313,7 @@ test('/lunas hanya admin; membuat project + member klien + mengisi orders.projec
   const notif = terkirim.find((t) => t.body.chat_id === 4321);
   assert.ok(notif, 'klien diberi tahu');
   assert.match(notif.body.text, /diterima ✅/);
-  assert.match(notif.body.text, /Admin akan menyiapkan undanganmu/);
+  assert.match(notif.body.text, /kirim data acaramu/);
 
   const [o2] = await db.query<{ status: string; project_id: string }>(`select status, project_id::text from orders`);
   assert.equal(o2.status, 'lunas');

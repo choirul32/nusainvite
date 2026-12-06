@@ -26,8 +26,8 @@ export const MENU_UTAMA: Record<PeranMenu, ItemMenu[][]> = {
     [{ label: '❓ Bantuan', perintah: '/bantuan' }],
   ],
   tamu: [
-    [{ label: '🖼 Template', perintah: '/template' }],
-    [{ label: '📦 Status pesanan', perintah: '/status' }, { label: '❓ Bantuan', perintah: '/bantuan' }],
+    [{ label: '👀 Lihat contoh', perintah: '/contoh' }, { label: '💰 Paket & harga', perintah: '/template' }],
+    [{ label: '💬 Tanya admin', perintah: '/tanya' }, { label: '📦 Status pesanan', perintah: '/status' }],
   ],
 };
 

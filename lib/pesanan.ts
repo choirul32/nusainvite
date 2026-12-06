@@ -1,7 +1,10 @@
 import crypto from 'node:crypto';
 import type { Db } from './db';
 
-export type Template = { id: string; kode: string; nama: string; deskripsi: string | null; gambar_url: string | null; harga: number };
+export type Template = {
+  id: string; kode: string; nama: string; deskripsi: string | null; gambar_url: string | null; harga: number;
+  demo_url: string | null; poin: string | null;
+};
 export type StatusPesanan = 'menunggu_bayar' | 'menunggu_verifikasi' | 'lunas' | 'batal';
 export type Pesanan = {
   id: string; kode: string; status: StatusPesanan; harga: number;
@@ -11,8 +14,16 @@ export type Pesanan = {
 
 export async function daftarTemplate(db: Db): Promise<Template[]> {
   return db.query<Template>(
-    `select id::text, kode, nama, deskripsi, gambar_url, harga from templates where aktif order by harga, id`,
+    `select id::text, kode, nama, deskripsi, gambar_url, harga, demo_url, poin from templates where aktif order by harga, id`,
   );
+}
+
+export async function cariTemplate(db: Db, kode: string): Promise<Template | null> {
+  const [t] = await db.query<Template>(
+    `select id::text, kode, nama, deskripsi, gambar_url, harga, demo_url, poin from templates where kode = $1 and aktif`,
+    [kode.toLowerCase()],
+  );
+  return t || null;
 }
 
 /* Kode bayar pendek yang mudah dibaca/diketik: NI-7F3K2 */
@@ -186,4 +197,27 @@ export async function sudahLunas(db: Db, projectId: number | string): Promise<bo
     [projectId],
   );
   return Number(r.jumlah) === 0 || Number(r.lunas) > 0;
+}
+
+/* Admin menolak bukti (bukan membatalkan): pesanan kembali menunggu bayar supaya
+   pemesan bisa kirim ulang bukti. Alasan disimpan di catatan. */
+export async function tolakBukti(db: Db, kode: string, adminTgId: number, alasan: string): Promise<{ ok: boolean; alasan?: string; tgId?: number }> {
+  const [o] = await db.query<{ kode: string; tg_id: string | null }>(
+    `update orders set status = 'menunggu_bayar', bukti_file_id = null, catatan = $2, diverifikasi_oleh = $3
+      where upper(kode) = upper($1) and status in ('menunggu_bayar','menunggu_verifikasi')
+     returning kode, tg_id::text`,
+    [kode, alasan, adminTgId],
+  );
+  if (!o) return { ok: false, alasan: 'pesanan tidak ditemukan atau sudah lunas/batal' };
+  return { ok: true, tgId: o.tg_id ? Number(o.tg_id) : undefined };
+}
+
+/* Pemesan membatalkan sendiri, hanya selama bukti belum dikirim. */
+export async function batalOlehPemesan(db: Db, tgId: number, catatan = 'dibatalkan pemesan'): Promise<string | null> {
+  const [o] = await db.query<{ kode: string }>(
+    `update orders set status = 'batal', catatan = $2
+      where tg_id = $1 and status = 'menunggu_bayar' returning kode`,
+    [tgId, catatan],
+  );
+  return o?.kode ?? null;
 }

@@ -59,19 +59,19 @@ async function pesananTamuDenganBukti(): Promise<string> {
 
 test('menu tamu: tombol Bayar hanya muncul kalau ada pesanan belum lunas', async () => {
   await siapkan();
-  await tanganiUpdate(deps, teks(TAMU, '/start'));
+  await tanganiUpdate(deps, tekan('nav:baru', TAMU));
   assert.ok(!label(terakhirKe(TAMU)).includes('💳 Bayar'));
-  assert.ok(label(terakhirKe(TAMU)).includes('🖼 Template'));
+  assert.ok(label(terakhirKe(TAMU)).includes('💰 Paket & harga'));
   await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
   panggilan = [];
-  await tanganiUpdate(deps, teks(TAMU, '/start'));
+  await tanganiUpdate(deps, tekan('nav:baru', TAMU));
   assert.ok(label(terakhirKe(TAMU)).includes('💳 Bayar'));
 });
 
-test('/template memberi tombol pesan per template; /pesan tanpa argumen memakai satu-satunya template', async () => {
+test('/template memberi tombol Pilih ini per paket; /pesan tanpa argumen memakai satu-satunya template', async () => {
   await siapkan();
   await tanganiUpdate(deps, teks(TAMU, '/template'));
-  assert.ok(data(terakhirKe(TAMU)).includes('menu:/pesan boarding-pass'));
+  assert.ok(dari('sendMessage').filter((p) => p.body.chat_id === TAMU).flatMap(data).includes('menu:/pilih boarding-pass'));
   await tanganiUpdate(deps, tekan('menu:/pesan', TAMU));
   const [o] = await db.query<{ n: string }>(`select count(*)::text n from orders where tg_id = $1`, [TAMU]);
   assert.equal(o.n, '1');
@@ -279,9 +279,78 @@ test('pesan ulang: ditolak selama acara berjalan, boleh setelah acara selesai, b
   assert.equal(r.project_id, o.project_id, 'relay memakai acara terbaru');
 });
 
-test('pesan ulang ditolak selama masih ada pesanan menunggu bayar', async () => {
+test('pesan ulang paket yang sama menampilkan lagi cara bayar, tanpa pesanan ganda', async () => {
   await siapkan();
   await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
   await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
-  assert.match(String(terakhirKe(TAMU)!.body.text), /pesanan aktif \(NI-/);
+  assert.match(String(terakhirKe(TAMU)!.body.text), /Cara bayar/);
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1`, [TAMU])).length, 1);
+});
+
+test('calon klien: teks bebas diteruskan ke admin, balasan otomatis sekali saja', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, teks(TAMU, 'halo, berapa harganya?'));
+  assert.equal(dari('forwardMessage')[0]?.body.chat_id, ADMIN);
+  assert.match(String(dari('sendMessage').find((p) => p.body.chat_id === ADMIN)!.body.text), /calon klien/);
+  assert.match(String(terakhirKe(TAMU)!.body.text), /diteruskan ke admin/);
+  panggilan = [];
+  await tanganiUpdate(deps, teks(TAMU, 'halo?'));
+  assert.equal(dari('forwardMessage').length, 1, 'tetap diteruskan');
+  assert.equal(terakhirKe(TAMU), undefined, 'tidak membalas otomatis dua kali dalam 30 menit');
+  // admin membalas dengan reply → disalin ke calon klien
+  const [r] = await db.query<{ admin_msg_id: string }>(`select admin_msg_id::text from relay_pesan limit 1`);
+  panggilan = [];
+  await tanganiUpdate(deps, pesan(ADMIN, { text: 'Rp49.000 kak', reply_to_message: { message_id: Number(r.admin_msg_id) } }));
+  assert.equal(dari('copyMessage')[0]?.body.chat_id, TAMU);
+});
+
+test('alur closing: kartu paket → ringkasan → pesan → instruksi bayar dengan QRIS & rekening mudah disalin', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, teks(ADMIN, '/setbayar BCA 1234567890 a.n. Nusa'));
+  await tanganiUpdate(deps, pesan(ADMIN, { photo: [{ file_id: 'qris-1' }], caption: '/setbayar' }));
+  panggilan = [];
+  await tanganiUpdate(deps, teks(TAMU, '/template'));
+  assert.ok(semuaLabelKe(TAMU).includes('✅ Pilih ini'));
+  await tanganiUpdate(deps, tekan('menu:/pilih boarding-pass', TAMU));
+  assert.match(String(terakhirKe(TAMU)!.body.text), /Ringkasan pesanan/);
+  assert.ok(data(terakhirKe(TAMU)).includes('menu:/pesan boarding-pass'));
+  panggilan = [];
+  await tanganiUpdate(deps, tekan('menu:/pesan boarding-pass', TAMU));
+  assert.equal(dari('sendPhoto')[0]?.body.photo, 'qris-1');
+  const instruksi = String(terakhirKe(TAMU)!.body.text);
+  assert.match(instruksi, /<code>1234567890<\/code>/);
+  assert.match(instruksi, /1×24 jam/);
+  assert.ok(label(terakhirKe(TAMU)).includes('📷 Saya sudah transfer'));
+});
+
+test('ganti paket mengganti pesanan belum dibayar; batal sendiri perlu konfirmasi', async () => {
+  await siapkan();
+  await db.query(`insert into templates (kode, nama, harga) values ('premium', 'Premium', 99000) on conflict (kode) do update set aktif = true`);
+  await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
+  await tanganiUpdate(deps, teks(TAMU, '/pesan premium'));
+  const rows = await db.query<{ status: string; harga: number }>(`select status, harga from orders where tg_id = $1 order by id`, [TAMU]);
+  assert.deepEqual(rows.map((r) => r.status), ['batal', 'menunggu_bayar']);
+  assert.equal(rows[1].harga, 99000);
+
+  await tanganiUpdate(deps, tekan('menu:/batal', TAMU));
+  assert.ok(data(terakhirKe(TAMU)).includes('menu:/batal ya'));
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1 and status = 'menunggu_bayar'`, [TAMU])).length, 1, 'belum batal');
+  await tanganiUpdate(deps, tekan('menu:/batal ya', TAMU));
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1 and status = 'menunggu_bayar'`, [TAMU])).length, 0);
+  await db.query(`update templates set aktif = false where kode = 'premium'`);
+});
+
+test('tolak bukti dengan alasan: pesanan kembali menunggu bayar, pemesan dapat alasan + tombol kirim ulang', async () => {
+  await siapkan();
+  const kode = await pesananTamuDenganBukti();
+  await tanganiUpdate(deps, tekan(`psn:t:${kode}`, ADMIN, { photo: [{ file_id: 'bukti-1' }] }));
+  assert.ok(data(dari('editMessageReplyMarkup')[0]).includes(`psn:r1:${kode}`));
+  panggilan = [];
+  await tanganiUpdate(deps, tekan(`psn:r1:${kode}`, ADMIN, { photo: [{ file_id: 'bukti-1' }] }));
+  const [o] = await db.query<{ status: string; bukti_file_id: string | null }>(`select status, bukti_file_id from orders where kode = $1`, [kode]);
+  assert.equal(o.status, 'menunggu_bayar');
+  assert.equal(o.bukti_file_id, null);
+  const ke = terakhirKe(TAMU)!;
+  assert.match(String(ke.body.text), /nominal transfer belum sesuai/);
+  assert.ok(label(ke).includes('📷 Kirim ulang bukti'));
 });

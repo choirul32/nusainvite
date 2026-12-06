@@ -8,8 +8,10 @@ type Perintah = { command: string; description: string };
 export const PERINTAH: Record<PeranMenu, Perintah[]> = {
   tamu: [
     { command: 'start', description: 'Menu utama' },
-    { command: 'template', description: 'Template dan harga' },
-    { command: 'bayar', description: 'Cara bayar dan kirim bukti' },
+    { command: 'contoh', description: 'Lihat contoh undangan' },
+    { command: 'template', description: 'Paket & harga' },
+    { command: 'tanya', description: 'Tanya admin' },
+    { command: 'bayar', description: 'Cara bayar' },
     { command: 'status', description: 'Status pesanan' },
     { command: 'bantuan', description: 'Daftar perintah' },
   ],

@@ -11,14 +11,17 @@ const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&a
 export async function teruskanKeAdmin(
   deps: DepsRelay,
   pesan: PesanRelay,
-  info: { projectId: number; kode?: string | null; nama: string },
+  info: { projectId: number | null; kode?: string | null; nama: string },
 ): Promise<boolean> {
   if (!deps.adminTgId) return false;
   const opsi = { fetchImpl: deps.fetchImpl };
-  const judul = [info.kode ? `<b>${esc(info.kode)}</b>` : `acara #${info.projectId}`, esc(info.nama)].filter(Boolean).join(' · ');
+  // projectId null = calon klien yang belum punya acara.
+  const asal = info.projectId === null ? 'calon klien' : 'klien';
+  const judul = [info.kode ? `<b>${esc(info.kode)}</b>` : info.projectId === null ? '' : `acara #${info.projectId}`, esc(info.nama)]
+    .filter(Boolean).join(' · ');
   const header = await kirimPesan(deps.botToken, {
     chat_id: deps.adminTgId,
-    text: `📨 Pesan dari klien ${judul}\nBalas (reply) pesan ini untuk menjawab.`,
+    text: `📨 Pesan dari ${asal} ${judul}\nBalas (reply) pesan ini untuk menjawab.`,
     parse_mode: 'HTML',
   }, opsi);
   const terusan = await teruskanPesan(deps.botToken, {

@@ -41,6 +41,10 @@ Prinsip: bot memandu sampai closing, admin jadi cadangan. Bayar tetap transfer/Q
 - Akun cron-job.org (Tahap B).
 
 ## Status
-- [ ] Tahap A
+- [x] Tahap A (6 Des 2026): `lib/jualan.ts` (teks & tombol), migrasi `0010_bot_closing.sql`
+  (`templates.demo_url`, `templates.poin`, tabel `pengaturan`). Perintah baru calon klien:
+  `/contoh`, `/tanya`, `/pilih`, `/sudahtransfer`, `/batal`. Admin: `/setbayar` (teks; foto + caption = QRIS),
+  `/setpaket` (demo, poin; foto + caption `/setpaket <kode>` = foto paket). Tolak di kartu → pilih alasan
+  (bukti ditolak, pesanan kembali menunggu bayar) atau batalkan pesanan.
 - [ ] Tahap B
 - [ ] Tahap C
