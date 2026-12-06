@@ -575,10 +575,14 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       await kirim(deps, pesan.chat.id, '<b>Menu Nusainvite</b>\nPilih kategori:', 'menu');
       await kirim(deps, pesan.chat.id, 'Menu keyboard lama dimatikan — semua tombol ada di dalam chat.', HAPUS_KEYBOARD);
     } else if (peran === 'klien') {
+      // Klien tetap butuh 3 tombol jualan (contoh, paket, tanya admin), sama seperti tamu:
+      // mereka yang paling mungkin pesan acara kedua. Menu klien menyusul di balasan berikutnya.
       await kirim(deps, pesan.chat.id,
-        `Halo ${esc(nama)}! Acara kamu sedang disiapkan admin.\n\n` +
-        'Kirim data acara, foto, atau daftar tamu sebagai pesan biasa di chat ini. Rekap, pratinjau, dan tautan tamu ada di menu.',
-        'menu');
+        teksSambutan(nama, argumen === 'dari_undangan',
+          'Acara kamu sedang disiapkan admin. Contoh undangan, paket, dan tautan rekap tetap ada di bawah; ' +
+          'kirim data acara, foto, atau daftar tamu sebagai pesan biasa di chat ini.'),
+        KB_SAMBUTAN);
+      await kirim(deps, pesan.chat.id, '<b>Menu klien</b>\nRekap, tautan tamu, pratinjau, dan pengingat:', 'menu');
       await kirim(deps, pesan.chat.id, 'Menu keyboard lama dimatikan — semua tombol ada di dalam chat.', HAPUS_KEYBOARD);
     } else {
       const pesanan = await pesananAktif(deps.db, pesan.from.id);

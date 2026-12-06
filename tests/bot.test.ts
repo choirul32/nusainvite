@@ -184,10 +184,13 @@ test('klien mengirim /terbit, /tema, /tamu, /sesi, /petugas, /buat, /masuk: dito
   assert.equal(g, '0');
 });
 
-test('/start klien: sapaan + menu klien tanpa tombol dashboard', async () => {
+test('/start klien: sambutan 3 tombol jualan dulu, lalu menu klien', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/start'));
   assert.ok(terkirim.every((t) => !adaWebApp(t)), 'klien tidak boleh dapat web_app');
+  const tombolJualan = (terkirim[0].body.reply_markup as { inline_keyboard?: { callback_data?: string }[][] })
+    .inline_keyboard?.flat().map((b) => b.callback_data);
+  assert.deepEqual(tombolJualan, ['menu:/contoh', 'menu:/template', 'menu:/tanya']);
   const label = terkirim.flatMap(menuLabel);
   assert.ok(label.includes('📊 Rekap') && label.includes('🔗 Link tamu'), label.join(', '));
   assert.ok(!label.some((l) => /dashboard/i.test(l)));
