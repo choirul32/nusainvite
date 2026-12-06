@@ -29,9 +29,18 @@ export async function adaPetaRelay(db: Db, adminMsgId: number): Promise<boolean>
 /* /resetuji: hapus acara + pesanan yang dibuat akun admin saat berperan klien, supaya
    bisa pesan ulang dari awal. Hanya acara yang pemiliknya admin DAN admin tercatat
    sebagai klien di sana (acara klien asli tidak tersentuh). Tabel turunan ikut
-   terhapus lewat on delete cascade. File di storage tidak ikut dihapus. */
-export async function hapusDataUji(db: Db, tgId: number): Promise<{ acara: number; pesanan: number }> {
+   terhapus lewat on delete cascade. File di storage tidak ikut dihapus.
+   modes: biarkan baris mode_uji (dikelola /modeklien, /modeadmin), kalau ikut dihapus
+   pengguna mendadak kembali jadi admin dan alur klien tidak bisa dites lagi.
+   keanggotaan: hapus sisa baris members milik admin di acara orang lain; baris itu
+   membuat bot mengira admin masih punya acara berjalan sehingga /pesan ditolak. */
+export async function hapusDataUji(
+  db: Db,
+  tgId: number,
+  opsi: { modes?: boolean } = {},
+): Promise<{ acara: number; pesanan: number; keanggotaan: number }> {
   const pesanan = await db.query<{ id: string }>(`delete from orders where tg_id = $1 returning id::text as id`, [tgId]);
+  if (opsi.modes) await db.query(`delete from mode_uji where tg_id = $1`, [tgId]);
   const acara = await db.query<{ id: string }>(
     `delete from projects p
       where p.owner_tg_id = $1
@@ -39,5 +48,12 @@ export async function hapusDataUji(db: Db, tgId: number): Promise<{ acara: numbe
      returning p.id::text as id`,
     [tgId],
   );
-  return { acara: acara.length, pesanan: pesanan.length };
+  // Sisa keanggotaan klien di acara orang lain (mis. demo) — bukan acara sungguhan admin.
+  const keanggotaan = await db.query<{ id: string }>(
+    `delete from members m using projects p
+      where p.id = m.project_id and m.tg_id = $1 and m.peran = 'klien' and p.owner_tg_id <> $1
+      returning m.id::text as id`,
+    [tgId],
+  );
+  return { acara: acara.length, pesanan: pesanan.length, keanggotaan: keanggotaan.length };
 }
