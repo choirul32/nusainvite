@@ -192,11 +192,35 @@ test('/resetuji menghapus acara + pesanan uji admin saja, lalu admin bisa pesan 
 
   await tanganiUpdate(deps, pesan(ADMIN, { text: '/resetuji' }));
   assert.match(teksKe(ADMIN).at(-1)!, /1 acara, 1 pesanan/);
+  assert.match(teksKe(ADMIN).at(-1)!, /Mode klien tetap aktif/);
   assert.equal((await db.query(`select 1 from projects where id = $1`, [pid])).length, 0);
   assert.equal((await db.query(`select 1 from projects where id = 900`)).length, 1, 'acara klien asli utuh');
+  assert.equal((await db.query(`select 1 from mode_uji where tg_id = $1`, [ADMIN])).length, 1, 'mode klien tidak ikut terhapus');
 
   await tanganiUpdate(deps, pesan(ADMIN, { text: '/pesan boarding-pass' }));
   assert.equal((await db.query(`select 1 from orders where tg_id = $1`, [ADMIN])).length, 1, 'bisa pesan ulang');
+});
+
+test('/resetuji membersihkan sisa keanggotaan klien admin di acara orang lain', async () => {
+  await siapkan();
+  // Admin tercatat sebagai klien di acara milik orang lain (mis. acara demo) → /pesan akan ditolak.
+  await db.query(`insert into projects (id, owner_tg_id) overriding system value values (900, 123)`);
+  await db.query(`insert into members (project_id, tg_id, nama, peran) values (900, $1, 'Admin', 'klien')`, [ADMIN]);
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/modeklien' }));
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/pesan boarding-pass' }));
+  assert.match(teksKe(ADMIN).at(-1)!, /sudah punya acara yang belum selesai/);
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/resetuji' }));
+  assert.match(teksKe(ADMIN).at(-1)!, /1 keanggotaan di acara orang lain/);
+  assert.equal((await db.query(`select 1 from members where project_id = 900`)).length, 0, 'baris members dihapus');
+  assert.equal((await db.query(`select 1 from projects where id = 900`)).length, 1, 'acaranya sendiri tidak dihapus');
+  assert.equal((await db.query(`select 1 from mode_uji where tg_id = $1`, [ADMIN])).length, 1);
+
+  await tanganiUpdate(deps, pesan(ADMIN, { text: '/pesan boarding-pass' }));
+  assert.equal((await db.query(`select 1 from orders where tg_id = $1 and status = 'menunggu_bayar'`, [ADMIN])).length, 1, 'bisa pesan setelah reset');
+  // Admin lain (petugas di acara itu) tetap utuh.
+  assert.equal((await db.query(`select 1 from members where peran <> 'klien' or tg_id <> $1`, [ADMIN])).length, 0);
 });
 
 test('/resetuji diabaikan tanpa ALLOW_TEST_MODE atau dari selain admin', async () => {

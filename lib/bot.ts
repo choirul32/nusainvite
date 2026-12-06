@@ -534,12 +534,19 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
 
   if (perintah === '/resetuji') {
     // Mode uji saja: hapus acara + pesanan uji milik akun admin supaya bisa pesan ulang.
+    // Mode klien dipertahankan: /resetuji membersihkan data, bukan mengganti peran.
     if (!deps.allowTestMode || !asliAdmin) return { dibalas: false, alasan: 'mode uji mati' };
     const h = await hapusDataUji(deps.db, pesan.from.id);
+    const bagian = [
+      `${h.acara} acara`,
+      `${h.pesanan} pesanan`,
+      ...(h.keanggotaan ? [`${h.keanggotaan} keanggotaan di acara orang lain`] : []),
+    ];
     await kirim(deps, pesan.chat.id,
-      `🧹 Data uji dihapus: ${h.acara} acara, ${h.pesanan} pesanan.
-` +
-      'Kamu bisa pesan ulang dari awal (<code>/modeklien</code> dulu kalau belum).', 'menu');
+      `🧹 Data uji dihapus: ${bagian.join(', ')}.\n` +
+      (await modeKlienAktif(deps, pesan.from.id)
+        ? 'Mode klien tetap aktif, jadi kamu bisa langsung <code>/template</code> lalu <code>/pesan</code>.'
+        : 'Kamu sekarang admin. Kirim <code>/modeklien</code> kalau mau pesan sebagai klien.'), 'menu');
     return { dibalas: true };
   }
 
