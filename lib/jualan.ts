@@ -64,12 +64,13 @@ export const KB_SAMBUTAN = kb([T.contoh], [T.paket], [T.tanya]);
 
 /* ---------- Teks ---------- */
 
-export function teksSambutan(nama: string | undefined, dariUndangan: boolean): string {
+export function teksSambutan(nama: string | undefined, dariUndangan: boolean, tambahan?: string): string {
   const halo = nama ? `Halo ${esc(nama)}! 👋\n\n` : '';
   const pembuka = dariUndangan
     ? 'Suka undangan yang barusan kamu buka? Kamu bisa punya yang seperti itu untuk acaramu.'
     : 'Nusainvite bikin undangan pernikahan digital bergaya <b>boarding pass</b> ✈️';
   return halo + pembuka + '\n\n' +
+    (tambahan ? esc(tambahan) + '\n\n' : '') +
     '• Tamu konfirmasi hadir cukup sekali ketuk\n' +
     '• Tiap tamu dapat QR pribadi, cukup scan di pintu masuk\n' +
     '• Semua dikerjakan admin, kamu cukup kirim data\n\n' +
