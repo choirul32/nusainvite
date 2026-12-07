@@ -14,14 +14,9 @@ export function nilaiMempelai(k: KonfigurasiAcara, no: 1 | 2) {
   return { nama: m?.nama || '', ortu: m?.ortu || '', ig: m?.ig || '' };
 }
 
-/** datetime-local butuh "YYYY-MM-DDTHH:mm" waktu WIB, bukan ISO UTC. */
-export function nilaiWaktuWib(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const wib = new Date(d.getTime() + 7 * 3600_000);
-  return wib.toISOString().slice(0, 16);
-}
+/* Satu implementasi ada di lib/waktu.ts (isoKeInputWib) supaya form dashboard dan
+   form lain tidak menggeser jam dengan cara berbeda. */
+export { isoKeInputWib as nilaiWaktuWib } from '@/lib/waktu';
 
 /* Waktu lengkap untuk daftar (ucapan, revisi). Sebelumnya fungsi ini disalin identik
    di TabUcapan dan TabPersetujuan. */

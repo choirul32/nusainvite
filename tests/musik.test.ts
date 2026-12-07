@@ -1,9 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { setujuiDraft } from './setuju-helper.ts';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
+import { siapkanDb } from './bantu.ts';
 import { deteksiMusik, periksaMusik, pathMusik, pathMusikSah, BATAS_MUSIK_BYTE } from '../lib/unggah.ts';
 import { ambilAcara, simpanMusik, hapusMusik } from '../lib/acara.ts';
 import { terbitkanDanSapuMusik } from '../lib/terbit.ts';
@@ -43,11 +41,7 @@ test('path musik 3 tingkat dan aman dari path traversal', () => {
 });
 
 test('simpan/hapus musik: objek lama yang masih dipakai versi terbit tidak boleh dihapus', async () => {
-  const pg = new PGlite();
-  const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-  for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-    await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-  }
+  const { db } = await siapkanDb();
   await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config) values (1, 900, '{"nama1":"A","nama2":"B"}'::jsonb, '{"nama1":"A","nama2":"B"}'::jsonb)`);
   const A = '1/0/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.mp3';
   const B = '1/0/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.mp3';
@@ -73,11 +67,7 @@ test('simpan/hapus musik: objek lama yang masih dipakai versi terbit tidak boleh
 });
 
 test('terbit menyapu lagu terbit lama hanya bila sudah tidak dipakai', async () => {
-  const pg = new PGlite();
-  const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-  for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-    await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-  }
+  const { db } = await siapkanDb();
   const A = '1/0/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.mp3';
   const B = '1/0/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.mp3';
   await db.query(`insert into projects (id, owner_tg_id, slug, draft_config, published_config) values

@@ -1,9 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { setujuiDraft } from './setuju-helper.ts';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
+import { siapkanDb } from './bantu.ts';
 import { rakitIsi, simpanIsi, indeksHapusFoto } from '../lib/isi.ts';
 import { ambilAcara } from '../lib/acara.ts';
 import { susunAcara } from '../lib/undangan.ts';
@@ -104,11 +102,7 @@ test('deteksi dan validasi foto dari isi berkas', () => {
 });
 
 async function dbBaru() {
-  const pg = new PGlite();
-  const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-  for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-    await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-  }
+  const { db } = await siapkanDb();
   await db.query(`insert into projects (id, owner_tg_id, slug, draft_config, published_config) values (1, 900, 'a-b', '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb, '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb)`);
   await db.query(`insert into event_sessions (project_id, nama, mulai) values (1, 'Akad', now())`);
   return db;
