@@ -34,11 +34,11 @@ async function siapkan(opsi: { slug?: string | null; arsip?: boolean; lunas?: bo
   await pg.exec(`select setval(pg_get_serial_sequence('projects','id'), 1)`);
 }
 
-test('terbit ditolak bila slug kosong', async () => {
+test('proyek tanpa slug mendapat slug otomatis saat terbit', async () => {
   await siapkan({ slug: null });
-  const h = await terbitkan(db, 1);
-  assert.equal(h.ok, false);
-  assert.match((h as { alasan: string }).alasan, /slug/);
+  assert.deepEqual(await terbitkan(db, 1), { ok: true });
+  const [p] = await db.query<{ slug: string }>(`select slug from projects where id = 1`);
+  assert.equal(p.slug, 'rani-dimas', 'slug diambil dari nama draft');
 });
 
 test('terbit pertama mengisi expires_at ± 12 bulan', async () => {
