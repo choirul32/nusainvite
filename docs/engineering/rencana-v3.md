@@ -41,12 +41,13 @@ Diperbarui 7 Des 2026 (setelah `64c39e0`).
 - [x] 0.1 `tests/bantu.ts` — semua berkas tes memakai `siapkanDb()`; sisa 4 berkas
       (`isi`, `musik` ×2, `waktu`) dimigrasi di commit ini.
 - [x] 0.2 `TemaBiru.tsx` → `app/u/_template/tema-biru.tsx`; salinan lama dihapus.
-- [~] 0.3 `/u/[token]` **belum dihapus**: proyek yang sudah terbit (`projects.slug`
-      masih NULL) akan 404 kalau rute lama dicabut. Butuh backfill slug dulu —
-      termasuk membuat slug di jalur `pastikanProyek()` (pesanan lunas lewat bot),
-      bukan hanya di dashboard. Tautan yang **dibuat baru** sudah memakai
-      `/{slug}/to/{token}` lewat `lib/tautan-tamu.ts` (bot `/link`, CSV tamu,
-      pengingat, tautan di dashboard, redirect RSVP).
+- [x] 0.3 `/u/[token]` **selesai**: semua proyek punya slug (2 proyek produksi
+      diisi lewat `npm run slug:isi`, termasuk `choirul-wulan`). Rute `/u/[token]`
+      halaman/foto/musik/QR dihapus; sisanya pengalih **308** ke
+      `/{slug}/to/{token}` supaya tautan lama yang sudah beredar tidak mati.
+      Slug kini lahir otomatis di tiga jalur: `buatUndangan` (dashboard),
+      `pastikanProyek()` (pesanan lunas lewat bot), dan `pastikanSlug()` saat terbit.
+      Logika slug terpusat di `lib/slug.ts`.
 - [x] 0.4 `nilaiWaktuWib` kini re-export `isoKeInputWib` dari `lib/waktu.ts`.
 - [x] 0.5 Dokumen basi dipindah ke `docs/arsip/` + banner.
 
