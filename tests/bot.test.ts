@@ -1,15 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
 import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot.ts';
 
-const pg = new PGlite();
-const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-  await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-}
+import { siapkanDb } from './bantu.ts';
+const { pg, db } = await siapkanDb();
 
 let terkirim: { url: string; body: { chat_id: number; text: string; reply_markup?: unknown } }[] = [];
 const deps: BotDeps = {

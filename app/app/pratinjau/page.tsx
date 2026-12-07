@@ -4,7 +4,7 @@ import { sesiAdmin } from '@/lib/pengelola';
 import { ambilAcara } from '@/lib/acara';
 import { susunAcara } from '@/lib/undangan';
 import { formatWaktu } from '@/lib/waktu';
-import TemaBiru from '../../u/[token]/TemaBiru';
+import TemaBiru from '../../u/_template/tema-biru';
 import '../../tema-biru.css';
 import '../../ui.css';
 

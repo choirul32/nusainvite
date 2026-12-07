@@ -34,11 +34,16 @@ export type Acara = {
   fotoMempelai2: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;
   kadoAlamat: string;
+  qrisPath: string;
 };
 
 export type Undangan = {
   projectId: string;
-  guest: { id: string; nama: string; kategori: string; kuota: number; qrToken: string | null };
+  /** Slug publik undangan ini; null untuk data lama yang belum punya slug. */
+  slug: string | null;
+  /** Kode template yang dipilih admin — menentukan komponen mana yang merender. */
+  templateKode: string;
+  guest: { id: string; nama: string; kategori: string; kuota: number; qrToken: string | null; nomorMeja: string };
   acara: Acara;
   sesi: Sesi[];
   rsvp: Record<string, { status: 'hadir' | 'tidak'; jumlah: number }>;
@@ -46,7 +51,8 @@ export type Undangan = {
 
 type Baris = {
   project_id: string;
-  guest_id: string; nama: string; kategori: string; kuota: number; qr_token: string | null;
+  slug: string | null; template_kode: string;
+  guest_id: string; nama: string; kategori: string; kuota: number; qr_token: string | null; nomor_meja: string;
   config: Record<string, unknown> | null;
   published_at: string | null;
 };
@@ -91,13 +97,15 @@ export function susunAcara(konfig: Record<string, unknown>): Acara {
       atasNama: String((konfig.rekening as Record<string, unknown>).atasNama || ''),
     } : null,
     kadoAlamat: String(konfig.kado_alamat || ''),
+    qrisPath: String(konfig.qris_path || ''),
   };
 }
 
 /* Ambil undangan berdasarkan token link pribadi. Hanya versi terbit yang boleh tampil. */
 export async function ambilUndangan(db: Db, token: string): Promise<Undangan | null> {
   const [g] = await db.query<Baris>(
-    `select g.project_id::text, g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token,
+    `select g.project_id::text, p.slug, p.template_kode,
+            g.id as guest_id, g.nama, g.kategori, g.kuota, g.qr_token, g.nomor_meja,
             p.published_config as config, p.published_at
        from guests g join projects p on p.id = g.project_id
       where g.token = $1 and g.dihapus_pada is null
@@ -127,7 +135,9 @@ export async function ambilUndangan(db: Db, token: string): Promise<Undangan | n
 
   return {
     projectId: g.project_id,
-    guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token },
+    slug: g.slug,
+    templateKode: g.template_kode || 'boarding-pass',
+    guest: { id: g.guest_id, nama: g.nama, kategori: g.kategori, kuota: g.kuota, qrToken: g.qr_token, nomorMeja: g.nomor_meja || '' },
     acara: susunAcara(konfig),
     sesi,
     rsvp,

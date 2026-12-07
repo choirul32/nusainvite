@@ -1,9 +1,10 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ambilUndangan } from '@/lib/undangan';
 import { catatMetrik } from '@/lib/metrik';
 import { formatWaktu } from '@/lib/waktu';
-import TemaBiru from './TemaBiru';
+import TemaBiru from '../_template/tema-biru';
 import '../../tema-biru.css';
 import { getDb, dbSiap } from '@/lib/db';
 import '../../ui.css';
@@ -42,6 +43,14 @@ export default async function HalamanTamu({
   }
 
   const u = await ambilUndangan(await getDb(), token);
+
+  /* Tautan lama /u/<token> tetap hidup: kalau undangan sudah punya slug, pindahkan tamu
+     ke alamat baru /{slug}/to/{token}. Data lama tanpa slug tetap dilayani di sini. */
+  if (u?.slug) {
+    const q = statusRsvp ? `?rsvp=${encodeURIComponent(statusRsvp)}` : '';
+    redirect(`/${u.slug}/to/${token}${q}`);
+  }
+
   if (!u) return <Pesan judul="Undangan belum terbit" isi="Panitia belum menerbitkan undangan ini, atau link sudah tidak berlaku." />;
 
   await catatMetrik(await getDb(), { projectId: u.projectId, nama: 'buka_undangan', guestId: u.guest.id });
@@ -165,7 +174,7 @@ export default async function HalamanTamu({
       </article>
 
       <footer style={{ marginTop: 18, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
-        Nusainvite · <a href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</a>
+        Nusainvite · <Link href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</Link>
       </footer>
     </main>
   );
@@ -180,7 +189,7 @@ function Pesan({ judul, isi }: { judul: string; isi: string }) {
         <div className="nx-sub">{isi}</div>
       </div>
       <footer style={{ marginTop: 18, textAlign: 'center', fontSize: 11, color: '#55617A', lineHeight: 1.7 }}>
-        Data kamu dipakai hanya untuk undangan dan check-in. <a href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</a>
+        Data kamu dipakai hanya untuk undangan dan check-in. <Link href="/privasi" style={{ color: '#4b5670' }}>Kebijakan privasi</Link>
       </footer>
     </main>
   );

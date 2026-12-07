@@ -1,0 +1,110 @@
+import { setMeja } from './aksi';
+import { input, label, tombol, Kotak, Judul } from './ui';
+import TautanSalin from './TautanSalin';
+
+type Tamu = {
+  id: string;
+  nama: string;
+  kategori: string;
+  kuota: number;
+  nomorMeja: string;
+  token: string;
+  dibukaPada: string | null;
+};
+
+/* Tab "Tamu": daftar tamu + nomor meja + tautan personal.
+   Tambah tamu lewat form di tab ini; impor CSV menyusul di fase 1.6 bersama penerbitan. */
+export default function TabTamu({ id, tamu, dasarUrl }: { id: number; tamu: Tamu[]; dasarUrl: string }) {
+  return (
+    <>
+      <Kotak>
+        <Judul sub="Tautan personal berisi nama tamu dan nomor meja. Jangan sebarkan tautan tamu lain.">
+          Daftar tamu ({tamu.length})
+        </Judul>
+
+        {tamu.length === 0 ? (
+          <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada tamu di undangan ini.</p>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
+              <thead>
+                <tr style={{ background: '#F6F7FB', textAlign: 'left' }}>
+                  {['Nama', 'Kategori', 'Kuota', 'Meja', 'Tautan', 'Dibuka'].map((h) => (
+                    <th key={h} style={{ padding: '9px 10px', fontSize: 10.5, letterSpacing: '.07em', color: '#55617A' }}>
+                      {h.toUpperCase()}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {tamu.map((t) => (
+                  <tr key={t.id} style={{ borderTop: '1px solid #F0F1F6' }}>
+                    <td style={{ padding: '9px 10px', fontWeight: 600 }}>{t.nama}</td>
+                    <td style={{ padding: '9px 10px', color: '#55617A' }}>{t.kategori || '—'}</td>
+                    <td style={{ padding: '9px 10px', fontVariantNumeric: 'tabular-nums' }}>{t.kuota}</td>
+                    <td style={{ padding: '9px 10px' }}>
+                      <form action={setMeja.bind(null, id)} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                        <input type="hidden" name="tamuId" value={t.id} />
+                        <input
+                          name="nomorMeja"
+                          defaultValue={t.nomorMeja}
+                          maxLength={20}
+                          placeholder="Meja 7"
+                          aria-label={`Nomor meja ${t.nama}`}
+                          style={{ ...input, width: 110, padding: '6px 8px', fontSize: 13 }}
+                        />
+                        <button
+                          type="submit"
+                          style={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 8, padding: '5px 9px', fontSize: 12, cursor: 'pointer' }}
+                        >
+                          OK
+                        </button>
+                      </form>
+                    </td>
+                    <td style={{ padding: '9px 10px' }}>
+                      {/* Tautan penuh, bukan potongan: admin harus bisa menyalinnya untuk dikirim
+                          ke tamu. Alamat lama /u/<token> dialihkan otomatis ke /{slug}/to/<token>. */}
+                      <TautanSalin nilai={`${dasarUrl}/u/${t.token}`} label={`Tautan undangan ${t.nama}`} />
+                    </td>
+                    <td style={{ padding: '9px 10px', color: t.dibukaPada ? '#1B7A4B' : '#8B98B0', fontSize: 12 }}>
+                      {t.dibukaPada ? 'sudah' : 'belum'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Kotak>
+
+      <Kotak>
+        <Judul sub="Kategori hanya untuk pengelompokan dan rekap. Semua tamu melihat semua sesi.">
+          Tambah tamu
+        </Judul>
+        <form action={`/dasbor/undangan/${id}/tamu`} method="post" style={{ display: 'grid', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr 90px 1fr', gap: 10 }}>
+            <div>
+              <label htmlFor="nama" style={label}>NAMA TAMU</label>
+              <input id="nama" name="nama" required maxLength={120} placeholder="Budi Santoso" style={input} />
+            </div>
+            <div>
+              <label htmlFor="kategori" style={label}>KATEGORI</label>
+              <input id="kategori" name="kategori" maxLength={60} placeholder="Keluarga" style={input} />
+            </div>
+            <div>
+              <label htmlFor="kuota" style={label}>KUOTA</label>
+              <input id="kuota" name="kuota" type="number" min={1} max={20} defaultValue={2} style={input} />
+            </div>
+            <div>
+              <label htmlFor="nomorMeja" style={label}>NOMOR MEJA</label>
+              <input id="nomorMeja" name="nomorMeja" maxLength={20} placeholder="Meja 7" style={input} />
+            </div>
+          </div>
+          <div>
+            <button type="submit" style={tombol}>Tambah tamu</button>
+          </div>
+        </form>
+      </Kotak>
+    </>
+  );
+}

@@ -109,7 +109,7 @@ async function dbBaru() {
   for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
     await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
   }
-  await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config) values (1, 900, '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb, '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb)`);
+  await db.query(`insert into projects (id, owner_tg_id, slug, draft_config, published_config) values (1, 900, 'a-b', '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb, '{"nama1":"A","nama2":"B","tema":"biru"}'::jsonb)`);
   await db.query(`insert into event_sessions (project_id, nama, mulai) values (1, 'Akad', now())`);
   return db;
 }

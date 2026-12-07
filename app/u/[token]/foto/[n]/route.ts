@@ -6,7 +6,7 @@ import { getDb, dbSiap } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-const SLOT = { sampul: 'fotoSampul', m1: 'fotoMempelai1', m2: 'fotoMempelai2' } as const;
+const SLOT = { sampul: 'fotoSampul', m1: 'fotoMempelai1', m2: 'fotoMempelai2', qris: 'qrisPath' } as const;
 
 /* Foto undangan (galeri: /foto/<indeks>; sampul & mempelai: /foto/sampul|m1|m2), hanya untuk
    pemegang link tamu yang sah. Foto unggahan dialirkan dari storage privat; foto lama berupa

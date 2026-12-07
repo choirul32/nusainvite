@@ -1,0 +1,13 @@
+/* Semua template didaftarkan di sini. Satu tempat, supaya tidak ada komponen template yang
+   "ada tapi tak pernah dipakai" karena lupa diimpor.
+
+   Menambah template:
+   1. buat komponennya di app/u/_template/<kode>.tsx yang memanggil daftarkanTemplate;
+   2. tambahkan import-nya di bawah;
+   3. daftarkan barisnya di tabel `templates` (migrasi baru) setelah komponennya teruji. */
+
+import './boarding-pass.tsx';
+import './biru.tsx';
+import './bunga.tsx';
+
+export {};

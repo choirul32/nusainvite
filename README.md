@@ -20,6 +20,8 @@ npm run dev
 ```
 
 - PRD: `docs/prd.md`
+- **Keputusan produk terbaru (v2): `docs/product/keputusan-v2.md`** — menggantikan asumsi PRD yang bertentangan
+- **Rencana kerja v2: `docs/engineering/rencana-v2.md`** (7 fase, 3 tahap)
 - Profil & stack: `docs/app-profile.md`
 - Arsitektur & ADR: `docs/tech/README.md`
 - Database: `supabase/migrations/`

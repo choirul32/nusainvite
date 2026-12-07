@@ -12,6 +12,7 @@ import { teruskanKeAdmin, balasAdmin } from './relay.ts';
 import { kirimLinkTamu } from './link-tamu.ts';
 import { modeKlienAktif, setModeKlien, adaPetaRelay, hapusDataUji } from './mode-uji.ts';
 import { pasangPerintahChat } from './perintah-bot.ts';
+import { tukarKodeKlien } from './tautan-klien.ts';
 import { daftarAcaraAktif, teksAcaraAktif, tombolAcaraAktif } from './acara-aktif.ts';
 import {
   sudahLunas, punyaAcaraBerjalan, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal,
@@ -556,6 +557,26 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       (await modeKlienAktif(deps, pesan.from.id)
         ? 'Mode klien tetap aktif, jadi kamu bisa langsung <code>/template</code> lalu <code>/pesan</code>.'
         : 'Kamu sekarang admin. Kirim <code>/modeklien</code> kalau mau pesan sebagai klien.'), 'menu');
+    return { dibalas: true };
+  }
+
+  /* Admin membuat undangan di dashboard web; klien menautkan dirinya lewat kode di sini.
+     Tanpa ini, /rekap /link /pratinjau /notif tidak tahu acara mana milik klien. */
+  if (perintah === '/mulai' || perintah === '/tautkan') {
+    const kode = argumen.trim();
+    if (!kode) {
+      await kirim(deps, pesan.chat.id,
+        'Kirim kode undangan dari admin dalam satu pesan, contoh:\n<code>/mulai ABCD-EFGH</code>', null);
+      return { dibalas: true };
+    }
+    const h = await tukarKodeKlien(deps.db, { kode, tgId: pesan.from.id, nama: pesan.from.first_name });
+    if (!h.ok) {
+      await kirim(deps, pesan.chat.id, `Kode tidak bisa dipakai: ${esc(h.alasan)}.`, null);
+      return { dibalas: true };
+    }
+    await kirim(deps, pesan.chat.id,
+      'Terima kasih! Undangan Anda sudah tersambung ke akun Telegram ini.\n' +
+      'Sekarang Anda bisa memakai tombol di bawah.', menuUtama('klien'));
     return { dibalas: true };
   }
 

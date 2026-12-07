@@ -80,8 +80,8 @@ test('terbit menyapu lagu terbit lama hanya bila sudah tidak dipakai', async () 
   }
   const A = '1/0/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.mp3';
   const B = '1/0/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.mp3';
-  await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config) values
-    (1, 900, $1::text::jsonb, $1::text::jsonb)`, [JSON.stringify({ nama1: 'A', nama2: 'B', musik_path: A })]);
+  await db.query(`insert into projects (id, owner_tg_id, slug, draft_config, published_config) values
+    (1, 900, 'a-b', $1::text::jsonb, $1::text::jsonb)`, [JSON.stringify({ nama1: 'A', nama2: 'B', musik_path: A })]);
   await db.query(`insert into event_sessions (project_id, nama, mulai) values (1, 'Akad', now())`);
   const dihapus: string[] = [];
   const hapus = async (p: string) => { dihapus.push(p); return true; };

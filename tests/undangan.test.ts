@@ -1,18 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
 import { ambilUndangan, simpanRsvp, checkin } from '../lib/undangan.ts';
 
 const TOKEN = 'u'.repeat(40);
 const QR = 'q'.repeat(40);
 
-const pg = new PGlite();
-const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-  await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-}
+import { siapkanDb } from './bantu.ts';
+const { pg, db } = await siapkanDb();
 await pg.exec(`create role anon_tamu nologin; grant select on guests to anon_tamu;`);
 
 async function siapkan() {

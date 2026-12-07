@@ -1,5 +1,10 @@
 # Roadmap — Undangan Boarding Pass
 
+> Arah produk berubah 7 Des 2026: admin mengerjakan isi undangan di dashboard web (email + sandi),
+> klien tanpa akun, satu harga Rp49.000, template = komponen kode tanpa editor.
+> Lihat `docs/product/keputusan-v2.md` dan `docs/engineering/rencana-v2.md`.
+> Tabel di bawah adalah rencana lama (M0–M6) yang sebagian sudah terlampaui.
+
 Tanggal target masih usulan; rilis menunggu keputusan pengguna.
 
 | MS | Nama | Isi | Target |

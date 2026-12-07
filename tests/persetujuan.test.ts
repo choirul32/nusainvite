@@ -1,8 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
 import { terbitkan, simpanDraft, tambahSesi } from '../lib/acara.ts';
 import {
   hashDraft, pastikanTokenPratinjau, acaraDariTokenPratinjau, statusPersetujuan, bolehTerbit,
@@ -10,11 +7,8 @@ import {
 } from '../lib/persetujuan.ts';
 import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot.ts';
 
-const pg = new PGlite();
-const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-  await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-}
+import { siapkanDb } from './bantu.ts';
+const { pg, db } = await siapkanDb();
 
 const KLIEN = 900;
 const ADMIN = 777;
@@ -28,7 +22,7 @@ const deps: BotDeps = { db, appUrl: 'https://nusainvite.test', botToken: 'tkn', 
 
 async function siapkan() {
   await pg.exec(`truncate bot_updates, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
-  await db.query(`insert into projects (id, owner_tg_id, draft_config) values (1, 900, '{"nama1":"Rani","nama2":"Dimas","tema":"biru"}'::jsonb)`);
+  await db.query(`insert into projects (id, owner_tg_id, slug, draft_config) values (1, 900, 'rani-dimas', '{"nama1":"Rani","nama2":"Dimas","tema":"biru"}'::jsonb)`);
   await db.query(`insert into event_sessions (project_id, nama, mulai, lokasi) values (1, 'Akad', '2027-01-01T03:00:00Z', 'Masjid')`);
   await db.query(`insert into members (project_id, tg_id, nama, peran) values (1, ${KLIEN}, 'Rani', 'klien'), (1, 901, 'Rio', 'petugas')`);
   terkirim = [];

@@ -1,0 +1,197 @@
+import type { KonfigurasiAcara } from '@/lib/acara';
+import { MAKS_FOTO } from '@/lib/unggah';
+import { simpanMempelai } from './aksi';
+import FotoKecil from './FotoKecil';
+import { input, label, tombol, Kotak, Judul } from './ui';
+import { teks, nilaiMempelai } from './format';
+
+/* Tab "Mempelai & teks": semua kolom teks undangan + foto tunggal.
+   Berkas foto diunggah lewat form terpisah ke route handler (bukan server action) karena
+   batas body server action 1 MB. */
+export default function TabMempelai({
+  id,
+  draft,
+  fotoTunggal,
+  galeriLama,
+}: {
+  id: number;
+  draft: KonfigurasiAcara;
+  fotoTunggal: { sampul: string; m1: string; m2: string };
+  galeriLama: string[];
+}) {
+  const m1 = nilaiMempelai(draft, 1);
+  const m2 = nilaiMempelai(draft, 2);
+  const kisah = draft.kisah ?? [];
+
+  return (
+    <>
+      <Kotak>
+        <Judul sub="Nama panggilan tampil besar di layar pembuka. Nama lengkap tampil di profil mempelai.">
+          Pasangan
+        </Judul>
+        <form action={simpanMempelai.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div>
+              <label htmlFor="m1_nama" style={label}>NAMA MEMPELAI 1</label>
+              <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} style={input} />
+            </div>
+            <div>
+              <label htmlFor="m2_nama" style={label}>NAMA MEMPELAI 2</label>
+              <input id="m2_nama" name="m2_nama" defaultValue={m2.nama} maxLength={80} style={input} />
+            </div>
+            <div>
+              <label htmlFor="m1_ortu" style={label}>ORANG TUA MEMPELAI 1</label>
+              <input id="m1_ortu" name="m1_ortu" defaultValue={m1.ortu} maxLength={120} style={input} />
+            </div>
+            <div>
+              <label htmlFor="m2_ortu" style={label}>ORANG TUA MEMPELAI 2</label>
+              <input id="m2_ortu" name="m2_ortu" defaultValue={m2.ortu} maxLength={120} style={input} />
+            </div>
+            <div>
+              <label htmlFor="m1_ig" style={label}>INSTAGRAM MEMPELAI 1</label>
+              <input id="m1_ig" name="m1_ig" defaultValue={m1.ig} maxLength={40} placeholder="@nama" style={input} />
+            </div>
+            <div>
+              <label htmlFor="m2_ig" style={label}>INSTAGRAM MEMPELAI 2</label>
+              <input id="m2_ig" name="m2_ig" defaultValue={m2.ig} maxLength={40} placeholder="@nama" style={input} />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="tagline" style={label}>TAGLINE</label>
+            <input id="tagline" name="tagline" defaultValue={teks(draft.tagline)} maxLength={60} placeholder="The Wedding of" style={input} />
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div>
+              <label htmlFor="quote_teks" style={label}>KUTIPAN PEMBUKA</label>
+              <textarea id="quote_teks" name="quote_teks" defaultValue={teks(draft.quote_teks)} rows={3} maxLength={300} style={input} />
+            </div>
+            <div>
+              <label htmlFor="quote_sumber" style={label}>SUMBER KUTIPAN</label>
+              <input id="quote_sumber" name="quote_sumber" defaultValue={teks(draft.quote_sumber)} maxLength={80} style={input} />
+              <label htmlFor="dresscode" style={{ ...label, marginTop: 10 }}>DRESS CODE</label>
+              <input id="dresscode" name="dresscode" defaultValue={teks(draft.dresscode)} maxLength={80} style={input} />
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div>
+              <label htmlFor="maps_url" style={label}>TAUTAN GOOGLE MAPS</label>
+              <input id="maps_url" name="maps_url" defaultValue={teks(draft.maps_url)} placeholder="https://maps.app.goo.gl/…" style={input} />
+            </div>
+            <div>
+              <label htmlFor="live_url" style={label}>TAUTAN SIARAN LANGSUNG</label>
+              <input id="live_url" name="live_url" defaultValue={teks(draft.live_url)} placeholder="https://youtube.com/…" style={input} />
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div>
+              <label htmlFor="protokol" style={label}>PROTOKOL / CATATAN UNTUK TAMU</label>
+              <textarea id="protokol" name="protokol" defaultValue={teks(draft.protokol)} rows={4} maxLength={400} style={input} />
+            </div>
+            <div>
+              <label htmlFor="parkir" style={label}>PARKIR</label>
+              <textarea id="parkir" name="parkir" defaultValue={teks(draft.parkir)} rows={2} maxLength={200} style={input} />
+              <label htmlFor="quote_penutup" style={{ ...label, marginTop: 10 }}>KALIMAT PENUTUP</label>
+              <textarea id="quote_penutup" name="quote_penutup" defaultValue={teks(draft.quote_penutup)} rows={2} maxLength={200} style={input} />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="turut" style={label}>TURUT MENGUNDANG (SATU PER BARIS, MAKS 10)</label>
+            <textarea
+              id="turut"
+              name="turut"
+              defaultValue={(draft.turut ?? []).join('\n')}
+              rows={3}
+              style={input}
+              placeholder={'Keluarga Bapak …\nKeluarga Ibu …'}
+            />
+          </div>
+
+          <fieldset style={{ border: '1px dashed #C9D0E0', borderRadius: 12, padding: 12 }}>
+            <legend style={{ fontSize: 12, color: '#55617A', padding: '0 6px' }}>KISAH (MAKS 4)</legend>
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: 8, marginBottom: 8 }}>
+                <input
+                  name={`kisah_tahun_${i}`}
+                  defaultValue={kisah[i]?.tahun || ''}
+                  maxLength={10}
+                  placeholder="2020"
+                  aria-label={`Tahun kisah ${i + 1}`}
+                  style={input}
+                />
+                <div style={{ display: 'grid', gap: 6 }}>
+                  <input
+                    name={`kisah_judul_${i}`}
+                    defaultValue={kisah[i]?.judul || ''}
+                    maxLength={60}
+                    placeholder="Judul (wajib bila ada isi)"
+                    aria-label={`Judul kisah ${i + 1}`}
+                    style={input}
+                  />
+                  <textarea
+                    name={`kisah_teks_${i}`}
+                    defaultValue={kisah[i]?.teks || ''}
+                    rows={2}
+                    maxLength={240}
+                    placeholder="Cerita singkat"
+                    aria-label={`Isi kisah ${i + 1}`}
+                    style={input}
+                  />
+                </div>
+              </div>
+            ))}
+          </fieldset>
+
+          <div>
+            <button type="submit" style={tombol}>Simpan isi undangan</button>
+          </div>
+        </form>
+      </Kotak>
+
+      <Kotak>
+        <Judul sub={`Foto dikecilkan otomatis di browser. Galeri saat ini ${galeriLama.length} dari ${MAKS_FOTO} foto.`}>
+          Foto sampul & mempelai
+        </Judul>
+        <form action={`/dasbor/undangan/${id}/unggah`} method="post" encType="multipart/form-data" style={{ display: 'grid', gap: 12 }}>
+          <input type="hidden" name="tab" value="mempelai" />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+            <div>
+              <FotoKecil nama="foto_sampul" label="Foto sampul (layar pembuka)" />
+              {fotoTunggal.sampul ? (
+                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
+                  <input type="checkbox" name="hapus_sampul" value="1" /> hapus foto sampul
+                </label>
+              ) : null}
+            </div>
+            <div>
+              <FotoKecil nama="foto_m1" label="Foto mempelai 1" />
+              {fotoTunggal.m1 ? (
+                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
+                  <input type="checkbox" name="hapus_m1" value="1" /> hapus foto
+                </label>
+              ) : null}
+            </div>
+            <div>
+              <FotoKecil nama="foto_m2" label="Foto mempelai 2" />
+              {fotoTunggal.m2 ? (
+                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
+                  <input type="checkbox" name="hapus_m2" value="1" /> hapus foto
+                </label>
+              ) : null}
+            </div>
+          </div>
+          <div>
+            <button type="submit" style={tombol}>Unggah foto</button>
+            <span style={{ fontSize: 12, color: '#8B98B0', marginLeft: 10 }}>
+              Perlu penyimpanan berkas aktif di server (SUPABASE_SERVICE_ROLE_KEY).
+            </span>
+          </div>
+        </form>
+      </Kotak>
+    </>
+  );
+}

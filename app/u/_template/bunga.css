@@ -1,0 +1,152 @@
+/* Tema Bunga Klasik — serif, krem/terakota, ornamen garis.
+   Berbeda dari boarding pass (tiket navy) dan biru (terang bergerak):
+   nada tenang, simetris, banyak ruang kosong. */
+
+.bg-akar {
+  --bg-krem: #fbf7f0;
+  --bg-kertas: #fffdf9;
+  --bg-tinta: #3b2f2a;
+  --bg-tinta-2: #6f6159;
+  --bg-garis: #d9cbbd;
+  --bg-terakota: #a9563f;
+  --bg-hijau: #4a6b4f;
+  --bg-aksen: #c98d6b;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-krem);
+  color: var(--bg-tinta);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+.bg-akar .bp-geser { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bg-akar .bp-rel { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; min-height: 0; }
+.bg-akar .bp-rel::-webkit-scrollbar { display: none; }
+.bg-akar .bp-layar {
+  min-width: 100%; flex: 0 0 100%; height: 100%;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(14px, 3vh, 30px) clamp(16px, 4vw, 60px); box-sizing: border-box; overflow-y: auto;
+}
+.bg-akar .bp-layar > * { max-width: 800px; width: 100%; margin: 0 auto; }
+
+.bg-akar .bp-nav { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 12px 0; }
+.bg-akar .bp-panah {
+  width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--bg-garis); background: var(--bg-kertas); color: var(--bg-tinta);
+  font-size: 18px; line-height: 1;
+}
+.bg-akar .bp-panah:disabled { opacity: 0.3; cursor: default; }
+.bg-akar .bp-titik { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.bg-akar .bp-titik-btn { width: 30px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; padding: 0; }
+.bg-akar .bp-titik-btn::after {
+  content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 6px; height: 6px; border-radius: 999px; background: var(--bg-garis); transition: background 0.2s;
+}
+.bg-akar .bp-titik-btn.aktif::after { background: var(--bg-terakota); }
+.bg-akar .bp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.bg-akar .bp-label { display: flex; justify-content: space-between; padding: 0 clamp(16px, 4vw, 60px) calc(8px + env(safe-area-inset-bottom)); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bg-tinta-2); }
+.bg-akar .bp-label-nama { color: var(--bg-terakota); }
+
+.bg-kaki { text-align: center; font-size: 10px; color: var(--bg-tinta-2); padding: 4px 12px 10px; }
+.bg-kaki a { color: var(--bg-tinta-2); }
+
+/* ---------- cover ---------- */
+
+.bg-cover {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-kertas);
+  border: 1px solid var(--bg-garis);
+  text-align: center;
+  padding: clamp(22px, 5vh, 44px) clamp(18px, 4vw, 40px);
+}
+.bg-sampul {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.13;
+  filter: sepia(0.3);
+}
+.bg-cover-isi { position: relative; }
+.bg-eyebrow { font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bg-aksen); }
+.bg-nama { font-size: clamp(26px, 5.4vw, 48px); font-weight: 400; line-height: 1.16; margin: 12px 0 6px; letter-spacing: 0.01em; }
+.bg-dan { display: block; font-size: 0.55em; color: var(--bg-terakota); margin: 2px 0; }
+.bg-tanggal { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg-tinta-2); margin: 0 0 6px; }
+.bg-ornamen { color: var(--bg-aksen); display: block; margin: 10px auto; }
+.bg-kepada { font-size: 12px; line-height: 1.9; color: var(--bg-tinta-2); margin: 8px 0 0; }
+.bg-kepada strong { display: block; font-size: 17px; color: var(--bg-tinta); letter-spacing: 0.02em; }
+.bg-kepada em { display: inline-block; font-style: normal; margin-top: 4px; color: var(--bg-terakota); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- kartu isi ---------- */
+
+.bg-kartu {
+  background: var(--bg-kertas);
+  border: 1px solid var(--bg-garis);
+  border-radius: 4px;
+  padding: clamp(16px, 2.8vh, 28px) clamp(16px, 2.6vw, 30px);
+}
+.bg-kepala { text-align: center; margin-bottom: 14px; }
+.bg-judul { font-size: clamp(18px, 2.6vw, 24px); font-weight: 400; margin: 0 0 4px; letter-spacing: 0.02em; }
+.bg-sub { font-size: 12px; color: var(--bg-tinta-2); margin: 0; line-height: 1.7; }
+.bg-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg-aksen); }
+.bg-teks { font-size: 13px; line-height: 1.8; color: var(--bg-tinta-2); margin: 4px 0 0; white-space: pre-wrap; }
+
+.bg-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: center; }
+@media (max-width: 620px) { .bg-dua { grid-template-columns: 1fr; gap: 12px; } }
+.bg-orang { border-bottom: 1px solid var(--bg-garis); padding-bottom: 12px; }
+.bg-nama-kecil { font-size: 16px; margin-bottom: 2px; }
+.bg-ig { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--bg-terakota); text-decoration: none; border-bottom: 1px solid var(--bg-aksen); }
+.bg-turut { margin-top: 14px; text-align: center; }
+
+.bg-acara { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.bg-acara-item { text-align: center; border: 1px solid var(--bg-garis); border-radius: 3px; padding: 14px 12px; }
+.bg-acara-waktu { font-size: 15px; margin: 4px 0; }
+.bg-tombol-baris { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.bg-tombol {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 20px; border-radius: 2px; cursor: pointer;
+  border: 1px solid var(--bg-aksen); background: transparent; color: var(--bg-terakota);
+  font-family: inherit; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+}
+.bg-tombol-utama { background: var(--bg-terakota); color: #fff; border-color: var(--bg-terakota); width: 100%; }
+.bg-catatan { margin-top: 14px; text-align: center; }
+
+.bg-kisah { display: grid; gap: 12px; }
+.bg-kisah-item { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+.bg-kisah-tahun { font-size: 12px; color: var(--bg-terakota); letter-spacing: 0.08em; padding-top: 2px; }
+.bg-kisah-judul { font-size: 13.5px; }
+
+.bg-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+@media (max-width: 560px) { .bg-galeri { grid-template-columns: repeat(2, 1fr); } }
+.bg-foto { margin: 0; }
+.bg-foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #efe7dc; display: block; border-radius: 2px; }
+
+.bg-rek { text-align: center; border: 1px dashed var(--bg-garis); border-radius: 3px; padding: 12px; margin-bottom: 10px; }
+.bg-rek-nomor { font-size: 17px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.bg-qris { text-align: center; margin-top: 10px; }
+.bg-qris img { max-width: 170px; border: 1px solid var(--bg-garis); border-radius: 3px; display: block; margin: 6px auto; }
+.bg-qr { text-align: center; margin-top: 16px; }
+.bg-qr img { display: block; margin: 6px auto 0; }
+
+.bg-fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+.bg-pilihan { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 8px; }
+.bg-pilihan label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--bg-garis); border-radius: 2px; font-size: 13px; cursor: pointer; }
+.bg-isian { width: 100%; box-sizing: border-box; border: 1px solid var(--bg-garis); border-radius: 2px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; background: #fff; color: var(--bg-tinta); }
+
+.bg-pesan { font-size: 12.5px; padding: 9px 12px; border-radius: 2px; margin: 0 0 12px; }
+.bg-pesan-ok { background: #e7efe5; color: var(--bg-hijau); }
+.bg-pesan-err { background: #f6e4dd; color: #8a4b3c; }
+
+.bg-ucapan { display: grid; gap: 10px; max-height: 44vh; overflow-y: auto; padding-right: 4px; }
+.bg-ucapan-item { border-bottom: 1px solid var(--bg-garis); padding-bottom: 9px; }
+.bg-ucapan-kepala { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.bg-penutup { text-align: center; font-style: italic; font-size: 12.5px; color: var(--bg-tinta-2); margin: 16px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-akar .bp-rel { scroll-behavior: auto; }
+}

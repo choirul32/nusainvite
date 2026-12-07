@@ -311,6 +311,10 @@ export default async function MiniApp({ searchParams }: {
                   <div className="nx-field-help">Format: <span className="nx-code">nama,kuota</span> per baris. Maksimal 1000 baris.</div>
                   <button className="nx-btn nx-btn-soft nx-btn-block" type="submit" style={{ marginTop: 8 }}>Impor</button>
                 </form>
+                {/* Unduhan berkas, bukan navigasi halaman: <a> memang benar di sini.
+                    Aturan lint menyala karena rute dinamis app/[slug] membuat /api/tamu
+                    terlihat seperti halaman. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                 <a href="/api/tamu" style={{ display: 'block', textAlign: 'center', marginTop: 8, fontSize: 11.5, color: '#14233B' }}>
                   Unduh CSV tamu (cadangan offline)
                 </a>

@@ -1,23 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { setujuiDraft } from './setuju-helper.ts';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
 import { ambilAcara, simpanDraft, ubahTema, terbitkan, tambahSesi, hapusSesi } from '../lib/acara.ts';
 import { checkinScope } from '../lib/checkin-scope.ts';
 
-const pg = new PGlite();
-const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-  await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-}
+import { siapkanDb } from './bantu.ts';
+const { pg, db } = await siapkanDb();
 
 async function siapkan() {
   await pg.exec(`truncate rsvp, checkins, audit, guests, event_sessions, members, projects restart identity cascade`);
-  await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config, published_at) values
-    (1, 900, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now()),
-    (2, 950, '{"nama1":"A","nama2":"B"}'::jsonb, '{"nama1":"A","nama2":"B"}'::jsonb, now())`);
+  await db.query(`insert into projects (id, owner_tg_id, slug, draft_config, published_config, published_at) values
+    (1, 900, 'rani-dimas', '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now()),
+    (2, 950, 'a-b', '{"nama1":"A","nama2":"B"}'::jsonb, '{"nama1":"A","nama2":"B"}'::jsonb, now())`);
   await db.query(`insert into event_sessions (id, project_id, nama, mulai) values (1, 1, 'Resepsi', now()), (2, 2, 'Resepsi', now())`);
   await db.query(`insert into guests (id, project_id, nama, kuota, token, qr_token) values
     (1, 1, 'Budi', 2, $1, $2), (2, 2, 'Lain', 1, $3, $4)`,

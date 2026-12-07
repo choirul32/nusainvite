@@ -1,16 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
 import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot.ts';
 import { kirimPratinjau, setujui, hashDraft } from '../lib/persetujuan.ts';
 
-const pg = new PGlite();
-const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-  await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-}
+import { siapkanDb } from './bantu.ts';
+const { pg, db } = await siapkanDb();
 
 const ADMIN = 777;
 const KLIEN = 900;
@@ -68,13 +62,30 @@ test('menu tamu: tombol Bayar hanya muncul kalau ada pesanan belum lunas', async
   assert.ok(label(terakhirKe(TAMU)).includes('💳 Bayar'));
 });
 
-test('/template memberi tombol Pilih ini per paket; /pesan tanpa argumen memakai satu-satunya template', async () => {
+test('/template memberi tombol Pilih ini per paket; /pesan tanpa argumen minta pilih template', async () => {
   await siapkan();
   await tanganiUpdate(deps, teks(TAMU, '/template'));
   assert.ok(dari('sendMessage').filter((p) => p.body.chat_id === TAMU).flatMap(data).includes('menu:/pilih boarding-pass'));
+
+  /* Katalog sekarang berisi 3 template (boarding-pass, biru, bunga), jadi /pesan tanpa
+     argumen tidak boleh menebak: bot harus meminta klien memilih dulu. */
   await tanganiUpdate(deps, tekan('menu:/pesan', TAMU));
-  const [o] = await db.query<{ n: string }>(`select count(*)::text n from orders where tg_id = $1`, [TAMU]);
+  const [kosong] = await db.query<{ n: string }>(`select count(*)::text n from orders where tg_id = $1`, [TAMU]);
+  assert.equal(kosong.n, '0', 'tidak boleh membuat pesanan tanpa template terpilih');
+  assert.ok(
+    dari('sendMessage').filter((p) => p.body.chat_id === TAMU).some((p) => /Pilih paketnya dulu/.test(p.body.text || '')),
+    'bot harus meminta klien memilih paket',
+  );
+
+  /* Dengan kode template eksplisit, pesanan dibuat. */
+  await tanganiUpdate(deps, tekan('menu:/pesan', TAMU));
+  await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
+  const [o] = await db.query<{ n: string; kode: string | null }>(
+    `select count(*)::text n, max(template_id)::text as "kode" from orders where tg_id = $1`,
+    [TAMU],
+  );
   assert.equal(o.n, '1');
+  assert.ok(o.kode, 'pesanan harus menunjuk template');
 });
 
 test('« Menu mengirim menu penuh sebagai pesan baru', async () => {

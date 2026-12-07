@@ -12,7 +12,7 @@ export type KonfigurasiAcara = {
   turut?: string[]; kisah?: { tahun: string; judul: string; teks: string }[];
   rekening?: { bank: string; nomor: string; atasNama: string };
   galeri?: string[]; galeri_keterangan?: string[]; tema?: string;
-  foto_sampul?: string; foto_mempelai1?: string; foto_mempelai2?: string;
+  foto_sampul?: string; foto_mempelai1?: string; foto_mempelai2?: string; qris_path?: string;
 };
 export type Acara = {
   projectId: number;
@@ -62,21 +62,32 @@ export async function simpanDraft(db: Db, projectId: number, masukan: { nama1: s
   return { ok: true };
 }
 
+/* Terbitkan draft menjadi versi yang dilihat tamu.
+   Syarat: order lunas, nama lengkap, minimal satu sesi, klien menyetujui versi draft ini,
+   dan slug publik sudah ada (tanpa slug, undangan tidak punya alamat yang bisa dibagikan).
+   Masa aktif 12 bulan dihitung sekali saat terbit pertama; terbit ulang tidak memperpanjang. */
 export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan> {
-  const [p] = await db.query<{ draft_config: unknown; ada_sesi: string }>(
-    `select draft_config, (select count(*)::text from event_sessions where project_id = $1) as ada_sesi
+  const [p] = await db.query<{ draft_config: unknown; ada_sesi: string; slug: string | null; diarsip_pada: string | null }>(
+    `select draft_config, slug, diarsip_pada::text,
+            (select count(*)::text from event_sessions where project_id = $1) as ada_sesi
        from projects where id = $1`,
     [projectId],
   );
   if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  if (p.diarsip_pada) return { ok: false, alasan: 'undangan sudah diarsipkan — masa aktifnya berakhir' };
   if (!(await sudahLunas(db, projectId))) return { ok: false, alasan: 'pesanan belum lunas — selesaikan pembayaran dulu' };
+  if (!p.slug) return { ok: false, alasan: 'slug publik belum diatur' };
   const draft = bacaJson<KonfigurasiAcara>(p.draft_config);
   if (!draft?.nama1 || !draft?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };
   if (!(await bolehTerbit(db, projectId))) return { ok: false, alasan: 'klien belum menyetujui versi draft ini — kirim pratinjau dulu' };
 
   await db.query(
-    `update projects set published_config = draft_config, published_at = now() where id = $1`,
+    `update projects
+        set published_config = draft_config,
+            published_at = coalesce(published_at, now()),
+            expires_at = coalesce(expires_at, now() + interval '12 months')
+      where id = $1`,
     [projectId],
   );
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.terbit', 'projects', ($1::bigint)::text)`, [projectId]);

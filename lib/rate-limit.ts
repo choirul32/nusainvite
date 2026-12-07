@@ -29,7 +29,10 @@ export class PembatasLaju {
 
 export const pembatas = {
   masuk: new PembatasLaju({ batas: 20, jendelaMs: 60_000 }),
+  masukAdmin: new PembatasLaju({ batas: 10, jendelaMs: 60_000 }),
   rsvp: new PembatasLaju({ batas: 12, jendelaMs: 60_000 }),
+  /* Ucapan tampil langsung tanpa moderasi, jadi batasnya lebih ketat daripada RSVP. */
+  ucapan: new PembatasLaju({ batas: 5, jendelaMs: 60_000 }),
   checkin: new PembatasLaju({ batas: 60, jendelaMs: 60_000 }),
   telegram: new PembatasLaju({ batas: 120, jendelaMs: 60_000 }),
   unggah: new PembatasLaju({ batas: 20, jendelaMs: 60_000 }),
