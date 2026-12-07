@@ -167,8 +167,15 @@ const ALIAS: Record<string, string> = {
 const PERINTAH_ADMIN_SAJA = ['/buat', '/sesi', '/tamu', '/terbit', '/tema', '/petugas', '/masuk'];
 
 /* Notifikasi ke semua admin: admin utama (env) + akun dashboard yang punya tg_id. */
+async function daftarAdmin(deps: BotDeps): Promise<number[]> {
+  const ids = new Set<number>();
+  if (deps.adminTgId !== undefined) ids.add(deps.adminTgId);
+  for (const id of await tgAdmin(deps.db)) ids.add(id);
+  return [...ids];
+}
+
 async function keAdmin(deps: BotDeps, teks: string, kb?: unknown) {
-  for (const id of await tgAdmin(deps.db)) await kirim(deps, id, teks, kb as never ?? null);
+  for (const id of await daftarAdmin(deps)) await kirim(deps, id, teks, kb as never ?? null);
 }
 
 /* ---------- Kartu pesanan untuk admin: foto bukti/teks + tombol Lunas/Tolak ---------- */
@@ -515,7 +522,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       h.ok ? kb([T.tanya, T.menu]) : undefined);
     if (h.ok) {
       const terbaru = await cariPesanan(deps.db, o.kode);
-      if (terbaru) for (const id of await tgAdmin(deps.db)) await kirimKartu(deps, id, terbaru);
+      if (terbaru) for (const id of await daftarAdmin(deps)) await kirimKartu(deps, id, terbaru);
     }
     return { dibalas: true };
   }
