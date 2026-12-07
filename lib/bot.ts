@@ -393,6 +393,15 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
 
     if (data.startsWith('menu:')) {
       dariTombol = { chatId, pesanId };
+      /* Balon menu dihapus begitu tombolnya dipakai: hasil perintah tampil di balon baru,
+         menu lama tidak menumpuk di chat. Pesan teks biasa dihapus; kartu berfoto
+         hanya tombolnya yang dilepas supaya gambarnya tidak ikut hilang. */
+      const opsiHapus = { fetchImpl: deps.fetchImpl };
+      if (cb.message?.photo?.length || cb.message?.caption) {
+        await panggilBot(deps.botToken, 'editMessageReplyMarkup', { chat_id: chatId, message_id: pesanId, reply_markup: { inline_keyboard: [] } }, opsiHapus);
+      } else {
+        await panggilBot(deps.botToken, 'deleteMessage', { chat_id: chatId, message_id: pesanId }, opsiHapus);
+      }
       pesan = {
         message_id: cb.message?.message_id ?? 0,
         chat: { id: chatId },

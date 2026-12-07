@@ -10,6 +10,8 @@ export const GRUP: Record<string, GrupMenu> = {};
 
 export type PeranMenu = 'admin' | 'klien' | 'petugas' | 'tamu';
 
+/* Tamu: calon klien. Tamu yang belum punya pesanan hanya melihat 3 tombol jualan
+   (contoh, paket, tanya admin) — menu besar baru muncul kalau dia sudah punya pesanan. */
 export const MENU_UTAMA: Record<PeranMenu, ItemMenu[][]> = {
   klien: [
     [{ label: '📊 Rekap', perintah: '/rekap' }, { label: '🔗 Link tamu', perintah: '/link' }],
@@ -30,6 +32,13 @@ export const MENU_UTAMA: Record<PeranMenu, ItemMenu[][]> = {
     [{ label: '💬 Tanya admin', perintah: '/tanya' }, { label: '📦 Status pesanan', perintah: '/status' }],
   ],
 };
+
+/* Tamu tanpa pesanan aktif: cukup 3 tombol jualan, sisanya muncul setelah ada pesanan. */
+export const MENU_RINGKAS: ItemMenu[][] = [
+  [{ label: '👀 Lihat contoh', perintah: '/contoh' }, { label: '💰 Paket & harga', perintah: '/template' }],
+  [{ label: '💬 Tanya admin', perintah: '/tanya' }],
+];
+const TOMBOL_STATUS: ItemMenu = { label: '📦 Status pesanan', perintah: '/status' };
 
 /* Tombol tambahan yang bergantung keadaan pengguna. */
 export type OpsiMenu = {
@@ -53,11 +62,16 @@ function tombol(i: ItemMenu) {
 }
 
 export function menuUtama(peran: PeranMenu, opsi: OpsiMenu = {}) {
-  const baris = MENU_UTAMA[peran].map((b) => [...b]);
-  if (opsi.bayar && peran === 'tamu') baris[0].push(TOMBOL_BAYAR);
+  /* Menu ringkas untuk orang yang belum punya acara berjalan: tamu (calon klien) dan
+     klien yang acaranya sudah selesai / belum pernah ada. Menu penuh hanya saat ada
+     acara yang perlu dikelola, supaya tombolnya tidak jadi tembok. */
+  const ringkas = (peran === 'tamu' && !opsi.bayar) || (peran === 'klien' && opsi.pesanLagi);
+  const baris = (ringkas ? MENU_RINGKAS : MENU_UTAMA[peran]).map((b) => [...b]);
+  if (peran === 'tamu' && opsi.bayar) baris[0].push(TOMBOL_BAYAR);
   if (peran === 'klien' && (opsi.pesanLagi || opsi.bayar)) {
     baris.push([...(opsi.pesanLagi ? [TOMBOL_PESAN_LAGI] : []), ...(opsi.bayar ? [TOMBOL_BAYAR] : [])]);
   }
+  if (ringkas) baris.push([TOMBOL_STATUS, { label: '❓ Bantuan', perintah: '/bantuan' }]);
   if (opsi.uji) baris.push([TOMBOL_UJI[opsi.uji]]);
   return { inline_keyboard: baris.map((b) => b.map(tombol)) };
 }

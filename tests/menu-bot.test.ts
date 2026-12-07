@@ -85,6 +85,36 @@ test('« Menu mengirim menu penuh sebagai pesan baru', async () => {
   assert.ok(label(terakhirKe(KLIEN)).includes('💬 Hubungi admin'));
 });
 
+test('tamu tanpa pesanan dapat menu ringkas: 3 tombol jualan, tanpa menu klien', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, tekan('nav:baru', TAMU));
+  const l = label(terakhirKe(TAMU));
+  assert.ok(l.includes('👀 Lihat contoh') && l.includes('💰 Paket & harga') && l.includes('💬 Tanya admin'), l.join(', '));
+  assert.ok(!l.some((x) => /Rekap|Link tamu|Pratinjau|Hubungi admin|Pengingat|Notifikasi/.test(x)), l.join(', '));
+});
+
+test('klien yang acaranya sudah selesai dapat menu ringkas + Pesan acara baru', async () => {
+  await siapkan();
+  await db.query(`insert into event_sessions (project_id, nama, mulai) values (1, 'Resepsi', now() - interval '5 days')`);
+  await tanganiUpdate(deps, tekan('nav:baru', KLIEN));
+  const l = label(terakhirKe(KLIEN));
+  assert.ok(l.includes('🖼 Pesan acara baru'), l.join(', '));
+  assert.ok(!l.includes('🔗 Link tamu'), 'menu pengelolaan acara lama tidak ditampilkan');
+});
+
+test('ketuk tombol menu: balon menu dihapus, balon foto hanya tombolnya dilepas', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, tekan('menu:/status', TAMU));
+  const hapus = dari('deleteMessage')[0];
+  assert.equal(hapus.body.chat_id, TAMU);
+  assert.equal(hapus.body.message_id, 55);
+
+  panggilan = [];
+  await tanganiUpdate(deps, tekan('menu:/status', TAMU, { photo: [{ file_id: 'x' }] }));
+  assert.equal(dari('deleteMessage').length, 0, 'foto tidak ikut terhapus');
+  assert.equal(dari('editMessageReplyMarkup')[0].body.message_id, 55);
+});
+
 test('bukti bayar: kartu foto ke admin, Lunas perlu konfirmasi, batal konfirmasi mengembalikan tombol', async () => {
   await siapkan();
   await tanganiUpdate(deps, teks(TAMU, '/pesan boarding-pass'));
