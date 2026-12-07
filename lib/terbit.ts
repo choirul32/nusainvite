@@ -17,9 +17,10 @@ export async function terbitkanDanSapuMusik(
   db: Db,
   projectId: number,
   hapus: (path: string) => Promise<boolean> = hapusObjek,
+  opsi: { olehAdmin?: boolean } = {},
 ): Promise<HasilSimpan> {
   const sebelum = berkasDipakai((await ambilAcara(db, projectId))?.terbit);
-  const h = await terbitkan(db, projectId);
+  const h = await terbitkan(db, projectId, opsi);
   if (h.ok && sebelum.size) {
     const kini = berkasDipakai((await ambilAcara(db, projectId))?.terbit);
     for (const p of sebelum) if (!kini.has(p)) await hapus(p).catch(() => false);

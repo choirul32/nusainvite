@@ -131,15 +131,20 @@ export async function simpanBukti(db: Db, kode: string, fileId: string): Promise
 /* Pastikan order punya project + anggota klien. Order lama (dari /pesan versi lama) yang
    sudah punya project dipakai ulang; order baru mendapat project kosong. Idempoten. */
 async function pastikanProyek(db: Db, orderId: string): Promise<{ projectId: string; klienTgId: number } | null> {
-  const [o] = await db.query<{ tg_id: string | null; nama: string; template_id: string | null; project_id: string | null }>(
-    `select tg_id::text, nama, template_id::text, project_id::text from orders where id = $1`, [orderId],
+  const [o] = await db.query<{ tg_id: string | null; nama: string; template_id: string | null; template_kode: string | null; project_id: string | null }>(
+    `select o.tg_id::text, o.nama, o.template_id::text, t.kode as template_kode, o.project_id::text
+       from orders o left join templates t on t.id = o.template_id where o.id = $1`, [orderId],
   );
   if (!o || !o.tg_id) return null;
+  /* Template yang dipilih klien di bot wajib ikut ke proyek. Tanpa ini semua pesanan
+     dari bot jatuh ke template bawaan (boarding-pass) dan pilihan klien hilang. */
+  const kodeTemplate = o.template_kode || 'boarding-pass';
   let projectId = o.project_id;
   if (!projectId) {
     const [p] = await db.query<{ id: string }>(
-      `insert into projects (owner_tg_id, draft_config, template_id) values ($1, '{}'::text::jsonb, $2) returning id::text`,
-      [o.tg_id, o.template_id],
+      `insert into projects (owner_tg_id, draft_config, template_id, template_kode)
+       values ($1, $2::text::jsonb, $3, $4) returning id::text`,
+      [o.tg_id, JSON.stringify({ tema: kodeTemplate }), o.template_id, kodeTemplate],
     );
     projectId = p.id;
     await db.query(`update orders set project_id = $2 where id = $1`, [orderId, projectId]);

@@ -1,17 +1,20 @@
 import type { BotDeps, Update, Pesan } from './bot/inti.ts';
 import {
-  ALIAS, perintahDariMenu, jawabCallback, editPesan, panggilBot, kirim, kirimFoto, menuUntuk, GRUP, submenu, judulSubmenu,
-  HAPUS_KEYBOARD, ALASAN_TOLAK, T, kb, teksKartu, tombolKartu, daftarAdmin, kirimKartu, ubahKartu, cariPesanan, tolakBukti,
-  prosesPesananAdmin, teksStatus, BANTUAN, DIKERJAKAN_ADMIN, KB_DITOLAK, KB_SAMBUTAN, PERINTAH_ADMIN_SAJA, TEKS_DITERUSKAN,
-  adaPesananMenunggu, adaPetaRelay, ambilAcara, balasAdmin, esc, kabariKlienLunas, kabariPemesanBatal, keAdmin,
-  kirimInstruksiBayar, mintaRevisi, modeKlienAktif, peranBot, pesananAktif, proyekKlien, setujui, simpanBukti,
-  simpanPengaturan, sinkronPerintah, sudahLunas, tandaiBatal, tandaiLunas, teksBuktiDiterima, teksBuktiDitolak,
-  teksNotif, teruskanKeAdmin, tombolNotif,
-} from './bot/inti.ts';
+  ALIAS, perintahDariMenu, jawabCallback, editPesan, panggilBot, kirim, menuUntuk, GRUP, submenu, judulSubmenu,
+  ALASAN_TOLAK, T, kb, teksKartu, tombolKartu, daftarAdmin, kirimKartu, ubahKartu, cariPesanan, tolakBukti,
+  KB_DITOLAK, KB_SAMBUTAN, TEKS_DITERUSKAN, adaPesananMenunggu, adaPetaRelay, ambilAcara, balasAdmin, esc,
+  kabariKlienLunas, kabariPemesanBatal, keAdmin, mintaRevisi, modeKlienAktif, peranBot, pesananAktif,
+  proyekKlien, setujui, simpanBukti, simpanPengaturan, sudahLunas, tandaiBatal, tandaiLunas, teksBuktiDiterima,
+  teksBuktiDitolak, teruskanKeAdmin,
+} from'./bot/inti.ts';
 export type { BotDeps, Update } from './bot/inti.ts';
 export { peranBot, sinkronPerintah, kabariKlienLunas, kabariPemesanBatal, prosesPesananAdmin } from './bot/inti.ts';
-import { perintahSatu } from './bot/perintah-satu.ts';
-import { perintahDua } from './bot/perintah-dua.ts';
+import {
+  perintahSatu,
+} from'./bot/perintah-satu.ts';
+import {
+  perintahDua,
+} from'./bot/perintah-dua.ts';
 
 
 export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ dibalas: boolean; alasan?: string }> {

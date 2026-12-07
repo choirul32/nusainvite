@@ -1,32 +1,39 @@
 import type { BotDeps, Pesan } from './inti.ts';
-import { BANTUAN, DIKERJAKAN_ADMIN, PERINTAH_ADMIN_SAJA, esc, kabariKlienLunas, kabariPemesanBatal, keAdmin, kirim, kirimFoto, kirimInstruksiBayar, kirimKartu, peranBot, proyekKlien, sinkronPerintah, teksNotif, tombolNotif } from './inti.ts';
+import {
+  BANTUAN, esc, kabariKlienLunas, kabariPemesanBatal, keAdmin, kirim, kirimFoto, kirimInstruksiBayar,
+  kirimKartu,
+} from'./inti.ts';
 import type { Db } from '../db';
-import { cariAnggota } from '../anggota.ts';
-import { tgAdmin } from '../admin.ts';
-import { ringkasan } from '../dashboard.ts';
-import { ambilAcara } from '../acara.ts';
-import { ambilOpsi, setOpsi, jadikanTeks, type OpsiNotif } from '../opsi-notif.ts';
-import { tamuBelumJawab, teksPengingat } from '../pengingat.ts';
-import { kirimPesan, jawabCallback, editPesan, panggilBot } from '../telegram-api.ts';
-import { menuUtama, submenu, judulSubmenu, GRUP, HAPUS_KEYBOARD, MENU_KECIL, perintahDariMenu, type PeranMenu } from '../menu.ts';
-import { setujui, mintaRevisi, statusPersetujuan, hashDraft, pastikanTokenPratinjau, isiPratinjau } from '../persetujuan.ts';
-import { teruskanKeAdmin, balasAdmin } from '../relay.ts';
-import { kirimLinkTamu } from '../link-tamu.ts';
-import { tautanTamu } from '../tautan-tamu.ts';
-import { modeKlienAktif, setModeKlien, adaPetaRelay, hapusDataUji } from '../mode-uji.ts';
-import { pasangPerintahChat } from '../perintah-bot.ts';
-import { tukarKodeKlien } from '../tautan-klien.ts';
-import { daftarAcaraAktif, teksAcaraAktif, tombolAcaraAktif } from '../acara-aktif.ts';
+
+
+
+
 import {
-  sudahLunas, punyaAcaraBerjalan, daftarTemplate, buatPesanan, pesananAktif, cariPesanan, pesananMenunggu, simpanBukti, tandaiLunas, tandaiBatal,
-  cariTemplate, tolakBukti, batalOlehPemesan,
-  type Pesanan,
-} from '../pesanan.ts';
+  type OpsiNotif,
+} from'../opsi-notif.ts';
+
+
 import {
-  T, kb, KB_SAMBUTAN, KB_BAYAR, KB_DITOLAK, KB_DIBATALKAN, ALASAN_TOLAK, BANTUAN_TAMU, TEKS_MINTA_BUKTI, TEKS_TANYA, TEKS_DITERUSKAN,
-  teksSambutan, teksStatus, kbStatus, teksKartuPaket, kbKartuPaket, teksRingkasan, kbRingkasan, teksInstruksiBayar,
-  teksBuktiDiterima, teksBuktiDitolak, teksDibatalkan, teksLunas, infoBayar, simpanPengaturan,
-} from '../jualan.ts';
+  type PeranMenu,
+} from'../menu.ts';
+
+
+
+
+
+
+
+import {
+  daftarAcaraAktif, teksAcaraAktif, tombolAcaraAktif,
+} from'../acara-aktif.ts';
+import {
+  daftarTemplate, buatPesanan, pesananAktif, pesananMenunggu, tandaiLunas, tandaiBatal, cariTemplate,
+  batalOlehPemesan, type Pesanan,
+} from'../pesanan.ts';
+import {
+  T, kb, KB_DIBATALKAN, TEKS_MINTA_BUKTI, TEKS_TANYA, teksStatus, kbStatus, teksKartuPaket, kbKartuPaket,
+  teksRingkasan, kbRingkasan, teksDibatalkan, infoBayar, simpanPengaturan,
+} from'../jualan.ts';
 
 export async function perintahDua(k: { deps: BotDeps; pesan: Pesan; peran: PeranMenu; perintah: string; argumen: string; nama?: string; asliAdmin?: boolean; teksPerintah?: string }) {
   const { deps, pesan, peran, perintah, argumen, nama, asliAdmin = false, teksPerintah = '' } = k;

@@ -97,7 +97,10 @@ export default async function DetailUndangan({
   if (u.orderStatus !== 'lunas') syarat.push('order belum lunas');
   if (draft.nama1 === '' || draft.nama2 === '') syarat.push('nama kedua mempelai belum diisi');
   if (a.sesi.length === 0) syarat.push('belum ada sesi acara');
-  if (!u.disetujui) syarat.push('klien belum menyetujui pratinjau');
+  /* Setujui klien tidak lagi memblokir: tombol terbit di dashboard berjalan sebagai
+     "admin menyetujui". Tetap ditampilkan sebagai catatan supaya admin sadar. */
+  const catatan: string[] = [];
+  if (!u.disetujui) catatan.push('klien belum menyetujui pratinjau — menerbitkan berarti admin menyetujui atas namanya');
 
   const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   const petugasLink = tab === 'petugas' ? await daftarPetugasLink(s.db, projectId) : [];
@@ -147,6 +150,14 @@ export default async function DetailUndangan({
       </p>
 
       <Pesan ok={p.ok} err={p.err} />
+
+      {catatan.length > 0 ? (
+        <div style={{ background: '#FFF9E8', border: '1px solid #F0DCA6', borderRadius: 12, padding: '10px 14px', marginBottom: 16 }}>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: '#8A6109', lineHeight: 1.7 }}>
+            {catatan.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+        </div>
+      ) : null}
 
       {syarat.length > 0 ? (
         <div style={{ background: '#fff', border: '1px dashed #C9D0E0', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>

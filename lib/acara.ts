@@ -70,7 +70,11 @@ export async function simpanDraft(db: Db, projectId: number, masukan: { nama1: s
    Syarat: order lunas, nama lengkap, minimal satu sesi, klien menyetujui versi draft ini,
    dan slug publik sudah ada (tanpa slug, undangan tidak punya alamat yang bisa dibagikan).
    Masa aktif 12 bulan dihitung sekali saat terbit pertama; terbit ulang tidak memperpanjang. */
-export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan> {
+export async function terbitkan(
+  db: Db,
+  projectId: number,
+  opsi: { olehAdmin?: boolean } = {},
+): Promise<HasilSimpan> {
   const [p] = await db.query<{ draft_config: unknown; ada_sesi: string; slug: string | null; diarsip_pada: string | null }>(
     `select draft_config, slug, diarsip_pada::text,
             (select count(*)::text from event_sessions where project_id = $1) as ada_sesi
@@ -84,7 +88,11 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
   const draft = bacaJson<KonfigurasiAcara>(p.draft_config);
   if (!draft?.nama1 || !draft?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };
-  if (!(await bolehTerbit(db, projectId))) return { ok: false, alasan: 'klien belum menyetujui versi draft ini — kirim pratinjau dulu' };
+  if (!(await bolehTerbit(db, projectId))) {
+    /* Setujui-klien itu gerbang kualitas, bukan syarat mutlak: admin boleh menerbitkan
+       atas namanya sendiri (mis. klien tidak bisa dihubungi). Keputusan dicatat di audit. */
+    if (!opsi.olehAdmin) return { ok: false, alasan: 'klien belum menyetujui versi draft ini — kirim pratinjau dulu' };
+  }
 
   await db.query(
     `update projects

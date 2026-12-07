@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const TAUTAN = [
   { href: '/dasbor', label: 'Ringkasan' },
+  { href: '/dasbor/pesanan', label: 'Pesanan' },
   { href: '/dasbor/undangan', label: 'Undangan' },
   { href: '/dasbor/template', label: 'Template' },
 ];
