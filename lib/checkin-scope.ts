@@ -8,7 +8,15 @@ export type Hasil =
    supaya petugas acara A tidak bisa check-in tamu acara B. */
 export async function checkinScope(
   db: Db,
-  input: { projectId: number; sessionId: string; petugasTgId: number; qrToken?: string; guestId?: string },
+  input: {
+    projectId: number;
+    sessionId: string;
+    /* Petugas akun (Telegram) mengisi tgId; petugas lewat link mengisi linkId. */
+    petugasTgId?: number | null;
+    petugasLinkId?: string | null;
+    qrToken?: string;
+    guestId?: string;
+  },
 ): Promise<Hasil> {
   if (!input.sessionId) return { ok: false, alasan: 'sesi belum dipilih' };
 
@@ -33,9 +41,9 @@ export async function checkinScope(
   if (t.status !== 'hadir') return { ok: false, alasan: 'tamu belum RSVP hadir untuk sesi ini' };
 
   const [baru] = await db.query<{ waktu: string }>(
-    `insert into checkins (guest_id, session_id, petugas_tg_id) values ($1, $2, $3)
+    `insert into checkins (guest_id, session_id, petugas_tg_id, petugas_link_id) values ($1, $2, $3, $4)
      on conflict (guest_id, session_id) do nothing returning waktu::text`,
-    [t.id, input.sessionId, input.petugasTgId],
+    [t.id, input.sessionId, input.petugasTgId ?? null, input.petugasLinkId ?? null],
   );
   if (baru) return { ok: true, hasil: 'baru', nama: t.nama, orang: Number(t.jumlah || 0), waktu: baru.waktu, guestId: t.id };
 

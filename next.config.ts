@@ -7,6 +7,8 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/u/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
+      /* Halaman petugas berbasis link: jangan di-cache bersama antar petugas. */
+      { source: '/s/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
       /* Musik latar: boleh di-cache di browser tamu (privat) supaya lagu yang berulang tidak diunduh lagi. */
       { source: '/u/:token/musik', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
       { source: '/u/:token/foto/:n', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },

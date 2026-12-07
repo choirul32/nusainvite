@@ -12,9 +12,11 @@ import TabGaleri from './TabGaleri';
 import TabAmplop from './TabAmplop';
 import TabMusik from './TabMusik';
 import TabTamu from './TabTamu';
+import TabPetugas from './TabPetugas';
 import TabUcapan from './TabUcapan';
 import TabPersetujuan from './TabPersetujuan';
 import { terbitkanUndangan } from './aksi';
+import { daftarPetugasLink } from '@/lib/petugas-link';
 import { Pesan } from './ui';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +29,7 @@ const TABS = [
   { kunci: 'amplop', label: 'Amplop' },
   { kunci: 'musik', label: 'Musik' },
   { kunci: 'tamu', label: 'Tamu' },
+  { kunci: 'petugas', label: 'Petugas' },
   { kunci: 'ucapan', label: 'Ucapan' },
   { kunci: 'persetujuan', label: 'Persetujuan' },
 ] as const;
@@ -96,6 +99,7 @@ export default async function DetailUndangan({
   if (!u.disetujui) syarat.push('klien belum menyetujui pratinjau');
 
   const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const petugasLink = tab === 'petugas' ? await daftarPetugasLink(s.db, projectId) : [];
 
   return (
     <>
@@ -200,6 +204,9 @@ export default async function DetailUndangan({
       {tab === 'amplop' ? <TabAmplop id={projectId} draft={draft} qrisAda={Boolean(draft.qris_path)} /> : null}
       {tab === 'musik' ? <TabMusik id={projectId} draft={draft} /> : null}
       {tab === 'tamu' ? <TabTamu id={projectId} tamu={tamu} dasarUrl={dasarUrl} slug={u.slug} /> : null}
+      {tab === 'petugas' ? (
+        <TabPetugas id={projectId} petugas={petugasLink.map((p) => ({ ...p, dasarUrl, slug: u.slug }))} />
+      ) : null}
       {tab === 'ucapan' ? <TabUcapan id={projectId} ucapan={ucapan} /> : null}
       {tab === 'persetujuan' ? (
         <TabPersetujuan
