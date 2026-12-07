@@ -150,7 +150,8 @@ export async function ubahUcapan(id: number, f: FormData) {
    lib/acara.terbitkan; di sini hanya meneruskan hasilnya ke halaman. */
 export async function terbitkanUndangan(id: number) {
   const s = await siap();
-  const h = await terbitkanDanSapuMusik(s.db, id);
+  /* Admin yang menekan tombol = menyetujui atas nama klien bila pratinjau belum disetujui. */
+  const h = await terbitkanDanSapuMusik(s.db, id, undefined, { olehAdmin: true });
   revalidatePath(`/dasbor/undangan/${id}`);
   revalidatePath('/dasbor/undangan');
   balik(id, 'mempelai', h.ok ? ok('Undangan diterbitkan') : err(h.alasan));
