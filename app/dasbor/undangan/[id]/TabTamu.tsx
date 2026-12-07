@@ -15,7 +15,13 @@ type Tamu = {
 
 /* Tab "Tamu": daftar tamu + nomor meja + tautan personal.
    Tambah tamu lewat form di tab ini; impor CSV menyusul di fase 1.6 bersama penerbitan. */
-export default function TabTamu({ id, tamu, dasarUrl, slug }: { id: number; tamu: Tamu[]; dasarUrl: string; slug: string | null }) {
+export default function TabTamu({ id, tamu, dasarUrl, slug, pengingat }: {
+  id: number;
+  tamu: Tamu[];
+  dasarUrl: string;
+  slug: string | null;
+  pengingat?: { jumlah: number; teks: string; boleh: boolean; bolehPada: string | null };
+}) {
   return (
     <>
       <Kotak>
@@ -105,6 +111,25 @@ export default function TabTamu({ id, tamu, dasarUrl, slug }: { id: number; tamu
             <button type="submit" style={tombol}>Tambah tamu</button>
           </div>
         </form>
+      </Kotak>
+
+      <Kotak>
+        <Judul sub="Salin pesan, kirim lewat WhatsApp ke tamu yang belum menjawab. Tiap tamu punya tautan sendiri.">
+          Pengingat tamu{pengingat ? ` (${pengingat.jumlah} belum menjawab)` : ''}
+        </Judul>
+        {!pengingat || pengingat.jumlah === 0 ? (
+          <p style={{ fontSize: 13, color: '#8B98B0' }}>Semua tamu sudah menjawab RSVP. Tidak ada yang perlu diingatkan.</p>
+        ) : (
+          <>
+            <textarea readOnly value={pengingat.teks} rows={6} style={{ ...input, fontFamily: 'ui-monospace, monospace', fontSize: 12 }} />
+            <form method="post" action={`/dasbor/undangan/${id}/pengingat`} style={{ marginTop: 8 }}>
+              <input type="hidden" name="jumlah" value={pengingat.jumlah} />
+              <button type="submit" disabled={!pengingat.boleh} style={{ ...tombol, background: '#fff', color: '#14233B', border: '1.5px solid #C9D0E0', padding: '8px 12px', fontSize: 13, cursor: pengingat.boleh ? 'pointer' : 'default', opacity: pengingat.boleh ? 1 : .55 }}>
+                {pengingat.boleh ? 'Tandai sudah diingatkan' : `Sudah diingatkan${pengingat.bolehPada ? ` · bisa lagi ${pengingat.bolehPada}` : ''}`}
+              </button>
+            </form>
+          </>
+        )}
       </Kotak>
     </>
   );

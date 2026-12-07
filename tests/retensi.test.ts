@@ -8,7 +8,7 @@ const { pg, db } = await siapkanDb();
 const token = (c: string) => c.repeat(40);
 
 async function siapkan() {
-  await pg.exec(`truncate audit, login_codes, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
+  await pg.exec(`truncate audit, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
   // Acara lama: sesi 2 tahun lalu
   await db.query(
     `insert into projects (id, owner_tg_id, published_config, published_at)

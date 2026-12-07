@@ -17,6 +17,7 @@ import TabUcapan from './TabUcapan';
 import TabPersetujuan from './TabPersetujuan';
 import { terbitkanUndangan } from './aksi';
 import { daftarPetugasLink } from '@/lib/petugas-link';
+import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
 import { Pesan } from './ui';
 
 export const dynamic = 'force-dynamic';
@@ -100,6 +101,21 @@ export default async function DetailUndangan({
 
   const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   const petugasLink = tab === 'petugas' ? await daftarPetugasLink(s.db, projectId) : [];
+  /* Pengingat tamu pindah dari /app: teks siap salin + penanda 3 hari. */
+  let pengingatTamu: { jumlah: number; teks: string; boleh: boolean; bolehPada: string | null } | null = null;
+  if (tab === 'tamu') {
+    const belum = await tamuBelumJawab(s.db, projectId, dasarUrl, 30);
+    const st = await statusPengingat(s.db, projectId);
+    const namaAcara = [u.nama1, u.nama2].filter(Boolean).join(' & ') || 'acara ini';
+    pengingatTamu = {
+      jumlah: belum.length,
+      teks: belum.length ? teksPengingat(namaAcara, belum) : '',
+      boleh: st.boleh,
+      bolehPada: st.bolehPada
+        ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(st.bolehPada))
+        : null,
+    };
+  }
 
   return (
     <>
@@ -203,7 +219,15 @@ export default async function DetailUndangan({
       ) : null}
       {tab === 'amplop' ? <TabAmplop id={projectId} draft={draft} qrisAda={Boolean(draft.qris_path)} /> : null}
       {tab === 'musik' ? <TabMusik id={projectId} draft={draft} /> : null}
-      {tab === 'tamu' ? <TabTamu id={projectId} tamu={tamu} dasarUrl={dasarUrl} slug={u.slug} /> : null}
+      {tab === 'tamu' ? (
+        <TabTamu
+          id={projectId}
+          tamu={tamu}
+          dasarUrl={dasarUrl}
+          slug={u.slug}
+          pengingat={pengingatTamu ?? undefined}
+        />
+      ) : null}
       {tab === 'petugas' ? (
         <TabPetugas id={projectId} petugas={petugasLink.map((p) => ({ ...p, dasarUrl, slug: u.slug }))} />
       ) : null}

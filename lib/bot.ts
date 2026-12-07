@@ -7,7 +7,6 @@ import { tamuBelumJawab, teksPengingat } from './pengingat.ts';
 import { kirimPesan, jawabCallback, editPesan, panggilBot } from './telegram-api.ts';
 import { menuUtama, submenu, judulSubmenu, GRUP, HAPUS_KEYBOARD, MENU_KECIL, perintahDariMenu, type PeranMenu } from './menu.ts';
 import { setujui, mintaRevisi, statusPersetujuan, hashDraft, pastikanTokenPratinjau, isiPratinjau } from './persetujuan.ts';
-import { buatKodeMasuk } from './kode-masuk.ts';
 import { teruskanKeAdmin, balasAdmin } from './relay.ts';
 import { kirimLinkTamu } from './link-tamu.ts';
 import { tautanTamu } from './tautan-tamu.ts';
@@ -144,7 +143,7 @@ const BANTUAN: Record<PeranMenu, string> = {
     '/acara — acara aktif dan tautan ke dashboard',
     '/lunas NI-XXXXX — tandai lunas',
     '/tolak NI-XXXXX — batalkan pesanan',
-    '/masuk — kode masuk dashboard web',
+    '/masuk — tautan masuk dashboard web',
     '/setbayar teks rekening — atur info bayar; kirim foto QRIS dengan caption /setbayar',
     '/setpaket — atur contoh (demo), poin, dan foto tiap paket',
     '',
@@ -604,14 +603,20 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     }
 
     if (peran === 'admin' || peran === 'petugas') {
+      if (peran === 'petugas') {
+        await kirim(deps, pesan.chat.id,
+          `Halo ${esc(nama)}! Kamu terdaftar sebagai <b>petugas</b>.\n\n` +
+          'Check-in sekarang lewat link akses dari admin (dashboard → undangan → tab Petugas). ' +
+          'Buka link itu di HP, pilih sesi, lalu pindai QR tamu — tidak perlu akun.');
+        return { dibalas: true };
+      }
       const https = deps.appUrl.startsWith('https://');
-      // Admin mendarat di beranda (daftar acara); petugas langsung ke check-in.
-      const tujuan = `${deps.appUrl}${peran === 'admin' ? '/app/semua' : '/app'}`;
+      const tujuan = `${deps.appUrl}/dasbor`;
       const tombol = https ? { inline_keyboard: [[{ text: 'Buka dashboard', web_app: { url: tujuan } }]] } : null;
       await kirim(deps, pesan.chat.id,
-        `Halo ${esc(nama)}! Kamu masuk sebagai <b>${peran}</b>.\n\n` +
-        (https ? 'Ketuk tombol di bawah untuk membuka halaman web.\n' : `Buka: ${esc(tujuan)}\n`) +
-        'Di browser biasa, kirim <code>/masuk</code> untuk mendapat kode masuk.', tombol);
+        `Halo ${esc(nama)}! Kamu masuk sebagai <b>admin</b>.\n\n` +
+        (https ? 'Ketuk tombol di bawah untuk membuka dashboard.\n' : `Buka: ${esc(tujuan)}\n`) +
+        'Masuk memakai email + kata sandi. Kirim /masuk kalau perlu tautannya.', tombol);
       await kirim(deps, pesan.chat.id, '<b>Menu Nusainvite</b>\nPilih kategori:', 'menu');
       await kirim(deps, pesan.chat.id, 'Menu keyboard lama dimatikan — semua tombol ada di dalam chat.', HAPUS_KEYBOARD);
     } else if (peran === 'klien') {
@@ -644,29 +649,25 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   }
 
   if (perintah === '/masuk') {
-    let projectId: number | null;
     if (peran === 'admin') {
-      projectId = null;
-    } else if (peran === 'petugas') {
-      const [m] = await deps.db.query<{ project_id: string }>(
-        `select project_id::text from members where tg_id = $1 and peran = 'petugas' order by project_id desc limit 1`,
-        [pesan.from.id],
-      );
-      if (!m) { await kirim(deps, pesan.chat.id, 'Akses petugasmu tidak ditemukan. Hubungi admin.'); return { dibalas: true }; }
-      projectId = Number(m.project_id);
-    } else if (peran === 'klien') {
-      await kirim(deps, pesan.chat.id, DIKERJAKAN_ADMIN);
-      return { dibalas: true };
-    } else {
-      await kirim(deps, pesan.chat.id, 'Halaman masuk hanya untuk admin dan petugas check-in.');
+      await kirim(deps, pesan.chat.id,
+        `<b>Masuk dashboard</b>\n` +
+        `Buka ${esc(deps.appUrl)}/masuk dan masuk dengan email + kata sandi admin.\n\n` +
+        `Belum punya kata sandi? Minta pemilik menjalankan scripts/tambah-admin.ts.`);
       return { dibalas: true };
     }
-    const { kode } = await buatKodeMasuk(deps.db, { tgId: pesan.from.id, projectId });
-    await kirim(deps, pesan.chat.id,
-      `<b>Kode masuk</b>\n` +
-      `<code>${esc(kode)}</code>\n\n` +
-      `Buka ${esc(deps.appUrl)}/masuk lalu tempel kode di atas.\n` +
-      `Berlaku 15 menit dan hanya bisa dipakai sekali.`);
+    if (peran === 'petugas') {
+      await kirim(deps, pesan.chat.id,
+        'Check-in sekarang lewat link akses, bukan kode.\n' +
+        'Minta admin membuka dashboard → undangan → tab <b>Petugas</b>, lalu kirimkan link untukmu. ' +
+        'Link itu langsung membuka pemindai QR tanpa akun.');
+      return { dibalas: true };
+    }
+    if (peran === 'klien') {
+      await kirim(deps, pesan.chat.id, DIKERJAKAN_ADMIN);
+      return { dibalas: true };
+    }
+    await kirim(deps, pesan.chat.id, 'Halaman masuk hanya untuk admin dan petugas check-in.');
     return { dibalas: true };
   }
 
