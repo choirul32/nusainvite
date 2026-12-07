@@ -1,6 +1,7 @@
 import { setMeja } from './aksi';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import TautanSalin from './TautanSalin';
+import { tautanTamu } from '@/lib/tautan-tamu';
 
 type Tamu = {
   id: string;
@@ -14,7 +15,7 @@ type Tamu = {
 
 /* Tab "Tamu": daftar tamu + nomor meja + tautan personal.
    Tambah tamu lewat form di tab ini; impor CSV menyusul di fase 1.6 bersama penerbitan. */
-export default function TabTamu({ id, tamu, dasarUrl }: { id: number; tamu: Tamu[]; dasarUrl: string }) {
+export default function TabTamu({ id, tamu, dasarUrl, slug }: { id: number; tamu: Tamu[]; dasarUrl: string; slug: string | null }) {
   return (
     <>
       <Kotak>
@@ -63,8 +64,8 @@ export default function TabTamu({ id, tamu, dasarUrl }: { id: number; tamu: Tamu
                     </td>
                     <td style={{ padding: '9px 10px' }}>
                       {/* Tautan penuh, bukan potongan: admin harus bisa menyalinnya untuk dikirim
-                          ke tamu. Alamat lama /u/<token> dialihkan otomatis ke /{slug}/to/<token>. */}
-                      <TautanSalin nilai={`${dasarUrl}/u/${t.token}`} label={`Tautan undangan ${t.nama}`} />
+                          ke tamu. Proyek lama tanpa slug tetap memakai /u/<token>. */}
+                      <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan undangan ${t.nama}`} />
                     </td>
                     <td style={{ padding: '9px 10px', color: t.dibukaPada ? '#1B7A4B' : '#8B98B0', fontSize: 12 }}>
                       {t.dibukaPada ? 'sudah' : 'belum'}

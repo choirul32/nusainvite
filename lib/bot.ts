@@ -10,6 +10,7 @@ import { setujui, mintaRevisi, statusPersetujuan, hashDraft, pastikanTokenPratin
 import { buatKodeMasuk } from './kode-masuk.ts';
 import { teruskanKeAdmin, balasAdmin } from './relay.ts';
 import { kirimLinkTamu } from './link-tamu.ts';
+import { tautanTamu } from './tautan-tamu.ts';
 import { modeKlienAktif, setModeKlien, adaPetaRelay, hapusDataUji } from './mode-uji.ts';
 import { pasangPerintahChat } from './perintah-bot.ts';
 import { tukarKodeKlien } from './tautan-klien.ts';
@@ -583,11 +584,13 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   if (perintah === '/start') {
     // Deep link: /start <token tamu> atau /start NI-XXXXX
     if (/^[A-Za-z0-9_-]{32,64}$/.test(argumen)) {
-      const [g] = await deps.db.query<{ ada: string }>(`select 1 as ada from guests where token = $1 and dihapus_pada is null`, [argumen]);
+      const [g] = await deps.db.query<{ slug: string | null }>(
+        `select p.slug from guests g join projects p on p.id = g.project_id
+          where g.token = $1 and g.dihapus_pada is null`, [argumen]);
       if (g) {
         await kirim(deps, pesan.chat.id,
           'Undangan kamu sudah siap. Ketuk tombol di bawah untuk membukanya.',
-          { inline_keyboard: [[{ text: 'Buka undangan', url: `${deps.appUrl}/u/${argumen}` }]] });
+          { inline_keyboard: [[{ text: 'Buka undangan', url: tautanTamu(deps.appUrl, g.slug, argumen) }]] });
         return { dibalas: true };
       }
     }

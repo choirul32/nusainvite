@@ -1,4 +1,5 @@
 import type { Db } from './db';
+import { tautanTamu } from './tautan-tamu.ts';
 
 /* Pengingat tamu yang belum menjawab RSVP (checklist A14.04).
    Tamu tidak punya akun Telegram di MVP, jadi pengingat = daftar link pribadi
@@ -9,9 +10,9 @@ export const JEDA_PENGINGAT_HARI = 3;
 export type TamuBelumJawab = { nama: string; link: string };
 
 export async function tamuBelumJawab(db: Db, projectId: number, appUrl: string, batas = 100): Promise<TamuBelumJawab[]> {
-  const rows = await db.query<{ nama: string; token: string }>(
-    `select g.nama, g.token
-       from guests g
+  const rows = await db.query<{ nama: string; token: string; slug: string | null }>(
+    `select g.nama, g.token, p.slug
+       from guests g join projects p on p.id = g.project_id
       where g.project_id = $1 and g.dihapus_pada is null
         and not exists (
           select 1 from rsvp r join event_sessions s on s.id = r.session_id
@@ -21,7 +22,7 @@ export async function tamuBelumJawab(db: Db, projectId: number, appUrl: string, 
     [projectId, batas],
   );
   const dasar = appUrl.replace(/\/+$/, '');
-  return rows.map((r) => ({ nama: r.nama, link: `${dasar}/u/${r.token}` }));
+  return rows.map((r) => ({ nama: r.nama, link: tautanTamu(dasar, r.slug, r.token) }));
 }
 
 export type StatusPengingat = { boleh: boolean; terakhir: string | null; bolehPada: string | null };

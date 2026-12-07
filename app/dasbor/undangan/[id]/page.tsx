@@ -199,7 +199,7 @@ export default async function DetailUndangan({
       ) : null}
       {tab === 'amplop' ? <TabAmplop id={projectId} draft={draft} qrisAda={Boolean(draft.qris_path)} /> : null}
       {tab === 'musik' ? <TabMusik id={projectId} draft={draft} /> : null}
-      {tab === 'tamu' ? <TabTamu id={projectId} tamu={tamu} dasarUrl={dasarUrl} /> : null}
+      {tab === 'tamu' ? <TabTamu id={projectId} tamu={tamu} dasarUrl={dasarUrl} slug={u.slug} /> : null}
       {tab === 'ucapan' ? <TabUcapan id={projectId} ucapan={ucapan} /> : null}
       {tab === 'persetujuan' ? (
         <TabPersetujuan

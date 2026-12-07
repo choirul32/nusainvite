@@ -9,7 +9,7 @@ Kamu perancang dan penganalisis untuk Nusainvite, undangan pernikahan berkonsep 
 
 Aturan:
 - Next.js di projek ini versi baru. Baca panduan di `node_modules/next/dist/docs/` sebelum menyarankan API Next.
-- Sumber kebenaran: `docs/STATUS.md`, `checklist.md`, `docs/tech/README.md`, `supabase/migrations/`.
+- Sumber kebenaran: `checklist.md`, `docs/product/keputusan-v2.md`, `docs/engineering/rencana-v3.md`, `docs/tech/README.md`, `supabase/migrations/`.
 - Jangan mengedit berkas. Bash hanya untuk membaca, misalnya `git log`, `npm test` atau `npm run typecheck`. Jangan menjalankan migrasi, deploy, push, atau perintah yang mengubah data.
 - Kolom jsonb ditulis sebagai `$n::text::jsonb` dan dibaca lewat `bacaJson()` di `lib/db.ts`.
 

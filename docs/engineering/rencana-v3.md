@@ -34,6 +34,22 @@ tentang token, pemeliharaan, dan arsitektur.
 14. Notifikasi admin: kolom `tg_id` di `admin_users`.
 15. Token pratinjau: kedaluwarsa 14 hari, rotasi saat kirim ulang, rate limit.
 
+## Status pelaksanaan
+
+Diperbarui 7 Des 2026 (setelah `64c39e0`).
+
+- [x] 0.1 `tests/bantu.ts` — semua berkas tes memakai `siapkanDb()`; sisa 4 berkas
+      (`isi`, `musik` ×2, `waktu`) dimigrasi di commit ini.
+- [x] 0.2 `TemaBiru.tsx` → `app/u/_template/tema-biru.tsx`; salinan lama dihapus.
+- [~] 0.3 `/u/[token]` **belum dihapus**: proyek yang sudah terbit (`projects.slug`
+      masih NULL) akan 404 kalau rute lama dicabut. Butuh backfill slug dulu —
+      termasuk membuat slug di jalur `pastikanProyek()` (pesanan lunas lewat bot),
+      bukan hanya di dashboard. Tautan yang **dibuat baru** sudah memakai
+      `/{slug}/to/{token}` lewat `lib/tautan-tamu.ts` (bot `/link`, CSV tamu,
+      pengingat, tautan di dashboard, redirect RSVP).
+- [x] 0.4 `nilaiWaktuWib` kini re-export `isoKeInputWib` dari `lib/waktu.ts`.
+- [x] 0.5 Dokumen basi dipindah ke `docs/arsip/` + banner.
+
 ## Urutan kerja
 
 ### Langkah 0 — Bersih-bersih (tanpa fitur baru)

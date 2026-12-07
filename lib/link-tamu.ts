@@ -1,16 +1,20 @@
 import type { Db } from './db';
 import { keCsv } from './csv.ts';
+import { tautanTamu } from './tautan-tamu.ts';
 import { kirimPesan, kirimDokumen, pecahPesan } from './telegram-api.ts';
 
 export type LinkTamu = { nama: string; kuota: number; link: string };
 
 export async function daftarLinkTamu(db: Db, projectId: number, appUrl: string): Promise<LinkTamu[]> {
   const dasar = appUrl.replace(/\/+$/, '');
-  const baris = await db.query<{ nama: string; kuota: number; token: string }>(
-    `select nama, kuota, token from guests where project_id = $1 and dihapus_pada is null order by nama, id`,
+  const baris = await db.query<{ nama: string; kuota: number; token: string; slug: string | null }>(
+    `select g.nama, g.kuota, g.token, p.slug
+       from guests g join projects p on p.id = g.project_id
+      where g.project_id = $1 and g.dihapus_pada is null
+      order by g.nama, g.id`,
     [projectId],
   );
-  return baris.map((b) => ({ nama: b.nama, kuota: Number(b.kuota), link: `${dasar}/u/${b.token}` }));
+  return baris.map((b) => ({ nama: b.nama, kuota: Number(b.kuota), link: tautanTamu(dasar, b.slug, b.token) }));
 }
 
 /* Pesan teks polos (tanpa parse_mode), tiap pesan <= 4000 karakter, tidak memotong baris. */
