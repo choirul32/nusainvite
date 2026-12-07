@@ -4,6 +4,7 @@ import { tambahTamu } from '@/lib/tamu';
 import { validasiTamuCsv, keCsv } from '@/lib/csv';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 import { catatLog } from '@/lib/log';
+import { tautanTamu } from '@/lib/tautan-tamu';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,15 +12,16 @@ export async function GET() {
   const a = await sesiAdmin();
   if (!a) return NextResponse.json({ ok: false, alasan: 'belum masuk sebagai admin' }, { status: 401 });
   const { sesi: s, db } = a;
-  const baris = await db.query<{ nama: string; kuota: number; token: string; kategori: string }>(
-    `select nama, kuota, token, kategori from guests
-      where project_id = $1 and dihapus_pada is null order by nama`,
+  const baris = await db.query<{ nama: string; kuota: number; token: string; kategori: string; slug: string | null }>(
+    `select g.nama, g.kuota, g.token, g.kategori, p.slug
+       from guests g join projects p on p.id = g.project_id
+      where g.project_id = $1 and g.dihapus_pada is null order by g.nama`,
     [s.projectId],
   );
   const dasar = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   const csv = keCsv([
     ['nama', 'kuota', 'kategori', 'link'],
-    ...baris.map((b) => [b.nama, b.kuota, b.kategori || '', `${dasar}/u/${b.token}`]),
+    ...baris.map((b) => [b.nama, b.kuota, b.kategori || '', tautanTamu(dasar, b.slug, b.token)]),
   ]);
   return new NextResponse(csv, {
     headers: {

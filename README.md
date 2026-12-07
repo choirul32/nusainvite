@@ -19,10 +19,9 @@ cp .env.example .env.local     # DATABASE_URL + token bot
 npm run dev
 ```
 
-- PRD: `docs/prd.md`
-- **Keputusan produk terbaru (v2): `docs/product/keputusan-v2.md`** — menggantikan asumsi PRD yang bertentangan
-- **Rencana kerja v2: `docs/engineering/rencana-v2.md`** (7 fase, 3 tahap)
-- Profil & stack: `docs/app-profile.md`
+- **Keputusan produk: `docs/product/keputusan-v2.md`**
+- **Rencana kerja: `docs/engineering/rencana-v3.md`** (urutan terkini; v2 tersimpan sebagai riwayat)
+- Dokumen lama: `docs/arsip/` (tidak dipakai lagi)
 - Arsitektur & ADR: `docs/tech/README.md`
 - Database: `supabase/migrations/`
 - Design system: `docs/design/style-guide.md` · 12 layar di `docs/design/mini-app/`

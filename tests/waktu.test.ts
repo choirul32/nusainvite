@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import type { Db } from '../lib/db.ts';
+import { siapkanDb } from './bantu.ts';
 import { waktuWibKeIso, isoKeInputWib } from '../lib/waktu.ts';
 import { ambilAcara, tambahSesi, ubahSesi, simpanDraft } from '../lib/acara.ts';
 
@@ -22,11 +20,7 @@ test('nilai awal datetime-local ditampilkan dalam WIB, dari format timestamptz a
 });
 
 test('sesi dari form dashboard tersimpan sebagai WIB, bukan UTC', async () => {
-  const pg = new PGlite();
-  const db: Db = { query: async (sql, params = []) => (await pg.query(sql, params as never[])).rows as never };
-  for (const f of fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) {
-    await pg.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'));
-  }
+  const { db } = await siapkanDb();
   await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config) values (1, 900, '{"nama1":"A","nama2":"B"}'::jsonb, '{}'::jsonb)`);
 
   assert.deepEqual(await tambahSesi(db, 1, { nama: 'Akad', mulai: '2027-02-20T09:00' }), { ok: true });

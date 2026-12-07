@@ -5,6 +5,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { gagal } from '@/lib/http';
 import { catatLog } from '@/lib/log';
 import { catatMetrikTamu } from '@/lib/metrik';
+import { tautanTamu, slugDariToken } from '@/lib/tautan-tamu';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,11 +28,14 @@ export async function POST(req: Request) {
   const host = req.headers.get('host') || '';
   if (asal && !asal.endsWith(host)) return gagal('origin tidak cocok', 403);
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return NextResponse.redirect(new URL('/u/tidak-valid', req.url), 303);
+  const dbAwal = await getDb();
+  const slug = await slugDariToken(dbAwal, token).catch(() => null);
+  const kembaliKe = (q: string) => new URL(`${tautanTamu(new URL(req.url).origin, slug, token)}?${q}`, req.url);
   const terlaluSering = dibatasi(token);
   if (terlaluSering && req.headers.get('x-rsvp-json') === '1') return NextResponse.json({ ok: false, galat: 'Terlalu sering. Coba lagi sebentar.' }, { status: 429 });
-  if (terlaluSering) return NextResponse.redirect(new URL(`/u/${token}?rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`, req.url), 303);
+  if (terlaluSering) return NextResponse.redirect(kembaliKe(`rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`), 303);
 
-  const db = await getDb();
+  const db = dbAwal;
   let terakhirGalat = '';
   for (const [kunci, nilai] of form.entries()) {
     if (!kunci.startsWith('status_')) continue;
@@ -56,8 +60,6 @@ export async function POST(req: Request) {
     return NextResponse.json(terakhirGalat ? { ok: false, galat: terakhirGalat } : { ok: true }, { status: terakhirGalat ? 400 : 200 });
   }
 
-  const url = terakhirGalat
-    ? new URL(`/u/${token}?rsvp=${encodeURIComponent(terakhirGalat)}`, req.url)
-    : new URL(`/u/${token}?rsvp=ok`, req.url);
+  const url = kembaliKe(terakhirGalat ? `rsvp=${encodeURIComponent(terakhirGalat)}` : 'rsvp=ok');
   return NextResponse.redirect(url, 303);
 }

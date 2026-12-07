@@ -1,3 +1,7 @@
+> **Dokumen arsip.** Disimpan untuk jejak keputusan; isinya sudah digantikan.
+> Yang berlaku sekarang: `docs/product/keputusan-v2.md` (produk),
+> `docs/engineering/rencana-v3.md` (urutan kerja), `checklist.md` (kesiapan).
+
 # Profil Aplikasi — Undangan Boarding Pass
 
 Diperbarui: 2 Des 2026 · sumber: PRD pengguna + pembacaan 12 layar desain (`docs/design/mini-app/`)

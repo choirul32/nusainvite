@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { getDb, dbSiap } from '@/lib/db';
 import { ambilUndangan } from '@/lib/undangan';
+import { tautanTamu } from '@/lib/tautan-tamu';
 import { tambahUcapan } from '@/lib/ucapan';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 import { catatLog } from '@/lib/log';
@@ -32,8 +33,7 @@ export async function POST(req: Request) {
   /* Slug dipakai untuk menyusun URL tujuan redirect. Bisa kosong untuk data lama. */
   const slug = String(f.get('slug') || '');
   const kembali = (q: string) => {
-    const dasar = slug ? `/${slug}/to/${token}` : `/u/${token}`;
-    return NextResponse.redirect(new URL(`${dasar}?${q}#ucapan`, req.url), 303);
+    return NextResponse.redirect(new URL(`${tautanTamu('', slug || null, token)}?${q}#ucapan`, req.url), 303);
   };
 
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) {
