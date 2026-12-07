@@ -8,7 +8,7 @@ const { pg, db } = await siapkanDb();
 const OWNER = 900;
 
 async function siapkan() {
-  await pg.exec(`truncate audit, login_codes, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
+  await pg.exec(`truncate audit, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
   await db.query(`insert into projects (id, owner_tg_id) values (1, $1)`, [OWNER]);
   await db.query(`insert into members (project_id, tg_id, nama, peran) values (1, $1, 'Rani', 'klien')`, [OWNER]);
 }

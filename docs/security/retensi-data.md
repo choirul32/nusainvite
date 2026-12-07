@@ -13,10 +13,9 @@ Kebijakan ini mengatur berapa lama data disimpan, siapa yang boleh menghapus, da
 | Acara | `projects` | nama pasangan, tanggal, lokasi, konfigurasi, ID Telegram pemilik | 12 bulan setelah acara |
 | Tamu | `guests` | nama, kategori, kuota, token undangan, token QR, waktu dibuka | 12 bulan setelah acara |
 | RSVP | `rsvp` | status hadir, jumlah orang, waktu perubahan | 12 bulan setelah acara |
-| Check-in | `checkins` | waktu scan, sesi, ID petugas | 12 bulan setelah acara |
+| Check-in | `checkins` | waktu scan, sesi, ID petugas akun atau link | 12 bulan setelah acara |
 | Audit | `audit` | aktor, aksi, entitas, waktu, detail teknis | 24 bulan |
 | Pesanan | `orders` | kode pesanan, nominal, status, ID bukti transfer Telegram | 24 bulan sejak pesanan dibuat |
-| Kode masuk | `login_codes` | hash kode, waktu pakai dan kedaluwarsa | 30 hari setelah kedaluwarsa |
 | Update bot | `bot_updates` | ID update Telegram | 30 hari |
 
 Pengecualian: acara yang punya pesanan `lunas` atau `menunggu_verifikasi` disimpan sampai pesanan berumur 24 bulan. Alasannya, catatan transaksi harus utuh; data tamu ikut karena berada dalam satu baris acara. Setelah 24 bulan, seluruh acara dihapus.
@@ -104,8 +103,7 @@ delete from projects p
        );
 -- 3. Audit lebih dari 24 bulan.
 delete from audit where waktu < now() - interval '24 months';
--- 4. Kode masuk dan update bot yang sudah tidak berguna.
-delete from login_codes where kedaluwarsa_pada < now() - interval '30 days';
+-- 4. Update bot yang sudah tidak berguna (kode masuk tidak ada lagi; petugas memakai link).
 delete from bot_updates where diterima < now() - interval '30 days';
 commit;
 vacuum (analyze) guests, audit;

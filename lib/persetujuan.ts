@@ -30,10 +30,15 @@ export async function hashDraft(db: Db, projectId: number): Promise<string | nul
   return createHash('sha256').update(isi).digest('hex');
 }
 
+/* Umur tautan pratinjau. Klien boleh menyimpan tautannya, tapi tidak selamanya:
+   setelah 14 hari admin harus mengirim ulang (token baru) supaya akses tetap terkendali. */
+export const UMUR_PRATINJAU_HARI = 14;
+
 export async function pastikanTokenPratinjau(db: Db, projectId: number): Promise<string> {
   const baru = randomBytes(32).toString('base64url');
   const [u] = await db.query<{ pratinjau_token: string }>(
-    `update projects set pratinjau_token = $2 where id = $1 and pratinjau_token is null returning pratinjau_token`,
+    `update projects set pratinjau_token = $2, pratinjau_token_dibuat = now()
+      where id = $1 and pratinjau_token is null returning pratinjau_token`,
     [projectId, baru],
   );
   if (u) return u.pratinjau_token;
@@ -42,9 +47,26 @@ export async function pastikanTokenPratinjau(db: Db, projectId: number): Promise
   return p.pratinjau_token;
 }
 
+/* Kirim ulang pratinjau = token baru. Tautan lama langsung mati, jadi tautan yang
+   pernah bocor tidak bisa dipakai lagi setelah admin mengirim ulang. */
+export async function putarTokenPratinjau(db: Db, projectId: number): Promise<string> {
+  const baru = randomBytes(32).toString('base64url');
+  const [u] = await db.query<{ pratinjau_token: string }>(
+    `update projects set pratinjau_token = $2, pratinjau_token_dibuat = now()
+      where id = $1 returning pratinjau_token`,
+    [projectId, baru],
+  );
+  if (!u) throw new Error('acara tidak ditemukan');
+  return u.pratinjau_token;
+}
+
+/* Token sah = polanya benar, milik sebuah acara, dan belum lewat 14 hari. */
+const SARING_TOKEN = `pratinjau_token = $1
+  and (pratinjau_token_dibuat is null or pratinjau_token_dibuat > now() - interval '${UMUR_PRATINJAU_HARI} days')`;
+
 export async function acaraDariTokenPratinjau(db: Db, token: string): Promise<Acara | null> {
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token || '')) return null;
-  const [p] = await db.query<{ id: string }>(`select id::text from projects where pratinjau_token = $1`, [token]);
+  const [p] = await db.query<{ id: string }>(`select id::text from projects where ${SARING_TOKEN}`, [token]);
   if (!p) return null;
   return ambilAcara(db, Number(p.id));
 }
@@ -126,11 +148,8 @@ export async function setujuiLewatToken(
   a: { token: string; hashAwal: string },
 ): Promise<HasilPersetujuan> {
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(a.token || '')) return { ok: false, alasan: 'Tautan pratinjau tidak sah.' };
-  const [p] = await db.query<{ id: string }>(
-    `select id::text from projects where pratinjau_token = $1`,
-    [a.token],
-  );
-  if (!p) return { ok: false, alasan: 'Tautan pratinjau tidak ditemukan.' };
+  const [p] = await db.query<{ id: string }>(`select id::text from projects where ${SARING_TOKEN}`, [a.token]);
+  if (!p) return { ok: false, alasan: 'Tautan pratinjau tidak ditemukan atau sudah kedaluwarsa. Minta admin mengirim ulang.' };
   return setujuiInti(db, { projectId: Number(p.id), hashAwal: a.hashAwal, oleh: 'pratinjau-token', auditAktor: 0 });
 }
 
@@ -156,8 +175,8 @@ export async function mintaRevisiLewatToken(
   a: { token: string; bagian: { bagian: string; catatan: string }[] },
 ): Promise<HasilPersetujuan & { jumlah?: number }> {
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(a.token || '')) return { ok: false, alasan: 'Tautan pratinjau tidak sah.' };
-  const [p] = await db.query<{ id: string }>(`select id::text from projects where pratinjau_token = $1`, [a.token]);
-  if (!p) return { ok: false, alasan: 'Tautan pratinjau tidak ditemukan.' };
+  const [p] = await db.query<{ id: string }>(`select id::text from projects where ${SARING_TOKEN}`, [a.token]);
+  if (!p) return { ok: false, alasan: 'Tautan pratinjau tidak ditemukan atau sudah kedaluwarsa. Minta admin mengirim ulang.' };
 
   const { catatRevisi, bagianSah } = await import('./revisi.ts');
   const masuk = a.bagian.filter((x) => bagianSah(x.bagian) && String(x.catatan || '').trim().length >= 3);

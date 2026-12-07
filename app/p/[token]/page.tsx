@@ -55,13 +55,12 @@ export default async function PratinjauKlien({ params, searchParams }: Params) {
       guest: { nama: 'Nama Tamu Contoh', kategori: 'Keluarga', kuota: 2, qrToken: null, nomorMeja: 'Meja 7' },
       ucapan,
     },
-    /* Aset pratinjau memakai /api/foto dan /api/musik yang menerima ?p=<token pratinjau>.
-       Bukan /u/pratinjau/... — rute itu dihapus bersama app/u/[token]. */
+    /* Aset pratinjau memakai rute /p/<token>/... milik halaman ini. */
     {
       slug: null,
-      musik: a.draft.musik_path ? `/api/musik?p=${token}` : null,
+      musik: a.draft.musik_path ? `/p/${token}/musik` : null,
       qr: null,
-      foto: (slot, n) => (n == null ? `/api/foto?p=${token}&n=${slot}` : `/api/foto?p=${token}&n=${n}`),
+      foto: (slot, n) => (n == null ? `/p/${token}/foto/${slot}` : `/p/${token}/foto/${n}`),
     },
     new Date(),
     /* Token pratinjau bukan token tamu: form RSVP/ucapan tidak boleh aktif di sini. */

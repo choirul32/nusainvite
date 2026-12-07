@@ -1,25 +1,26 @@
 # API Nusainvite (v1, tanpa prefix versi di URL)
 
 Semua respons JSON memakai bentuk `{ ok, ... }`; kegagalan memakai `{ ok:false, alasan }` atau `{ ok:false, error }`.
-Autentikasi: cookie sesi `bp_sesi` (HMAC, 30 hari) atau header rahasia untuk webhook.
+Autentikasi: cookie admin `nx_admin` (HMAC, 7 hari) untuk dashboard, token di URL untuk tamu/pratinjau/petugas, atau header rahasia untuk webhook.
 
 | Metode | Path | Akses | Keterangan |
 | --- | --- | --- | --- |
 | GET | `/api/health` | publik | `{ ok, db, waktu }` |
-| POST | `/api/auth/telegram` | publik | Tukar `initData` Mini App jadi cookie; 401/403/429 |
-| POST | `/api/auth/kode` | publik | Tukar kode `/masuk` dari bot jadi cookie; form (303) atau JSON; sekali pakai, 15 menit |
-| POST | `/api/rsvp` | tamu | Form RSVP per sesi; 303 ke `/u/<token>?rsvp=ok` |
-| POST | `/api/checkin` | petugas/pemilik | JSON atau form; idempoten, 400 bila ganda |
-| POST | `/api/anggota` | pemilik | `aksi=tambah|cabut`, `tgId`, `nama` (opsional) |
-| POST | `/api/pengingat` | pemilik | Catat pengingat ke tamu yang belum RSVP; dibatasi sekali per 3 hari |
-| POST | `/api/unggah` | pemilik/petugas | Multipart `berkas`; JPG/PNG/WebP maks 5 MB; balikan path + signed URL 10 menit |
-| POST | `/api/acara` | pemilik | `aksi=draft|terbit` |
-| POST | `/api/sesi` | pemilik | `aksi=tambah|hapus` |
-| GET | `/api/tamu` | pemilik | Unduh CSV tamu |
-| POST | `/api/tamu` | pemilik | `aksi=tambah|impor|hapus` (multipart) |
+| POST | `/api/auth/masuk` | publik | Form email + kata sandi → cookie `nx_admin`; 303 ke `/dasbor`, 429 bila terlalu sering |
+| POST | `/api/auth/keluar` | admin | Hapus cookie lalu 303 ke `/masuk` |
+| POST | `/api/rsvp` | tamu | Form RSVP per sesi; 303 kembali ke tautan undangan tamu |
+| POST | `/api/ucapan` | tamu | Form ucapan; 303 ke `#ucapan` |
+| POST | `/api/pratinjau` | klien | `aksi=setuju|revisi` untuk draft; token pratinjau di body |
+| POST | `/api/petugas/checkin` | petugas (link) | JSON/form `{token, sessionId, qrToken|guestId}`; idempoten, 401 link dicabut, 429 |
+| GET | `/api/petugas/tamu` | petugas (link) | Cari nama tamu di acara pemilik link, maks 8 hasil |
+| GET | `/api/gambar` | publik | Proksi gambar eksternal (batas ukuran) |
 | POST | `/api/telegram` | Telegram | Webhook bot; header `x-telegram-bot-api-secret-token` |
+| GET | `/api/cron/rekap` | rahasia | Rekap harian ke admin |
+
+Aksi dashboard (tambah tamu, sesi, petugas, kirim pratinjau, unggah) memakai
+Server Action / route di bawah `/dasbor/...`, bukan `/api`. Tidak ada API Mini App lagi.
 
 Perubahan yang memutus kompatibilitas akan memakai `/api/v2/...`; saat ini semua dianggap v1.
-Batas laju: masuk 20/menit/IP, RSVP 12/menit/token, check-in 60/menit/IP+acara, webhook 120/menit/IP, unggah 20/menit/IP.
+Batas laju: masuk 20/menit/IP, RSVP 12/menit/token, check-in petugas 60/menit/IP+link, webhook 120/menit/IP.
 
 Bentuk respons seragam (`lib/http.ts`): sukses `{ ok: true, ... }`, gagal `{ ok: false, alasan, error }` — `alasan` dan `error` berisi kalimat yang sama supaya klien lama tetap kompatibel.

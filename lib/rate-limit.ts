@@ -34,6 +34,8 @@ export const pembatas = {
   /* Ucapan tampil langsung tanpa moderasi, jadi batasnya lebih ketat daripada RSVP. */
   ucapan: new PembatasLaju({ batas: 5, jendelaMs: 60_000 }),
   checkin: new PembatasLaju({ batas: 60, jendelaMs: 60_000 }),
+  /* Tautan pratinjau bisa ditebak-tebak; batasi per IP + token. */
+  pratinjau: new PembatasLaju({ batas: 10, jendelaMs: 60_000 }),
   telegram: new PembatasLaju({ batas: 120, jendelaMs: 60_000 }),
   unggah: new PembatasLaju({ batas: 20, jendelaMs: 60_000 }),
 };

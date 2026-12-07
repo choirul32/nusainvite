@@ -24,6 +24,12 @@ export default function Beranda() {
           >
             Masuk pengelola
           </Link>
+          <Link
+            href="/template"
+            style={{ border: '1.5px solid #3A4A66', color: '#fff', textDecoration: 'none', padding: '12px 20px', borderRadius: 12 }}
+          >
+            Lihat paket &amp; contoh
+          </Link>
           <a
             href={`https://t.me/${bot}`}
             style={{ border: '1.5px solid #3A4A66', color: '#fff', textDecoration: 'none', padding: '12px 20px', borderRadius: 12 }}

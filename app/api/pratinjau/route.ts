@@ -3,6 +3,7 @@ import { getDb, dbSiap } from '@/lib/db';
 import { setujuiLewatToken, mintaRevisiLewatToken } from '@/lib/persetujuan';
 import { BAGIAN, type Bagian } from '@/lib/revisi';
 import { catatLog } from '@/lib/log';
+import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,11 @@ export async function POST(req: Request) {
 
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) {
     return NextResponse.json({ ok: false, alasan: 'Tautan pratinjau tidak sah' }, { status: 400 });
+  }
+
+  const batas = pembatas.pratinjau.coba(`${kunciIp(req)}:${token.slice(0, 8)}`);
+  if (!batas.boleh) {
+    return NextResponse.json({ ok: false, alasan: 'Terlalu banyak permintaan. Coba lagi sebentar.' }, { status: 429 });
   }
 
   const db = await getDb();

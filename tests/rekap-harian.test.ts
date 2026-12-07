@@ -6,7 +6,7 @@ import { siapkanDb } from './bantu.ts';
 const { pg, db } = await siapkanDb();
 
 async function siapkan() {
-  await pg.exec(`truncate audit, login_codes, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
+  await pg.exec(`truncate audit, rsvp, checkins, guests, event_sessions, members, projects restart identity cascade`);
   await db.query(`insert into projects (id, owner_tg_id, published_config, published_at) values (1, 900, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now())`);
   await db.query(`insert into event_sessions (id, project_id, nama, mulai) values (1, 1, 'Resepsi', now())`);
   await db.query(`insert into guests (project_id, nama, kuota, token, qr_token) values (1, 'Ani', 2, $1, $2)`, ['a'.repeat(40), 'b'.repeat(40)]);

@@ -50,6 +50,21 @@ Diperbarui 7 Des 2026 (setelah `64c39e0`).
 - [x] 0.4 `nilaiWaktuWib` kini re-export `isoKeInputWib` dari `lib/waktu.ts`.
 - [x] 0.5 Dokumen basi dipindah ke `docs/arsip/` + banner.
 
+**Langkah 1 — selesai (`df27984`).** Admin membuat link per petugas di tab
+*Petugas*; halaman `/s/<token>` (pilih sesi, pindai QR, cari nama) mencatat
+`checkins.petugas_link_id`; link dicabut = baris dihapus. Migrasi `0015`.
+
+**Langkah 2 — selesai.** `/app`, 15 route `/api` Mini App, `/api/auth/kode`,
+`/api/auth/telegram`, `login_codes` (migrasi `0016`), `lib/kode-masuk.ts`,
+`lib/pengelola.ts`,
+`app/c/[token]`, `lib/beranda.ts`, dan `lib/langkah-acara.ts` dihapus.
+Pengingat tamu pindah ke tab Tamu dashboard; CSV tamu pindah ke
+`/dasbor/undangan/[id]/tamu` (GET); pratinjau draft memakai
+`/p/<token>/foto/...` dan `/p/<token>/musik`. Bot `/masuk` kini memberi tautan
+dashboard untuk admin dan menjelaskan link akses untuk petugas. 4 berkas tes
+Mini App (`dashboard`, `dashboard-tahap1`, `kode-masuk`, `e2e-alur`) dihapus;
+`bot.test.ts` disesuaikan.
+
 ## Urutan kerja
 
 ### Langkah 0 — Bersih-bersih (tanpa fitur baru)

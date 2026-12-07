@@ -24,7 +24,7 @@ function pesan(text: string, from = 900, updateId = id++): Update {
 }
 
 async function siapkan() {
-  await pg.exec(`truncate bot_updates, login_codes, rsvp, checkins, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
+  await pg.exec(`truncate bot_updates, rsvp, checkins, audit, guests, event_sessions, members, orders, projects restart identity cascade`);
   await db.query(`insert into projects (id, owner_tg_id, draft_config, published_config, published_at)
     values (1, 900, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, '{"nama1":"Rani","nama2":"Dimas"}'::jsonb, now())`);
   await db.query(`insert into event_sessions (id, project_id, nama, mulai) values (1, 1, 'Resepsi', now())`);
@@ -172,7 +172,7 @@ test('klien mengirim /terbit, /tema, /tamu, /sesi, /petugas, /buat, /masuk: dito
     await tanganiUpdate(deps, pesan(c));
     assert.match(terkirim[0].body.text, /Bagian ini dikerjakan admin\. Kirim pesan biasa di chat ini/, c);
   }
-  const [{ n }] = await db.query<{ n: string }>(`select count(*)::text n from login_codes`);
+  const [{ n }] = await db.query<{ n: string }>(`select count(*)::text n from audit where aksi = 'masuk.kode'`);
   assert.equal(n, '0');
   const [{ g }] = await db.query<{ g: string }>(`select count(*)::text g from guests`);
   assert.equal(g, '0');
@@ -191,21 +191,26 @@ test('/start klien: sambutan 3 tombol jualan dulu, lalu menu klien', async () =>
   assert.ok(!terkirim.some((t) => Boolean((t.body.reply_markup as { keyboard?: unknown })?.keyboard)));
 });
 
-test('/start admin dan petugas mendapat tombol web_app + petunjuk /masuk', async () => {
+test('/start admin mendapat tombol web_app ke dashboard', async () => {
   await siapkan();
-  for (const id of [777, 901]) {
-    terkirim = [];
-    await tanganiUpdate(deps, pesan('/start', id));
-    assert.equal(terkirim[0].body.reply_markup && (terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] }).inline_keyboard[0][0].web_app.url,
-      id === 777 ? 'https://nusainvite.test/app/semua' : 'https://nusainvite.test/app');
-    assert.match(terkirim[0].body.text, /\/masuk/);
-  }
+  await tanganiUpdate(deps, pesan('/start', 777));
+  const url = (terkirim[0].body.reply_markup as { inline_keyboard: { web_app: { url: string } }[][] }).inline_keyboard[0][0].web_app.url;
+  assert.equal(url, 'https://nusainvite.test/dasbor');
+  assert.match(terkirim[0].body.text, /email \+ kata sandi/i);
+});
+
+test('/start petugas diarahkan ke link akses, bukan /app', async () => {
+  await siapkan();
+  await tanganiUpdate(deps, pesan('/start', 901));
+  assert.match(terkirim[0].body.text, /link akses/i);
+  assert.match(terkirim[0].body.text, /tab Petugas/);
+  assert.equal(adaWebApp(terkirim[0]), false);
 });
 
 test('/start tanpa HTTPS mengirim tautan teks, bukan tombol web_app', async () => {
   await siapkan();
   await tanganiUpdate({ ...deps, appUrl: 'http://localhost:3000' }, pesan('/start', 777));
-  assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/app/);
+  assert.match(terkirim[0].body.text, /http:\/\/localhost:3000\/dasbor/);
   assert.equal(terkirim.some(adaWebApp), false);
 });
 
@@ -241,32 +246,26 @@ test('/rekap klien mengirim angka dari database', async () => {
   assert.match(terkirim[0].body.text, /Akan datang 2 orang/);
 });
 
-test('/masuk petugas mendapat kode untuk acaranya', async () => {
+test('/masuk petugas menjelaskan link akses, tanpa membuat kode', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/masuk', 901));
   const teks = terkirim[0].body.text;
-  assert.ok(teks.match(/<code>([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})<\/code>/)?.[1], 'kode masuk ada di balasan');
-  assert.match(teks, /nusainvite\.test\/masuk/);
-  const [baris] = await db.query<{ dipakai_pada: string | null; project_id: string }>(
-    `select dipakai_pada::text, project_id::text from login_codes where tg_id = 901`);
-  assert.equal(baris.dipakai_pada, null);
-  assert.equal(baris.project_id, '1');
+  assert.match(teks, /link akses/i);
+  assert.match(teks, /tab <b>Petugas<\/b>/);
+  assert.equal(/<code>/.test(teks), false);
 });
 
-test('/masuk admin mendapat kode dengan project null', async () => {
+test('/masuk admin mengirim tautan dashboard', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/masuk', 777));
-  assert.match(terkirim[0].body.text, /<code>[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}<\/code>/);
-  const [baris] = await db.query<{ project_id: string | null }>(`select project_id::text from login_codes where tg_id = 777`);
-  assert.equal(baris.project_id, null);
+  assert.match(terkirim[0].body.text, /nusainvite\.test\/masuk/);
+  assert.match(terkirim[0].body.text, /email \+ kata sandi/i);
 });
 
 test('/masuk dari pengguna tak dikenal ditolak sopan', async () => {
   await siapkan();
   await tanganiUpdate(deps, pesan('/masuk', 5555));
   assert.match(terkirim[0].body.text, /hanya untuk admin dan petugas/);
-  const r = await db.query(`select 1 from login_codes`);
-  assert.equal(r.length, 0);
 });
 
 test('/pesan hanya membuat order: tanpa project dan anggota', async () => {

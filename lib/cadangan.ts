@@ -14,7 +14,6 @@ export const DAFTAR_TABEL = [
   'bot_updates',
   'templates',
   'orders',
-  'login_codes',
   'relay_pesan',
 ] as const;
 

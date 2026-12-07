@@ -1,9 +1,25 @@
 import { bacaJson, type Db } from './db.ts';
 
-/* Satu-satunya admin Nusainvite, dari env ADMIN_TG_ID. */
+/* Admin utama Nusainvite, dari env ADMIN_TG_ID. */
 export function adminTgId(): number | null {
   const n = Number(process.env.ADMIN_TG_ID);
   return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+/* Semua penerima notifikasi: admin utama (env) + akun dashboard yang punya tg_id.
+   Dipakai bot supaya admin kedua tidak perlu mengubah env. */
+export async function tgAdmin(db: Db): Promise<number[]> {
+  const ids: number[] = [];
+  const utama = adminTgId();
+  if (utama !== null) ids.push(utama);
+  const rows = await db.query<{ tg_id: string }>(
+    `select tg_id::text from admin_users where tg_id is not null and aktif`,
+  ).catch(() => []);
+  for (const r of rows) {
+    const n = Number(r.tg_id);
+    if (Number.isInteger(n) && n > 0 && !ids.includes(n)) ids.push(n);
+  }
+  return ids;
 }
 
 export function apakahAdmin(tgId: number): boolean {
