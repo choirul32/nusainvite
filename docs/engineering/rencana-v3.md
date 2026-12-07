@@ -65,6 +65,26 @@ dashboard untuk admin dan menjelaskan link akses untuk petugas. 4 berkas tes
 Mini App (`dashboard`, `dashboard-tahap1`, `kode-masuk`, `e2e-alur`) dihapus;
 `bot.test.ts` disesuaikan.
 
+**Langkah 3 — sebagian (`99ab59f`).** `lib/bot.ts` (995) dipecah jadi
+`bot.ts` 288 + `bot/inti.ts` 295 + `bot/perintah-satu.ts` 285 +
+`bot/perintah-dua.ts` 232, logika dipindah apa adanya. **Belum:**
+`app/u/_template/tema-biru.tsx` (1.199) — satu komponen dengan ±25 state yang
+dipakai lintas layar, jadi butuh desain ulang pembagian props/konteks, bukan
+pemindahan mekanis. Tidak tercakup tes render; harus dicek di browser 390/320 px.
+
+**Langkah 4 — selesai (`2c24140`).** `admin_users.tg_id` (migrasi `0018`) +
+`lib/admin.tgAdmin()`; bot mengirim notifikasi ke admin env dan admin dashboard.
+`lib/arsip.ts` + cron bulanan `/api/cron/arsip` mengarsipkan acara bersesi
+>12 bulan tanpa pesanan aktif. Halaman publik `/template` (paket + contoh + CTA
+bot) dan deep link `/start pesan-<kode>`.
+
+**Langkah 5 — selesai (`3851443`).** Token pratinjau berumur 14 hari
+(`pratinjau_token_dibuat`, migrasi `0017`), diputar saat kirim ulang (tautan lama
+mati), `/api/pratinjau` dibatasi 10/menit per IP+token.
+
+**Buntut Langkah 1 (`a2e622b`).** `/s/<token>` untuk link salah/dicabut menjawab
+404, bukan halaman 200.
+
 ## Urutan kerja
 
 ### Langkah 0 — Bersih-bersih (tanpa fitur baru)
