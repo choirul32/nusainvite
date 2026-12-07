@@ -99,6 +99,13 @@ dan pengingat tamu sudah pindah; tes yang menguji `/app` ikut dihapus/diubah.
 `TemaBiru` → 8 komponen per layar. `bot.ts` → router tipis + `lib/bot/*` per perintah.
 Selesai bila tidak ada berkas > 400 baris kecuali CSS.
 
+**Status: sebagian.** `lib/bot.ts` sudah dipecah (`bot.ts` 288, `bot/inti.ts` 295,
+`bot/perintah-satu.ts` 285, `bot/perintah-dua.ts` 232) dan 65 tes bot lulus.
+`app/u/_template/tema-biru.tsx` (1.199) **belum** — komponen ini satu fungsi dengan
+±25 state yang dipakai lintas layar; memecahnya butuh mendesain ulang pembagian
+props/konteks, bukan pemindahan mekanis, dan tidak tercakup tes render. Dikerjakan
+terpisah sambil dicek di browser pada 390/320 px.
+
 ### Langkah 4 — Fase 3.3, 3.5, 3.6
 
 3.3 notifikasi admin (kolom `tg_id`), 3.5 arsip 12 bulan + cron, 3.6 katalog publik
