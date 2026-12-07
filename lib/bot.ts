@@ -1,5 +1,6 @@
 import type { Db } from './db';
 import { cariAnggota } from './anggota.ts';
+import { tgAdmin } from './admin.ts';
 import { ringkasan } from './dashboard.ts';
 import { ambilAcara } from './acara.ts';
 import { ambilOpsi, setOpsi, jadikanTeks, type OpsiNotif } from './opsi-notif.ts';
@@ -164,6 +165,11 @@ const ALIAS: Record<string, string> = {
   '/mode_admin': '/modeadmin', '/reset_uji': '/resetuji', '/hapusuji': '/resetuji',
 };
 const PERINTAH_ADMIN_SAJA = ['/buat', '/sesi', '/tamu', '/terbit', '/tema', '/petugas', '/masuk'];
+
+/* Notifikasi ke semua admin: admin utama (env) + akun dashboard yang punya tg_id. */
+async function keAdmin(deps: BotDeps, teks: string, kb?: unknown) {
+  for (const id of await tgAdmin(deps.db)) await kirim(deps, id, teks, kb as never ?? null);
+}
 
 /* ---------- Kartu pesanan untuk admin: foto bukti/teks + tombol Lunas/Tolak ---------- */
 
@@ -384,10 +390,10 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
       const label = [pr?.kode, acara ? `${acara.draft.nama1} & ${acara.draft.nama2}` : ''].filter(Boolean).join(' / ');
       if (mSetuju) {
         await kirim(deps, chatId, 'Terima kasih! Undangan akan diterbitkan admin.', 'menu');
-        if (deps.adminTgId) await kirim(deps, deps.adminTgId, `Klien menyetujui pratinjau acara #${pid} (${esc(label)}).`);
+        await keAdmin(deps, `Klien menyetujui pratinjau acara #${pid} (${esc(label)}).`);
       } else {
         await kirim(deps, chatId, 'Tulis bagian yang perlu diubah di chat ini.');
-        if (deps.adminTgId) await kirim(deps, deps.adminTgId, `Klien meminta revisi pratinjau acara #${pid} (${esc(label)}).`);
+        await keAdmin(deps, `Klien meminta revisi pratinjau acara #${pid} (${esc(label)}).`);
       }
       return { dibalas: true };
     }
@@ -507,9 +513,9 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     const h = await simpanBukti(deps.db, o.kode, pesan.photo[pesan.photo.length - 1].file_id);
     await kirim(deps, pesan.chat.id, h.ok ? teksBuktiDiterima(o.kode) : `Gagal menyimpan bukti: ${esc(h.alasan)}`,
       h.ok ? kb([T.tanya, T.menu]) : undefined);
-    if (h.ok && deps.adminTgId) {
+    if (h.ok) {
       const terbaru = await cariPesanan(deps.db, o.kode);
-      if (terbaru) await kirimKartu(deps, deps.adminTgId, terbaru);
+      if (terbaru) for (const id of await tgAdmin(deps.db)) await kirimKartu(deps, id, terbaru);
     }
     return { dibalas: true };
   }
@@ -519,7 +525,13 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
   const teksPerintah = perintahDariMenu(teks) ?? teks;
   if (!teksPerintah.startsWith('/')) return { dibalas: false, alasan: 'bukan perintah' };
   const [perintahMentah, ...sisa] = teksPerintah.split(/\s+/);
-  const perintahDasar = perintahMentah.split('@')[0].toLowerCase();
+  let perintahDasar = perintahMentah.split('@')[0].toLowerCase();
+  /* Katalog publik memakai deep link /start pesan-<kode> supaya calon klien
+     langsung melihat kartu paket yang dia klik di web. */
+  if (perintahDasar === '/start' && /^pesan-[a-z0-9-]{2,32}$/.test((sisa[0] || '').toLowerCase())) {
+    sisa[0] = (sisa[0] as string).slice(6);
+    perintahDasar = '/template';
+  }
   const perintah = ALIAS[perintahDasar] ?? perintahDasar;
   const argumen = sisa.join(' ').trim();
   const peran = await peranBot(deps, pesan.from.id);
@@ -841,7 +853,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     }
     const kode = await batalOlehPemesan(deps.db, pesan.from.id);
     await kirim(deps, pesan.chat.id, kode ? teksDibatalkan(kode) : 'Pesanan tidak bisa dibatalkan.', KB_DIBATALKAN);
-    if (kode && deps.adminTgId) await kirim(deps, deps.adminTgId, `Pesanan <b>${esc(kode)}</b> dibatalkan oleh pemesan.`, null);
+    if (kode) await keAdmin(deps, `Pesanan <b>${esc(kode)}</b> dibatalkan oleh pemesan.`);
     return { dibalas: true };
   }
 
@@ -903,9 +915,7 @@ export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ di
     }
     const o = h.pesanan;
     await kirimInstruksiBayar(deps, pesan.chat.id, o, true);
-    if (deps.adminTgId) {
-      await kirim(deps, deps.adminTgId, `Pesanan baru: <b>${esc(o.kode)}</b> dari ${esc(nama || '')} (${pesan.from.id})`);
-    }
+    await keAdmin(deps, `Pesanan baru: <b>${esc(o.kode)}</b> dari ${esc(nama || '')} (${pesan.from.id})`);
     return { dibalas: true };
   }
 
