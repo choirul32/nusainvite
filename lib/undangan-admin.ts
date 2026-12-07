@@ -1,40 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import type { Db } from './db.ts';
+import { slugUnik, slugDari } from './slug.ts';
+
+export { slugDari } from './slug.ts';
 
 /* Pembuatan undangan dari dashboard admin: project kosong + order menunggu bayar.
    Path publik hanya tersedia setelah order lunas dan undangan diterbitkan. */
 
 export const HARGA = 49000;
-
-/* Kata yang sudah dipakai route lain. Slug yang bentrok harus diberi akhiran acak
-   supaya tidak menutupi halaman aplikasi. */
-const TERPAKAI = new Set([
-  'app', 'api', 'masuk', 'dasbor', 'p', 'u', 'c', 'status', 'privasi', 'syarat',
-  'og', 'ikon', 'template', 'admin', 'www', 'preview', 'pratinjau', 'petugas', 'tamu',
-  '_next', 'favicon.ico', 'robots.txt', 'sitemap.xml',
-]);
-
-function bersihkan(s: string): string {
-  return String(s || '')
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
-export function slugDari(
-  nama1: string,
-  nama2: string,
-  acak: () => string = () => randomBytes(2).toString('hex'),
-): string {
-  const dasar = `${bersihkan(nama1)}-${bersihkan(nama2)}`.replace(/^-|-$/g, '');
-  let calon = dasar.slice(0, 40) || 'undangan';
-  if (calon.length < 3) calon = `undangan-${acak()}`;
-  if (TERPAKAI.has(calon)) calon = `${calon}-${acak()}`;
-  return calon;
-}
 
 /* Kode bayar pendek yang mudah dibaca lewat chat/telepon: NI-7F3K2. */
 export function kodePesananBaru(acak: () => Buffer = () => randomBytes(5)): string {
@@ -146,13 +119,7 @@ export async function buatUndangan(
   );
   if (!t) return { ok: false, alasan: 'Template tidak dikenal' };
 
-  const dasarSlug = slugDari(nama1, nama2);
-  let slug = dasarSlug;
-  for (let i = 0; i < 8; i++) {
-    const ada = await db.query(`select 1 from projects where slug = $1`, [slug]);
-    if (ada.length === 0) break;
-    slug = `${dasarSlug.slice(0, 36)}-${randomBytes(2).toString('hex')}`;
-  }
+  const slug = await slugUnik(db, nama1, nama2);
 
   const draft = { nama1, nama2, tema: kodeTemplate, tagline: 'The Wedding of' };
   const [p] = await db.query<{ id: string }>(

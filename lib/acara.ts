@@ -1,4 +1,5 @@
 import { bacaJson, type Db } from './db.ts';
+import { pastikanSlug, segarkanSlug } from './slug.ts';
 import { sudahLunas } from './pesanan.ts';
 import { waktuWibKeIso } from './waktu.ts';
 import { bolehTerbit } from './persetujuan.ts';
@@ -58,6 +59,9 @@ export async function simpanDraft(db: Db, projectId: number, masukan: { nama1: s
       where id = $1`,
     [projectId, JSON.stringify({ nama1, nama2, ...(input.batasRsvp !== undefined ? { batas_rsvp: input.batasRsvp } : {}) })],
   );
+  /* Nama berubah = alamat publik ikut berubah selama belum terbit; proyek lama tanpa
+     slug dapat slug pertamanya di sini. */
+  await segarkanSlug(db, projectId);
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.simpan_draft', 'projects', ($1::bigint)::text)`, [projectId]);
   return { ok: true };
 }
@@ -76,7 +80,7 @@ export async function terbitkan(db: Db, projectId: number): Promise<HasilSimpan>
   if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
   if (p.diarsip_pada) return { ok: false, alasan: 'undangan sudah diarsipkan — masa aktifnya berakhir' };
   if (!(await sudahLunas(db, projectId))) return { ok: false, alasan: 'pesanan belum lunas — selesaikan pembayaran dulu' };
-  if (!p.slug) return { ok: false, alasan: 'slug publik belum diatur' };
+  if (!p.slug && !(await pastikanSlug(db, projectId))) return { ok: false, alasan: 'slug publik belum diatur' };
   const draft = bacaJson<KonfigurasiAcara>(p.draft_config);
   if (!draft?.nama1 || !draft?.nama2) return { ok: false, alasan: 'lengkapi nama pasangan dulu' };
   if (Number(p.ada_sesi) === 0) return { ok: false, alasan: 'acara harus punya minimal satu sesi' };

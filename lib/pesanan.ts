@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { Db } from './db';
+import { pastikanSlug } from './slug.ts';
 
 export type Template = {
   id: string; kode: string; nama: string; deskripsi: string | null; gambar_url: string | null; harga: number;
@@ -148,6 +149,9 @@ async function pastikanProyek(db: Db, orderId: string): Promise<{ projectId: str
      on conflict (project_id, tg_id) do update set peran = 'klien'`,
     [projectId, o.tg_id, o.nama || ''],
   );
+  /* Proyek yang lahir dari pesanan lunas juga butuh slug: tanpa itu undangan tidak
+     punya alamat publik dan tautan tamu terpaksa memakai rute lama /u/<token>. */
+  await pastikanSlug(db, Number(projectId));
   return { projectId, klienTgId: Number(o.tg_id) };
 }
 
