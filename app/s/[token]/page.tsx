@@ -18,7 +18,8 @@ export default async function HalamanPetugas({ params, searchParams }: Params) {
 
   const db = await getDb();
   const akses = await aksesPetugas(db, token).catch(() => null);
-  if (!akses) return <Pesan judul="Link tidak berlaku" isi="Link ini sudah dicabut atau salah. Minta admin membuat link baru." />;
+  /* Token salah/dicabut = 404, bukan halaman 200: link mati tidak boleh terlihat "hidup". */
+  if (!akses) notFound();
 
   const sesiList = await db.query<{ id: string; nama: string; mulai: string; lokasi: string }>(
     `select id::text, nama, mulai::text, coalesce(lokasi, '') as lokasi
