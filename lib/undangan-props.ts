@@ -149,12 +149,13 @@ export function susunProps(
   };
 }
 
-/* Tautan standar untuk rute /u/<token>. Dipakai halaman lama dan pratinjau. */
-export function tautanToken(token: string, musik: string | null): TautanProps {
+/* Tautan aset untuk halaman pratinjau klien (/p/<token>). Rute tamu /u sudah tidak
+   ada; aset tamu selalu lewat /<slug>/to/<token>/... yang disusun tautanTamu(). */
+export function tautanPratinjau(token: string, musik: string | null): TautanProps {
   return {
     slug: null,
     musik,
-    qr: `/u/${token}/qr`,
-    foto: (slot, n) => (n == null ? `/u/${token}/foto/${slot}` : `/u/${token}/foto/${n}`),
+    qr: null,
+    foto: (slot, n) => `/p/${token}/foto/${n == null ? slot : n}`,
   };
 }

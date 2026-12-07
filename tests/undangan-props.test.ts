@@ -1,6 +1,6 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import { susunProps, tautanToken, type TautanProps } from '../lib/undangan-props.ts';
+import { susunProps, tautanPratinjau, type TautanProps } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 
 /* Fase 2.1: kontrak props template. Template tidak boleh menghitung waktu/zona sendiri,
@@ -154,13 +154,14 @@ test('waktu rusak tidak melempar dan dikembalikan apa adanya', () => {
   assert.equal(p.ucapan[0].waktu, 'rusak');
 });
 
-test('tautanToken menyusun URL /u/<token> untuk halaman lama', () => {
-  const t = tautanToken('t'.repeat(40), '/u/xxx/musik');
+test('tautanPratinjau memakai aset /p/<token>, tanpa QR', () => {
+  const token = 't'.repeat(40);
+  const t = tautanPratinjau(token, `/p/${token}/musik`);
   assert.equal(t.slug, null);
-  assert.equal(t.qr, `/u/${'t'.repeat(40)}/qr`);
-  assert.equal(t.foto('m1'), `/u/${'t'.repeat(40)}/foto/m1`);
-  assert.equal(t.foto('galeri', 0), `/u/${'t'.repeat(40)}/foto/0`);
-  assert.equal(t.musik, '/u/xxx/musik');
+  assert.equal(t.qr, null, 'pratinjau tidak punya QR tamu');
+  assert.equal(t.foto('m1'), `/p/${token}/foto/m1`);
+  assert.equal(t.foto('galeri', 0), `/p/${token}/foto/0`);
+  assert.equal(t.musik, `/p/${token}/musik`);
 });
 
 test('statusRsvp awalnya null, diisi pemanggil', () => {

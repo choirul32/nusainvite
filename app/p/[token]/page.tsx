@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
 import { acaraDariTokenPratinjau, hashDraft, statusPersetujuan } from '@/lib/persetujuan';
-import { susunProps, tautanToken, type UndanganProps } from '@/lib/undangan-props';
+import { susunProps, tautanPratinjau, type UndanganProps } from '@/lib/undangan-props';
 import { susunAcara } from '@/lib/undangan';
 import { daftarUcapan } from '@/lib/ucapan';
 import { daftarRevisi, BAGIAN } from '@/lib/revisi';
@@ -56,12 +56,7 @@ export default async function PratinjauKlien({ params, searchParams }: Params) {
       ucapan,
     },
     /* Aset pratinjau memakai rute /p/<token>/... milik halaman ini. */
-    {
-      slug: null,
-      musik: a.draft.musik_path ? `/p/${token}/musik` : null,
-      qr: null,
-      foto: (slot, n) => (n == null ? `/p/${token}/foto/${slot}` : `/p/${token}/foto/${n}`),
-    },
+    tautanPratinjau(token, a.draft.musik_path ? `/p/${token}/musik` : null),
     new Date(),
     /* Token pratinjau bukan token tamu: form RSVP/ucapan tidak boleh aktif di sini. */
     null,

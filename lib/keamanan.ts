@@ -40,8 +40,11 @@ export function periksaKepala(rows: Kepala[]): Temuan[] {
   if (!/max-age=\d{6,}/.test(hsts)) t.push({ tingkat: 'error', pesan: 'HSTS max-age terlalu pendek atau tidak ada' });
   if (!ambilKepala(rows, '/:path*', 'Referrer-Policy')) t.push({ tingkat: 'warn', pesan: 'Referrer-Policy belum diset' });
 
-  const cacheTamu = ambilKepala(rows, '/u/:path*', 'Cache-Control') || '';
-  if (!/no-store/.test(cacheTamu)) t.push({ tingkat: 'error', pesan: '/u/:path* harus Cache-Control private, no-store' });
+  /* Halaman tamu berisi tautan personal: jangan pernah di-cache bersama. */
+  for (const pola of ['/u/:path*', '/s/:path*']) {
+    const cacheTamu = ambilKepala(rows, pola, 'Cache-Control') || '';
+    if (!/no-store/.test(cacheTamu)) t.push({ tingkat: 'error', pesan: `${pola} harus Cache-Control private, no-store` });
+  }
 
   return t;
 }

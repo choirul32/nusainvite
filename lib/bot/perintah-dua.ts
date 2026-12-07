@@ -125,7 +125,7 @@ export async function perintahDua(k: { deps: BotDeps; pesan: Pesan; peran: Peran
     const ts = await daftarTemplate(deps.db);
     await kirim(deps, pesan.chat.id,
       '<b>Paket</b>\n' + ts.map((t) => `• <code>${esc(t.kode)}</code> · demo ${t.demo_url ? '✅' : '—'} · poin ${t.poin ? '✅' : '—'} · foto ${t.gambar_url ? '✅' : '—'}`).join('\n') +
-      '\n\nContoh:\n<code>/setpaket boarding-pass demo https://…/u/token</code>\n' +
+      '\n\nContoh:\n<code>/setpaket boarding-pass demo https://…/rani-dimas/to/token</code>\n' +
       '<code>/setpaket boarding-pass poin</code> lalu satu poin per baris\n' +
       'Foto: kirim gambar dengan caption <code>/setpaket boarding-pass</code>', null);
     return { dibalas: true };

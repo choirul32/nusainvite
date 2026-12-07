@@ -9,7 +9,7 @@ export type HasilIsi =
   | { ok: false; alasan: string };
 
 /* Foto tunggal: sampul, satu foto per mempelai, dan QRIS amplop digital.
-   Kunci config -> slot di URL (/u/<token>/foto/<slot>). */
+   Kunci config -> slot di URL (/{slug}/to/{token}/foto/<slot>). */
 export const SLOT_FOTO = { sampul: 'foto_sampul', m1: 'foto_mempelai1', m2: 'foto_mempelai2', qris: 'qris_path' } as const;
 export type SlotFoto = keyof typeof SLOT_FOTO;
 export const DAFTAR_SLOT = Object.keys(SLOT_FOTO) as SlotFoto[];

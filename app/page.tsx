@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /* Beranda publik: pintu masuk admin/petugas. Tamu tidak lewat sini —
-   mereka membuka tautan pribadi /u/<token> yang dikirim klien. */
+   mereka membuka tautan pribadi /{slug}/to/{token} yang dikirim klien. */
 export default function Beranda() {
   const bot = process.env.NEXT_PUBLIC_TELEGRAM_BOT || 'NusaInviteBot';
   return (

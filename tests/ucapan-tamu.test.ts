@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { susunLayar } from '../app/u/_template/layar.ts';
-import { susunProps, tautanToken } from '../lib/undangan-props.ts';
+import { susunProps, tautanPratinjau } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 
 /* Fase 2.5: tamu harus bisa MENGIRIM ucapan, bukan hanya membaca.
@@ -22,7 +22,7 @@ function props(opsi: { tamu?: boolean; ucapan?: { id: string; nama: string; pesa
       guest: tamu ? { nama: 'Budi', kategori: '', kuota: 2, qrToken: null, nomorMeja: '' } : null,
       ucapan,
     },
-    tautanToken(KUNCI, null),
+    tautanPratinjau(KUNCI, null),
     new Date('2026-12-07T00:00:00Z'),
     kunci,
   );

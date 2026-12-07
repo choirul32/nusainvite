@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kePropsTemaBiru } from '../app/u/_template/adapter-biru.ts';
-import { susunProps, tautanToken } from '../lib/undangan-props.ts';
+import { susunProps, tautanPratinjau } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 
 /* Fase 2.3: adapter ke template biru (TemaBiru lama). Semua pemetaan diuji di sini,
@@ -21,7 +21,8 @@ function props(ubah: {
   musik?: string | null;
   ucapan?: { id: string; nama: string; pesan: string; dibuatPada: string }[];
 } = {}) {
-  const t = tautanToken(KUNCI, ubah.musik ?? null);
+  /* Halaman tamu selalu punya QR; tautanPratinjau() untuk pratinjau tidak. */
+  const t = { ...tautanPratinjau(KUNCI, ubah.musik ?? null), qr: `/x/to/${KUNCI}/qr` };
   return susunProps(
     {
       projectId: 1,
@@ -69,7 +70,7 @@ test('kadaluarsa adalah kebalikan bisaRsvp', () => {
   assert.equal(kePropsTemaBiru(props(), {}).kadaluarsa, false);
   const lewat = susunProps(
     { projectId: 1, acara: susunAcara({ nama1: 'A', nama2: 'B', batas_rsvp: '2020-01-01T00:00:00Z' }), sesi, rsvp: {}, guest: null },
-    tautanToken(KUNCI, null),
+    tautanPratinjau(KUNCI, null),
     new Date('2026-12-07T00:00:00Z'),
     KUNCI,
   );

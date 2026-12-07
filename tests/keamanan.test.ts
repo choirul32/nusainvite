@@ -20,6 +20,7 @@ test('kepala penting memang ada di konfigurasi', async () => {
   assert.equal(ambilKepala(rows, '/:path*', 'x-frame-options'), 'DENY');
   assert.equal(ambilKepala(rows, '/:path*', 'x-content-type-options'), 'nosniff');
   assert.match(ambilKepala(rows, '/u/:path*', 'cache-control') || '', /private, no-store/);
+  assert.match(ambilKepala(rows, '/s/:path*', 'cache-control') || '', /private, no-store/);
 });
 
 test('pemeriksa menangkap CSP longgar', () => {

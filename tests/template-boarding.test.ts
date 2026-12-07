@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { susunLayar, navigasi, adaAmplop, adaHitungMundur, teksNomorMeja, sesiTerdekat, type KunciLayar } from '../app/u/_template/layar.ts';
-import { susunProps, tautanToken } from '../lib/undangan-props.ts';
+import { susunProps, tautanPratinjau } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 
 /* Fase 2.2: urutan layar template boarding pass dan aturan "layar kosong tidak dirender". */
@@ -29,7 +29,7 @@ function props(ubah: {
         : { nama: 'Budi', kategori: 'Keluarga', kuota: 2, qrToken: 'q'.repeat(40), nomorMeja: 'Meja 7', ...(ubah.tamu ?? {}) },
       ucapan: ubah.ucapan ?? [],
     },
-    tautanToken('t'.repeat(40), null),
+    tautanPratinjau('t'.repeat(40), null),
     SEKARANG,
   );
 }
