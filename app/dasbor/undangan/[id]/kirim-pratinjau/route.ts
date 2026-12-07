@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
-import { kirimPratinjau, pastikanTokenPratinjau } from '@/lib/persetujuan';
+import { kirimPratinjau, pastikanTokenPratinjau, putarTokenPratinjau } from '@/lib/persetujuan';
 import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
@@ -21,8 +21,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!Number.isInteger(projectId) || projectId <= 0) return balik('err=' + encodeURIComponent('Undangan tidak dikenal'));
 
   /* Tautan pratinjau selalu disiapkan, walaupun bot tidak tersedia: admin tetap bisa
-     mengirim tautannya manual lewat WhatsApp. */
-  const token = await pastikanTokenPratinjau(s.db, projectId).catch(() => null);
+     mengirim tautannya manual lewat WhatsApp. Kirim ulang memutar token supaya tautan
+     lama (14 hari atau yang pernah bocor) langsung mati. */
+  const [lama] = await s.db.query<{ ada: boolean }>(
+    `select pratinjau_token is not null as ada from projects where id = $1`,
+    [projectId],
+  );
+  const token = await (lama?.ada ? putarTokenPratinjau(s.db, projectId) : pastikanTokenPratinjau(s.db, projectId)).catch(() => null);
   if (!token) return balik('err=' + encodeURIComponent('Undangan tidak ditemukan'));
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;

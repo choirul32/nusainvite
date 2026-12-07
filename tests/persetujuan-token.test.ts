@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  hashDraft, pastikanTokenPratinjau, statusPersetujuan, bolehTerbit,
+  hashDraft, pastikanTokenPratinjau, putarTokenPratinjau, statusPersetujuan, bolehTerbit, UMUR_PRATINJAU_HARI,
   setujuiLewatToken, mintaRevisiLewatToken,
 } from '../lib/persetujuan.ts';
 import { terbitkan, simpanDraft } from '../lib/acara.ts';
@@ -176,4 +176,29 @@ test('setuju ditolak setelah revisi, sampai pratinjau baru dikirim', async () =>
 
   const kedua = await kirimPratinjau();
   assert.equal((await setujuiLewatToken(db, { token: kedua.token, hashAwal: kedua.hash16 })).ok, true);
+});
+
+test('tautan pratinjau kedaluwarsa setelah 14 hari', async () => {
+  await siapkan();
+  const { token, hash16 } = await kirimPratinjau();
+  await db.query(
+    `update projects set pratinjau_token_dibuat = now() - interval '${UMUR_PRATINJAU_HARI + 1} days' where id = 1`,
+  );
+  const h = await setujuiLewatToken(db, { token, hashAwal: hash16 });
+  assert.equal(h.ok, false);
+  assert.match((h as { alasan: string }).alasan, /kedaluwarsa/);
+  const r = await mintaRevisiLewatToken(db, { token, bagian: [{ bagian: 'galeri', catatan: 'tambah foto' }] });
+  assert.equal(r.ok, false);
+});
+
+test('putar token: tautan lama mati, tautan baru sah', async () => {
+  await siapkan();
+  const lama = await kirimPratinjau();
+  const baru = await putarTokenPratinjau(db, 1);
+  assert.notEqual(baru, lama.token);
+  const ditolak = await setujuiLewatToken(db, { token: lama.token, hashAwal: lama.hash16 });
+  assert.equal(ditolak.ok, false);
+  // hash masih hash draft terakhir; token baru harus bisa dipakai.
+  const hash = await hashDraft(db, 1);
+  assert.equal((await setujuiLewatToken(db, { token: baru, hashAwal: (hash || '').slice(0, 16) })).ok, true);
 });
