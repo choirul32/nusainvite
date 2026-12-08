@@ -1,5 +1,6 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanMusikAksi } from './aksi';
+import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
 import { teks } from './format';
 
@@ -61,17 +62,17 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
               <input id="label_ada" name="musik_label" defaultValue={teks(draft.musik_label)} maxLength={80} style={input} />
             </div>
             <div>
-              <button type="submit" style={tombolSekunder}>Simpan label</button>
+              <TombolProses gaya={tombolSekunder}>Simpan label</TombolProses>
             </div>
           </form>
           <form action={simpanMusikAksi.bind(null, id)} style={{ marginTop: 10 }}>
             <input type="hidden" name="aksi" value="hapus" />
-            <button
-              type="submit"
-              style={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, cursor: 'pointer', padding: 0 }}
+            <TombolProses
+              gaya={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, padding: 0 }}
+              teksProses="Menghapus…"
             >
               Hapus musik latar
-            </button>
+            </TombolProses>
           </form>
         </Kotak>
       ) : null}

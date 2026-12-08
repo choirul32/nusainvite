@@ -1,5 +1,6 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanDetailAcara, simpanAcaraSesi } from './aksi';
+import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
 import { teks, nilaiWaktuWib } from './format';
 
@@ -42,7 +43,7 @@ export default function TabAcara({
             />
           </div>
           <div>
-            <button type="submit" style={tombol}>Simpan detail</button>
+            <TombolProses gaya={tombol}>Simpan detail</TombolProses>
           </div>
         </form>
       </Kotak>
@@ -77,18 +78,18 @@ export default function TabAcara({
                   <input name="lokasi" defaultValue={s.lokasi} maxLength={120} aria-label="Lokasi sesi" style={input} />
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button type="submit" style={tombolSekunder}>Simpan sesi</button>
+                  <TombolProses gaya={tombolSekunder}>Simpan sesi</TombolProses>
                 </div>
               </form>
               <form action={simpanAcaraSesi.bind(null, id)} style={{ marginTop: 6 }}>
                 <input type="hidden" name="aksi" value="hapus" />
                 <input type="hidden" name="sesiId" value={s.id} />
-                <button
-                  type="submit"
-                  style={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, cursor: 'pointer', padding: 0 }}
+                <TombolProses
+                  gaya={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, padding: 0 }}
+                  teksProses="Menghapus…"
                 >
                   Hapus sesi {s.nama}
-                </button>
+                </TombolProses>
               </form>
             </div>
           ))}
@@ -103,7 +104,7 @@ export default function TabAcara({
             <input name="lokasi" placeholder="Masjid Al-Ikhlas" maxLength={120} aria-label="Lokasi sesi baru" style={input} />
           </div>
           <div>
-            <button type="submit" style={tombol}>Tambah sesi</button>
+            <TombolProses gaya={tombol}>Tambah sesi</TombolProses>
           </div>
         </form>
       </Kotak>

@@ -1,6 +1,18 @@
 /* Tampilan Nusainvite (Mini App + halaman tamu) — diimpor dari app/app/page.tsx dan app/u/[token]/page.tsx.
    Semua kelas berawalan nx- supaya tidak bentrok dengan halaman lain. */
 
+/* Token juga di :root supaya elemen di luar .nx-wrap (mis. tautan lompat-ke-isi
+   di root layout) tetap punya warnanya. */
+:root {
+  --nx-navy: #14233b;
+  --nx-amber: #f2a93b;
+  --nx-ink: #14233b;
+  --nx-muted: #4b5670;
+  --nx-line: #e4e0d6;
+  --nx-cream: #faf9f5;
+  --nx-card: #ffffff;
+}
+
 .nx-wrap {
   --nx-navy: #14233b;
   --nx-amber: #f2a93b;
@@ -439,6 +451,9 @@
   font-weight: 700;
 }
 .nx-lompat:focus { left: 8px; }
+
+/* Spinner untuk tombol yang sedang menyimpan (lihat app/_komponen/TombolProses.tsx). */
+@keyframes nx-putar { to { transform: rotate(360deg); } }
 
 :focus-visible {
   outline: 3px solid var(--nx-amber);

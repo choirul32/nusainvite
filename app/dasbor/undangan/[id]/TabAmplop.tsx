@@ -1,6 +1,7 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanRekening } from './aksi';
 import FotoKecil from './FotoKecil';
+import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks } from './format';
 
@@ -46,7 +47,7 @@ export default function TabAmplop({
             Kosongkan semua kolom lalu simpan untuk menghapus bagian amplop.
           </div>
           <div>
-            <button type="submit" style={tombol}>Simpan amplop</button>
+            <TombolProses gaya={tombol}>Simpan amplop</TombolProses>
           </div>
         </form>
       </Kotak>

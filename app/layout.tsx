@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import './ui.css';
 
 export const viewport: Viewport = {
   width: 'device-width',

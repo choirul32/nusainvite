@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { buatUndangan, HARGA } from '@/lib/undangan-admin';
 import { daftarTemplate } from '@/lib/pesanan';
+import TombolProses from '../../../_komponen/TombolProses';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Buat undangan — Dashboard' };
@@ -79,12 +80,15 @@ export default async function BuatUndangan({ searchParams }: {
             ))}
           </select>
         </div>
-        <button
-          type="submit"
-          style={{ background: '#F2A93B', color: '#14233B', border: 0, borderRadius: 11, padding: '13px 16px', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}
+        <TombolProses
+          gaya={{
+            background: '#F2A93B', color: '#14233B', border: 0, borderRadius: 11,
+            padding: '13px 16px', fontWeight: 700, fontSize: 15,
+          }}
+          teksProses="Membuat…"
         >
           Buat undangan
-        </button>
+        </TombolProses>
       </form>
     </>
   );

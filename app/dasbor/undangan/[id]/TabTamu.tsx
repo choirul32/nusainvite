@@ -1,4 +1,5 @@
 import { setMeja } from './aksi';
+import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import TautanSalin from './TautanSalin';
 import { tautanTamu } from '@/lib/tautan-tamu';
@@ -60,12 +61,12 @@ export default function TabTamu({ id, tamu, dasarUrl, slug, pengingat }: {
                           aria-label={`Nomor meja ${t.nama}`}
                           style={{ ...input, width: 110, padding: '6px 8px', fontSize: 13 }}
                         />
-                        <button
-                          type="submit"
-                          style={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 8, padding: '5px 9px', fontSize: 12, cursor: 'pointer' }}
+                        <TombolProses
+                          gaya={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 8, padding: '5px 9px', fontSize: 12 }}
+                          teksProses="…"
                         >
                           OK
-                        </button>
+                        </TombolProses>
                       </form>
                     </td>
                     <td style={{ padding: '9px 10px' }}>

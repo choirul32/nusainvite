@@ -2,6 +2,7 @@ import type { KonfigurasiAcara } from '@/lib/acara';
 import { MAKS_FOTO } from '@/lib/unggah';
 import { simpanMempelai } from './aksi';
 import FotoKecil from './FotoKecil';
+import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks, nilaiMempelai } from './format';
 
@@ -147,7 +148,7 @@ export default function TabMempelai({
           </fieldset>
 
           <div>
-            <button type="submit" style={tombol}>Simpan isi undangan</button>
+            <TombolProses gaya={tombol}>Simpan isi undangan</TombolProses>
           </div>
         </form>
       </Kotak>
