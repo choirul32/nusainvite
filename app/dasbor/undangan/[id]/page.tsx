@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ambilUndanganAdmin, tandaiLunasUndangan, HARGA } from '@/lib/undangan-admin';
-import { ambilAcara } from '@/lib/acara';
+import { ambilAcara, adaPerubahanBelumTerbit } from '@/lib/acara';
 import { daftarUcapanAdmin } from '@/lib/ucapan';
 import { daftarRevisi } from '@/lib/revisi';
 import { kodeAktif as adaKodeKlien } from '@/lib/tautan-klien';
@@ -101,6 +101,10 @@ export default async function DetailUndangan({
      "admin menyetujui". Tetap ditampilkan sebagai catatan supaya admin sadar. */
   const catatan: string[] = [];
   if (!u.disetujui) catatan.push('klien belum menyetujui pratinjau — menerbitkan berarti admin menyetujui atas namanya');
+  /* Isian yang sudah disimpan tapi belum diterbitkan tidak terlihat oleh tamu.
+     Tanpa peringatan ini, pemilik mengira namanya "hilang" padahal masih di draft. */
+  const belumTerbit = adaPerubahanBelumTerbit(a);
+  if (belumTerbit) catatan.push('ada perubahan yang belum diterbitkan — tamu masih melihat versi terbit sebelumnya');
 
   const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   const petugasLink = tab === 'petugas' ? await daftarPetugasLink(s.db, projectId) : [];
@@ -188,6 +192,11 @@ export default async function DetailUndangan({
             >
               {u.publishedAt ? 'Terbitkan perubahan' : 'Terbitkan undangan'}
             </button>
+            {belumTerbit ? (
+              <span style={{ fontSize: 12.5, color: '#8A5B14', fontWeight: 600 }}>
+                Ada isian baru yang belum tampil ke tamu.
+              </span>
+            ) : null}
             {u.expiresAt ? (
               <span style={{ fontSize: 12.5, color: '#55617A' }}>
                 Aktif sampai {new Date(u.expiresAt).toLocaleDateString('id-ID', { dateStyle: 'long' })}

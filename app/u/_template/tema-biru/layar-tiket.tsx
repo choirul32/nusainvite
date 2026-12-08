@@ -107,7 +107,6 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
               <div>
                 <div className="tb-info-label">Gate (Lokasi Acara)</div>
                 <div className="tb-info-nilai">{sesi1?.lokasi || sesi2?.lokasi || 'Lokasi menyusul'}</div>
-                <div className="tb-info-sub">Kuala Tungkal, Tanjab Barat</div>
               </div>
             </div>
           </motion.div>

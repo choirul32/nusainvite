@@ -1,18 +1,27 @@
 import { motion } from 'motion/react';
 import { IkonKalender, IkonJam, IkonOrang, IkonPin, unduhKalender } from './ikon';
+import { namaMempelai } from './teks';
 import type { Konteks } from './tipe';
 
 /* Layar 2 (profil & itinerary) dan layar 3 (kisah & galeri) — dua komponen terpisah
    supaya masing-masing bisa muncul sendiri sesuai isi undangan. */
 
 export function LayarProfil({ v, aktif }: { v: Konteks; aktif: boolean }) {
-  const { acara, nama, sesi, waktu, urlFoto, muncul } = v;
+  const { acara, nama, sesi, waktu, urlFoto, muncul, kodeSesi } = v;
+
+  /* Kode rute mengikuti nama sesi sungguhan (AKD/RSP), bukan kode contoh dari desain.
+     Satu sesi cukup satu kode — "RSP ✈ RSP" hanya bising. */
+  const rute = sesi.length === 0
+    ? null
+    : sesi.length === 1
+      ? kodeSesi(sesi[0].nama)
+      : `${kodeSesi(sesi[0].nama)} ✈ ${kodeSesi(sesi[1].nama)}`;
 
   return (
       <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
         <div className="tb-band">
           <span className="tb-band-title"><IkonKalender /> Itinerary &amp; Profil</span>
-          <span className="tb-band-meta">KTL ✈ MRT</span>
+          {rute && <span className="tb-band-meta">{rute}</span>}
         </div>
         <div className="tb-seksi-isi">
           {acara.quoteTeks && (
@@ -27,19 +36,19 @@ export function LayarProfil({ v, aktif }: { v: Konteks; aktif: boolean }) {
 
           <div className="tb-dua">
             <div className="tb-kartu">
-              {acara.fotoMempelai1 ? <img className="tb-profil-foto" src={urlFoto('m1')} alt={`Foto ${acara.nama1 || acara.mempelai1.nama}`} loading="lazy" /> : <IkonOrang />}
+              {acara.fotoMempelai1 ? <img className="tb-profil-foto" src={urlFoto('m1')} alt={`Foto ${namaMempelai(acara, 1)}`} loading="lazy" /> : <IkonOrang />}
               <div>
-                <div className="tb-info-label">Mempelai Pria</div>
-                <div className="tb-info-nilai">{acara.nama1 || acara.mempelai1.nama}</div>
+                <div className="tb-info-label">Mempelai Pertama</div>
+                <div className="tb-info-nilai">{namaMempelai(acara, 1)}</div>
                 {acara.mempelai1.ortu && <div className="tb-info-sub">{acara.mempelai1.ortu}</div>}
                 {acara.mempelai1.ig && <div className="tb-info-sub">{acara.mempelai1.ig}</div>}
               </div>
             </div>
             <div className="tb-kartu">
-              {acara.fotoMempelai2 ? <img className="tb-profil-foto" src={urlFoto('m2')} alt={`Foto ${acara.nama2 || acara.mempelai2.nama}`} loading="lazy" /> : <IkonOrang rose />}
+              {acara.fotoMempelai2 ? <img className="tb-profil-foto" src={urlFoto('m2')} alt={`Foto ${namaMempelai(acara, 2)}`} loading="lazy" /> : <IkonOrang rose />}
               <div>
-                <div className="tb-info-label">Mempelai Wanita</div>
-                <div className="tb-info-nilai">{acara.nama2 || acara.mempelai2.nama}</div>
+                <div className="tb-info-label">Mempelai Kedua</div>
+                <div className="tb-info-nilai">{namaMempelai(acara, 2)}</div>
                 {acara.mempelai2.ortu && <div className="tb-info-sub">{acara.mempelai2.ortu}</div>}
                 {acara.mempelai2.ig && <div className="tb-info-sub">{acara.mempelai2.ig}</div>}
               </div>

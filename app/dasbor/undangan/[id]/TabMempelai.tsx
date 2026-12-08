@@ -34,18 +34,18 @@ export default function TabMempelai({
   return (
     <>
       <Kotak>
-        <Judul sub="Nama panggilan tampil besar di layar pembuka. Nama lengkap tampil di profil mempelai.">
+        <Judul sub="Nama lengkap tampil di profil & itinerary, bersama nama orang tua dan Instagram.">
           Pasangan
         </Judul>
         <form action={simpanMempelai.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label htmlFor="m1_nama" style={label}>NAMA PANGGILAN MEMPELAI 1</label>
-              <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} style={input} />
+              <label htmlFor="m1_nama" style={label}>NAMA LENGKAP MEMPELAI 1</label>
+              <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} placeholder="Rani Anggraini, S.Pd." style={input} />
             </div>
             <div>
-              <label htmlFor="m2_nama" style={label}>NAMA PANGGILAN MEMPELAI 2</label>
-              <input id="m2_nama" name="m2_nama" defaultValue={m2.nama} maxLength={80} style={input} />
+              <label htmlFor="m2_nama" style={label}>NAMA LENGKAP MEMPELAI 2</label>
+              <input id="m2_nama" name="m2_nama" defaultValue={m2.nama} maxLength={80} placeholder="Dimas Pratama, S.Kom." style={input} />
             </div>
             <div>
               <label htmlFor="m1_ortu" style={label}>ORANG TUA MEMPELAI 1</label>

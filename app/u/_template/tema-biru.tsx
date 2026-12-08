@@ -12,6 +12,7 @@ import LayarTiket from './tema-biru/layar-tiket';
 import { LayarProfil, LayarKisah } from './tema-biru/layar-kisah';
 import LayarLokasi, { LayarAmplop } from './tema-biru/layar-lokasi';
 import LayarRsvp from './tema-biru/layar-rsvp';
+import { adaProfil, namaSampul } from './tema-biru/teks';
 import type { Props, Konteks, IsiHalaman } from './tema-biru/tipe';
 
 /* Tema Biru Senja — hanya memegang state dan kerangka (korsel, navigasi, lightbox,
@@ -200,9 +201,9 @@ export default function TemaBiru(props: Props) {
     : { sembunyi: { opacity: 0.3, y: 14 }, tampil: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0, 0, 1] } } };
   const wadah: Variants = kurangi ? {} : { tampil: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } } };
 
-  /* Layar pembuka memakai nama panggilan; nama lengkap tampil di profil mempelai. */
-  const nama = [acara.mempelai1.nama || acara.nama1, acara.mempelai2.nama || acara.nama2]
-    .filter(Boolean).join(' & ') || 'Undangan Pernikahan';
+  /* Sampul & tiket memakai nama panggilan (nama1/nama2); nama lengkap (mempelai1.nama)
+     tampil di profil & itinerary. Aturannya ada di ./tema-biru/teks.ts supaya teruji. */
+  const nama = namaSampul(acara);
   const sesi1 = sesi[0];
   const sesi2 = sesi[1];
   const kodeSesi = (label?: string) => {
@@ -296,12 +297,15 @@ export default function TemaBiru(props: Props) {
     return () => el.removeEventListener('keydown', tombol);
   }, []);
 
-  const adaProfil = Boolean(acara.quoteTeks || acara.mempelai1.nama || acara.mempelai2.nama);
+  /* Profil & itinerary harus tetap tampil selama nama pasangan ada — sebelumnya hanya
+     mengecek kutipan/profil detail, sehingga undangan yang baru diisi nama kehilangan
+     seluruh halaman itinerary (termasuk nama orang tua dan detail acara). */
+  const tampilProfil = adaProfil(acara);
   const adaKisah = acara.kisah.length > 0 || acara.galeri.length > 0;
   const adaAmplop = Boolean(acara.rekening || acara.kadoAlamat);
 
   /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp. */
-  const total = 1 + (adaProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0) + 1;
+  const total = 1 + (tampilProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0) + 1;
   const indeksRsvp = total - 1;
 
   const v: Konteks = {
@@ -314,7 +318,7 @@ export default function TemaBiru(props: Props) {
   const halaman: IsiHalaman[] = [];
   const aktifKe = (i: number) => mulai && i === halamanAktif;
   halaman.push({ kunci: 'tiket', judul: 'Boarding pass', isi: <LayarTiket v={v} aktif={aktifKe(halaman.length)} /> });
-  if (adaProfil) halaman.push({ kunci: 'profil', judul: 'Itinerary & profil', isi: <LayarProfil v={v} aktif={aktifKe(halaman.length)} /> });
+  if (tampilProfil) halaman.push({ kunci: 'profil', judul: 'Itinerary & profil', isi: <LayarProfil v={v} aktif={aktifKe(halaman.length)} /> });
   if (adaKisah) halaman.push({ kunci: 'kisah', judul: 'Kisah & galeri', isi: <LayarKisah v={v} aktif={aktifKe(halaman.length)} /> });
   halaman.push({ kunci: 'lokasi', judul: 'Lokasi & protokol', isi: <LayarLokasi v={v} aktif={aktifKe(halaman.length)} /> });
   if (adaAmplop) halaman.push({ kunci: 'amplop', judul: 'Amplop digital', isi: <LayarAmplop v={v} aktif={aktifKe(halaman.length)} /> });

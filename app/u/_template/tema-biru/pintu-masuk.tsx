@@ -29,12 +29,18 @@ export default function PintuMasuk({
   return (
     <div className="tb-buka">
       {acara.fotoSampul && <img className="tb-buka-foto" src={urlFoto('sampul')} alt="" />}
-      <span className="tb-buka-eyebrow">Undangan pernikahan</span>
+      {/* Tagline milik pemilik undangan ("The Wedding of", dst). Label bawaan hanya
+          dipakai bila kolomnya kosong, supaya isian dashboard tidak "hilang" di sampul. */}
+      <span className="tb-buka-eyebrow">{acara.tagline || 'Undangan pernikahan'}</span>
       <h1 className="tb-display tb-buka-nama">{nama}</h1>
-      <div className="tb-buka-tamu">
-        <span className="tb-kepada-label">Kepada</span>
-        <strong>{guest.nama}</strong>
-      </div>
+      {/* Undangan umum (tanpa tautan pribadi) tidak punya nama tamu; kotak kosong
+          "Kepada" hanya terlihat seperti data yang gagal dimuat. */}
+      {guest.nama ? (
+        <div className="tb-buka-tamu">
+          <span className="tb-kepada-label">Kepada</span>
+          <strong>{guest.nama}</strong>
+        </div>
+      ) : null}
 
       <div className="tb-buka-aksi">
         {siap ? (

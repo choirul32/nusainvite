@@ -45,6 +45,26 @@ export async function ambilAcara(db: Db, projectId: number): Promise<Acara | nul
 
 export type HasilSimpan = { ok: true } | { ok: false; alasan: string };
 
+/* JSON dengan kunci diurutkan rekursif, supaya dua konfigurasi yang isinya sama
+   tidak dianggap berbeda hanya karena urutan kunci jsonb berubah. */
+function urut(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(urut);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.keys(v as object).sort().map((k) => [k, urut((v as Record<string, unknown>)[k])]),
+    );
+  }
+  return v;
+}
+
+/* true bila draft berbeda dari versi terbit. Tamu tetap melihat versi terbit sampai
+   pemilik menekan "Terbitkan perubahan", jadi dashboard perlu memberi tahu keadaan ini
+   dengan jelas — tanpa itu, isian baru "hilang" dari halaman tamu tanpa penjelasan. */
+export function adaPerubahanBelumTerbit(a: Acara): boolean {
+  if (!a.publishedAt) return false;
+  return JSON.stringify(urut(a.terbit ?? {})) !== JSON.stringify(urut(a.draft));
+}
+
 /* Simpan draft. Tamu tetap melihat published_config sampai /terbit dipanggil (ADR-05). */
 export async function simpanDraft(db: Db, projectId: number, masukan: { nama1: string; nama2: string; batasRsvp?: string | null }): Promise<HasilSimpan> {
   const input = { ...masukan, batasRsvp: masukan.batasRsvp ? waktuWibKeIso(masukan.batasRsvp) : masukan.batasRsvp };

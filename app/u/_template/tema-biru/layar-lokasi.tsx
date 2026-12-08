@@ -12,7 +12,7 @@ export default function LayarLokasi({ v, aktif }: { v: Konteks; aktif: boolean }
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
       <div className="tb-band">
         <span className="tb-band-title">Panduan Lokasi &amp; Protokol</span>
-        <span className="tb-band-meta">GATE KTL</span>
+        <span className="tb-band-meta">{sesi.length} sesi</span>
       </div>
       <div className="tb-seksi-isi">
         <div className="tb-kartu" style={{ flexDirection: 'column', gap: 6 }}>

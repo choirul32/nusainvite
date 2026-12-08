@@ -1,46 +1,58 @@
 import type { NextConfig } from 'next';
+/* Ekstensi .js dipakai karena berkas ini juga diimpor langsung oleh `node --test`
+   (tests/keamanan.test.ts); tanpa ekstensi, loader ESM Node tidak menemukannya. */
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
-const config: NextConfig = {
-  // PGlite (Postgres WASM) dan driver postgres dimuat apa adanya oleh Node, bukan di-bundle.
-  serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
-  /* Berkas di public/ dilayani apa adanya; Next tidak menganggap index.html sebagai
-     halaman direktori, jadi /biru-senja/ jatuh ke /biru-senja (404). Redirect ini
-     membuat tautan pendek tetap bisa dibagikan. |
-     Undangan tamu (app/[slug]/to/[token]) tidak terpengaruh. */
-  async redirects() {
-    return [
-      { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
-    ];
-  },
-  // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
-  async headers() {
-    return [
-      { source: '/u/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
-      /* Halaman petugas berbasis link: jangan di-cache bersama antar petugas. */
-      { source: '/s/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
-      /* Musik latar: boleh di-cache di browser tamu (privat) supaya lagu yang berulang tidak diunduh lagi. */
-      { source: '/u/:token/musik', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
-      { source: '/u/:token/foto/:n', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
-      { source: '/:path*', headers: [
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'X-Frame-Options', value: 'DENY' },
-        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
-        { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
-        { key: 'Content-Security-Policy', value: [
-          "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' https://telegram.org",
-          "style-src 'self' 'unsafe-inline'",
-          "img-src 'self' data: blob: https:",
-          "connect-src 'self' https://api.telegram.org",
-          "font-src 'self' data:",
-          "frame-ancestors 'none'",
-          "base-uri 'self'",
-          "form-action 'self'",
-        ].join('; ') },
-      ] },
-    ];
-  },
-};
+/* React versi pengembangan memakai eval() untuk menyusun jejak kesalahan. Tanpa
+   'unsafe-eval', halaman ber-client component (mis. template Biru Senja) gagal hidrasi
+   dan seluruh tombol/geseran mati saat `next dev`. Produksi tidak butuh eval, jadi
+   pengecualian ini hanya berlaku di server pengembangan.
 
-export default config;
+   Phase dipakai, bukan NODE_ENV: sebagian mesin menyetel NODE_ENV=production di shell,
+   dan `next dev` tetap menjalankan React mode pengembangan walau begitu. */
+export default function configFase(phase: string): NextConfig {
+  const evalDev = phase === PHASE_DEVELOPMENT_SERVER ? " 'unsafe-eval'" : '';
+
+  return {
+    // PGlite (Postgres WASM) dan driver postgres dimuat apa adanya oleh Node, bukan di-bundle.
+    serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
+    /* Berkas di public/ dilayani apa adanya; Next tidak menganggap index.html sebagai
+       halaman direktori, jadi /biru-senja/ jatuh ke /biru-senja (404). Redirect ini
+       membuat tautan pendek tetap bisa dibagikan. |
+       Undangan tamu (app/[slug]/to/[token]) tidak terpengaruh. */
+    async redirects() {
+      return [
+        { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
+      ];
+    },
+    // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
+    async headers() {
+      return [
+        { source: '/u/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
+        /* Halaman petugas berbasis link: jangan di-cache bersama antar petugas. */
+        { source: '/s/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
+        /* Musik latar: boleh di-cache di browser tamu (privat) supaya lagu yang berulang tidak diunduh lagi. */
+        { source: '/u/:token/musik', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
+        { source: '/u/:token/foto/:n', headers: [{ key: 'Cache-Control', value: 'private, max-age=3600' }] },
+        { source: '/:path*', headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
+          { key: 'Content-Security-Policy', value: [
+            "default-src 'self'",
+            `script-src 'self' 'unsafe-inline'${evalDev} https://telegram.org`,
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: blob: https:",
+            "connect-src 'self' https://api.telegram.org",
+            "font-src 'self' data:",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+          ].join('; ') },
+        ] },
+      ];
+    },
+  };
+}
