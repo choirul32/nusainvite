@@ -27,19 +27,19 @@ export function LayarProfil({ v, aktif }: { v: Konteks; aktif: boolean }) {
 
           <div className="tb-dua">
             <div className="tb-kartu">
-              {acara.fotoMempelai1 ? <img className="tb-profil-foto" src={urlFoto('m1')} alt={`Foto ${acara.mempelai1.nama || acara.nama1}`} loading="lazy" /> : <IkonOrang />}
+              {acara.fotoMempelai1 ? <img className="tb-profil-foto" src={urlFoto('m1')} alt={`Foto ${acara.nama1 || acara.mempelai1.nama}`} loading="lazy" /> : <IkonOrang />}
               <div>
                 <div className="tb-info-label">Mempelai Pria</div>
-                <div className="tb-info-nilai">{acara.mempelai1.nama || acara.nama1}</div>
+                <div className="tb-info-nilai">{acara.nama1 || acara.mempelai1.nama}</div>
                 {acara.mempelai1.ortu && <div className="tb-info-sub">{acara.mempelai1.ortu}</div>}
                 {acara.mempelai1.ig && <div className="tb-info-sub">{acara.mempelai1.ig}</div>}
               </div>
             </div>
             <div className="tb-kartu">
-              {acara.fotoMempelai2 ? <img className="tb-profil-foto" src={urlFoto('m2')} alt={`Foto ${acara.mempelai2.nama || acara.nama2}`} loading="lazy" /> : <IkonOrang rose />}
+              {acara.fotoMempelai2 ? <img className="tb-profil-foto" src={urlFoto('m2')} alt={`Foto ${acara.nama2 || acara.mempelai2.nama}`} loading="lazy" /> : <IkonOrang rose />}
               <div>
                 <div className="tb-info-label">Mempelai Wanita</div>
-                <div className="tb-info-nilai">{acara.mempelai2.nama || acara.nama2}</div>
+                <div className="tb-info-nilai">{acara.nama2 || acara.mempelai2.nama}</div>
                 {acara.mempelai2.ortu && <div className="tb-info-sub">{acara.mempelai2.ortu}</div>}
                 {acara.mempelai2.ig && <div className="tb-info-sub">{acara.mempelai2.ig}</div>}
               </div>

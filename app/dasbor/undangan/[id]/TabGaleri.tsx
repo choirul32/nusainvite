@@ -1,5 +1,6 @@
 import { MAKS_FOTO } from '@/lib/unggah';
 import FotoKecil from './FotoKecil';
+import FormUnggah from '../../../_komponen/FormUnggah';
 import { tombol, tombolSekunder, Kotak, Judul, input, label } from './ui';
 
 /* Tab "Galeri": tambah satu foto per simpan, hapus yang dicentang, keterangan per foto.
@@ -19,11 +20,17 @@ export default function TabGaleri({
         <Judul sub={`Maksimal ${MAKS_FOTO} foto. Foto pertama yang diunggah tidak otomatis jadi sampul — atur sampul di tab Mempelai.`}>
           Tambah foto
         </Judul>
-        <form
-          action={`/dasbor/undangan/${id}/unggah`}
-          method="post"
-          encType="multipart/form-data"
-          style={{ display: 'grid', gap: 10 }}
+        <FormUnggah
+          aksi={`/dasbor/undangan/${id}/unggah`}
+          gaya={{ display: 'grid', gap: 10 }}
+          label="Unggah foto"
+          gayaTombol={tombol}
+          nonaktif={galeri.length >= MAKS_FOTO}
+          catatan={
+            galeri.length >= MAKS_FOTO ? (
+              <span style={{ fontSize: 12, color: '#8A5B14' }}>Galeri penuh. Hapus satu foto dulu.</span>
+            ) : null
+          }
         >
           <input type="hidden" name="tab" value="galeri" />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -33,15 +40,7 @@ export default function TabGaleri({
               <input id="ket_baru" name="ket_baru" maxLength={60} placeholder="Siraman, 2026" style={input} />
             </div>
           </div>
-          <div>
-            <button type="submit" style={tombol} disabled={galeri.length >= MAKS_FOTO}>
-              Unggah foto
-            </button>
-            {galeri.length >= MAKS_FOTO ? (
-              <span style={{ fontSize: 12, color: '#8A5B14', marginLeft: 10 }}>Galeri penuh. Hapus satu foto dulu.</span>
-            ) : null}
-          </div>
-        </form>
+        </FormUnggah>
       </Kotak>
 
       <Kotak>
@@ -49,11 +48,11 @@ export default function TabGaleri({
         {galeri.length === 0 ? (
           <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada foto galeri.</p>
         ) : (
-          <form
-            action={`/dasbor/undangan/${id}/unggah`}
-            method="post"
-            encType="multipart/form-data"
-            style={{ display: 'grid', gap: 10 }}
+          <FormUnggah
+            aksi={`/dasbor/undangan/${id}/unggah`}
+            gaya={{ display: 'grid', gap: 10 }}
+            label="Simpan keterangan & hapus yang dicentang"
+            gayaTombol={tombolSekunder}
           >
             <input type="hidden" name="tab" value="galeri" />
             {galeri.map((src, i) => (
@@ -72,10 +71,7 @@ export default function TabGaleri({
                 </label>
               </div>
             ))}
-            <div>
-              <button type="submit" style={tombolSekunder}>Simpan keterangan & hapus yang dicentang</button>
-            </div>
-          </form>
+          </FormUnggah>
         )}
       </Kotak>
     </>

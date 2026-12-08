@@ -23,6 +23,8 @@ export type Props = {
   pratinjauToken?: string;
   urlFoto?: (slot: string, n?: number) => string;
   urlQr?: string | null;
+  /** Basis URL foto, mis. /{slug}/to/{token} atau /p/{token}. */
+  dasarFoto?: string;
 };
 
 export type Konteks = {

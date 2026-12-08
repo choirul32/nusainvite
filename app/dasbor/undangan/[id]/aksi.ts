@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ambilAcara, simpanDraft, tambahSesi, ubahSesi, hapusSesi, simpanMusik, hapusMusik } from '@/lib/acara';
 import { terbitkanDanSapuMusik } from '@/lib/terbit';
-import { rakitIsi, simpanIsi } from '@/lib/isi';
+import { rakitIsi, simpanIsi, batasiIsi, KUNCI_TEKS } from '@/lib/isi';
 import { sembunyikanUcapan, hapusUcapan } from '@/lib/ucapan';
 import { ubahMejaTamu } from '@/lib/tamu';
 import { waktuWibKeIso } from '@/lib/waktu';
@@ -35,10 +35,13 @@ export async function simpanMempelai(id: number, f: FormData) {
   if (!a) balik(id, 'mempelai', err('Undangan tidak ditemukan'));
 
   const galeriLama = (a.draft.galeri ?? []).filter((x): x is string => typeof x === 'string');
-  const r = rakitIsi(f, galeriLama, null, { lama: {}, baru: {} });
+  const keteranganLama = (a.draft.galeri_keterangan ?? []).filter((x): x is string => typeof x === 'string');
+  const r = rakitIsi(f, galeriLama, null, { lama: {}, baru: {} }, keteranganLama);
   if (!r.ok) balik(id, 'mempelai', err(r.alasan));
 
-  const simpan = await simpanIsi(s.db, id, r);
+  /* Tab ini hanya memiliki kolom teks. Amplop, galeri, dan foto punya tab/form
+     sendiri; tanpa penyaringan, kolom yang tidak ikut terkirim akan terhapus. */
+  const simpan = await simpanIsi(s.db, id, batasiIsi(r, KUNCI_TEKS));
   if (!simpan.ok) balik(id, 'mempelai', err(simpan.alasan || 'Gagal menyimpan'));
   revalidatePath(`/dasbor/undangan/${id}`);
   balik(id, 'mempelai', ok('Isi undangan tersimpan'));

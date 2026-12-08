@@ -23,6 +23,7 @@ export default function FotoKecil({
     const f = input.files?.[0];
     if (!f) return setInfo('');
     if (!f.type.startsWith('image/')) return setInfo('Pilih berkas gambar (JPG, PNG, atau WebP).');
+    setInfo('Menyiapkan foto…');
     try {
       const bmp = await createImageBitmap(f);
       const skala = Math.min(1, maksSisi / Math.max(bmp.width, bmp.height));

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ambilAcara } from '@/lib/acara';
-import { rakitIsi, simpanIsi, indeksHapusFoto, DAFTAR_SLOT, SLOT_FOTO, type FotoTunggal, type SlotFoto } from '@/lib/isi';
+import { rakitIsi, simpanIsi, indeksHapusFoto, batasiIsi, KUNCI_FOTO, DAFTAR_SLOT, SLOT_FOTO, type FotoTunggal, type SlotFoto } from '@/lib/isi';
 import { periksaFoto, periksaMusik, pathFoto, pathMusik, pathFotoSah, BATAS_FOTO_BYTE } from '@/lib/unggah';
 import { storageSiap, unggahObjek, hapusObjek } from '@/lib/storage';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
@@ -88,9 +88,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (u) tunggal.baru[slot as SlotFoto] = u.path;
   }
 
-  const r = rakitIsi(f, galeriLama, fotoBaru, tunggal);
+  const keteranganLama = (a.draft.galeri_keterangan ?? []).filter((x): x is string => typeof x === 'string');
+  const r = rakitIsi(f, galeriLama, fotoBaru, tunggal, keteranganLama);
   if (!r.ok) { await batalkan(); return err(tab, r.alasan); }
-  const simpan = await simpanIsi(s.db, projectId, r);
+  /* Form unggah hanya mengirim berkas. Tanpa penyaringan, kolom teks yang tidak ikut
+     terkirim akan dianggap dikosongkan dan seluruh isi undangan ikut terhapus. */
+  const simpan = await simpanIsi(s.db, projectId, batasiIsi(r, KUNCI_FOTO));
   if (!simpan.ok) { await batalkan(); return err(tab, simpan.alasan || 'Gagal menyimpan'); }
 
   const t = a.terbit as unknown as Record<string, unknown> | null;

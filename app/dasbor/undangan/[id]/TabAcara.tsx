@@ -20,15 +20,15 @@ export default function TabAcara({
   return (
     <>
       <Kotak>
-        <Judul sub="Nama pasangan di sini dipakai pada judul undangan dan meta share.">Detail acara</Judul>
+        <Judul sub="Nama lengkap dipakai untuk judul tab, meta share, dan profil mempelai. Nama panggilan diatur di tab Mempelai & teks.">Detail acara</Judul>
         <form action={simpanDetailAcara.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label htmlFor="nama1" style={label}>NAMA MEMPELAI 1</label>
+              <label htmlFor="nama1" style={label}>NAMA LENGKAP MEMPELAI 1</label>
               <input id="nama1" name="nama1" defaultValue={teks(draft.nama1)} required maxLength={60} style={input} />
             </div>
             <div>
-              <label htmlFor="nama2" style={label}>NAMA MEMPELAI 2</label>
+              <label htmlFor="nama2" style={label}>NAMA LENGKAP MEMPELAI 2</label>
               <input id="nama2" name="nama2" defaultValue={teks(draft.nama2)} required maxLength={60} style={input} />
             </div>
           </div>

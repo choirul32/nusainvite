@@ -1,6 +1,7 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanRekening } from './aksi';
 import FotoKecil from './FotoKecil';
+import FormUnggah from '../../../_komponen/FormUnggah';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks } from './format';
@@ -54,11 +55,11 @@ export default function TabAmplop({
 
       <Kotak>
         <Judul sub="Satu gambar QRIS per undangan. Unggahan baru menggantikan gambar lama.">QRIS</Judul>
-        <form
-          action={`/dasbor/undangan/${id}/unggah`}
-          method="post"
-          encType="multipart/form-data"
-          style={{ display: 'grid', gap: 10 }}
+        <FormUnggah
+          aksi={`/dasbor/undangan/${id}/unggah`}
+          gaya={{ display: 'grid', gap: 10 }}
+          label="Simpan QRIS"
+          gayaTombol={tombol}
         >
           <input type="hidden" name="tab" value="amplop" />
           <FotoKecil nama="foto_qris" label="Gambar QRIS" maksSisi={1200} />
@@ -67,10 +68,7 @@ export default function TabAmplop({
               <input type="checkbox" name="hapus_qris" value="1" /> hapus gambar QRIS
             </label>
           ) : null}
-          <div>
-            <button type="submit" style={tombol}>Simpan QRIS</button>
-          </div>
-        </form>
+        </FormUnggah>
         {!qrisAda ? (
           <p style={{ fontSize: 12, color: '#8B98B0', marginBottom: 0 }}>
             Belum ada QRIS. Tamu hanya melihat rekening bank.

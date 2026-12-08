@@ -18,14 +18,14 @@ import type { Props, Konteks, IsiHalaman } from './tema-biru/tipe';
    musik). Isi tiap halaman ada di tema-biru/layar-*.tsx. */
 
 export default function TemaBiru(props: Props) {
-  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false, pratinjauToken, urlFoto: urlFotoProps, urlQr } = props;
+  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false, dasarFoto, urlFoto: urlFotoProps, urlQr } = props;
 
-  /* Foto galeri dilayani server; rute baru memberi URL jadi, rute lama menyusun sendiri. */
+  /* Foto dilayani dari basis yang dikirim server: /{slug}/to/{token} atau /p/{token}.
+     Fallback /u/<token> hanya untuk pemanggil lama yang belum mengirim dasarFoto. */
+  const dasarAset = dasarFoto || `/u/${token}`;
   const urlFoto = (slot: string | number) => (urlFotoProps
     ? urlFotoProps(typeof slot === 'number' ? 'galeri' : slot, typeof slot === 'number' ? slot : undefined)
-    : pratinjau
-      ? `/api/foto?n=${slot}${pratinjauToken ? `&p=${pratinjauToken}` : ''}`
-      : `/u/${token}/foto/${slot}`);
+    : `${dasarAset}/foto/${slot}`);
 
   const kurangi = Boolean(useReducedMotion());
   const router = useRouter();
@@ -200,7 +200,9 @@ export default function TemaBiru(props: Props) {
     : { sembunyi: { opacity: 0.3, y: 14 }, tampil: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0, 0, 1] } } };
   const wadah: Variants = kurangi ? {} : { tampil: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } } };
 
-  const nama = [acara.nama1, acara.nama2].filter(Boolean).join(' & ') || 'Undangan Pernikahan';
+  /* Layar pembuka memakai nama panggilan; nama lengkap tampil di profil mempelai. */
+  const nama = [acara.mempelai1.nama || acara.nama1, acara.mempelai2.nama || acara.nama2]
+    .filter(Boolean).join(' & ') || 'Undangan Pernikahan';
   const sesi1 = sesi[0];
   const sesi2 = sesi[1];
   const kodeSesi = (label?: string) => {

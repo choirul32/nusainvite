@@ -2,9 +2,16 @@ import type { KonfigurasiAcara } from '@/lib/acara';
 import { MAKS_FOTO } from '@/lib/unggah';
 import { simpanMempelai } from './aksi';
 import FotoKecil from './FotoKecil';
+import FormUnggah from '../../../_komponen/FormUnggah';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks, nilaiMempelai } from './format';
+
+const gayaPratinjau: React.CSSProperties = {
+  width: '100%', maxWidth: 190, aspectRatio: '4 / 3', objectFit: 'cover',
+  borderRadius: 10, border: '1px solid #E4E0D6', background: '#F0F1F6',
+  display: 'block', marginBottom: 6,
+};
 
 /* Tab "Mempelai & teks": semua kolom teks undangan + foto tunggal.
    Berkas foto diunggah lewat form terpisah ke route handler (bukan server action) karena
@@ -33,11 +40,11 @@ export default function TabMempelai({
         <form action={simpanMempelai.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label htmlFor="m1_nama" style={label}>NAMA MEMPELAI 1</label>
+              <label htmlFor="m1_nama" style={label}>NAMA PANGGILAN MEMPELAI 1</label>
               <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} style={input} />
             </div>
             <div>
-              <label htmlFor="m2_nama" style={label}>NAMA MEMPELAI 2</label>
+              <label htmlFor="m2_nama" style={label}>NAMA PANGGILAN MEMPELAI 2</label>
               <input id="m2_nama" name="m2_nama" defaultValue={m2.nama} maxLength={80} style={input} />
             </div>
             <div>
@@ -154,13 +161,30 @@ export default function TabMempelai({
       </Kotak>
 
       <Kotak>
-        <Judul sub={`Foto dikecilkan otomatis di browser. Galeri saat ini ${galeriLama.length} dari ${MAKS_FOTO} foto.`}>
+        <Judul sub={`Foto dikecilkan otomatis di browser. Foto baru tampil ke tamu setelah menekan "Terbitkan perubahan". Galeri saat ini ${galeriLama.length} dari ${MAKS_FOTO} foto.`}>
           Foto sampul & mempelai
         </Judul>
-        <form action={`/dasbor/undangan/${id}/unggah`} method="post" encType="multipart/form-data" style={{ display: 'grid', gap: 12 }}>
+        <FormUnggah
+          aksi={`/dasbor/undangan/${id}/unggah`}
+          gaya={{ display: 'grid', gap: 12 }}
+          label="Unggah foto"
+          gayaTombol={tombol}
+          catatan={
+            <span style={{ fontSize: 12, color: '#8B98B0' }}>
+              Perlu penyimpanan berkas aktif di server (SUPABASE_SERVICE_ROLE_KEY).
+            </span>
+          }
+        >
           <input type="hidden" name="tab" value="mempelai" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
             <div>
+              {fotoTunggal.sampul ? (
+                <img
+                  src={`/dasbor/undangan/${id}/foto/sampul?v=${encodeURIComponent(fotoTunggal.sampul)}`}
+                  alt="Foto sampul saat ini"
+                  style={gayaPratinjau}
+                />
+              ) : null}
               <FotoKecil nama="foto_sampul" label="Foto sampul (layar pembuka)" />
               {fotoTunggal.sampul ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
@@ -169,6 +193,13 @@ export default function TabMempelai({
               ) : null}
             </div>
             <div>
+              {fotoTunggal.m1 ? (
+                <img
+                  src={`/dasbor/undangan/${id}/foto/m1?v=${encodeURIComponent(fotoTunggal.m1)}`}
+                  alt="Foto mempelai 1 saat ini"
+                  style={gayaPratinjau}
+                />
+              ) : null}
               <FotoKecil nama="foto_m1" label="Foto mempelai 1" />
               {fotoTunggal.m1 ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
@@ -177,6 +208,13 @@ export default function TabMempelai({
               ) : null}
             </div>
             <div>
+              {fotoTunggal.m2 ? (
+                <img
+                  src={`/dasbor/undangan/${id}/foto/m2?v=${encodeURIComponent(fotoTunggal.m2)}`}
+                  alt="Foto mempelai 2 saat ini"
+                  style={gayaPratinjau}
+                />
+              ) : null}
               <FotoKecil nama="foto_m2" label="Foto mempelai 2" />
               {fotoTunggal.m2 ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
@@ -185,13 +223,7 @@ export default function TabMempelai({
               ) : null}
             </div>
           </div>
-          <div>
-            <button type="submit" style={tombol}>Unggah foto</button>
-            <span style={{ fontSize: 12, color: '#8B98B0', marginLeft: 10 }}>
-              Perlu penyimpanan berkas aktif di server (SUPABASE_SERVICE_ROLE_KEY).
-            </span>
-          </div>
-        </form>
+        </FormUnggah>
       </Kotak>
     </>
   );

@@ -15,6 +15,29 @@ export type SlotFoto = keyof typeof SLOT_FOTO;
 export const DAFTAR_SLOT = Object.keys(SLOT_FOTO) as SlotFoto[];
 export type FotoTunggal = { lama: Partial<Record<SlotFoto, string>>; baru: Partial<Record<SlotFoto, string>> };
 
+/* Kunci draft yang dikelola tiap kelompok formulir. Menyimpan satu tab hanya boleh
+   menimpa kuncinya sendiri — ini yang mencegah isi tab lain (amplop, galeri, teks)
+   terhapus saat user menekan Simpan di tab yang tidak memuat kolom tersebut. */
+export const KUNCI_TEKS = [
+  'tagline', 'quote_teks', 'quote_sumber', 'dresscode', 'protokol', 'parkir',
+  'quote_penutup', 'maps_url', 'live_url', 'mempelai1', 'mempelai2', 'turut', 'kisah',
+] as const;
+export const KUNCI_FOTO = ['galeri', 'galeri_keterangan', ...DAFTAR_SLOT.map((s) => SLOT_FOTO[s])] as const;
+
+/* Ambil hanya kunci yang menjadi hak formulir pemanggil. `dibuang` (berkas yang perlu
+   dihapus dari storage) tetap utuh karena mengacu ke foto yang benar-benar diganti. */
+export function batasiIsi(
+  isi: { set: Record<string, unknown>; hapus: string[]; dibuang: string[] },
+  kunci: readonly string[],
+): { set: Record<string, unknown>; hapus: string[]; dibuang: string[] } {
+  const izin = new Set(kunci);
+  return {
+    set: Object.fromEntries(Object.entries(isi.set).filter(([k]) => izin.has(k))),
+    hapus: isi.hapus.filter((k) => izin.has(k)),
+    dibuang: isi.dibuang,
+  };
+}
+
 const satuBaris = (v: unknown, maks: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, maks);
 const banyakBaris = (v: unknown, maks: number) =>
   String(v ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trimEnd()).join('\n').trim().slice(0, maks);
@@ -47,7 +70,13 @@ export function indeksHapusFoto(f: FormData, jumlah: number): number[] {
 
 /* Rakit perubahan dari formulir "Isi undangan". `fotoBaruPath` = path foto yang baru diunggah
    (atau null). Murni, tanpa jaringan/DB, supaya mudah diuji. */
-export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string | null, tunggal: FotoTunggal = { lama: {}, baru: {} }): HasilIsi {
+export function rakitIsi(
+  f: FormData,
+  galeriLama: string[],
+  fotoBaruPath: string | null,
+  tunggal: FotoTunggal = { lama: {}, baru: {} },
+  ketLama: string[] = [],
+): HasilIsi {
   const set: Record<string, unknown> = {};
   const hapus: string[] = [];
   const taruh = (kunci: string, nilai: unknown) => {
@@ -112,8 +141,14 @@ export function rakitIsi(f: FormData, galeriLama: string[], fotoBaruPath: string
   const ket: string[] = [];
   const dibuang: string[] = [];
   galeriLama.forEach((src, i) => {
-    if (buang.has(i)) dibuang.push(src);
-    else { galeri.push(src); ket.push(satuBaris(f.get(`ket_${i}`), 60)); }
+    if (buang.has(i)) {
+      dibuang.push(src);
+      return;
+    }
+    galeri.push(src);
+    /* Keterangan hanya diubah bila formulir ini memang membawa kolom ket_i.
+       Tanpa itu, keterangan lama tetap utuh (mis. saat menambah satu foto baru). */
+    ket.push(f.has(`ket_${i}`) ? satuBaris(f.get(`ket_${i}`), 60) : ketLama[i] || '');
   });
   if (fotoBaruPath) {
     if (galeri.length >= MAKS_FOTO) return { ok: false, alasan: `Galeri maksimal ${MAKS_FOTO} foto. Hapus satu dulu.` };

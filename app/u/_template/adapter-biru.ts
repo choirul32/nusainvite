@@ -27,6 +27,8 @@ export type PropsTemaBiru = {
   musikLabel: string;
   urlFoto?: (slot: string, n?: number) => string;
   urlQr?: string | null;
+  /** Basis URL foto tanpa akhiran /foto/<slot> (mis. /{slug}/to/{token} atau /p/{token}). */
+  dasarFoto?: string;
   pratinjau?: boolean;
   pratinjauToken?: string;
 };
@@ -48,6 +50,13 @@ export function kePropsTemaBiru(p: UndanganProps, opsi: OpsiAdapter = {}): Props
 
   const hadir = Object.values(rsvp).some((r) => r.status === 'hadir');
 
+  /* Basis URL aset diambil dari tautan.foto yang sudah disusun pemanggil, jadi rute
+     /{slug}/to/{token}/foto/... dan /p/{token}/foto/... sama-sama benar. Sebelumnya
+     TemaBiru menyusun sendiri `/u/<token>/foto/...` yang sudah tidak ada rutenya. */
+  const contohFoto = p.tautan.foto('sampul');
+  const potong = contohFoto.lastIndexOf('/foto/');
+  const dasarFoto = potong > 0 ? contohFoto.slice(0, potong) : undefined;
+
   return {
     token: opsi.token ?? '',
     guest: {
@@ -67,9 +76,11 @@ export function kePropsTemaBiru(p: UndanganProps, opsi: OpsiAdapter = {}): Props
     batasTeks: p.batasRsvpTeks,
     musikUrl: p.tautan.musik,
     musikLabel: p.acara.musikLabel,
-    /* urlFoto/urlQr SENGAJA tidak diisi di sini: hasil adapter menyeberang ke client
-       component (TemaBiru), dan fungsi tidak bisa diserialisasi. Template biru mengirim
-       `token` dan TemaBiru menyusun URL sendiri. */
+    /* urlFoto berupa fungsi tidak bisa menyeberang ke client component, jadi yang dikirim
+       adalah string `dasarFoto` (dan URL QR yang sudah jadi). TemaBiru menyusun URL foto
+       dari basis itu. */
+    urlQr: p.tautan.qr,
+    dasarFoto,
     pratinjau: opsi.pratinjau,
     pratinjauToken: opsi.pratinjauToken,
   };

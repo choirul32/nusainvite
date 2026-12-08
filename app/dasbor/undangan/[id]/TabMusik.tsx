@@ -1,5 +1,6 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanMusikAksi } from './aksi';
+import FormUnggah from '../../../_komponen/FormUnggah';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
 import { teks } from './format';
@@ -23,11 +24,11 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
           <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada musik latar.</p>
         )}
 
-        <form
-          action={`/dasbor/undangan/${id}/unggah`}
-          method="post"
-          encType="multipart/form-data"
-          style={{ display: 'grid', gap: 10, marginTop: 6 }}
+        <FormUnggah
+          aksi={`/dasbor/undangan/${id}/unggah`}
+          gaya={{ display: 'grid', gap: 10, marginTop: 6 }}
+          label="Unggah musik"
+          gayaTombol={tombol}
         >
           <input type="hidden" name="tab" value="musik" />
           <div>
@@ -45,10 +46,7 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
               style={input}
             />
           </div>
-          <div>
-            <button type="submit" style={tombol}>Unggah musik</button>
-          </div>
-        </form>
+        </FormUnggah>
       </Kotak>
 
       {ada ? (
