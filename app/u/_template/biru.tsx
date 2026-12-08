@@ -4,6 +4,8 @@ import TemaBiru from './tema-biru';
 import { kePropsTemaBiru } from './adapter-biru';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import '../../tema-biru.css';
+import './tema-biru/animasi.css';
+import './tema-biru/pas.css';
 
 /* Template 2: Biru Senja.
 

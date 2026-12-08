@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue, useReducedMotion, useSpring, type Variants } from 'motion/react';
 import { useRouter } from 'next/navigation';
-import { Confetti } from './tema-biru/animasi';
+import { Confetti, PesawatTerbang } from './tema-biru/animasi';
+import { IkonPesawat } from './tema-biru/ikon';
 import PintuMasuk from './tema-biru/pintu-masuk';
 import Lightbox from './tema-biru/lightbox';
 import Korsel from './tema-biru/korsel';
@@ -31,6 +32,7 @@ export default function TemaBiru(props: Props) {
   const trek = useRef<HTMLDivElement>(null);
   const [halamanAktif, setHalamanAktif] = useState(0);
   const [mulai, setMulai] = useState(false);
+  const [terbang, setTerbang] = useState(false);
   const [geser, setGeser] = useState(0);
   const [menarik, setMenarik] = useState(false);
   const totalRef = useRef(1);
@@ -121,8 +123,11 @@ export default function TemaBiru(props: Props) {
     else a.pause();
   }, []);
 
+  /* Dibuka hanya dari pintu masuk, jadi cukup sekali: tandai mulai, mainkan
+     animasi lepas landas, lalu nyalakan musik. */
   const bukaUndangan = useCallback(() => {
     setMulai(true);
+    setTerbang(true);
     mulaiMusik();
   }, [mulaiMusik]);
 
@@ -130,6 +135,10 @@ export default function TemaBiru(props: Props) {
   const [mendatar, setMendatar] = useState(false);
   const [potret, setPotret] = useState(true);
   const [pesanMode, setPesanMode] = useState('');
+  /* Dua langkah pintu masuk: minta layar penuh dulu, baru tombol buka.
+     `penuhDitolak` baru bernilai true setelah peramban menolak/tidak mendukung
+     layar penuh — saat itu tombol buka langsung ditampilkan. */
+  const [penuhDitolak, setPenuhDitolak] = useState(false);
 
   useEffect(() => {
     if (!pesanMode) return;
@@ -148,27 +157,26 @@ export default function TemaBiru(props: Props) {
     };
   }, []);
 
-  const masukMendatar = useCallback(async () => {
-    setMulai(true);
-    mulaiMusik();
+  /* Minta layar penuh + kunci orientasi. TIDAK membuka undangan — itu tugas
+     tombol terpisah, supaya menekan "Layar penuh" tidak melempar tamu ke halaman 1. */
+  const mintaPenuh = useCallback(async () => {
+    const el = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
+    /* Peramban tanpa API layar penuh (mis. iOS Safari): langsung tampilkan tombol buka. */
+    if (!el.requestFullscreen) {
+      setPenuhDitolak(true);
+      return;
+    }
     try {
-      const el = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
-      if (!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen();
+      if (!document.fullscreenElement) await el.requestFullscreen();
       const o = window.screen?.orientation as (ScreenOrientation & { lock?: (n: string) => Promise<void> }) | undefined;
-      if (!o?.lock) throw new Error('kunci orientasi tidak tersedia');
-      await o.lock('landscape');
-      setMendatar(true);
+      if (o?.lock) await o.lock('landscape');
       setPesanMode('');
     } catch {
-      setMendatar(false);
-      const sudahMendatar = window.innerWidth > window.innerHeight;
-      setPesanMode(
-        sudahMendatar
-          ? 'Peramban ini tidak mengizinkan layar penuh otomatis. Undangan tetap jalan — putar HP kembali kapan saja.'
-          : 'Peramban ini belum mengizinkan kunci mendatar. Putar HP-mu manual — tampilannya sudah menyesuaikan.',
-      );
+      /* Ditolak: jangan kunci tamu di pintu masuk — tombol buka tetap tampil. */
+      if (!document.fullscreenElement) setPenuhDitolak(true);
+      if (window.innerHeight >= window.innerWidth) setPesanMode('Putar HP-mu mendatar secara manual.');
     }
-  }, [mulaiMusik]);
+  }, []);
 
   const keluarMendatar = useCallback(async () => {
     try {
@@ -317,13 +325,28 @@ export default function TemaBiru(props: Props) {
 
   return (
     <main className={`tb${mulai ? ' tb-mulai' : ''}`}>
+      {/* Langit bergerak di layar pembuka (awan + pesawat melintas). */}
+      {!mulai && (
+        <div className="tbx-langit" aria-hidden>
+          <i className="tbx-awan" style={{ top: '12%' }} />
+          <i className="tbx-awan" style={{ top: '68%', animationDelay: '-11s' }} />
+          <i className="tbx-awan" style={{ top: '84%', animationDelay: '-20s', animationDuration: '34s' }} />
+          <span className="tbx-lintas"><IkonPesawat size={34} /></span>
+        </div>
+      )}
+
+      {terbang && <PesawatTerbang onSelesai={() => setTerbang(false)} />}
+
       {!mulai && (
         <PintuMasuk
           v={v}
           potret={potret}
+          siap={!potret && (mendatar || penuhDitolak)}
+          bisaPenuh={!penuhDitolak}
+          penuhAktif={mendatar}
           pesanMode={pesanMode}
           bukaUndangan={bukaUndangan}
-          masukMendatar={masukMendatar}
+          mintaPenuh={mintaPenuh}
           urlFoto={urlFoto}
         />
       )}
@@ -332,7 +355,7 @@ export default function TemaBiru(props: Props) {
         <button
           type="button"
           className={`tb-keluar${mendatar ? ' tb-keluar-aktif' : ''}`}
-          onClick={mendatar ? keluarMendatar : masukMendatar}
+          onClick={mendatar ? keluarMendatar : mintaPenuh}
           aria-label={mendatar ? 'Keluar dari layar penuh' : 'Buka layar penuh'}
         >
           {mendatar ? '✕ Keluar' : '⤢ Layar penuh'}

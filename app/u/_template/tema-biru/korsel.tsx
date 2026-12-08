@@ -1,9 +1,16 @@
 'use client';
 
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { IkonPesawat } from './ikon';
 import type { IsiHalaman } from './tipe';
 
-/* Korsel halaman: satu trek mendatar, bar progres, titik navigasi, dan pengumuman
-   layar-baca. Semua gerakan/gesekan dihitung induk dan diteruskan lewat props. */
+/* Korsel halaman: satu trek mendatar, bar progres, titik navigasi, pesawat penunjuk,
+   dan pengumuman layar-baca. Semua gerakan/gesekan dihitung induk dan diteruskan
+   lewat props.
+
+   Di sini juga dijalankan "pas satu layar": tiap halaman diberi zoom turun bila
+   isinya lebih tinggi dari tinggi halaman, supaya tamu tidak perlu menggulir.
+   Batas bawah zoom 0.72 agar teks tetap terbaca. */
 export default function Korsel({
   halaman, aktif, geser, menarik, lebar, nama, trek,
   onMulaiGeser, onGerakGeser, onLepasGeser, onKeHalaman,
@@ -21,6 +28,59 @@ export default function Korsel({
   onKeHalaman: (i: number) => void;
 }) {
   const total = halaman.length;
+
+  /* --- pas satu layar (auto-fit) --- */
+  const pasRef = useRef<() => void>(() => {});
+
+  useLayoutEffect(() => {
+    const sheet = trek.current;
+    if (!sheet) return;
+
+    const pas = () => {
+      Array.from(sheet.children).forEach((anak) => {
+        const hal = anak as HTMLElement;
+        const isi = hal.firstElementChild as HTMLElement | null;
+        if (!isi) return;
+
+        isi.style.setProperty('zoom', '1');
+        isi.style.maxWidth = '';
+        isi.style.minHeight = '';
+
+        /* Di portrait biarkan mengalir; zoom hanya untuk mendatar. */
+        if (window.innerHeight > window.innerWidth || !hal.clientHeight) return;
+
+        const gaya = getComputedStyle(hal);
+        const muat = hal.clientHeight - parseFloat(gaya.paddingTop || '0') - parseFloat(gaya.paddingBottom || '0');
+        let z = 1;
+        while (z > 0.72 && isi.getBoundingClientRect().height > muat) {
+          z -= 0.02;
+          isi.style.setProperty('zoom', String(z));
+          /* Lebar ikut dikali supaya isi tetap memakai ruang penuh halaman. */
+          isi.style.maxWidth = 760 / z + 'px';
+        }
+        /* Tinggi seragam antarhalaman; dikurangi sedikit agar pembulatan tidak
+           memunculkan gulir 1-6px. */
+        isi.style.minHeight = Math.max(0, Math.floor(muat / z) - 8) + 'px';
+      });
+    };
+
+    pasRef.current = pas;
+    pas();
+    /* Ulangi setelah font/gambar selesai dimuat — tinggi masih bisa berubah. */
+    const tunda = setTimeout(pas, 150);
+    window.addEventListener('resize', pas);
+    return () => {
+      clearTimeout(tunda);
+      window.removeEventListener('resize', pas);
+    };
+  }, [trek]);
+
+  /* Ukuran atau halaman aktif berubah → hitung ulang. */
+  useEffect(() => {
+    pasRef.current();
+  }, [aktif, total, lebar]);
+
+  const fraksi = total > 1 ? aktif / (total - 1) : 0;
 
   return (
     <div className="tb-layar">
@@ -43,10 +103,11 @@ export default function Korsel({
         {halaman.map((h, i) => (
           <section
             key={h.kunci}
-            className="tb-halaman"
+            className={`tb-halaman${i === aktif ? ' tbx-aktif' : ''}`}
             role="group"
             aria-roledescription="halaman"
             aria-label={`${i + 1} dari ${total}: ${h.judul}`}
+            aria-hidden={i !== aktif}
           >
             <div className="tb-isi">{h.isi}</div>
           </section>
@@ -54,7 +115,20 @@ export default function Korsel({
       </div>
 
       <div className="tb-progres" aria-hidden>
-        <span style={{ width: `${Math.min(100, Math.max(4, ((aktif + -geser / lebar) / Math.max(1, total - 1)) * 100))}%` }} />
+        <span
+          style={{
+            width: `${Math.min(100, Math.max(4, ((aktif + -geser / lebar) / Math.max(1, total - 1)) * 100))}%`,
+          }}
+        />
+      </div>
+
+      {/* Pesawat penunjuk posisi halaman, di atas bar progres. */}
+      <div
+        className="tbx-penunjuk"
+        aria-hidden
+        style={{ left: `calc(14px + (100% - 28px) * ${fraksi})` }}
+      >
+        <IkonPesawat size={18} />
       </div>
 
       <nav className="tb-nav" aria-label="Navigasi halaman undangan">

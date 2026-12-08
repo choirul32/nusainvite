@@ -1,8 +1,77 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { sisaWaktu } from './ikon';
+import { IkonPesawat, sisaWaktu } from './ikon';
+
+/* Confetti, hitung mundur, dan dua animasi kecil lain (lepas landas + kode rute).
+   Semua menghormati prefers-reduced-motion. */
+
+function kurangiGerak() {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/* Pesawat melintas dari kiri bawah ke kanan atas saat undangan dibuka.
+   Memakai Web Animations API supaya tidak menambah keyframes CSS baru. */
+export function PesawatTerbang({ onSelesai }: { onSelesai: () => void }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || kurangiGerak() || !Element.prototype.animate) {
+      onSelesai();
+      return;
+    }
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const anim = el.animate(
+      [
+        { transform: `translate(-110px, ${h * 0.75}px) rotate(0deg) scale(.7)` },
+        { transform: `translate(${w * 0.4}px, ${h * 0.55}px) rotate(-14deg) scale(1)`, offset: 0.45 },
+        { transform: `translate(${w + 120}px, -130px) rotate(-30deg) scale(1.8)` },
+      ],
+      { duration: 1500, easing: 'ease-in', fill: 'forwards' },
+    );
+    anim.onfinish = onSelesai;
+    return () => anim.cancel();
+  }, [onSelesai]);
+
+  return (
+    <div className="tbx-takeoff" aria-hidden>
+      <span ref={ref} style={{ position: 'absolute', left: 0, top: 0, display: 'inline-flex' }}>
+        <IkonPesawat size={90} />
+      </span>
+    </div>
+  );
+}
+
+/* Huruf berputar seperti papan jadwal bandara, lalu berhenti di teks aslinya. */
+export function KodeBerputar({ teks }: { teks: string }) {
+  const [tampil, setTampil] = useState(teks);
+
+  useEffect(() => {
+    /* State awal sudah sama dengan teks asli, jadi tidak perlu di-set ulang. */
+    if (kurangiGerak()) return;
+    const huruf = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let langkah = 0;
+    const t = setInterval(() => {
+      langkah += 1;
+      setTampil(
+        teks
+          .split('')
+          .map((c, i) => (langkah > 6 + i * 3 ? c : huruf[Math.floor(Math.random() * huruf.length)]))
+          .join(''),
+      );
+      if (langkah > 6 + teks.length * 3) {
+        clearInterval(t);
+        setTampil(teks);
+      }
+    }, 55);
+    return () => clearInterval(t);
+  }, [teks]);
+
+  return <>{tampil}</>;
+}
 
 /* Confetti dan hitung mundur: dua animasi kecil yang berdiri sendiri. */
 

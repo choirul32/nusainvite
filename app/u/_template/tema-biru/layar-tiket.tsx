@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { IkonPesawat, IkonKalender, IkonJam, IkonPin } from './ikon';
-import { HitungMundur } from './animasi';
+import { HitungMundur, KodeBerputar } from './animasi';
 import type { Konteks } from './tipe';
 
 /* Layar 1: boarding pass pribadi — nama tamu, sesi, waktu, dan QR check-in. */
@@ -20,6 +20,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
       style={{ rotateX: miringX, rotateY: miringY, transformPerspective: 900 }}
     >
       <div className="tb-main">
+        {hadir && <div className="tbx-cap" aria-hidden>CONFIRMED</div>}
         <div className="tb-band">
           <span className="tb-band-title">
             <IkonPesawat /> Wedding Boarding Pass
@@ -50,7 +51,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
 
           <motion.div className="tb-route" variants={muncul}>
             <div>
-              <div className="tb-route-kode">{kodeSesi(sesi1?.nama)}</div>
+              <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi1?.nama)} /></div>
               <div className="tb-route-kota">{sesi1?.nama || 'Akad'}</div>
               <div className="tb-route-ket">(Pemberangkatan)</div>
             </div>
@@ -78,7 +79,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
               />
             </div>
             <div style={{ textAlign: 'right' }}>
-              <div className="tb-route-kode">{kodeSesi(sesi2?.nama)}</div>
+              <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi2?.nama)} /></div>
               <div className="tb-route-kota">{sesi2?.nama || 'Resepsi'}</div>
               <div className="tb-route-ket">(Tujuan: Menikah)</div>
             </div>
