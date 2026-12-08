@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { IkonPesawat } from './ikon';
+import { IkonPesawatIsi } from './ikon';
 import type { IsiHalaman } from './tipe';
 
 /* Korsel halaman: satu trek mendatar, bar progres, titik navigasi, pesawat penunjuk,
@@ -128,7 +128,7 @@ export default function Korsel({
         aria-hidden
         style={{ left: `calc(14px + (100% - 28px) * ${fraksi})` }}
       >
-        <IkonPesawat size={18} />
+        <IkonPesawatIsi size={18} />
       </div>
 
       <nav className="tb-nav" aria-label="Navigasi halaman undangan">

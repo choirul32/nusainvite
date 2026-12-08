@@ -10,6 +10,15 @@ export const IkonPesawat = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
+/* Siluet pesawat terisi — dipakai khusus animasi (lepas landas, langit, penunjuk
+   halaman). Bentuknya sama dengan versi mandiri biru-senja v5, sementara ikon
+   garis di atas tetap dipakai di band tiket dan tombol. */
+export const IkonPesawatIsi = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M22 12c0-.9-.8-1.5-2-1.5h-5L9.5 2h-2l2.7 8.5H5.5L3.8 8H2.3l1.2 4-1.2 4h1.5l1.7-2.5h4.7L7.5 22h2l5.5-8.5h5c1.2 0 2-.6 2-1.5z" />
+  </svg>
+);
+
 export const IkonKalender = () => (
   <svg className="tb-ikon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
     <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" />

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue, useReducedMotion, useSpring, type Variants } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { Confetti, PesawatTerbang } from './tema-biru/animasi';
-import { IkonPesawat } from './tema-biru/ikon';
+import { IkonPesawatIsi } from './tema-biru/ikon';
 import PintuMasuk from './tema-biru/pintu-masuk';
 import Lightbox from './tema-biru/lightbox';
 import Korsel from './tema-biru/korsel';
@@ -331,7 +331,7 @@ export default function TemaBiru(props: Props) {
           <i className="tbx-awan" style={{ top: '12%' }} />
           <i className="tbx-awan" style={{ top: '68%', animationDelay: '-11s' }} />
           <i className="tbx-awan" style={{ top: '84%', animationDelay: '-20s', animationDuration: '34s' }} />
-          <span className="tbx-lintas"><IkonPesawat size={34} /></span>
+          <span className="tbx-lintas"><IkonPesawatIsi size={34} /></span>
         </div>
       )}
 

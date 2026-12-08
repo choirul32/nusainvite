@@ -6,8 +6,11 @@
 .tbx-awan { position: absolute; left: -180px; width: 150px; height: 40px; border-radius: 40px; background: #fff; opacity: .8; animation: tbx-awan 26s linear infinite; }
 .tbx-awan::before { content: ''; position: absolute; left: 34px; top: -22px; width: 60px; height: 60px; border-radius: 50%; background: inherit; }
 @keyframes tbx-awan { to { transform: translateX(calc(100vw + 220px)); } }
+/* Pesawat melintas: garis putus-putus adalah jejak di belakang pesawat.
+   Ikonnya siluet terisi, jadi `right: 100%` harus diberi jarak supaya garis
+   tidak menempel di badan pesawat. */
 .tbx-lintas { position: absolute; left: -60px; top: 18%; color: var(--tb-primary); animation: tbx-lintas 9s linear infinite; }
-.tbx-lintas::before { content: ''; position: absolute; right: 100%; top: 50%; width: 130px; border-top: 2px dashed var(--tb-primary); opacity: .35; }
+.tbx-lintas::before { content: ''; position: absolute; right: calc(100% + 10px); top: 50%; width: 130px; border-top: 2px dashed var(--tb-primary); opacity: .35; }
 @keyframes tbx-lintas { to { transform: translate(calc(100vw + 220px), -60px); } }
 .tb-buka { position: relative; z-index: 1; }
 

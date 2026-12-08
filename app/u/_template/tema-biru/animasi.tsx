@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { IkonPesawat, sisaWaktu } from './ikon';
+import { IkonPesawatIsi, sisaWaktu } from './ikon';
 
 /* Confetti, hitung mundur, dan dua animasi kecil lain (lepas landas + kode rute).
    Semua menghormati prefers-reduced-motion. */
@@ -39,7 +39,7 @@ export function PesawatTerbang({ onSelesai }: { onSelesai: () => void }) {
   return (
     <div className="tbx-takeoff" aria-hidden>
       <span ref={ref} style={{ position: 'absolute', left: 0, top: 0, display: 'inline-flex' }}>
-        <IkonPesawat size={90} />
+        <IkonPesawatIsi size={90} />
       </span>
     </div>
   );
