@@ -1,0 +1,26 @@
+# Berkas yang tidak boleh ikut ter-upload saat deploy lewat Vercel CLI.
+#
+# PENTING: `.env*` dikecualikan karena file lokal berisi placeholder
+# (mis. DATABASE_URL=postgresql://...@aws-0-<region>.pooler.supabase.com).
+# Deploy CLI tanpa baris ini akan menimpa env produksi dengan placeholder itu
+# dan seluruh koneksi database gagal (gejala: /api/health?db=1 → 503,
+# log: getaddrinfo ENOTFOUND aws-0-<region>.pooler.supabase.com).
+.env*
+!.env.example
+
+# Berkas kerja lokal
+.commandcode/
+.data/
+.vercel/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Hasil ekstraksi template: tidak perlu ikut deploy
+extract/
+
+# Sudah otomatis tapi ditulis eksplisit supaya jelas
+node_modules/
+.next/
+.git/
