@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="theme-color" content="#004483" />
+  <title>Undangan Biru Senja</title>
+  <link rel="stylesheet" href="gaya.css" />
+  <link rel="stylesheet" href="animasi.css" />
+  <link rel="stylesheet" href="pas.css" />
+</head>
+<body>
+  <!-- Semua isi dibangun app.js dari data di data.js. -->
+  <main class="tb" id="tb">
+    <!-- Orb parallax dekoratif -->
+    <div class="tb-orb tb-orb-a" id="orb-a" aria-hidden="true"></div>
+    <div class="tb-orb tb-orb-b" id="orb-b" aria-hidden="true"></div>
+
+    <!-- Pintu masuk: dipakai sebelum undangan dibuka -->
+    <div class="tb-buka" id="pintu"></div>
+
+    <!-- Kerangka undangan -->
+    <div class="tb-layar" id="layar">
+      <div class="tb-sheet" id="sheet" tabindex="0" role="region" aria-roledescription="korsel"></div>
+      <div class="tb-progres" aria-hidden="true"><span id="progres"></span></div>
+      <nav class="tb-nav" aria-label="Navigasi halaman undangan">
+        <button type="button" class="tb-panah" id="mundur" aria-label="Halaman sebelumnya">&lsaquo;</button>
+        <div class="tb-titik-wadah" id="titik"></div>
+        <button type="button" class="tb-panah" id="maju" aria-label="Halaman berikutnya">&rsaquo;</button>
+      </nav>
+      <p class="tb-sr" id="sr" aria-live="polite"></p>
+    </div>
+
+    <button type="button" class="tb-keluar" id="keluar" hidden aria-label="Buka layar penuh">&#10530; Layar penuh</button>
+    <button type="button" class="tb-musik" id="musik" hidden aria-label="Putar musik latar">&#9834; Putar</button>
+    <p class="tb-toast" id="toast" role="status" hidden></p>
+
+    <div class="tb-lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galeri foto"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="animasi.js"></script>
+  <script src="pas.js"></script>
+</body>
+</html>

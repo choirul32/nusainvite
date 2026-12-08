@@ -1,0 +1,27 @@
+/* Pas satu layar. Muat paling akhir. */
+.tb-progres { position: static; flex: none; margin: 2px 14px 0; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .tb-seksi-isi { display: block; column-count: 2; column-gap: 12px; }
+  .tb-seksi-isi > * { break-inside: avoid; margin-bottom: 8px !important; }
+  .tb-seksi-isi > .tb-dua { grid-template-columns: 1fr; }
+  .tb-seksi-isi > div:empty { display: none; }
+  .tb-seksi-isi .tb-timeline { grid-template-columns: 1fr; }
+  .tb-seksi-isi .tb-galeri { grid-template-columns: repeat(3, 1fr); }
+  .tb-seksi-isi > form { break-inside: auto; }
+  .tb-fieldset { break-inside: avoid; padding: 4px 10px; margin-bottom: 6px; }
+  .tb-radio { padding: 1px 0; }
+}
+
+/* Tinggi kartu seragam (mode mendatar) */
+@media (orientation: landscape) {
+  .tb-isi > .tb-ticket, .tb-isi > .tb-seksi { flex: 1 0 auto; }
+  .tb-isi > .tb-seksi { display: flex; flex-direction: column; }
+  .tb-seksi > .tb-seksi-isi { flex: 1; align-content: start; justify-content: flex-start; }
+}
+
+/* Halaman kisah pakai grid: titik timeline bergeser bila memakai kolom teks */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tb-seksi > .tb-seksi-isi:has(> .tb-timeline) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .tb-seksi-isi > .tb-timeline { grid-row: span 2; align-self: start; }
+}

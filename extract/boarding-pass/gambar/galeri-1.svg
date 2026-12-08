@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#e7ecf5"/>
+  <path d="M0 360l120-70 110 48 130-92 150 88 130-64v210H0z" fill="#cfd9e9"/>
+  <circle cx="520" cy="110" r="42" fill="#f2a93b" opacity=".55"/>
+  <text x="320" y="440" font-family="system-ui, sans-serif" font-size="22" fill="#8a93a8" text-anchor="middle">Galeri 1</text>
+</svg>

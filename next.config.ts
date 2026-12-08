@@ -3,6 +3,15 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   // PGlite (Postgres WASM) dan driver postgres dimuat apa adanya oleh Node, bukan di-bundle.
   serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
+  /* Berkas di public/ dilayani apa adanya; Next tidak menganggap index.html sebagai
+     halaman direktori, jadi /biru-senja/ jatuh ke /biru-senja (404). Redirect ini
+     membuat tautan pendek tetap bisa dibagikan. |
+     Undangan tamu (app/[slug]/to/[token]) tidak terpengaruh. */
+  async redirects() {
+    return [
+      { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
+    ];
+  },
   // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
   async headers() {
     return [
