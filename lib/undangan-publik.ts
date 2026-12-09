@@ -4,6 +4,8 @@ import { ambilUndangan, susunAcara, type Undangan } from './undangan.ts';
 import { susunProps, type TautanProps, type UndanganProps } from './undangan-props.ts';
 import { daftarUcapan } from './ucapan.ts';
 import { POLA_SLUG, slugDariAlias, slugSah } from './slug.ts';
+import { cocokTamu } from './nama-tamu.ts';
+import { buatKunciTamu } from './kunci-tamu.ts';
 
 /* Rute publik /{slug} dan /{slug}/to/{token}.
 
@@ -32,6 +34,8 @@ export type HasilPublik = {
   tokenTamu: string | null;
   /** Token QR tamu (acak, tanpa PII). Hanya diisi untuk rute personal. */
   qrToken: string | null;
+  /** Id tamu; dipakai membuat kunci bertanda tangan pada tautan ?to=nama. */
+  guestId: string | null;
 };
 
 /** URL tautan untuk rute baru. Satu tempat, supaya bentuk URL tidak tersebar. */
@@ -120,7 +124,52 @@ export async function ambilPublik(
     null,
   );
 
-  return { projectId: Number(p.id), slug, templateKode: p.template_kode || 'boarding-pass', props, tokenTamu: null, qrToken: null };
+  return { projectId: Number(p.id), slug, templateKode: p.template_kode || 'boarding-pass', props, tokenTamu: null, qrToken: null, guestId: null };
+}
+
+/* Undangan publik yang dipersonalisasi lewat nama: /{slug}?to=budi.
+   Tamu dicocokkan dari nama, lalu props dibentuk seperti tautan token tetapi:
+   - token asli tidak pernah masuk props/URL (form memakai kunci bertanda tangan);
+   - aset memakai rute publik (tanpa token);
+   - QR tidak ditampilkan (check-in tetap lewat tautan token).
+   Bila nama tidak ada/ambigu, kembalikan undangan umum. */
+export async function ambilPublikNama(
+  db: Db,
+  slug: string,
+  kode: string,
+  sekarang: Date = new Date(),
+): Promise<HasilPublik | null> {
+  const umum = await ambilPublik(db, slug, null, sekarang);
+  if (!umum) return null;
+
+  const tamu = await db.query<{ id: string; nama: string; token: string }>(
+    `select id::text, nama, token from guests
+      where project_id = $1::bigint and dihapus_pada is null`,
+    [umum.projectId],
+  );
+  const cocok = cocokTamu(tamu, kode);
+  if (!cocok) return umum;
+
+  const personal = await ambilPublik(db, slug, cocok.token, sekarang);
+  if (!personal?.guestId) return umum;
+
+  const tautan = tautanSlug(slug, null, Boolean(personal.props.acara.musikPath));
+  const kunci = buatKunciTamu(personal.projectId, personal.guestId);
+
+  return {
+    ...personal,
+    tokenTamu: null,
+    qrToken: null,
+    props: {
+      ...personal.props,
+      tautan,
+      tamu: personal.props.tamu ? { ...personal.props.tamu, qrUrl: null } : null,
+      aksiRsvp: personal.props.aksiRsvp ? { ...personal.props.aksiRsvp, kunci } : null,
+      aksiUcapan: personal.props.aksiUcapan ? { ...personal.props.aksiUcapan, kunci } : null,
+      statusRsvp: null,
+      statusUcapan: null,
+    },
+  };
 }
 
 async function rakit(db: Db, u: Undangan, slug: string, token: string, sekarang: Date): Promise<HasilPublik> {
@@ -139,5 +188,5 @@ async function rakit(db: Db, u: Undangan, slug: string, token: string, sekarang:
     sekarang,
     token,
   );
-  return { projectId: Number(u.projectId), slug, templateKode: u.templateKode, props, tokenTamu: token, qrToken: u.guest.qrToken };
+  return { projectId: Number(u.projectId), slug, templateKode: u.templateKode, props, tokenTamu: token, qrToken: u.guest.qrToken, guestId: u.guest.id };
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ambilPublik, slugSah, tautanSlug, POLA_SLUG } from '../lib/undangan-publik.ts';
+import { ambilPublik, ambilPublikNama, slugSah, tautanSlug, POLA_SLUG } from '../lib/undangan-publik.ts';
 import { tambahUcapan } from '../lib/ucapan.ts';
 
 /* Fase 2.4: rute publik. Yang diuji di sini adalah semua keadaan "tidak boleh tampil",
@@ -159,6 +159,43 @@ test('data lama tanpa slug tidak bisa diakses lewat slug apa pun', async () => {
   await siapkan({ slug: null });
   assert.equal(await ambilPublik(db, SLUG, TOKEN), null);
   assert.equal(await ambilPublik(db, 'undangan', null), null);
+});
+
+/* ---------- tautan nama (?to=) ---------- */
+
+test('?to=nama mempersonalisasi tanpa membocorkan token', async () => {
+  await siapkan();
+  const h = await ambilPublikNama(db, SLUG, 'budi');
+  assert.ok(h);
+  assert.equal(h.props.tamu?.nama, 'Budi Santoso');
+  assert.equal(h.props.tamu?.nomorMeja, 'Meja 7');
+  assert.equal(h.tokenTamu, null);
+  assert.equal(h.qrToken, null);
+  assert.equal(h.props.tamu?.qrUrl, null, 'QR tidak tampil di tautan nama');
+  assert.match(h.props.aksiRsvp?.kunci || '', /^~v1\./);
+  assert.match(h.props.aksiUcapan?.kunci || '', /^~v1\./);
+  assert.equal(h.props.tautan.foto('sampul'), `/${SLUG}/foto/sampul`);
+  assert.equal(h.props.tautan.musik, null);
+  assert.equal(JSON.stringify(h.props).includes(TOKEN), false, 'token asli tidak boleh ikut');
+});
+
+test('nama depan hanya dipakai bila unik; nama lengkap selalu jelas', async () => {
+  await siapkan();
+  await db.query(
+    `insert into guests (id, project_id, nama, kuota, token) values (2, 1, 'Budi Hartono', 1, $1)`,
+    ['h'.repeat(40)],
+  );
+  const ambigu = await ambilPublikNama(db, SLUG, 'budi');
+  assert.ok(ambigu);
+  assert.equal(ambigu.props.tamu, null, 'dua Budi jatuh ke undangan umum');
+
+  const penuh = await ambilPublikNama(db, SLUG, 'budi-santoso');
+  assert.equal(penuh?.props.tamu?.nama, 'Budi Santoso');
+});
+
+test('?to=nama tidak membuka undangan yang belum terbit', async () => {
+  await siapkan({ terbit: false });
+  assert.equal(await ambilPublikNama(db, SLUG, 'budi'), null);
 });
 
 /* ---------- tautan ---------- */

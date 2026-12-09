@@ -40,6 +40,13 @@ test('pengingat dibatasi sekali per 3 hari', async () => {
   assert.equal((await statusPengingat(db, 1, nanti)).boleh, true);
 });
 
+test('project berslug memakai tautan nama yang mudah diketik', async () => {
+  await siapkan();
+  await db.query(`update projects set slug = 'rani-dimas' where id = 1`);
+  const daftar = await tamuBelumJawab(db, 1, 'https://nusainvite.test');
+  assert.equal(daftar[0].link, 'https://nusainvite.test/rani-dimas?to=bayu');
+});
+
 test('teks pengingat memuat nama, tautan, dan nama acara', async () => {
   const teks = teksPengingat('Rani & Dimas', [{ nama: 'Bayu', link: 'https://x/u/b' }]);
   assert.match(teks, /Rani & Dimas/);

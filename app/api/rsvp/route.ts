@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import { simpanRsvp, infoRsvp } from '@/lib/undangan';
 import { beriTahu, pesanUntukRsvp } from '@/lib/notifikasi';
 import { getDb, dbSiap } from '@/lib/db';
-import { gagal } from '@/lib/http';
+import { gagal, urlKembali } from '@/lib/http';
 import { catatLog } from '@/lib/log';
 import { catatMetrikTamu } from '@/lib/metrik';
 import { tautanTamu, slugDariToken } from '@/lib/tautan-tamu';
+import { tokenDariKunci } from '@/lib/kunci-tamu';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,17 +24,36 @@ export async function POST(req: Request) {
   if (!dbSiap()) return gagal('Database belum dikonfigurasi', 503);
 
   const form = await req.formData();
-  const token = String(form.get('token') || '');
+  const mintaJson = req.headers.get('x-rsvp-json') === '1';
+  const mentah = String(form.get('token') || '');
   const asal = req.headers.get('origin') || '';
   const host = req.headers.get('host') || '';
   if (asal && !asal.endsWith(host)) return gagal('origin tidak cocok', 403);
-  if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return NextResponse.redirect(new URL('/u/tidak-valid', req.url), 303);
+
   const dbAwal = await getDb();
+  let token = mentah;
+  if (mentah.startsWith('~')) {
+    const asli = await tokenDariKunci(dbAwal, mentah).catch(() => null);
+    if (!asli) {
+      if (mintaJson) return gagal('Tautan tidak sah', 400);
+      const balik = urlKembali(req, { rsvp: 'Tautan tidak sah' }, 'rsvp');
+      return NextResponse.redirect(balik ?? new URL('/', req.url), 303);
+    }
+    token = asli;
+  }
+
+  if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return NextResponse.redirect(new URL('/u/tidak-valid', req.url), 303);
   const slug = await slugDariToken(dbAwal, token).catch(() => null);
-  const kembaliKe = (q: string) => new URL(`${tautanTamu(new URL(req.url).origin, slug, token)}?${q}`, req.url);
+  const kembaliKe = (q: string) => {
+    const balik = urlKembali(req, { rsvp: q }, 'rsvp');
+    if (balik) return balik;
+    const url = new URL(`${tautanTamu(new URL(req.url).origin, slug, token)}`, req.url);
+    url.searchParams.set('rsvp', q);
+    return url;
+  };
   const terlaluSering = dibatasi(token);
-  if (terlaluSering && req.headers.get('x-rsvp-json') === '1') return NextResponse.json({ ok: false, galat: 'Terlalu sering. Coba lagi sebentar.' }, { status: 429 });
-  if (terlaluSering) return NextResponse.redirect(kembaliKe(`rsvp=${encodeURIComponent('Terlalu sering. Coba lagi sebentar.')}`), 303);
+  if (terlaluSering && mintaJson) return NextResponse.json({ ok: false, galat: 'Terlalu sering. Coba lagi sebentar.' }, { status: 429 });
+  if (terlaluSering) return NextResponse.redirect(kembaliKe('Terlalu sering. Coba lagi sebentar.'), 303);
 
   const db = dbAwal;
   let terakhirGalat = '';
@@ -56,10 +76,9 @@ export async function POST(req: Request) {
   catatLog(terakhirGalat ? 'warn' : 'info', 'rsvp', { galat: terakhirGalat || undefined });
 
   /* Klien undangan mengirim lewat fetch (tanpa muat ulang halaman) dan minta JSON. */
-  if (req.headers.get('x-rsvp-json') === '1') {
+  if (mintaJson) {
     return NextResponse.json(terakhirGalat ? { ok: false, galat: terakhirGalat } : { ok: true }, { status: terakhirGalat ? 400 : 200 });
   }
 
-  const url = kembaliKe(terakhirGalat ? `rsvp=${encodeURIComponent(terakhirGalat)}` : 'rsvp=ok');
-  return NextResponse.redirect(url, 303);
+  return NextResponse.redirect(kembaliKe(terakhirGalat || 'ok'), 303);
 }

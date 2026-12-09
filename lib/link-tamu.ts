@@ -1,9 +1,9 @@
 import type { Db } from './db';
 import { keCsv } from './csv.ts';
-import { tautanTamu } from './tautan-tamu.ts';
+import { tautanNama, tautanTamu } from './tautan-tamu.ts';
 import { kirimPesan, kirimDokumen, pecahPesan } from './telegram-api.ts';
 
-export type LinkTamu = { nama: string; kuota: number; link: string };
+export type LinkTamu = { nama: string; kuota: number; link: string; linkAman: string };
 
 export async function daftarLinkTamu(db: Db, projectId: number, appUrl: string): Promise<LinkTamu[]> {
   const dasar = appUrl.replace(/\/+$/, '');
@@ -14,7 +14,10 @@ export async function daftarLinkTamu(db: Db, projectId: number, appUrl: string):
       order by g.nama, g.id`,
     [projectId],
   );
-  return baris.map((b) => ({ nama: b.nama, kuota: Number(b.kuota), link: tautanTamu(dasar, b.slug, b.token) }));
+  return baris.map((b) => {
+    const aman = tautanTamu(dasar, b.slug, b.token);
+    return { nama: b.nama, kuota: Number(b.kuota), link: tautanNama(dasar, b.slug, b.nama) ?? aman, linkAman: aman };
+  });
 }
 
 /* Pesan teks polos (tanpa parse_mode), tiap pesan <= 4000 karakter, tidak memotong baris. */
@@ -33,7 +36,10 @@ export function teksLinkTamu(rows: LinkTamu[]): string[] {
 }
 
 export function csvLinkTamu(rows: LinkTamu[]): string {
-  return keCsv([['nama', 'kuota', 'link'], ...rows.map((r) => [r.nama, r.kuota, r.link])]);
+  return keCsv([
+    ['nama', 'kuota', 'link', 'link_aman'],
+    ...rows.map((r) => [r.nama, r.kuota, r.link, r.linkAman]),
+  ]);
 }
 
 export async function kirimLinkTamu(

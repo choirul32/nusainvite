@@ -69,10 +69,10 @@ export default function LayarRsvp({ v, aktif }: { v: Konteks; aktif: boolean }) 
           </div>
         )}
 
-        {hadir && guest.qrToken && (
+        {hadir && guest.qrToken && urlQr && (
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', background: 'var(--tb-low)', border: '1px solid var(--tb-secondary-container)', borderRadius: 14, padding: 12 }}>
             <div className="tb-qr" style={{ padding: 6 }}>
-              <img src={urlQr ?? `/u/${token}/qr`} alt={`QR boarding pass ${guest.nama}`} width={96} height={96} style={{ width: 96, height: 96 }} />
+              <img src={urlQr} alt={`QR boarding pass ${guest.nama}`} width={96} height={96} style={{ width: 96, height: 96 }} />
             </div>
             <div>
               <div className="tb-info-label">Boarding pass</div>

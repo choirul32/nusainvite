@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
-import { ambilPublik, slugPengganti } from '@/lib/undangan-publik';
+import { ambilPublik, ambilPublikNama, slugPengganti } from '@/lib/undangan-publik';
 import { templateUntuk } from '@/app/u/_template/index';
 import '@/app/u/_template/daftar';
 import { catatMetrik } from '@/lib/metrik';
 
 export const dynamic = 'force-dynamic';
 
-type Params = { params: Promise<{ slug: string }> };
+type Query = { to?: string; rsvp?: string; ucapan?: string };
+type Params = { params: Promise<{ slug: string }>; searchParams: Promise<Query> };
 
 /* Alamat lama yang sudah diganti tetap hidup: dialihkan permanen ke slug terkini.
    Dicek hanya saat undangan tidak ketemu, jadi jalur normal tidak menambah query. */
@@ -17,33 +18,47 @@ async function cariSlugLama(slug: string): Promise<string | null> {
   return slugPengganti(await getDb(), slug).catch(() => null);
 }
 
-async function muat(slug: string) {
+async function muat(slug: string, q: Query = {}) {
   if (!dbSiap()) return null;
-  const h = await ambilPublik(await getDb(), slug, null).catch(() => null);
+  const db = await getDb();
+  /* ?to=budi mempersonalisasi undangan dari nama tamu. Bila nama tidak ada atau
+     ambigu, ambilPublikNama mengembalikan undangan umum (bukan 404). */
+  const h = q.to
+    ? await ambilPublikNama(db, slug, q.to).catch(() => null)
+    : await ambilPublik(db, slug, null).catch(() => null);
   if (h) return h;
   const baru = await cariSlugLama(slug);
-  if (baru && baru !== slug) redirect(`/${baru}`);
+  if (baru && baru !== slug) {
+    const sisa = new URLSearchParams();
+    if (q.to) sisa.set('to', q.to);
+    if (q.rsvp) sisa.set('rsvp', q.rsvp);
+    if (q.ucapan) sisa.set('ucapan', q.ucapan);
+    const ekor = sisa.toString();
+    redirect(`/${baru}${ekor ? `?${ekor}` : ''}`);
+  }
   return null;
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const h = await muat(slug);
+  const { to } = await searchParams;
+  const h = await muat(slug, { to });
   if (!h) return { title: 'Undangan tidak ditemukan', robots: { index: false, follow: false } };
   const nama = [h.props.acara.nama1, h.props.acara.nama2].filter(Boolean).join(' & ');
   return {
     title: nama ? `${nama} — Undangan` : 'Undangan Pernikahan',
-    description: 'Kami menantikan kehadiran Anda di hari bahagia kami.',
+    description: h.props.tamu ? `Undangan untuk ${h.props.tamu.nama}.` : 'Kami menantikan kehadiran Anda di hari bahagia kami.',
     openGraph: { title: nama || 'Undangan Pernikahan', type: 'website' },
     robots: { index: true, follow: true },
   };
 }
 
-/* Undangan umum (tanpa nama tamu): dibuka dari tautan yang dibagikan bebas.
-   RSVP tidak tersedia di sini — jawaban tamu butuh tautan personal. */
-export default async function HalamanUndangan({ params }: Params) {
+/* Undangan publik: umum (/{slug}) atau personal lewat nama (/{slug}?to=budi).
+   Status RSVP/ucapan dari query ditampilkan kembali setelah form POST. */
+export default async function HalamanUndangan({ params, searchParams }: Params) {
   const { slug } = await params;
-  const h = await muat(slug);
+  const q = await searchParams;
+  const h = await muat(slug, q);
   if (!h) notFound();
 
   await catatMetrik(await getDb(), { projectId: h.projectId, nama: 'buka_undangan' });
@@ -58,5 +73,12 @@ export default async function HalamanUndangan({ params }: Params) {
     );
   }
 
-  return entri.Komponen(h.props);
+  const bacaStatus = (v?: string) => (v ? (v === 'ok' ? 'ok' : decodeURIComponent(v)) : null);
+  const props = {
+    ...h.props,
+    statusRsvp: bacaStatus(q.rsvp),
+    statusUcapan: bacaStatus(q.ucapan),
+  };
+
+  return entri.Komponen(props);
 }

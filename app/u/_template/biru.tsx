@@ -27,7 +27,9 @@ function tokenDariTautan(p: UndanganProps): string {
 }
 
 export default function TemplateBiru(props: UndanganProps) {
-  const b = kePropsTemaBiru(props, { token: tokenDariTautan(props) });
+  /* Kunci form = token tamu untuk tautan token, atau kunci bertanda tangan untuk
+     tautan berbasis nama (/{slug}?to=nama) supaya token asli tidak ikut dirender. */
+  const b = kePropsTemaBiru(props, { token: props.aksiRsvp?.kunci ?? tokenDariTautan(props) });
 
   /* Tanpa nama tamu (undangan umum): TemaBiru tetap tampil, tetapi RSVP dikunci
      (kadaluarsa) dan diberi penjelasan, karena form butuh tautan personal. */

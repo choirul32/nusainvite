@@ -25,6 +25,10 @@ export type PropsTemaBiru = {
   batasTeks: string | null;
   musikUrl: string | null;
   musikLabel: string;
+  slug: string | null;
+  ucapan: UndanganProps['ucapan'];
+  aksiUcapan: UndanganProps['aksiUcapan'];
+  statusUcapan?: string;
   urlFoto?: (slot: string, n?: number) => string;
   urlQr?: string | null;
   /** Basis URL foto tanpa akhiran /foto/<slot> (mis. /{slug}/to/{token} atau /p/{token}). */
@@ -76,6 +80,10 @@ export function kePropsTemaBiru(p: UndanganProps, opsi: OpsiAdapter = {}): Props
     batasTeks: p.batasRsvpTeks,
     musikUrl: p.tautan.musik,
     musikLabel: p.acara.musikLabel,
+    slug: p.tautan.slug,
+    ucapan: p.ucapan,
+    aksiUcapan: p.aksiUcapan,
+    statusUcapan: p.statusUcapan ?? undefined,
     /* urlFoto berupa fungsi tidak bisa menyeberang ke client component, jadi yang dikirim
        adalah string `dasarFoto` (dan URL QR yang sudah jadi). TemaBiru menyusun URL foto
        dari basis itu. */

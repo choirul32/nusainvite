@@ -12,6 +12,7 @@ import LayarTiket from './tema-biru/layar-tiket';
 import { LayarProfil, LayarKisah } from './tema-biru/layar-kisah';
 import LayarLokasi, { LayarAmplop } from './tema-biru/layar-lokasi';
 import LayarRsvp from './tema-biru/layar-rsvp';
+import LayarUcapan from './tema-biru/layar-ucapan';
 import { adaProfil, namaSampul } from './tema-biru/teks';
 import type { Props, Konteks, IsiHalaman } from './tema-biru/tipe';
 
@@ -19,7 +20,7 @@ import type { Props, Konteks, IsiHalaman } from './tema-biru/tipe';
    musik). Isi tiap halaman ada di tema-biru/layar-*.tsx. */
 
 export default function TemaBiru(props: Props) {
-  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, pratinjau = false, dasarFoto, urlFoto: urlFotoProps, urlQr } = props;
+  const { token, guest, acara, sesi, rsvp, statusRsvp, kadaluarsa, hadir, waktu, batasTeks, musikUrl, musikLabel, slug, ucapan, aksiUcapan, statusUcapan, pratinjau = false, dasarFoto, urlFoto: urlFotoProps, urlQr } = props;
 
   /* Foto dilayani dari basis yang dikirim server: /{slug}/to/{token} atau /p/{token}.
      Fallback /u/<token> hanya untuk pemanggil lama yang belum mengirim dasarFoto. */
@@ -133,8 +134,6 @@ export default function TemaBiru(props: Props) {
     setTerbang(true);
     mulaiMusik();
   }, [mulaiMusik]);
-  /* Callback stabil: kalau identitasnya berubah, timer transisi ikut diulang. */
-  const tampilkanUndangan = useCallback(() => setMulai(true), []);
   const selesaikanTerbang = useCallback(() => setTerbang(false), []);
 
   /* Mode mendatar: layar penuh + kunci orientasi, hanya dari sentuhan pengguna. */
@@ -308,13 +307,23 @@ export default function TemaBiru(props: Props) {
   const tampilProfil = adaProfil(acara);
   const adaKisah = acara.kisah.length > 0 || acara.galeri.length > 0;
   const adaAmplop = Boolean(acara.rekening || acara.kadoAlamat || acara.qrisPath);
+  const adaUcapan = ucapan.length > 0 || Boolean(aksiUcapan && guest.nama);
 
-  /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp. */
-  const total = 1 + (tampilProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0) + 1;
-  const indeksRsvp = total - 1;
+  /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp, [ucapan].
+     Indeks RSVP dihitung tanpa halaman ucapan supaya tombol tiket tetap tepat. */
+  const indeksRsvp = 1 + (tampilProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0);
+
+  /* Callback stabil: kalau identitasnya berubah, timer transisi ikut diulang.
+     Saat konten dimount, langsung antar ke layar yang punya pesan status dari
+     form POST (RSVP/ucapan) supaya tamu tidak perlu mencari halamannya. */
+  const tampilkanUndangan = useCallback(() => {
+    setMulai(true);
+    const target = statusUcapan && adaUcapan ? indeksRsvp + 1 : statusRsvp ? indeksRsvp : -1;
+    if (target >= 0) setHalamanAktif(target);
+  }, [statusUcapan, statusRsvp, adaUcapan, indeksRsvp]);
 
   const v: Konteks = {
-    acara, guest, sesi, rsvp, waktu, batasTeks, token, nama, sesi1, sesi2, kodeSesi,
+    acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, sesi1, sesi2, kodeSesi,
     urlFoto, urlQr: urlQr ?? null, kurangi, muncul, wadah, hadir, kadaluarsa, kirim,
     hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto, keHalaman, indeksRsvp,
     miringTiket, lepasMiring, miringX, miringY,
@@ -328,6 +337,7 @@ export default function TemaBiru(props: Props) {
   halaman.push({ kunci: 'lokasi', judul: 'Lokasi & protokol', isi: <LayarLokasi v={v} aktif={aktifKe(halaman.length)} /> });
   if (adaAmplop) halaman.push({ kunci: 'amplop', judul: 'Amplop digital', isi: <LayarAmplop v={v} aktif={aktifKe(halaman.length)} /> });
   halaman.push({ kunci: 'rsvp', judul: 'Konfirmasi RSVP', isi: <LayarRsvp v={v} aktif={aktifKe(halaman.length)} /> });
+  if (adaUcapan) halaman.push({ kunci: 'ucapan', judul: 'Ucapan & doa', isi: <LayarUcapan v={v} aktif={aktifKe(halaman.length)} /> });
 
   const totalHalaman = halaman.length;
   useEffect(() => {

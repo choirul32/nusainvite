@@ -1,4 +1,5 @@
 import type { Db } from './db.ts';
+import { kunciNama } from './nama-tamu.ts';
 
 /* Tautan undangan tamu.
    Semua tautan baru memakai alamat publik ber-slug (/{slug}/to/{token}) karena itu
@@ -8,6 +9,14 @@ import type { Db } from './db.ts';
 export function tautanTamu(dasar: string, slug: string | null, token: string): string {
   const akar = dasar.replace(/\/+$/, '');
   return slug ? `${akar}/${slug}/to/${token}` : `${akar}/u/${token}`;
+}
+
+/* Tautan ramah berbasis nama: /{slug}?to=budi. Null bila proyek belum punya slug
+   (pemanggil harus fallback ke tautan token). */
+export function tautanNama(dasar: string, slug: string | null, nama: string): string | null {
+  if (!slug) return null;
+  const akar = dasar.replace(/\/+$/, '');
+  return `${akar}/${slug}?to=${encodeURIComponent(kunciNama(nama))}`;
 }
 
 /* Slug proyek untuk satu tamu (token). Null bila tamu/proyek tidak ada atau tanpa slug. */

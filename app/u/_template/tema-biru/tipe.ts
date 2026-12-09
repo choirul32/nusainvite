@@ -19,6 +19,10 @@ export type Props = {
   batasTeks: string | null;
   musikUrl: string | null;
   musikLabel: string;
+  slug: string | null;
+  ucapan: { id: string; nama: string; pesan: string; waktu: string }[];
+  aksiUcapan: { aksi: string; kunci: string } | null;
+  statusUcapan?: string;
   pratinjau?: boolean;
   pratinjauToken?: string;
   urlFoto?: (slot: string, n?: number) => string;
@@ -35,7 +39,11 @@ export type Konteks = {
   waktu: Record<string, string>;
   batasTeks: string | null;
   token: string;
+  slug: string | null;
   nama: string;
+  ucapan: Props['ucapan'];
+  aksiUcapan: Props['aksiUcapan'];
+  statusUcapan?: string;
   sesi1?: Sesi;
   sesi2?: Sesi;
   kodeSesi: (nama?: string) => string;

@@ -121,3 +121,15 @@ test('tanpa batas RSVP: batasTeks null', () => {
   const b = kePropsTemaBiru(props({ batas: null }), {});
   assert.equal(b.batasTeks, null);
 });
+
+test('ucapan, slug, dan aksi buku tamu dipetakan', () => {
+  const p = props({ ucapan: [{ id: '9', nama: 'Sari', pesan: 'Selamat!', dibuatPada: '2026-12-01T00:00:00Z' }] });
+  const b = kePropsTemaBiru({ ...p, tautan: { ...p.tautan, slug: 'rani-dimas' } }, { token: KUNCI });
+  assert.equal(b.slug, 'rani-dimas');
+  assert.equal(b.ucapan.length, 1);
+  assert.equal(b.ucapan[0].nama, 'Sari');
+  assert.ok(b.ucapan[0].waktu.length > 0);
+  assert.equal(b.aksiUcapan?.aksi, '/api/ucapan');
+  assert.equal(b.aksiUcapan?.kunci, KUNCI);
+  assert.equal(b.statusUcapan, undefined);
+});

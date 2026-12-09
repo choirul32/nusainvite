@@ -107,7 +107,7 @@ test('/link sebelum terbit ditolak, sesudah terbit mengirim teks dan dokumen CSV
   assert.equal(dok.length, 1);
   const berkas = dok[0].form!.get('document') as File;
   assert.equal(berkas.name, 'link-tamu.csv');
-  assert.ok((await berkas.text()).includes(`Budi,2,https://nusainvite.test/u/${TOKEN_TAMU}`));
+  assert.ok((await berkas.text()).includes(`Budi,2,https://nusainvite.test/u/${TOKEN_TAMU},https://nusainvite.test/u/${TOKEN_TAMU}`));
 });
 
 test('150 tamu dipecah menjadi beberapa pesan, masing-masing <= 4096 karakter', async () => {

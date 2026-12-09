@@ -1,5 +1,5 @@
 import type { Db } from './db';
-import { tautanTamu } from './tautan-tamu.ts';
+import { tautanNama, tautanTamu } from './tautan-tamu.ts';
 
 /* Pengingat tamu yang belum menjawab RSVP (checklist A14.04).
    Tamu tidak punya akun Telegram di MVP, jadi pengingat = daftar link pribadi
@@ -22,7 +22,7 @@ export async function tamuBelumJawab(db: Db, projectId: number, appUrl: string, 
     [projectId, batas],
   );
   const dasar = appUrl.replace(/\/+$/, '');
-  return rows.map((r) => ({ nama: r.nama, link: tautanTamu(dasar, r.slug, r.token) }));
+  return rows.map((r) => ({ nama: r.nama, link: tautanNama(dasar, r.slug, r.nama) ?? tautanTamu(dasar, r.slug, r.token) }));
 }
 
 export type StatusPengingat = { boleh: boolean; terakhir: string | null; bolehPada: string | null };

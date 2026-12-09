@@ -2,7 +2,7 @@ import { setMeja } from './aksi';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import TautanSalin from './TautanSalin';
-import { tautanTamu } from '@/lib/tautan-tamu';
+import { tautanNama, tautanTamu } from '@/lib/tautan-tamu';
 
 type Tamu = {
   id: string;
@@ -26,7 +26,7 @@ export default function TabTamu({ id, tamu, dasarUrl, slug, pengingat }: {
   return (
     <>
       <Kotak>
-        <Judul sub="Tautan personal berisi nama tamu dan nomor meja. Jangan sebarkan tautan tamu lain.">
+        <Judul sub="Tautan nama mudah diingat dan cukup untuk RSVP serta ucapan. Tautan token di bawahnya khusus QR/check-in.">
           Daftar tamu ({tamu.length})
         </Judul>
 
@@ -72,7 +72,15 @@ export default function TabTamu({ id, tamu, dasarUrl, slug, pengingat }: {
                     <td style={{ padding: '9px 10px' }}>
                       {/* Tautan penuh, bukan potongan: admin harus bisa menyalinnya untuk dikirim
                           ke tamu. Proyek lama tanpa slug tetap memakai /u/<token>. */}
-                      <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan undangan ${t.nama}`} />
+                      {slug ? (
+                        <>
+                          <TautanSalin nilai={tautanNama(dasarUrl, slug, t.nama)!} label={`Tautan nama ${t.nama}`} />
+                          <div style={{ fontSize: 10, color: '#8B98B0', margin: '5px 0 0' }}>QR / check-in</div>
+                          <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan token ${t.nama}`} />
+                        </>
+                      ) : (
+                        <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan undangan ${t.nama}`} />
+                      )}
                     </td>
                     <td style={{ padding: '9px 10px', color: t.dibukaPada ? '#1B7A4B' : '#8B98B0', fontSize: 12 }}>
                       {t.dibukaPada ? 'sudah' : 'belum'}
