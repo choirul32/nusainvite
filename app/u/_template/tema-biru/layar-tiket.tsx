@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { IkonPesawat, IkonKalender, IkonJam, IkonPin } from './ikon';
+import { IkonPesawat, IkonPesawatIsi, IkonKalender, IkonJam, IkonPin } from './ikon';
 import { HitungMundur, KodeBerputar } from './animasi';
 import type { Konteks } from './tipe';
 
@@ -58,7 +58,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
             <div className={`tb-route-garis${aktif ? ' tbx-route-jalan' : ''}`} aria-hidden>
               <span className="tb-route-dash" />
               <span className="tb-route-jejak" />
-              <span className="tb-route-pesawat"><IkonPesawat size={16} /></span>
+              <span className="tb-route-pesawat"><IkonPesawatIsi size={18} /></span>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi2?.nama)} /></div>

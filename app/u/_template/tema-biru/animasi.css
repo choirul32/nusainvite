@@ -80,7 +80,7 @@
 /* Pesawat meluncur sekali saat halaman aktif, meninggalkan jejak tipis.
    Tidak berulang supaya tidak mengganggu saat tamu membaca tiket. */
 .tb-route-garis { position: relative; }
-.tb-route-pesawat { position: absolute; left: 0; top: 50%; margin-top: -8px; display: inline-flex; color: var(--tb-primary); opacity: 0; }
+.tb-route-pesawat { position: absolute; left: 0; top: 50%; margin-top: -9px; display: inline-flex; color: var(--tb-primary); opacity: 0; }
 .tb-route-jejak { position: absolute; left: 0; top: 50%; margin-top: -1px; width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--tb-primary)); opacity: 0; }
 .tbx-route-jalan .tb-route-pesawat { animation: tbx-terbang-rute 2.6s cubic-bezier(.35, .05, .2, 1) forwards; }
 .tbx-route-jalan .tb-route-jejak { animation: tbx-jejak-rute 2.6s cubic-bezier(.35, .05, .2, 1) forwards; }
@@ -126,6 +126,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tbx-langit, .tbx-landas { display: none; }
-  .tb-route-pesawat { left: calc(50% - 8px); opacity: 1; transform: none; }
+  .tb-route-pesawat { left: calc(50% - 9px); opacity: 1; transform: none; }
   .tb-route-jejak { display: none; }
 }
