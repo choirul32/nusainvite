@@ -1,7 +1,7 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { MAKS_FOTO } from '@/lib/unggah';
 import { simpanMempelai } from './aksi';
-import FotoKecil from './FotoKecil';
+import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
@@ -185,7 +185,7 @@ export default function TabMempelai({
                   style={gayaPratinjau}
                 />
               ) : null}
-              <FotoKecil nama="foto_sampul" label="Foto sampul (layar pembuka)" />
+              <PemilihBerkas nama="foto_sampul" label="Foto sampul (layar pembuka)" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.sampul ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
                   <input type="checkbox" name="hapus_sampul" value="1" /> hapus foto sampul
@@ -200,7 +200,7 @@ export default function TabMempelai({
                   style={gayaPratinjau}
                 />
               ) : null}
-              <FotoKecil nama="foto_m1" label="Foto mempelai 1" />
+              <PemilihBerkas nama="foto_m1" label="Foto mempelai 1" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.m1 ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
                   <input type="checkbox" name="hapus_m1" value="1" /> hapus foto
@@ -215,7 +215,7 @@ export default function TabMempelai({
                   style={gayaPratinjau}
                 />
               ) : null}
-              <FotoKecil nama="foto_m2" label="Foto mempelai 2" />
+              <PemilihBerkas nama="foto_m2" label="Foto mempelai 2" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.m2 ? (
                 <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
                   <input type="checkbox" name="hapus_m2" value="1" /> hapus foto

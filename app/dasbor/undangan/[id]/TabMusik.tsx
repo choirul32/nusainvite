@@ -1,6 +1,7 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanMusikAksi } from './aksi';
 import FormUnggah from '../../../_komponen/FormUnggah';
+import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
 import { teks } from './format';
@@ -29,12 +30,16 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
           gaya={{ display: 'grid', gap: 10, marginTop: 6 }}
           label="Unggah musik"
           gayaTombol={tombol}
+          wajibBerkas
         >
           <input type="hidden" name="tab" value="musik" />
-          <div>
-            <label htmlFor="musik" style={label}>BERKAS MUSIK</label>
-            <input id="musik" name="musik" type="file" accept="audio/mpeg,audio/mp4,audio/ogg" style={{ fontSize: 12 }} />
-          </div>
+          <PemilihBerkas
+            nama="musik"
+            label="BERKAS MUSIK"
+            jenis="audio"
+            maksByte={4_000_000}
+            bantuan="MP3, M4A, atau OGG. Maksimal 4 MB — bisa didengarkan dulu sebelum disimpan."
+          />
           <div style={{ maxWidth: 320 }}>
             <label htmlFor="musik_label" style={label}>LABEL (OPSIONAL)</label>
             <input

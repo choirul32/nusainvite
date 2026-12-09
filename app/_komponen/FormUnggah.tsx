@@ -13,6 +13,7 @@ export default function FormUnggah({
   label,
   gayaTombol,
   nonaktif = false,
+  wajibBerkas = false,
   catatan,
 }: {
   aksi: string;
@@ -21,11 +22,15 @@ export default function FormUnggah({
   label: string;
   gayaTombol?: React.CSSProperties;
   nonaktif?: boolean;
+  /** Form yang hanya menambah/mengganti berkas. Form yang bisa dipakai untuk menghapus
+      tanpa berkas baru (QRIS, foto mempelai) membiarkannya false. */
+  wajibBerkas?: boolean;
   catatan?: React.ReactNode;
 }) {
   const acuan = useRef<HTMLFormElement>(null);
   const [sedang, setSedang] = useState(false);
   const [persen, setPersen] = useState(0);
+  const [menyimpan, setMenyimpan] = useState(false);
   const [galat, setGalat] = useState('');
 
   function kirim(e: React.FormEvent<HTMLFormElement>) {
@@ -33,25 +38,43 @@ export default function FormUnggah({
     if (sedang || nonaktif || !acuan.current) return;
     const form = acuan.current;
     const data = new FormData(form);
+
+    /* Form yang hanya menambah/mengganti berkas wajib membawa satu berkas. Form yang juga
+       bisa dipakai untuk menghapus (QRIS, foto mempelai) tidak wajib, supaya "centang hapus
+       lalu simpan" tidak diblokir dengan pesan "pilih berkas dulu". */
+    if (wajibBerkas) {
+      const adaBerkas = [...data.values()].some((v) => v instanceof File && v.size > 0);
+      if (!adaBerkas) {
+        setGalat('Pilih berkas dulu sebelum mengunggah.');
+        return;
+      }
+    }
+
     const xhr = new XMLHttpRequest();
     xhr.open('POST', form.action);
     xhr.upload.onprogress = (ev) => {
       if (ev.lengthComputable) setPersen(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
     };
+    /* Sampai 99% itu kirim byte; sisanya server memvalidasi dan menyimpan ke storage.
+       Tanpa fase ini, tombol terlihat menggantung di 99% tanpa penjelasan. */
+    xhr.upload.onload = () => setMenyimpan(true);
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 400 && xhr.responseURL) {
         window.location.assign(xhr.responseURL);
         return;
       }
       setSedang(false);
+      setMenyimpan(false);
       setGalat(`Gagal mengunggah (kode ${xhr.status}). Coba lagi.`);
     };
     xhr.onerror = () => {
       setSedang(false);
+      setMenyimpan(false);
       setGalat('Koneksi bermasalah saat mengunggah. Coba lagi.');
     };
     setGalat('');
     setPersen(0);
+    setMenyimpan(false);
     setSedang(true);
     xhr.send(data);
   }
@@ -86,7 +109,7 @@ export default function FormUnggah({
                   display: 'inline-block', animation: 'nx-putar .7s linear infinite', flex: 'none',
                 }}
               />
-              Mengunggah… {persen}%
+              {menyimpan ? 'Menyimpan…' : `Mengunggah… ${persen}%`}
             </>
           ) : (
             label
@@ -95,9 +118,30 @@ export default function FormUnggah({
         {catatan}
       </div>
       {sedang ? (
-        <p role="status" style={{ fontSize: 12, color: '#55617A', margin: '2px 0 0' }}>
-          Mengunggah berkas… {persen}%. Jangan tutup halaman ini.
-        </p>
+        <div style={{ display: 'grid', gap: 4 }}>
+          {/* Bilah progres: persentase saja mudah terlewat, apalagi saat unggahan cepat. */}
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={menyimpan ? 100 : persen}
+            style={{ height: 5, background: '#E4E0D6', borderRadius: 999, overflow: 'hidden' }}
+          >
+            <div
+              style={{
+                width: `${menyimpan ? 100 : Math.max(3, persen)}%`,
+                height: '100%',
+                background: menyimpan ? '#1B7A4B' : '#F2A93B',
+                transition: 'width .2s ease',
+              }}
+            />
+          </div>
+          <p role="status" style={{ fontSize: 12, color: '#55617A', margin: 0 }}>
+            {menyimpan
+              ? 'Berkas terkirim. Server sedang memvalidasi dan menyimpan…'
+              : `Mengunggah berkas… ${persen}%. Jangan tutup halaman ini.`}
+          </p>
+        </div>
       ) : null}
       {galat ? (
         <p role="alert" style={{ fontSize: 12.5, color: '#8A1F1F', background: '#FDECEC', padding: '8px 10px', borderRadius: 8, margin: '2px 0 0' }}>

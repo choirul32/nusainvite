@@ -1,6 +1,6 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanRekening } from './aksi';
-import FotoKecil from './FotoKecil';
+import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
@@ -62,7 +62,7 @@ export default function TabAmplop({
           gayaTombol={tombol}
         >
           <input type="hidden" name="tab" value="amplop" />
-          <FotoKecil nama="foto_qris" label="Gambar QRIS" maksSisi={1200} />
+          <PemilihBerkas nama="foto_qris" label="Gambar QRIS" jenis="gambar" maksSisi={1200} maksByte={3_500_000} />
           {qrisAda ? (
             <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6 }}>
               <input type="checkbox" name="hapus_qris" value="1" /> hapus gambar QRIS
