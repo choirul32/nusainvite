@@ -70,6 +70,8 @@ export type UndanganProps = {
      fungsi impure saat render (server dan klien akan menghasilkan nilai berbeda dan memicu
      hydration mismatch). */
   sekarangIso: string;
+  /** true di halaman pratinjau klien: template boleh tampil penuh, tetapi form tidak aktif. */
+  pratinjau?: boolean;
 };
 
 type SumberSusun = {

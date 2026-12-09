@@ -89,7 +89,7 @@ export function kePropsTemaBiru(p: UndanganProps, opsi: OpsiAdapter = {}): Props
        dari basis itu. */
     urlQr: p.tautan.qr,
     dasarFoto,
-    pratinjau: opsi.pratinjau,
+    pratinjau: opsi.pratinjau ?? p.pratinjau,
     pratinjauToken: opsi.pratinjauToken,
   };
 }

@@ -108,6 +108,7 @@ export default function Korsel({
             aria-roledescription="halaman"
             aria-label={`${i + 1} dari ${total}: ${h.judul}`}
             aria-hidden={i !== aktif}
+            inert={i !== aktif}
           >
             <div className="tb-isi">{h.isi}</div>
           </section>

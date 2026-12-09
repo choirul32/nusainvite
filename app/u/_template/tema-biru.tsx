@@ -48,6 +48,7 @@ export default function TemaBiru(props: Props) {
   );
   const [pesta, setPesta] = useState(0);
   const [tersalin, setTersalin] = useState(false);
+  const [toast, setToast] = useState('');
   const [foto, setFoto] = useState<number | null>(null);
 
   /* Tilt tiket mengikuti kursor (hanya mouse; sentuhan dipakai untuk geser). */
@@ -108,7 +109,7 @@ export default function TemaBiru(props: Props) {
       setTersalin(true);
       setTimeout(() => setTersalin(false), 2000);
     } catch {
-      setHasilRsvp({ ok: false, teks: 'Tidak bisa menyalin otomatis — tekan lama nomornya.' });
+      setToast('Tidak bisa menyalin otomatis — tekan lama nomornya.');
     }
   }, []);
 
@@ -152,6 +153,12 @@ export default function TemaBiru(props: Props) {
   }, [pesanMode]);
 
   useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(''), 4500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  useEffect(() => {
     const sinkron = () => setPotret(window.innerHeight >= window.innerWidth);
     sinkron();
     window.addEventListener('resize', sinkron);
@@ -179,7 +186,12 @@ export default function TemaBiru(props: Props) {
     } catch {
       /* Ditolak: jangan kunci tamu di pintu masuk — tombol buka tetap tampil. */
       if (!document.fullscreenElement) setPenuhDitolak(true);
-      if (window.innerHeight >= window.innerWidth) setPesanMode('Putar HP-mu mendatar secara manual.');
+      else if (window.innerHeight >= window.innerWidth) {
+        /* Layar penuh berhasil, tetapi kunci orientasi ditolak (mis. peramban desktop).
+           Beri jalan keluar: putar manual atau lanjut tegak. */
+        setPenuhDitolak(true);
+        setPesanMode('Putar HP-mu mendatar, atau lanjut tegak saja.');
+      }
     }
   }, []);
 
@@ -307,7 +319,7 @@ export default function TemaBiru(props: Props) {
   const tampilProfil = adaProfil(acara);
   const adaKisah = acara.kisah.length > 0 || acara.galeri.length > 0;
   const adaAmplop = Boolean(acara.rekening || acara.kadoAlamat || acara.qrisPath);
-  const adaUcapan = ucapan.length > 0 || Boolean(aksiUcapan && guest.nama);
+  const adaUcapan = pratinjau || ucapan.length > 0 || Boolean(aksiUcapan && guest.nama);
 
   /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp, [ucapan].
      Indeks RSVP dihitung tanpa halaman ucapan supaya tombol tiket tetap tepat. */
@@ -324,7 +336,7 @@ export default function TemaBiru(props: Props) {
   }, [statusUcapan, statusRsvp, adaUcapan, indeksRsvp]);
 
   const v: Konteks = {
-    acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, sesi1, sesi2, kodeSesi,
+    acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, pratinjau, sesi1, sesi2, kodeSesi,
     urlFoto, urlQr: urlQr ?? null, kurangi, muncul, wadah, hadir, kadaluarsa, kirim,
     hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto, keHalaman, indeksRsvp, indeksUcapan,
     miringTiket, lepasMiring, miringX, miringY,
@@ -407,7 +419,7 @@ export default function TemaBiru(props: Props) {
         </>
       )}
 
-      {mulai && pesanMode && <p className="tb-toast" role="status">{pesanMode}</p>}
+      {mulai && (toast || pesanMode) && <p className="tb-toast" role="status">{toast || pesanMode}</p>}
 
       <div className="tb-orb tb-orb-a" style={{ transform: `translate3d(${geser * -0.08}px, 0, 0)` }} aria-hidden />
       <div className="tb-orb tb-orb-b" style={{ transform: `translate3d(${geser * 0.12}px, 0, 0)` }} aria-hidden />

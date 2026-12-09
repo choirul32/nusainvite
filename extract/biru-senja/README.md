@@ -35,6 +35,7 @@ Template ini bergaya **boarding pass pesawat**, dibaca **landscape**:
 4. **Lokasi & protokol** — alamat tiap sesi, catatan tamu, turut mengundang, live streaming
 5. **Amplop digital** — rekening (bisa disalin) & alamat kirim kado
 6. **Konfirmasi RSVP** — form per sesi + QR check-in + confetti setelah kirim
+7. **Ucapan & doa** — buku tamu: daftar ucapan + form kirim (tersimpan di memori)
 
 Halaman 2, 3, dan 5 **otomatis hilang** bila datanya kosong, sama seperti template aslinya.
 
@@ -56,6 +57,7 @@ window.UNDANGAN = {
     kadoAlamat: '...',
   },
   sesi: [{ id, nama, mulai, zona, lokasi }],
+  ucapan: [{ nama, pesan, waktu }],
   tamu: { nama, kategori, kuota, rsvp, qrToken, qrUrl },
   musik: 'audio/biru-senja.mp3',
 };

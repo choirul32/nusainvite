@@ -80,9 +80,11 @@ export function LayarProfil({ v, aktif }: { v: Konteks; aktif: boolean }) {
                 <IkonPin /> Buka Google Maps
               </a>
             )}
-            <button type="button" className="tb-tombol" onClick={() => unduhKalender(nama, sesi)}>
-              <IkonKalender /> Simpan ke kalender
-            </button>
+            {sesi.length > 0 && (
+              <button type="button" className="tb-tombol" onClick={() => unduhKalender(nama, sesi)}>
+                <IkonKalender /> Simpan ke kalender
+              </button>
+            )}
           </div>
         </div>
       </motion.div>

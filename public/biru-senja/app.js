@@ -22,6 +22,11 @@
   var tamu = D.tamu || null;
   var rsvp = {};
   var musikUrl = D.musik || null;
+  /* Buku tamu mandiri: hanya di memori (tanpa backend), hilang saat halaman dimuat ulang. */
+  var ucapan = Array.isArray(D.ucapan) ? D.ucapan.map(function (u) {
+    return { nama: bersih(u.nama) || 'Tamu', pesan: bersih(u.pesan), waktu: u.waktu || '' };
+  }) : [];
+  var statusUcapan = null;
 
   /* Salin rsvp awal supaya perubahan tidak menimpa data asli. */
   if (tamu && tamu.rsvp) {
@@ -57,6 +62,15 @@
   }
 
   function waktuDari(s) { return formatWaktu(s.mulai, s.zona || 'Asia/Jakarta'); }
+
+  function waktuSekarang() {
+    try {
+      return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+        timeZone: 'Asia/Jakarta',
+      }).format(new Date());
+    } catch (e) { return ''; }
+  }
 
   function sisaWaktu(iso) {
     if (!iso) return 0;
@@ -963,6 +977,109 @@
     }
   }
 
+  function halamanUcapan() {
+    var seksi = el('div', 'tb-seksi');
+
+    var band = el('div', 'tb-band');
+    var judul = el('span', 'tb-band-title');
+    judul.appendChild(IkonPesawat(13));
+    judul.appendChild(document.createTextNode(' Buku Tamu \u00b7 Ucapan & Doa'));
+    band.appendChild(judul);
+    band.appendChild(el('span', 'tb-band-meta', 'GUESTBOOK'));
+    seksi.appendChild(band);
+
+    var isi = el('div', 'tb-seksi-isi');
+
+    var pesanEl = null;
+    if (statusUcapan) {
+      pesanEl = el('div', statusUcapan.ok ? 'tb-pesan-ok' : 'tb-pesan-err',
+        (statusUcapan.ok ? '\u2713 ' : '') + statusUcapan.teks);
+      pesanEl.setAttribute('role', 'status');
+      isi.appendChild(pesanEl);
+    }
+
+    if (tamu) {
+      var form = el('form');
+      form.style.display = 'grid';
+      form.style.gap = '8px';
+
+      var label = el('label', 'tb-info-label', 'Ucapan Anda');
+      label.setAttribute('for', 'tb-pesan-ucapan');
+      form.appendChild(label);
+
+      var isian = el('textarea', 'tb-isian');
+      isian.id = 'tb-pesan-ucapan';
+      isian.name = 'pesan';
+      isian.rows = 3;
+      isian.maxLength = 500;
+      isian.required = true;
+      isian.placeholder = 'Tulis ucapan untuk ' + (acara.nama1 || '') + ' & ' + (acara.nama2 || '') + '\u2026';
+      form.appendChild(isian);
+
+      var aksi = el('div', 'tb-ucapan-aksi');
+      var kirim = el('button', 'tb-tombol tb-tombol-isi', 'Kirim ucapan');
+      kirim.type = 'submit';
+      kirim.setAttribute('aria-disabled', 'true');
+      aksi.appendChild(kirim);
+      aksi.appendChild(el('span', 'tb-teks', 'Terkirim sebagai ' + tamu.nama + '.'));
+      var hitung = el('span', 'tb-teks tb-hitung-pesan', '0/500');
+      hitung.setAttribute('aria-hidden', 'true');
+      aksi.appendChild(hitung);
+      form.appendChild(aksi);
+
+      isian.addEventListener('input', function () {
+        hitung.textContent = isian.value.length + '/500';
+        kirim.setAttribute('aria-disabled', isian.value.trim() ? 'false' : 'true');
+        if (pesanEl) {
+          pesanEl.remove();
+          pesanEl = null;
+          statusUcapan = null;
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var teks = bersih(isian.value);
+        if (!teks) return;
+        ucapan.unshift({ nama: tamu.nama, pesan: teks, waktu: waktuSekarang() });
+        statusUcapan = { ok: true, teks: 'Ucapan terkirim. Terima kasih!' };
+        var posisi = halamanAktif;
+        gambarUlang();
+        keHalaman(posisi);
+      });
+
+      isi.appendChild(form);
+    } else {
+      isi.appendChild(el('p', 'tb-teks', 'Ucapan hanya bisa dikirim lewat tautan pribadi yang dikirim tuan rumah.'));
+    }
+
+    if (ucapan.length > 0) {
+      var daftar = el('div', 'tb-ucapan-daftar');
+      ucapan.forEach(function (u) {
+        var item = el('article', 'tb-ucapan-item');
+        var kepala = el('div', 'tb-ucapan-kepala');
+        kepala.appendChild(el('span', 'tb-ucapan-nama', u.nama));
+        kepala.appendChild(el('span', null, u.waktu));
+        item.appendChild(kepala);
+        item.appendChild(el('p', 'tb-ucapan-teks', u.pesan));
+        daftar.appendChild(item);
+      });
+      isi.appendChild(daftar);
+    } else {
+      isi.appendChild(el('p', 'tb-teks', 'Jadilah yang pertama menulis ucapan.'));
+    }
+
+    var kaki = el('footer', 'tb-kaki');
+    kaki.appendChild(document.createTextNode('Nusainvite \u00b7 '));
+    var privasi = el('a', null, 'Kebijakan privasi');
+    privasi.href = '/privasi';
+    kaki.appendChild(privasi);
+    isi.appendChild(kaki);
+
+    seksi.appendChild(isi);
+    return seksi;
+  }
+
   function halamanRsvp() {
     var seksi = el('div', 'tb-seksi');
 
@@ -1221,6 +1338,7 @@
     daftar.push({ kunci: 'lokasi', judul: 'Lokasi & protokol', gambar: halamanLokasi });
     if (adaAmplop) daftar.push({ kunci: 'amplop', judul: 'Amplop digital', gambar: halamanAmplop });
     daftar.push({ kunci: 'rsvp', judul: 'Konfirmasi RSVP', gambar: halamanRsvp });
+    daftar.push({ kunci: 'ucapan', judul: 'Ucapan & doa', gambar: halamanUcapan });
     return daftar;
   }
 

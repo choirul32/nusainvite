@@ -427,6 +427,29 @@ html, body {
 .tb-kaki { text-align: center; font-size: 10.5px; color: #55617a; line-height: 1.8; }
 .tb-kaki a { color: var(--tb-primary); }
 
+/* ---------- buku tamu ---------- */
+.tb-isian {
+  width: 100%; border: 1px solid var(--tb-outline); border-radius: 10px;
+  padding: 9px 11px; background: #fff; color: inherit; font: inherit;
+  font-size: 12.5px; line-height: 1.5; resize: vertical;
+}
+.tb-isian:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: 1px; }
+.tb-ucapan-aksi { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tb-hitung-pesan { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tb-ucapan-daftar { display: grid; gap: 8px; max-height: 170px; overflow-y: auto; padding-right: 2px; }
+.tb-ucapan-item { background: var(--tb-low); border: 1px solid var(--tb-outline); border-radius: 10px; padding: 8px 10px; }
+.tb-ucapan-kepala { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--tb-muted); }
+.tb-ucapan-nama { font-weight: 700; color: var(--tb-primary); }
+.tb-ucapan-teks { font-size: 12px; line-height: 1.5; margin: 3px 0 0; white-space: pre-wrap; }
+.tb-tombol:disabled, .tb-tombol[aria-disabled='true'] { opacity: 0.5; cursor: default; }
+.tb-tombol:focus-visible, .tb-panah:focus-visible, .tb-titik:focus-visible {
+  outline: 2px solid var(--tb-primary); outline-offset: 2px;
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .tb-ucapan-daftar { max-height: 110px; }
+  .tb-isian { font-size: 11.5px; padding: 7px 9px; }
+}
+
 .tb-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 12px; position: relative; }
 .tb-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; border-left: 2px dotted var(--tb-outline); }
 .tb-timeline-item { position: relative; display: flex; gap: 10px; }

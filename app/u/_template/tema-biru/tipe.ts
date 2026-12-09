@@ -44,6 +44,8 @@ export type Konteks = {
   ucapan: Props['ucapan'];
   aksiUcapan: Props['aksiUcapan'];
   statusUcapan?: string;
+  /** true di halaman pratinjau klien; form tidak boleh mengirim. */
+  pratinjau?: boolean;
   sesi1?: Sesi;
   sesi2?: Sesi;
   kodeSesi: (nama?: string) => string;

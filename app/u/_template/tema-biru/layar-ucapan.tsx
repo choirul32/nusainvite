@@ -12,7 +12,7 @@ import type { Konteks } from './tipe';
    memuat ulang halaman dan mengembalikan mereka ke pintu masuk). Tanpa
    JavaScript, form tetap bekerja sebagai POST biasa ke /api/ucapan. */
 export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }) {
-  const { acara, guest, slug, ucapan, aksiUcapan, statusUcapan, muncul } = v;
+  const { acara, guest, slug, ucapan, aksiUcapan, statusUcapan, pratinjau, muncul } = v;
   const router = useRouter();
   const [kirim, setKirim] = useState(false);
   const [pesan, setPesan] = useState('');
@@ -104,7 +104,11 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
             </div>
           </form>
         ) : (
-          <p className="tb-teks">Ucapan hanya bisa dikirim lewat tautan pribadi yang dikirim tuan rumah.</p>
+          <p className="tb-teks">
+            {pratinjau
+              ? 'Pratinjau: pengiriman ucapan tidak aktif.'
+              : 'Ucapan hanya bisa dikirim lewat tautan pribadi yang dikirim tuan rumah.'}
+          </p>
         )}
 
         {ucapan.length > 0 ? (

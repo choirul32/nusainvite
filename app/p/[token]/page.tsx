@@ -46,21 +46,24 @@ export default async function PratinjauKlien({ params, searchParams }: Params) {
     daftarUcapan(db, a.projectId),
   ]);
 
-  const props: UndanganProps = susunProps(
-    {
-      projectId: a.projectId,
-      acara: susunAcara(a.draft as unknown as Record<string, unknown>),
-      sesi: a.sesi,
-      rsvp: {},
-      guest: { nama: 'Nama Tamu Contoh', kategori: 'Keluarga', kuota: 2, qrToken: null, nomorMeja: 'Meja 7' },
-      ucapan,
-    },
-    /* Aset pratinjau memakai rute /p/<token>/... milik halaman ini. */
-    tautanPratinjau(token, a.draft.musik_path ? `/p/${token}/musik` : null),
-    new Date(),
-    /* Token pratinjau bukan token tamu: form RSVP/ucapan tidak boleh aktif di sini. */
-    null,
-  );
+  const props: UndanganProps = {
+    ...susunProps(
+      {
+        projectId: a.projectId,
+        acara: susunAcara(a.draft as unknown as Record<string, unknown>),
+        sesi: a.sesi,
+        rsvp: {},
+        guest: { nama: 'Nama Tamu Contoh', kategori: 'Keluarga', kuota: 2, qrToken: null, nomorMeja: 'Meja 7' },
+        ucapan,
+      },
+      /* Aset pratinjau memakai rute /p/<token>/... milik halaman ini. */
+      tautanPratinjau(token, a.draft.musik_path ? `/p/${token}/musik` : null),
+      new Date(),
+      /* Token pratinjau bukan token tamu: form RSVP/ucapan tidak boleh aktif di sini. */
+      null,
+    ),
+    pratinjau: true,
+  };
 
   const entri = templateUntuk(a.draft.tema || 'boarding-pass');
   const hash16 = (hash || '').slice(0, 16);

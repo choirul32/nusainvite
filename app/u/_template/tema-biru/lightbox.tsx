@@ -1,8 +1,11 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
-/* Lightbox galeri: buka satu foto, panah kiri/kanan, Esc menutup. */
+/* Lightbox galeri: buka satu foto, panah kiri/kanan, Esc menutup, geser di HP.
+   Selama terbuka, fokus berpindah ke tombol tutup, tetap di dalam dialog (Tab),
+   lalu kembali ke elemen asal saat ditutup. */
 export default function Lightbox({
   foto, jumlah, keterangan, srcFoto, kurangi, onTutup, onGeser,
 }: {
@@ -14,10 +17,53 @@ export default function Lightbox({
   onTutup: () => void;
   onGeser: (i: number) => void;
 }) {
+  const kotak = useRef<HTMLDivElement>(null);
+  const tombolTutup = useRef<HTMLButtonElement>(null);
+  const mulaiGeser = useRef<number | null>(null);
+  const terbuka = foto !== null && foto < jumlah;
+
+  useEffect(() => {
+    if (!terbuka) return;
+    const sebelum = document.activeElement as HTMLElement | null;
+    tombolTutup.current?.focus();
+    return () => sebelum?.focus?.();
+  }, [terbuka]);
+
+  /* Tab tidak boleh keluar dari dialog. */
+  useEffect(() => {
+    if (!terbuka) return;
+    const el = kotak.current;
+    if (!el) return;
+    const jebak = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const fokus = Array.from(
+        el.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])'),
+      ).filter((n) => !n.hasAttribute('disabled'));
+      if (fokus.length === 0) return;
+      const pertama = fokus[0];
+      const terakhir = fokus[fokus.length - 1];
+      if (e.shiftKey && document.activeElement === pertama) {
+        e.preventDefault();
+        terakhir.focus();
+      } else if (!e.shiftKey && document.activeElement === terakhir) {
+        e.preventDefault();
+        pertama.focus();
+      }
+    };
+    el.addEventListener('keydown', jebak);
+    return () => el.removeEventListener('keydown', jebak);
+  }, [terbuka]);
+
+  const keFoto = (arah: 1 | -1) => {
+    if (foto === null || jumlah < 2) return;
+    onGeser((foto + arah + jumlah) % jumlah);
+  };
+
   return (
     <AnimatePresence>
-      {foto !== null && foto < jumlah && (
+      {terbuka && (
         <motion.div
+          ref={kotak}
           className="tb-lightbox"
           role="dialog"
           aria-modal="true"
@@ -27,12 +73,12 @@ export default function Lightbox({
           exit={kurangi ? undefined : { opacity: 0 }}
           onClick={onTutup}
         >
-          <button type="button" className="tb-lightbox-tutup" onClick={onTutup} aria-label="Tutup">✕</button>
+          <button ref={tombolTutup} type="button" className="tb-lightbox-tutup" onClick={onTutup} aria-label="Tutup">✕</button>
           {jumlah > 1 && (
             <button
               type="button"
               className="tb-lightbox-panah tb-lightbox-kiri"
-              onClick={(e) => { e.stopPropagation(); onGeser((foto - 1 + jumlah) % jumlah); }}
+              onClick={(e) => { e.stopPropagation(); keFoto(-1); }}
               aria-label="Foto sebelumnya"
             >‹</button>
           )}
@@ -42,16 +88,25 @@ export default function Lightbox({
             initial={kurangi ? undefined : { opacity: 0, scale: 0.94 }}
             animate={kurangi ? undefined : { opacity: 1, scale: 1 }}
             onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => { mulaiGeser.current = e.clientX; }}
+            onPointerUp={(e) => {
+              if (mulaiGeser.current === null) return;
+              const dx = e.clientX - mulaiGeser.current;
+              mulaiGeser.current = null;
+              if (Math.abs(dx) > 40) keFoto(dx < 0 ? 1 : -1);
+            }}
+            onPointerCancel={() => { mulaiGeser.current = null; }}
+            style={{ touchAction: 'pan-y' }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={srcFoto(foto)} alt={keterangan[foto] || `Momen ${foto + 1}`} />
-            <figcaption>{keterangan[foto] || `Momen ${foto + 1}`} · {foto + 1}/{jumlah}</figcaption>
+            <img src={srcFoto(foto!)} alt={keterangan[foto!] || `Momen ${foto! + 1}`} draggable={false} />
+            <figcaption>{keterangan[foto!] || `Momen ${foto! + 1}`} · {foto! + 1}/{jumlah}</figcaption>
           </motion.figure>
           {jumlah > 1 && (
             <button
               type="button"
               className="tb-lightbox-panah tb-lightbox-kanan"
-              onClick={(e) => { e.stopPropagation(); onGeser((foto + 1) % jumlah); }}
+              onClick={(e) => { e.stopPropagation(); keFoto(1); }}
               aria-label="Foto berikutnya"
             >›</button>
           )}

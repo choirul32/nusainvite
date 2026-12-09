@@ -71,6 +71,12 @@ window.UNDANGAN = {
     },
   ],
 
+  /* Ucapan awal di buku tamu (contoh). Tambah/ubah bebas; tersimpan di memori. */
+  ucapan: [
+    { nama: 'Sari Wulandari', pesan: 'Selamat menempuh hidup baru, Rani & Dimas!', waktu: '8 Des 2026, 19.00' },
+    { nama: 'Keluarga Pratama', pesan: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.', waktu: '8 Des 2026, 20.15' },
+  ],
+
   /* `tamu: null` -> undangan umum (tanpa nama tamu, RSVP dikunci). */
   tamu: {
     nama: 'Budi Santoso',
