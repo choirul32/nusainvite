@@ -15,21 +15,87 @@
 .tb-buka { position: relative; z-index: 1; }
 
 /* ---------- lepas landas ---------- */
-.tbx-takeoff { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; color: var(--tb-primary); }
-.tbx-takeoff svg { position: absolute; left: 0; top: 0; }
+/* Overlay opak: pesawat naik di atas landasan, lalu seluruh lapisan memudar
+   memperlihatkan halaman pertama yang sudah siap di belakangnya. */
+.tbx-landas {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 72% 22%, rgba(255, 255, 255, .16), transparent 60%),
+    linear-gradient(180deg, #061427 0%, #0b2748 42%, #1c4d7c 66%, #d98752 100%);
+  animation: tbx-landas-keluar 1.8s ease-in forwards;
+}
+@keyframes tbx-landas-keluar { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+
+.tbx-landas-bintang {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(#fff 1px, transparent 1.4px);
+  background-size: 70px 70px; opacity: .26;
+  animation: tbx-bintang 2s linear infinite;
+}
+@keyframes tbx-bintang { to { background-position: -70px 0; } }
+
+.tbx-landas-horizon { position: absolute; left: 0; right: 0; bottom: 34%; height: 1px; background: rgba(255, 255, 255, .28); }
+
+.tbx-landas-jalur {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34%; overflow: hidden;
+  background: linear-gradient(#0a1c31, #040b14);
+  border-top: 2px solid rgba(255, 255, 255, .18);
+}
+.tbx-landas-jalur::before {
+  content: ''; position: absolute; left: -15%; right: -15%; top: 50%; height: 5px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .85) 0 64px, transparent 64px 128px);
+  animation: tbx-jalur-lari .45s linear infinite;
+}
+@keyframes tbx-jalur-lari { to { transform: translateX(-128px); } }
+
+.tbx-landas-kilat {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 54px, rgba(255, 255, 255, .06) 54px 56px);
+  opacity: 0; animation: tbx-kilat .9s ease-out .2s forwards;
+}
+@keyframes tbx-kilat {
+  0% { opacity: 0; transform: translateY(20px); }
+  35% { opacity: .55; }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+.tbx-landas-pesawat {
+  position: absolute; left: 10%; bottom: 32%; display: inline-flex; color: #fff;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .45));
+  animation: tbx-lepas-landas 1.8s cubic-bezier(.5, .02, .7, .2) forwards;
+}
+.tbx-landas-pesawat::before {
+  content: ''; position: absolute; right: calc(100% + 10px); top: 50%;
+  width: 110px; border-top: 3px dashed rgba(255, 255, 255, .55); opacity: .7;
+}
+@keyframes tbx-lepas-landas {
+  0% { transform: translate(0, 0) rotate(0) scale(.6); opacity: 0; }
+  8% { opacity: 1; }
+  34% { transform: translate(6vw, 2vh) rotate(-1deg) scale(.72); }
+  68% { transform: translate(34vw, -10vh) rotate(-8deg) scale(.95); }
+  100% { transform: translate(82vw, -68vh) rotate(-20deg) scale(1.4); opacity: 1; }
+}
 
 /* ---------- pesawat di rute tiket ---------- */
+/* Pesawat meluncur sekali saat halaman aktif, meninggalkan jejak tipis.
+   Tidak berulang supaya tidak mengganggu saat tamu membaca tiket. */
 .tb-route-garis { position: relative; }
-.tb-route-garis > span:nth-child(2) { position: absolute; left: 0; top: 50%; margin-top: -8px; animation: tbx-rute 3.8s ease-in-out infinite; }
-@keyframes tbx-rute {
-  0% { left: 0; transform: translateY(0) rotate(-12deg); opacity: 0; }
-  12% { opacity: 1; }
-  50% { transform: translateY(-9px) rotate(0deg); }
-  88% { opacity: 1; }
-  100% { left: calc(100% - 16px); transform: translateY(0) rotate(12deg); opacity: 0; }
+.tb-route-pesawat { position: absolute; left: 0; top: 50%; margin-top: -8px; display: inline-flex; color: var(--tb-primary); opacity: 0; }
+.tb-route-jejak { position: absolute; left: 0; top: 50%; margin-top: -1px; width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--tb-primary)); opacity: 0; }
+.tbx-route-jalan .tb-route-pesawat { animation: tbx-terbang-rute 2.6s cubic-bezier(.35, .05, .2, 1) forwards; }
+.tbx-route-jalan .tb-route-jejak { animation: tbx-jejak-rute 2.6s cubic-bezier(.35, .05, .2, 1) forwards; }
+@keyframes tbx-terbang-rute {
+  0% { left: 0; opacity: 0; transform: translateY(3px) rotate(-4deg) scale(.85); }
+  10% { opacity: 1; }
+  55% { transform: translateY(-4px) rotate(0deg) scale(1.05); }
+  100% { left: calc(100% - 18px); opacity: .9; transform: translateY(0) rotate(3deg) scale(1); }
 }
-.tb-route-dash { height: 2px; border: 0; background: repeating-linear-gradient(90deg, var(--tb-outline) 0 5px, transparent 5px 10px); animation: tbx-jalur 1s linear infinite; }
-@keyframes tbx-jalur { to { background-position: 10px 0; } }
+@keyframes tbx-jejak-rute {
+  0% { width: 0; opacity: 0; }
+  12% { opacity: .55; }
+  80% { opacity: .4; }
+  100% { width: calc(100% - 18px); opacity: 0; }
+}
 
 /* ---------- ikon hidup ---------- */
 .tbx-aktif .tb-info-baris:nth-child(1) .tb-ikon { animation: tbx-goyang 3s ease-in-out infinite; transform-origin: 50% 0; }
@@ -59,6 +125,7 @@
 .tb-ticket { transition: transform .25s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tbx-langit, .tbx-takeoff { display: none; }
-  .tb .tb-route-garis > span:nth-child(2) { left: calc(50% - 8px); }
+  .tbx-langit, .tbx-landas { display: none; }
+  .tb-route-pesawat { left: calc(50% - 8px); opacity: 1; transform: none; }
+  .tb-route-jejak { display: none; }
 }

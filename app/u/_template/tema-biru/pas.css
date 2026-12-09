@@ -11,8 +11,8 @@
   .tb-seksi-isi > * { break-inside: avoid; margin-bottom: 8px !important; }
   .tb-seksi-isi > .tb-dua { grid-template-columns: 1fr; }
   .tb-seksi-isi > div:empty { display: none; }
-  .tb-seksi-isi .tb-timeline { grid-template-columns: 1fr; }
-  .tb-seksi-isi .tb-galeri { grid-template-columns: repeat(3, 1fr); }
+  .tb-seksi-isi .tb-paspor { grid-template-columns: 1fr; }
+  .tb-seksi-isi .tb-kartupos { grid-template-columns: repeat(3, 1fr); }
   .tb-seksi-isi > form { break-inside: auto; }
   .tb-fieldset { break-inside: avoid; padding: 4px 10px; margin-bottom: 6px; }
   .tb-radio { padding: 1px 0; }
@@ -25,8 +25,8 @@
   .tb-seksi > .tb-seksi-isi { flex: 1; align-content: start; justify-content: flex-start; }
 }
 
-/* Halaman kisah pakai grid: titik timeline bergeser bila memakai kolom teks */
+/* Halaman kisah pakai grid: kartu paspor di kiri, galeri & penutup di kanan */
 @media (orientation: landscape) and (max-height: 520px) {
-  .tb-seksi > .tb-seksi-isi:has(> .tb-timeline) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-  .tb-seksi-isi > .tb-timeline { grid-row: span 2; align-self: start; }
+  .tb-seksi > .tb-seksi-isi:has(> .tb-paspor) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .tb-seksi-isi > .tb-paspor { grid-row: span 2; align-self: start; grid-template-columns: 1fr; }
 }

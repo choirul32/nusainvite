@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { IkonKalender, IkonJam, IkonOrang, IkonPin, unduhKalender } from './ikon';
+import { IkonKalender, IkonJam, IkonOrang, IkonPesawat, IkonPin, unduhKalender } from './ikon';
 import { namaMempelai } from './teks';
 import type { Konteks } from './tipe';
 
@@ -96,22 +96,27 @@ export function LayarKisah({ v, aktif }: { v: Konteks; aktif: boolean }) {
     <>
       <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
         <div className="tb-band">
-          <span className="tb-band-title">Flight Log · Kisah Cinta &amp; Galeri</span>
-          <span className="tb-band-meta">
-            {acara.kisah[0]?.tahun || ''}
-            {acara.kisah.length > 1 ? ` ✈ ${acara.kisah[acara.kisah.length - 1].tahun}` : ''}
-          </span>
+          <span className="tb-band-title"><IkonPesawat size={13} /> Flight Log · Kisah Cinta</span>
+          <span className="tb-band-meta">PASSPORT &amp; POSTCARDS</span>
         </div>
         <div className="tb-seksi-isi">
           {acara.kisah.length > 0 && (
-            <ol className="tb-timeline">
+            <ol className={`tb-paspor${aktif ? ' tbx-paspor-aktif' : ''}`}>
               {acara.kisah.map((k, i) => (
-                <li key={`${k.tahun}-${i}`} className="tb-timeline-item">
-                  <span className="tb-timeline-titik" aria-hidden />
-                  <div className="tb-timeline-isi">
-                    <div className="tb-timeline-tahun">{k.tahun}</div>
+                <li
+                  key={`${k.tahun}-${i}`}
+                  className="tb-paspor-kartu"
+                  style={{
+                    '--putar': `${[-0.8, 0.7, -0.5, 0.9][i % 4]}deg`,
+                    '--tunda': `${i * 90}ms`,
+                  } as React.CSSProperties}
+                >
+                  <span className="tb-paspor-gate">{k.tahun || '—'}</span>
+                  <div className="tb-paspor-isi">
+                    <div className="tb-paspor-label"><IkonPesawat size={11} /> Boarding note {String(i + 1).padStart(2, '0')}</div>
                     <div className="tb-info-nilai">{k.judul}</div>
                     {k.teks && <p className="tb-teks" style={{ fontSize: 11.5, marginTop: 2 }}>{k.teks}</p>}
+                    <span className="tb-paspor-stempel" aria-hidden>APPROVED</span>
                   </div>
                 </li>
               ))}
@@ -119,9 +124,15 @@ export function LayarKisah({ v, aktif }: { v: Konteks; aktif: boolean }) {
           )}
 
           {acara.galeri.length > 0 && (
-            <div className="tb-galeri">
+            <div className={`tb-kartupos${aktif ? ' tbx-paspor-aktif' : ''}`}>
               {acara.galeri.map((src, i) => (
-                <figure key={`${src}-${i}`}>
+                <figure
+                  key={`${src}-${i}`}
+                  style={{
+                    '--putar': `${[-1.6, 1.2, -0.9, 1.5, -1.2, 0.8][i % 6]}deg`,
+                    '--tunda': `${i * 70}ms`,
+                  } as React.CSSProperties}
+                >
                   <button type="button" className="tb-foto" onClick={() => setFoto(i)} aria-label={`Perbesar: ${acara.galeriKeterangan[i] || `Momen ${i + 1}`}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={urlFoto(i)} alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`} loading="lazy" decoding="async" />

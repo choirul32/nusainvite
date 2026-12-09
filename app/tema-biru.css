@@ -397,10 +397,26 @@
 .tb-ikon { color: var(--tb-primary); flex-shrink: 0; margin-top: 1px; }
 .tb-ikon-rose { color: var(--tb-rose); }
 
-.tb-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.tb-galeri figure { margin: 0; border: 1px solid var(--tb-outline); border-radius: 12px; overflow: hidden; background: var(--tb-surface); }
-.tb-galeri img { width: 100%; height: 84px; object-fit: cover; display: block; }
-.tb-galeri figcaption { font-size: 10px; text-align: center; color: var(--tb-muted); padding: 4px; }
+/* Galeri gaya kartu pos: bingkai putih, selotip, dan sedikit miring seperti
+   ditempel di buku perjalanan. */
+.tb-kartupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; padding-top: 4px; }
+.tb-kartupos figure {
+  position: relative; margin: 0; padding: 5px 5px 6px; background: #fffdf7;
+  border: 1px solid #e6d8bd; border-radius: 5px;
+  box-shadow: 0 10px 18px -16px rgba(40, 30, 10, .55);
+  transform: rotate(var(--putar, 0deg));
+}
+.tb-kartupos figure::before {
+  content: ''; position: absolute; top: -5px; left: 50%; width: 34px; height: 10px; margin-left: -17px;
+  background: rgba(240, 180, 90, .38); border: 1px solid rgba(200, 150, 60, .32);
+  transform: rotate(-2deg); pointer-events: none;
+}
+.tb-kartupos img { width: 100%; height: 84px; object-fit: cover; display: block; border-radius: 2px; }
+.tb-kartupos figcaption { font-size: 10px; text-align: center; color: #6f6250; padding: 4px 2px 0; }
+.tbx-paspor-aktif .tb-kartupos figure { animation: tbx-kartupos-masuk .5s cubic-bezier(.2, 1, .3, 1) both; animation-delay: var(--tunda, 0ms); }
+@keyframes tbx-kartupos-masuk {
+  from { opacity: 0; transform: translateY(12px) rotate(calc(var(--putar, 0deg) - 2deg)) scale(.96); }
+}
 
 .tb-tombol {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -431,12 +447,53 @@
 .tb-kaki { text-align: center; font-size: 10.5px; color: #55617a; line-height: 1.8; }
 .tb-kaki a { color: var(--tb-primary); }
 
-.tb-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 12px; position: relative; }
-.tb-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; border-left: 2px dotted var(--tb-outline); }
-.tb-timeline-item { position: relative; display: flex; gap: 10px; }
-.tb-timeline-titik { position: absolute; left: -14px; top: 5px; width: 10px; height: 10px; border-radius: 999px; background: var(--tb-primary); box-shadow: 0 0 0 3px rgba(0, 68, 131, 0.12); }
-.tb-timeline-isi { min-width: 0; }
-.tb-timeline-tahun { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; color: var(--tb-primary); letter-spacing: 0.08em; }
+/* Kisah gaya scrapbook paspor: tiap momen adalah kartu catatan perjalanan,
+   tahun menjadi "gate", dan stempel APPROVED muncul saat halaman aktif. */
+.tb-paspor { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.tb-paspor-kartu {
+  position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: start;
+  background: linear-gradient(135deg, #fffdf6, #fbf3e2);
+  border: 1px solid #e6d8bd; border-radius: 10px;
+  padding: 12px 14px 12px 12px;
+  box-shadow: 0 12px 22px -20px rgba(60, 40, 10, .65);
+  transform: rotate(var(--putar, 0deg));
+}
+.tb-paspor-kartu::before {
+  content: ''; position: absolute; inset: 6px; border: 1px dashed rgba(120, 90, 40, .25);
+  border-radius: 6px; pointer-events: none;
+}
+.tb-paspor-kartu::after {
+  content: ''; position: absolute; top: -4px; left: 10px; width: 48px; height: 10px;
+  background: rgba(240, 180, 90, .38); border: 1px solid rgba(200, 150, 60, .32);
+  transform: rotate(-3deg); pointer-events: none;
+}
+.tb-paspor-gate {
+  position: relative; z-index: 1; text-align: center;
+  font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 15px; font-weight: 700;
+  color: var(--tb-primary); letter-spacing: .04em;
+  background: rgba(19, 92, 168, .08); border: 1px solid rgba(19, 92, 168, .2);
+  border-radius: 8px; padding: 7px 3px;
+}
+.tb-paspor-isi { position: relative; z-index: 1; min-width: 0; }
+.tb-paspor-label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: #8a6a35; font-weight: 800; margin-bottom: 2px;
+}
+.tb-paspor-stempel {
+  display: inline-block; margin-top: 6px; padding: 2px 6px;
+  border: 2px solid rgba(178, 58, 58, .55); border-radius: 4px;
+  color: rgba(178, 58, 58, .62); font: 800 8px ui-monospace, monospace;
+  letter-spacing: .12em; transform: rotate(-6deg); pointer-events: none;
+}
+.tbx-paspor-aktif .tb-paspor-kartu { animation: tbx-paspor-masuk .55s cubic-bezier(.2, 1, .3, 1) both; animation-delay: var(--tunda, 0ms); }
+.tbx-paspor-aktif .tb-paspor-stempel { animation: tbx-stempel .4s cubic-bezier(.2, 1.6, .4, 1) both; animation-delay: calc(var(--tunda, 0ms) + 240ms); }
+@keyframes tbx-paspor-masuk {
+  from { opacity: 0; transform: translateY(14px) rotate(calc(var(--putar, 0deg) - 2deg)) scale(.97); }
+}
+@keyframes tbx-stempel {
+  from { opacity: 0; transform: rotate(22deg) scale(2.1); }
+}
 
 .tb-turut { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--tb-ink); }
 .tb-turut li::marker { color: var(--tb-primary); }
@@ -448,10 +505,9 @@
   .tb-dua { grid-template-columns: 1fr 1fr; }
   .tb-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tb-teks { font-size: 13px; }
-  .tb-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
-  .tb-timeline::before { display: none; }
-  .tb-galeri { grid-template-columns: repeat(6, 1fr); }
-  .tb-galeri img { height: 70px; }
+  .tb-paspor { grid-template-columns: 1fr 1fr; }
+  .tb-kartupos { grid-template-columns: repeat(6, 1fr); }
+  .tb-kartupos img { height: 70px; }
   .tb-media { flex-direction: row; align-items: center !important; justify-content: space-between; }
 }
 
@@ -503,8 +559,10 @@
   .tb-kutip-teks { font-size: 13.5px; }
   .tb-teks { font-size: 11.5px; line-height: 1.5; }
   .tb-kartu { padding: 9px 10px; }
-  .tb-galeri img { height: 52px; }
-  .tb-timeline { gap: 8px 18px; }
+  .tb-kartupos img { height: 52px; }
+  .tb-paspor { gap: 8px; }
+  .tb-paspor-kartu { grid-template-columns: 48px 1fr; padding: 9px 10px; }
+  .tb-paspor-gate { font-size: 13px; padding: 5px 2px; }
   .tb-tombol { padding: 7px 12px; font-size: 11px; }
   .tb-buka { padding: 16px 20px; gap: 7px; }
   .tb-buka-tombol { padding: 11px 22px; }

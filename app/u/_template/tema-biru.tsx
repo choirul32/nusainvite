@@ -124,13 +124,15 @@ export default function TemaBiru(props: Props) {
     else a.pause();
   }, []);
 
-  /* Dibuka hanya dari pintu masuk, jadi cukup sekali: tandai mulai, mainkan
-     animasi lepas landas, lalu nyalakan musik. */
+  /* Dibuka hanya dari pintu masuk: mainkan transisi lepas landas dulu; konten
+     baru dimount saat overlay mulai terbuka (lihat PesawatTerbang). */
   const bukaUndangan = useCallback(() => {
-    setMulai(true);
     setTerbang(true);
     mulaiMusik();
   }, [mulaiMusik]);
+  /* Callback stabil: kalau identitasnya berubah, timer transisi ikut diulang. */
+  const tampilkanUndangan = useCallback(() => setMulai(true), []);
+  const selesaikanTerbang = useCallback(() => setTerbang(false), []);
 
   /* Mode mendatar: layar penuh + kunci orientasi, hanya dari sentuhan pengguna. */
   const [mendatar, setMendatar] = useState(false);
@@ -341,7 +343,12 @@ export default function TemaBiru(props: Props) {
         </div>
       )}
 
-      {terbang && <PesawatTerbang onSelesai={() => setTerbang(false)} />}
+      {terbang && (
+        <PesawatTerbang
+          onTampil={tampilkanUndangan}
+          onSelesai={selesaikanTerbang}
+        />
+      )}
 
       {!mulai && (
         <PintuMasuk

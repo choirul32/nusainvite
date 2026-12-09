@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { IkonPesawatIsi, sisaWaktu } from './ikon';
 
@@ -11,36 +11,33 @@ function kurangiGerak() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/* Pesawat melintas dari kiri bawah ke kanan atas saat undangan dibuka.
-   Memakai Web Animations API supaya tidak menambah keyframes CSS baru. */
-export function PesawatTerbang({ onSelesai }: { onSelesai: () => void }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
+/* Transisi "lepas landas" saat undangan dibuka: landasan, garis kecepatan, lalu
+   pesawat naik keluar layar. Overlay sengaja opak agar konten di belakangnya tidak
+   berkedip; setelah animasi selesai overlay dilepas dan halaman pertama sudah siap. */
+export function PesawatTerbang({ onTampil, onSelesai }: { onTampil: () => void; onSelesai: () => void }) {
   useEffect(() => {
-    const el = ref.current;
-    if (!el || kurangiGerak() || !Element.prototype.animate) {
+    if (kurangiGerak()) {
+      onTampil();
       onSelesai();
       return;
     }
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const anim = el.animate(
-      [
-        { transform: `translate(-110px, ${h * 0.75}px) rotate(0deg) scale(.7)` },
-        { transform: `translate(${w * 0.4}px, ${h * 0.55}px) rotate(-14deg) scale(1)`, offset: 0.45 },
-        { transform: `translate(${w + 120}px, -130px) rotate(-30deg) scale(1.8)` },
-      ],
-      { duration: 1500, easing: 'ease-in', fill: 'forwards' },
-    );
-    anim.onfinish = onSelesai;
-    return () => anim.cancel();
-  }, [onSelesai]);
+    /* Konten dimount sedikit sebelum overlay memudar, jadi animasi halaman
+       pertama dan pesawat di rute tiket tetap terlihat, bukan habis di balik layar. */
+    const t1 = setTimeout(onTampil, 1350);
+    const t2 = setTimeout(onSelesai, 1800);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [onTampil, onSelesai]);
 
   return (
-    <div className="tbx-takeoff" aria-hidden>
-      <span ref={ref} style={{ position: 'absolute', left: 0, top: 0, display: 'inline-flex' }}>
-        <IkonPesawatIsi size={90} />
-      </span>
+    <div className="tbx-landas" aria-hidden>
+      <span className="tbx-landas-bintang" />
+      <span className="tbx-landas-horizon" />
+      <span className="tbx-landas-jalur" />
+      <span className="tbx-landas-kilat" />
+      <span className="tbx-landas-pesawat"><IkonPesawatIsi size={110} /></span>
     </div>
   );
 }

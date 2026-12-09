@@ -55,28 +55,10 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
               <div className="tb-route-kota">{sesi1?.nama || 'Akad'}</div>
               <div className="tb-route-ket">(Pemberangkatan)</div>
             </div>
-            <div className="tb-route-garis" aria-hidden>
-              <motion.span
-                className="tb-route-dash"
-                initial={kurangi ? undefined : { scaleX: 0 }}
-                animate={kurangi ? undefined : { scaleX: 1 }}
-                transition={{ duration: 1.1, delay: 0.5, ease: [0.2, 0, 0, 1] }}
-                style={{ transformOrigin: 'left center' }}
-              />
-              <motion.span
-                animate={kurangi ? undefined : { y: [0, -3, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ display: 'inline-flex', color: 'var(--tb-primary-container)' }}
-              >
-                <IkonPesawat size={15} />
-              </motion.span>
-              <motion.span
-                className="tb-route-dash"
-                initial={kurangi ? undefined : { scaleX: 0 }}
-                animate={kurangi ? undefined : { scaleX: 1 }}
-                transition={{ duration: 1.1, delay: 0.5, ease: [0.2, 0, 0, 1] }}
-                style={{ transformOrigin: 'right center' }}
-              />
+            <div className={`tb-route-garis${aktif ? ' tbx-route-jalan' : ''}`} aria-hidden>
+              <span className="tb-route-dash" />
+              <span className="tb-route-jejak" />
+              <span className="tb-route-pesawat"><IkonPesawat size={16} /></span>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi2?.nama)} /></div>
