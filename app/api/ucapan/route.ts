@@ -23,9 +23,18 @@ function hashIp(ip: string): string {
 }
 
 export async function POST(req: Request) {
+  /* Undangan Biru Senja mengirim lewat fetch dan minta JSON supaya tamu tidak
+     terlempar kembali ke pintu masuk setelah menekan "Kirim ucapan". Form tanpa
+     JavaScript tetap memakai POST biasa dan diarahkan kembali ke halaman asal. */
+  const mintaJson = req.headers.get('x-ucapan-json') === '1';
+  const jsonGagal = (pesan: string, status = 400) =>
+    NextResponse.json({ ok: false, alasan: pesan, galat: pesan }, { status });
+
   const asal = req.headers.get('origin') || '';
   const host = req.headers.get('host') || '';
-  if (asal && !asal.endsWith(host)) return new Response('origin tidak cocok', { status: 403 });
+  if (asal && !asal.endsWith(host)) {
+    return mintaJson ? jsonGagal('origin tidak cocok', 403) : new Response('origin tidak cocok', { status: 403 });
+  }
   if (!dbSiap()) return NextResponse.json({ ok: false, alasan: 'Database belum dikonfigurasi' }, { status: 503 });
 
   const f = await req.formData().catch(() => null);
@@ -34,14 +43,6 @@ export async function POST(req: Request) {
   const db = await getDb();
   const mentah = String(f.get('token') || '');
   let token = mentah;
-  if (mentah.startsWith('~')) {
-    const asli = await tokenDariKunci(db, mentah).catch(() => null);
-    if (!asli) {
-      const balik = urlKembali(req, { ucapan: 'Tautan tidak sah' }, 'ucapan');
-      return NextResponse.redirect(balik ?? new URL('/?ucapan=Tautan+tidak+sah', req.url), 303);
-    }
-    token = asli;
-  }
 
   /* Slug dipakai untuk menyusun URL tujuan redirect. Bisa kosong untuk data lama. */
   const slug = String(f.get('slug') || '');
@@ -51,16 +52,27 @@ export async function POST(req: Request) {
     if (balik) return NextResponse.redirect(balik, 303);
     return NextResponse.redirect(new URL(`${tautanTamu('', slug || null, token)}?ucapan=${encodeURIComponent(pesan)}#ucapan`, req.url), 303);
   };
+  const gagal = (pesan: string, status = 400) => (mintaJson ? jsonGagal(pesan, status) : kembali(pesan));
+
+  if (mentah.startsWith('~')) {
+    const asli = await tokenDariKunci(db, mentah).catch(() => null);
+    if (!asli) {
+      if (mintaJson) return jsonGagal('Tautan tidak sah');
+      const balik = urlKembali(req, { ucapan: 'Tautan tidak sah' }, 'ucapan');
+      return NextResponse.redirect(balik ?? new URL('/?ucapan=Tautan+tidak+sah', req.url), 303);
+    }
+    token = asli;
+  }
 
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) {
-    return NextResponse.json({ ok: false, alasan: 'Tautan tidak sah' }, { status: 400 });
+    return mintaJson ? jsonGagal('Tautan tidak sah') : NextResponse.json({ ok: false, alasan: 'Tautan tidak sah' }, { status: 400 });
   }
   if (!pembatas.ucapan.coba(`ucapan:${token}:${kunciIp(req)}`).boleh) {
-    return kembali('Terlalu banyak ucapan. Coba lagi sebentar.');
+    return gagal('Terlalu banyak ucapan. Coba lagi sebentar.', 429);
   }
 
   const u = await ambilUndangan(db, token).catch(() => null);
-  if (!u) return kembali('Undangan tidak ditemukan');
+  if (!u) return gagal('Undangan tidak ditemukan');
 
   const h = await tambahUcapan(db, {
     projectId: u.projectId,
@@ -73,9 +85,9 @@ export async function POST(req: Request) {
 
   if (!h.ok) {
     catatLog('warn', 'ucapan.gagal', { alasan: h.alasan });
-    return kembali(h.alasan);
+    return gagal(h.alasan);
   }
 
   catatLog('info', 'ucapan.simpan', { projectId: u.projectId });
-  return kembali('ok');
+  return mintaJson ? NextResponse.json({ ok: true }) : kembali('ok');
 }

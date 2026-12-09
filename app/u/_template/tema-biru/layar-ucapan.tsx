@@ -1,14 +1,51 @@
 'use client';
 
+import { useCallback, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { IkonPesawat } from './ikon';
 import type { Konteks } from './tipe';
 
 /* Layar buku tamu: daftar ucapan yang sudah masuk dan form untuk tamu bertoken.
-   Ucapan dikirim sebagai POST biasa, jadi tetap bekerja tanpa JavaScript. */
+   Ucapan dikirim lewat fetch supaya tamu tetap di layar ini (POST biasa akan
+   memuat ulang halaman dan mengembalikan mereka ke pintu masuk). Tanpa
+   JavaScript, form tetap bekerja sebagai POST biasa ke /api/ucapan. */
 export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }) {
   const { acara, guest, slug, ucapan, aksiUcapan, statusUcapan, muncul } = v;
+  const router = useRouter();
+  const [kirim, setKirim] = useState(false);
+  const [hasil, setHasil] = useState<{ ok: boolean; teks: string } | null>(
+    statusUcapan
+      ? { ok: statusUcapan === 'ok', teks: statusUcapan === 'ok' ? '✓ Ucapan terkirim. Terima kasih!' : statusUcapan }
+      : null,
+  );
+
+  const kirimUcapan = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (kirim) return;
+    const form = e.currentTarget;
+    setKirim(true);
+    try {
+      const r = await fetch('/api/ucapan', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'x-ucapan-json': '1' },
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; galat?: string; alasan?: string };
+      if (j.ok) {
+        setHasil({ ok: true, teks: '✓ Ucapan terkirim. Terima kasih!' });
+        form.reset();
+        router.refresh();
+      } else {
+        setHasil({ ok: false, teks: j.galat || j.alasan || 'Gagal mengirim. Coba lagi.' });
+      }
+    } catch {
+      setHasil({ ok: false, teks: 'Koneksi bermasalah. Coba lagi.' });
+    } finally {
+      setKirim(false);
+    }
+  }, [kirim, router]);
 
   return (
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
@@ -17,14 +54,14 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
         <span className="tb-band-meta">GUESTBOOK</span>
       </div>
       <div className="tb-seksi-isi">
-        {statusUcapan && (
-          <div className={statusUcapan === 'ok' ? 'tb-pesan-ok' : 'tb-pesan-err'} role="status">
-            {statusUcapan === 'ok' ? '✓ Ucapan terkirim. Terima kasih!' : statusUcapan}
+        {hasil && (
+          <div className={hasil.ok ? 'tb-pesan-ok' : 'tb-pesan-err'} role="status">
+            {hasil.teks}
           </div>
         )}
 
         {aksiUcapan && guest.nama ? (
-          <form action={aksiUcapan.aksi} method="post" style={{ display: 'grid', gap: 8 }}>
+          <form action={aksiUcapan.aksi} method="post" onSubmit={kirimUcapan} style={{ display: 'grid', gap: 8 }}>
             <input type="hidden" name="token" value={aksiUcapan.kunci} />
             <input type="hidden" name="slug" value={slug ?? ''} />
             <label htmlFor="tb-pesan-ucapan" className="tb-info-label">Ucapan Anda</label>
@@ -38,7 +75,9 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
               placeholder={`Tulis ucapan untuk ${acara.nama1} & ${acara.nama2}…`}
             />
             <div className="tb-ucapan-aksi">
-              <button type="submit" className="tb-tombol tb-tombol-isi">Kirim ucapan</button>
+              <button type="submit" className="tb-tombol tb-tombol-isi" disabled={kirim}>
+                {kirim ? 'Mengirim…' : 'Kirim ucapan'}
+              </button>
               <span className="tb-teks">Terkirim sebagai {guest.nama}.</span>
             </div>
           </form>
