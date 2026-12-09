@@ -1384,7 +1384,6 @@
 
   /* Stempel besar di latar tiap halaman. */
   var STEMPEL = {
-    tiket: 'BOARDING PASS',
     profil: 'ITINERARY',
     kisah: 'APPROVED',
     lokasi: 'GATE',

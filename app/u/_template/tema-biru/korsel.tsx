@@ -13,7 +13,6 @@ import type { IsiHalaman } from './tipe';
    Batas bawah zoom 0.72 agar teks tetap terbaca. */
 /* Stempel besar di latar tiap halaman — muncul seperti cap saat halaman aktif. */
 const STEMPEL: Record<string, string> = {
-  tiket: 'BOARDING PASS',
   profil: 'ITINERARY',
   kisah: 'APPROVED',
   lokasi: 'GATE',
@@ -50,7 +49,8 @@ export default function Korsel({
     const pas = () => {
       Array.from(sheet.children).forEach((anak) => {
         const hal = anak as HTMLElement;
-        const isi = hal.firstElementChild as HTMLElement | null;
+        /* Stempel latar juga anak langsung halaman; ukur isi yang sebenarnya. */
+        const isi = hal.querySelector<HTMLElement>('.tb-isi');
         if (!isi) return;
 
         isi.style.setProperty('zoom', '1');

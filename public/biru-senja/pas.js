@@ -6,7 +6,8 @@
   var progres = document.querySelector('.tb-progres');
   function pas() {
     Array.prototype.forEach.call(sheet.children, function (hal) {
-      var isi = hal.firstElementChild;
+      var isi = hal.querySelector('.tb-isi');
+      if (!isi) return;
       isi.style.zoom = 1;
       isi.style.maxWidth = '';
       isi.style.minHeight = '';
