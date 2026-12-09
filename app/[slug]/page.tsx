@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
-import { ambilPublik } from '@/lib/undangan-publik';
+import { ambilPublik, slugPengganti } from '@/lib/undangan-publik';
 import { templateUntuk } from '@/app/u/_template/index';
 import '@/app/u/_template/daftar';
 import { catatMetrik } from '@/lib/metrik';
@@ -10,9 +10,20 @@ export const dynamic = 'force-dynamic';
 
 type Params = { params: Promise<{ slug: string }> };
 
+/* Alamat lama yang sudah diganti tetap hidup: dialihkan permanen ke slug terkini.
+   Dicek hanya saat undangan tidak ketemu, jadi jalur normal tidak menambah query. */
+async function cariSlugLama(slug: string): Promise<string | null> {
+  if (!dbSiap()) return null;
+  return slugPengganti(await getDb(), slug).catch(() => null);
+}
+
 async function muat(slug: string) {
   if (!dbSiap()) return null;
-  return ambilPublik(await getDb(), slug, null).catch(() => null);
+  const h = await ambilPublik(await getDb(), slug, null).catch(() => null);
+  if (h) return h;
+  const baru = await cariSlugLama(slug);
+  if (baru && baru !== slug) redirect(`/${baru}`);
+  return null;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

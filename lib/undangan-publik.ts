@@ -3,6 +3,7 @@ import { bacaJson } from './db.ts';
 import { ambilUndangan, susunAcara, type Undangan } from './undangan.ts';
 import { susunProps, type TautanProps, type UndanganProps } from './undangan-props.ts';
 import { daftarUcapan } from './ucapan.ts';
+import { POLA_SLUG, slugDariAlias, slugSah } from './slug.ts';
 
 /* Rute publik /{slug} dan /{slug}/to/{token}.
 
@@ -15,7 +16,11 @@ import { daftarUcapan } from './ucapan.ts';
    Token tamu tetap sumber kebenaran untuk identitas: `ambilUndangan` memverifikasi token,
    lalu di sini token itu harus benar-benar milik project dengan slug yang diminta. */
 
-export const POLA_SLUG = /^[a-z0-9][a-z0-9-]{2,39}$/;
+/* Bentuk slug didefinisikan di lib/slug.ts supaya form dashboard dan rute publik tidak
+   pernah berbeda pendapat tentang alamat yang sah. Diekspor ulang di sini karena tes
+   dan pemanggil lama mengimpornya dari modul ini. */
+export { POLA_SLUG, slugSah };
+
 export const POLA_TOKEN = /^[A-Za-z0-9_-]{32,64}$/;
 
 export type HasilPublik = {
@@ -29,10 +34,6 @@ export type HasilPublik = {
   qrToken: string | null;
 };
 
-export function slugSah(slug: string): boolean {
-  return POLA_SLUG.test(String(slug || ''));
-}
-
 /** URL tautan untuk rute baru. Satu tempat, supaya bentuk URL tidak tersebar. */
 export function tautanSlug(slug: string, token: string | null, adaMusik: boolean): TautanProps {
   const dasar = token ? `/${slug}/to/${token}` : `/${slug}`;
@@ -42,6 +43,14 @@ export function tautanSlug(slug: string, token: string | null, adaMusik: boolean
     qr: token ? `${dasar}/qr` : null,
     foto: (slot, n) => (n == null ? `${dasar}/foto/${slot}` : `${dasar}/foto/${n}`),
   };
+}
+
+/* Slug lama (alias) harus mengarah ke alamat terkini. Dipanggil rute publik hanya setelah
+   `ambilPublik` gagal, supaya jalur normal tidak menambah satu query. Null bila slug itu
+   memang tidak pernah dipakai. */
+export async function slugPengganti(db: Db, slug: string): Promise<string | null> {
+  if (!slugSah(slug)) return null;
+  return slugDariAlias(db, slug);
 }
 
 /* Ambil undangan publik berdasarkan slug + token opsional, lalu rakit props template.

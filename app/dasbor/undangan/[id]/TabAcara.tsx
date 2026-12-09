@@ -1,24 +1,58 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
-import { simpanDetailAcara, simpanAcaraSesi } from './aksi';
+import { simpanDetailAcara, simpanAcaraSesi, simpanSlug } from './aksi';
 import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
 import { teks, nilaiWaktuWib } from './format';
 
 type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
 
-/* Tab "Acara": detail nama + batas RSVP, dan daftar sesi (akad, resepsi, …).
+/* Tab "Acara": alamat publik, detail nama + batas RSVP, dan daftar sesi (akad, resepsi, …).
    Simpan sesi memakai lib/acara.tambahSesi/ubahSesi/hapusSesi yang sudah teruji. */
 export default function TabAcara({
   id,
   draft,
   sesi,
+  slug,
 }: {
   id: number;
   draft: KonfigurasiAcara;
   sesi: Sesi[];
+  slug: string | null;
 }) {
   return (
     <>
+      <Kotak>
+        <Judul sub="Alamat undangan yang dibagikan: /alamat-ini. Boleh diganti kapan saja — alamat lama otomatis dialihkan, jadi tautan yang sudah terkirim tetap jalan.">
+          Alamat publik
+        </Judul>
+        <form action={simpanSlug.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
+          <div style={{ maxWidth: 420 }}>
+            <label htmlFor="slug" style={label}>ALAMAT PUBLIK</label>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ color: '#8B98B0', fontSize: 14 }}>/</span>
+              <input
+                id="slug"
+                name="slug"
+                defaultValue={slug || ''}
+                placeholder="rani-dimas"
+                maxLength={40}
+                required
+                autoComplete="off"
+                spellCheck={false}
+                style={{ ...input, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+              />
+            </div>
+            <p style={{ fontSize: 12, color: '#8B98B0', margin: '6px 0 0' }}>
+              Huruf kecil, angka, dan tanda hubung. 3–40 karakter. Huruf besar dan spasi
+              otomatis dirapikan.
+            </p>
+          </div>
+          <div>
+            <TombolProses gaya={tombolSekunder}>Simpan alamat</TombolProses>
+          </div>
+        </form>
+      </Kotak>
+
       <Kotak>
         <Judul sub="Nama panggilan tampil di sampul & boarding pass. Nama lengkap dan orang tua diatur di tab Mempelai & teks.">Detail acara</Judul>
         <form action={simpanDetailAcara.bind(null, id)} style={{ display: 'grid', gap: 12 }}>

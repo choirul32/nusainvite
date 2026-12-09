@@ -233,7 +233,7 @@ export default async function DetailUndangan({
           fotoTunggal={{ sampul: draft.foto_sampul || '', m1: draft.foto_mempelai1 || '', m2: draft.foto_mempelai2 || '' }}
         />
       ) : null}
-      {tab === 'acara' ? <TabAcara id={projectId} draft={draft} sesi={a.sesi} /> : null}
+      {tab === 'acara' ? <TabAcara id={projectId} draft={draft} sesi={a.sesi} slug={u.slug} /> : null}
       {tab === 'galeri' ? (
         <TabGaleri id={projectId} galeri={draft.galeri ?? []} keterangan={draft.galeri_keterangan ?? []} />
       ) : null}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
-import { ambilPublik } from '@/lib/undangan-publik';
+import { ambilPublik, slugPengganti, slugSah } from '@/lib/undangan-publik';
 import { templateUntuk } from '@/app/u/_template/index';
 import '@/app/u/_template/daftar';
 import { catatMetrik } from '@/lib/metrik';
@@ -13,14 +13,29 @@ type Params = {
   searchParams: Promise<{ rsvp?: string; ucapan?: string }>;
 };
 
-async function muat(slug: string, token: string) {
+/* Tautan personal yang sudah beredar memakai slug saat dikirim. Bila slug diganti,
+   alamat lama tetap harus membuka undangan yang sama — dialihkan ke slug terkini
+   dengan token dan query yang utuh (mis. status RSVP). */
+async function muat(slug: string, token: string, q: { rsvp?: string; ucapan?: string }) {
   if (!dbSiap()) return null;
-  return ambilPublik(await getDb(), slug, token).catch(() => null);
+  const db = await getDb();
+  const h = await ambilPublik(db, slug, token).catch(() => null);
+  if (h) return h;
+  if (!slugSah(slug)) return null;
+  const baru = await slugPengganti(db, slug).catch(() => null);
+  if (baru && baru !== slug) {
+    const sisa = new URLSearchParams();
+    if (q.rsvp) sisa.set('rsvp', q.rsvp);
+    if (q.ucapan) sisa.set('ucapan', q.ucapan);
+    const ekor = sisa.toString();
+    redirect(`/${baru}/to/${token}${ekor ? `?${ekor}` : ''}`);
+  }
+  return null;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug, token } = await params;
-  const h = await muat(slug, token);
+  const h = await muat(slug, token, {});
   if (!h) return { title: 'Undangan tidak ditemukan', robots: { index: false, follow: false } };
   const nama = [h.props.acara.nama1, h.props.acara.nama2].filter(Boolean).join(' & ');
   const judul = nama ? `${nama} — Undangan` : 'Undangan Pernikahan';
@@ -37,7 +52,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function HalamanTamu({ params, searchParams }: Params) {
   const { slug, token } = await params;
   const { rsvp, ucapan } = await searchParams;
-  const h = await muat(slug, token);
+  const h = await muat(slug, token, { rsvp, ucapan });
   if (!h) notFound();
 
   await catatMetrik(await getDb(), { projectId: h.projectId, nama: 'buka_undangan' });

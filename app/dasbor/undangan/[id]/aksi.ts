@@ -8,6 +8,7 @@ import { terbitkanDanSapuMusik } from '@/lib/terbit';
 import { rakitIsi, simpanIsi, batasiIsi, KUNCI_TEKS } from '@/lib/isi';
 import { sembunyikanUcapan, hapusUcapan } from '@/lib/ucapan';
 import { ubahMejaTamu } from '@/lib/tamu';
+import { ubahSlug } from '@/lib/slug';
 import { waktuWibKeIso } from '@/lib/waktu';
 
 /* Semua aksi tulis dashboard tahap 1.5. Satu berkas supaya pemeriksaan sesi dan pola
@@ -93,6 +94,19 @@ export async function simpanDetailAcara(id: number, f: FormData) {
   });
   revalidatePath(`/dasbor/undangan/${id}`);
   balik(id, 'acara', h.ok ? ok('Detail acara tersimpan') : err(h.alasan));
+}
+
+export async function simpanSlug(id: number, f: FormData) {
+  const s = await siap();
+  const h = await ubahSlug(s.db, id, String(f.get('slug') || ''));
+  revalidatePath(`/dasbor/undangan/${id}`);
+  revalidatePath('/dasbor/undangan');
+  if (!h.ok) balik(id, 'acara', err(h.alasan));
+  balik(id, 'acara', ok(
+    h.dialihkan && h.lama
+      ? `Alamat publik diganti ke /${h.slug}. Tautan lama /${h.lama} tetap jalan.`
+      : `Alamat publik disimpan: /${h.slug}`,
+  ));
 }
 
 export async function simpanRekening(id: number, f: FormData) {
