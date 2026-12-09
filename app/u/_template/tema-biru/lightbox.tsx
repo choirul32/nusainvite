@@ -2,18 +2,20 @@
 
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import type { AsalFoto } from './tipe';
 
 /* Lightbox galeri: buka satu foto, panah kiri/kanan, Esc menutup, geser di HP.
    Selama terbuka, fokus berpindah ke tombol tutup, tetap di dalam dialog (Tab),
    lalu kembali ke elemen asal saat ditutup. */
 export default function Lightbox({
-  foto, jumlah, keterangan, srcFoto, kurangi, onTutup, onGeser,
+  foto, jumlah, keterangan, srcFoto, kurangi, asal, onTutup, onGeser,
 }: {
   foto: number | null;
   jumlah: number;
   keterangan: string[];
   srcFoto: (i: number) => string;
   kurangi: boolean;
+  asal?: AsalFoto | null;
   onTutup: () => void;
   onGeser: (i: number) => void;
 }) {
@@ -59,6 +61,19 @@ export default function Lightbox({
     onGeser((foto + arah + jumlah) % jumlah);
   };
 
+  /* Mulai dari kotak thumbnail agar terasa foto itu "terbang" membesar. */
+  const awal = (() => {
+    if (kurangi) return undefined;
+    if (typeof window === 'undefined' || !asal) return { opacity: 0, scale: 0.92 };
+    const lebarAkhir = Math.min(1040, window.innerWidth * 0.92);
+    return {
+      opacity: 0.35,
+      scale: Math.min(1, Math.max(0.16, asal.width / lebarAkhir)),
+      x: asal.x + asal.width / 2 - window.innerWidth / 2,
+      y: asal.y + asal.height / 2 - window.innerHeight / 2,
+    };
+  })();
+
   return (
     <AnimatePresence>
       {terbuka && (
@@ -83,10 +98,10 @@ export default function Lightbox({
             >‹</button>
           )}
           <motion.figure
-            key={foto}
             className="tb-lightbox-foto"
-            initial={kurangi ? undefined : { opacity: 0, scale: 0.94 }}
-            animate={kurangi ? undefined : { opacity: 1, scale: 1 }}
+            initial={awal}
+            animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+            transition={kurangi ? undefined : { type: 'spring', stiffness: 220, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => { mulaiGeser.current = e.clientX; }}
             onPointerUp={(e) => {

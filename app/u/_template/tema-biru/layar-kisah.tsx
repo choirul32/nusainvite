@@ -135,7 +135,15 @@ export function LayarKisah({ v, aktif }: { v: Konteks; aktif: boolean }) {
                     '--tunda': `${i * 70}ms`,
                   } as React.CSSProperties}
                 >
-                  <button type="button" className="tb-foto" onClick={() => setFoto(i)} aria-label={`Perbesar: ${acara.galeriKeterangan[i] || `Momen ${i + 1}`}`}>
+                  <button
+                    type="button"
+                    className="tb-foto"
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setFoto(i, { x: r.x, y: r.y, width: r.width, height: r.height });
+                    }}
+                    aria-label={`Perbesar: ${acara.galeriKeterangan[i] || `Momen ${i + 1}`}`}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={urlFoto(i)} alt={acara.galeriKeterangan[i] || `Momen ${i + 1}`} loading="lazy" decoding="async" />
                   </button>

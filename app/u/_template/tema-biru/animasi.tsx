@@ -74,26 +74,41 @@ export function KodeBerputar({ teks }: { teks: string }) {
 
 export function Confetti() {
   const warna = ['#004483', '#e0527a', '#f0b429', '#2e9e5b', '#7aa7e0'];
-  const potong = Array.from({ length: 36 }, (_, i) => ({
+  const potong = Array.from({ length: 40 }, (_, i) => ({
     i,
     x: (i * 97) % 100,
     d: 0.9 + ((i * 37) % 10) / 10,
     tunda: ((i * 13) % 6) / 10,
     putar: ((i * 53) % 720) - 360,
     warna: warna[i % warna.length],
+    /* Sebagian confetti berbentuk pesawat kertas, bukan persegi. */
+    pesawat: i % 4 === 0,
   }));
   return (
     <div className="tb-confetti" aria-hidden>
       {potong.map((p) => (
         <motion.span
           key={p.i}
-          style={{ left: `${p.x}%`, background: p.warna }}
-          initial={{ y: -20, opacity: 1, rotate: 0 }}
-          animate={{ y: '100vh', opacity: [1, 1, 0], rotate: p.putar }}
-          transition={{ duration: p.d + 1.2, delay: p.tunda, ease: 'easeIn' }}
+          className={p.pesawat ? 'tb-confetti-pesawat' : undefined}
+          style={{ left: `${p.x}%`, background: p.pesawat ? '#f4f8ff' : p.warna }}
+          initial={{ y: -24, opacity: 1, rotate: p.putar }}
+          animate={{ y: '105vh', opacity: [1, 1, 0], rotate: p.putar + 360 }}
+          transition={{ duration: p.d + 1.3, delay: p.tunda, ease: 'easeIn' }}
         />
       ))}
     </div>
+  );
+}
+
+/* Digit papan bandara: saat angka berubah, digit baru "terbalik" masuk.
+   Key per posisi+nilai membuat hanya digit yang berubah yang dianimasikan. */
+function Digit({ teks }: { teks: string }) {
+  return (
+    <span className="tb-hitung-angka">
+      {teks.split('').map((c, i) => (
+        <span className="tb-hitung-digit" key={`${i}-${c}`}>{c}</span>
+      ))}
+    </span>
   );
 }
 
@@ -119,7 +134,7 @@ export function HitungMundur({ mulai }: { mulai?: string }) {
     <div className="tb-hitung" role="timer" aria-label="Sisa waktu menuju acara">
       {bagian.map(([n, label]) => (
         <div className="tb-hitung-sel" key={label}>
-          <strong>{String(n).padStart(2, '0')}</strong>
+          <strong><Digit teks={String(n).padStart(2, '0')} /></strong>
           <span>{label}</span>
         </div>
       ))}

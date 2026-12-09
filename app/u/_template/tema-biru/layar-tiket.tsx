@@ -124,6 +124,20 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
             <div className="tb-strip-nilai">{acara.inFlight || 'Jamuan Makan'}</div>
           </div>
         </motion.div>
+
+        {/* Barcode dicetak bertahap saat halaman tiket aktif. */}
+        <div className="tb-barcode" aria-hidden>
+          {Array.from({ length: 34 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                '--i': i,
+                width: `${(i * 5) % 3 + 1}px`,
+                height: `${55 + ((i * 13) % 45)}%`,
+              } as React.CSSProperties}
+            />
+          ))}
+        </div>
       </div>
 
       <motion.aside className="tb-stub" variants={muncul}>

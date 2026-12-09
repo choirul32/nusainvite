@@ -241,6 +241,15 @@
   var orbB = document.getElementById('orb-b');
   var audioEl = null;
 
+  /* Langit senja progresif: opasitas mengikuti --tb-maju yang diisi gambarPosisi(). */
+  (function pasangSenja() {
+    var senja = el('div', 'tb-senja');
+    senja.setAttribute('aria-hidden', 'true');
+    senja.appendChild(el('span', 'tb-senja-bara'));
+    senja.appendChild(el('span', 'tb-bintang'));
+    tb.insertBefore(senja, tb.firstChild);
+  })();
+
   var mulai = false;
   var penuhDitolak = false;
   var halamanAktif = 0;
@@ -339,11 +348,24 @@
 
   /* ---------- musik ---------- */
 
+  function isiTombolMusik(jalan) {
+    btnMusik.textContent = '';
+    if (jalan) {
+      var bars = el('span', 'tb-musik-bars');
+      bars.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 3; i++) bars.appendChild(el('i'));
+      btnMusik.appendChild(bars);
+      btnMusik.appendChild(document.createTextNode(' Jeda'));
+    } else {
+      btnMusik.appendChild(document.createTextNode('\u266A Putar'));
+    }
+  }
+
   function mulaiMusik() {
     if (!audioEl) return;
     audioEl.play().then(function () {
       btnMusik.classList.add('tb-musik-aktif');
-      btnMusik.textContent = '\u266A Jeda';
+      isiTombolMusik(true);
       btnMusik.setAttribute('aria-pressed', 'true');
     }).catch(function () { /* autoplay ditolak; pengguna bisa menekan tombol */ });
   }
@@ -354,7 +376,7 @@
     else {
       audioEl.pause();
       btnMusik.classList.remove('tb-musik-aktif');
-      btnMusik.textContent = '\u266A Putar';
+      isiTombolMusik(false);
       btnMusik.setAttribute('aria-pressed', 'false');
     }
   }
@@ -464,6 +486,18 @@
     });
     utama.appendChild(strip);
 
+    /* Barcode dicetak bertahap saat halaman tiket aktif. */
+    var barcode = el('div', 'tb-barcode');
+    barcode.setAttribute('aria-hidden', 'true');
+    for (var bi = 0; bi < 34; bi++) {
+      var bar = el('i');
+      bar.style.setProperty('--i', String(bi));
+      bar.style.width = ((bi * 5) % 3 + 1) + 'px';
+      bar.style.height = (55 + ((bi * 13) % 45)) + '%';
+      barcode.appendChild(bar);
+    }
+    utama.appendChild(barcode);
+
     kartu.appendChild(utama);
 
     /* Stub QR */
@@ -542,6 +576,19 @@
 
   var hitungTimer = null;
 
+  /* Ganti digit hanya saat nilainya berubah supaya animasi split-flap berjalan. */
+  function isiDigit(node, teks) {
+    var angka = node.firstChild;
+    if (!angka || angka.getAttribute('data-nilai') === teks) return;
+    angka.setAttribute('data-nilai', teks);
+    angka.textContent = '';
+    teks.split('').forEach(function (c, i) {
+      var d = el('span', 'tb-hitung-digit', c);
+      d.setAttribute('data-posisi', String(i));
+      angka.appendChild(d);
+    });
+  }
+
   function hitungMundur(iso) {
     var wadah = el('div');
     if (!iso) return wadah;
@@ -559,7 +606,10 @@
 
     bagian.forEach(function (b) {
       var sel = el('div', 'tb-hitung-sel');
-      b.node = el('strong', null, '00');
+      b.node = el('strong');
+      var angka = el('span', 'tb-hitung-angka');
+      angka.setAttribute('data-nilai', '');
+      b.node.appendChild(angka);
       sel.appendChild(b.node);
       sel.appendChild(el('span', null, b.label));
       grid.appendChild(sel);
@@ -580,7 +630,7 @@
         Math.floor(sisa / 1000) % 60,
       ];
       bagian.forEach(function (b, i) {
-        b.node.textContent = String(nilai[i]).padStart(2, '0');
+        isiDigit(b.node, String(nilai[i]).padStart(2, '0'));
       });
     }
 
@@ -985,7 +1035,7 @@
     judul.appendChild(IkonPesawat(13));
     judul.appendChild(document.createTextNode(' Buku Tamu \u00b7 Ucapan & Doa'));
     band.appendChild(judul);
-    band.appendChild(el('span', 'tb-band-meta', 'GUESTBOOK'));
+    band.appendChild(el('span', 'tb-band-meta', 'GUESTBOOK' + (ucapan.length ? ' \u00b7 ' + ucapan.length : '')));
     seksi.appendChild(band);
 
     var isi = el('div', 'tb-seksi-isi');
@@ -1043,6 +1093,7 @@
         if (!teks) return;
         ucapan.unshift({ nama: tamu.nama, pesan: teks, waktu: waktuSekarang() });
         statusUcapan = { ok: true, teks: 'Ucapan terkirim. Terima kasih!' };
+        if (navigator.vibrate) navigator.vibrate(20);
         var posisi = halamanAktif;
         gambarUlang();
         keHalaman(posisi);
@@ -1055,8 +1106,8 @@
 
     if (ucapan.length > 0) {
       var daftar = el('div', 'tb-ucapan-daftar');
-      ucapan.forEach(function (u) {
-        var item = el('article', 'tb-ucapan-item');
+      ucapan.forEach(function (u, i) {
+        var item = el('article', 'tb-ucapan-item' + (i === 0 && statusUcapan && statusUcapan.ok ? ' tb-ucapan-baru' : ''));
         var kepala = el('div', 'tb-ucapan-kepala');
         kepala.appendChild(el('span', 'tb-ucapan-nama', u.nama));
         kepala.appendChild(el('span', null, u.waktu));
@@ -1250,11 +1301,16 @@
     var warna = ['#004483', '#e0527a', '#f0b429', '#2e9e5b', '#7aa7e0'];
     var lapisan = el('div', 'tb-confetti');
     lapisan.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 36; i++) {
+    for (var i = 0; i < 40; i++) {
       var p = el('span');
       p.style.left = ((i * 97) % 100) + '%';
-      p.style.background = warna[i % warna.length];
-      p.style.animationDuration = (0.9 + ((i * 37) % 10) / 10 + 1.2) + 's';
+      if (i % 4 === 0) {
+        p.className = 'tb-confetti-pesawat';
+        p.style.background = '#f4f8ff';
+      } else {
+        p.style.background = warna[i % warna.length];
+      }
+      p.style.animationDuration = (0.9 + ((i * 37) % 10) / 10 + 1.3) + 's';
       p.style.animationDelay = (((i * 13) % 6) / 10) + 's';
       lapisan.appendChild(p);
     }
@@ -1326,6 +1382,17 @@
 
   var DAFTAR = [];
 
+  /* Stempel besar di latar tiap halaman. */
+  var STEMPEL = {
+    tiket: 'BOARDING PASS',
+    profil: 'ITINERARY',
+    kisah: 'APPROVED',
+    lokasi: 'GATE',
+    amplop: 'TANDA KASIH',
+    rsvp: 'CHECK-IN',
+    ucapan: 'POSTCARD',
+  };
+
   function susunHalaman() {
     var daftar = [];
     var adaProfil = Boolean(acara.quoteTeks || (acara.mempelai1 && acara.mempelai1.nama) || (acara.mempelai2 && acara.mempelai2.nama));
@@ -1355,6 +1422,7 @@
       seksi.setAttribute('role', 'group');
       seksi.setAttribute('aria-roledescription', 'halaman');
       seksi.setAttribute('aria-label', (i + 1) + ' dari ' + totalHalaman + ': ' + h.judul);
+      if (STEMPEL[h.kunci]) seksi.appendChild(el('span', 'tb-stempel', STEMPEL[h.kunci]));
       var isi = el('div', 'tb-isi');
       isi.appendChild(h.gambar());
       seksi.appendChild(isi);
@@ -1393,10 +1461,19 @@
       titik[t].setAttribute('aria-current', t === halamanAktif ? 'true' : 'false');
     }
 
+    /* Halaman aktif: stempel & animasi hanya berjalan di halaman ini. */
+    for (var s = 0; s < sheet.children.length; s++) {
+      var hal = sheet.children[s];
+      hal.classList.toggle('tbx-aktif', s === halamanAktif);
+      hal.setAttribute('aria-hidden', s === halamanAktif ? 'false' : 'true');
+      hal.inert = s !== halamanAktif;
+    }
+
     tombolMundur.disabled = halamanAktif === 0;
     tombolMaju.disabled = halamanAktif >= totalHalaman - 1;
 
     var posisi = (halamanAktif + (-geserPx / lebar)) / Math.max(1, totalHalaman - 1);
+    tb.style.setProperty('--tb-maju', String(posisi));
     progres.style.width = Math.min(100, Math.max(4, posisi * 100)) + '%';
 
     if (orbA) orbA.style.transform = 'translate3d(' + (geserPx * -0.08) + 'px, 0, 0)';
@@ -1526,12 +1603,12 @@
     btnMusik.addEventListener('click', ketukMusik);
     audioEl.addEventListener('pause', function () {
       btnMusik.classList.remove('tb-musik-aktif');
-      btnMusik.textContent = '\u266A Putar';
+      isiTombolMusik(false);
       btnMusik.setAttribute('aria-pressed', 'false');
     });
     audioEl.addEventListener('play', function () {
       btnMusik.classList.add('tb-musik-aktif');
-      btnMusik.textContent = '\u266A Jeda';
+      isiTombolMusik(true);
       btnMusik.setAttribute('aria-pressed', 'true');
     });
   }

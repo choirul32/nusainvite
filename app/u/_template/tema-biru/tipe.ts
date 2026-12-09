@@ -61,7 +61,7 @@ export type Konteks = {
   kirimRsvp: (e: React.FormEvent<HTMLFormElement>) => void;
   salinRekening: (teks: string) => void;
   tersalin: boolean;
-  setFoto: (i: number | null) => void;
+  setFoto: (i: number | null, asal?: AsalFoto | null) => void;
   keHalaman: (i: number) => void;
   indeksRsvp: number;
   /** Indeks layar ucapan; null bila layar itu tidak dirender. */
@@ -73,5 +73,8 @@ export type Konteks = {
 };
 
 export type LayarProps = { v: Konteks; aktif: boolean };
+
+/** Kotak thumbnail saat lightbox dibuka, untuk animasi zoom dari posisi asal. */
+export type AsalFoto = { x: number; y: number; width: number; height: number };
 
 export type IsiHalaman = { kunci: string; judul: string; isi: ReactNode };

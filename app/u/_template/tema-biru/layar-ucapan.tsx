@@ -47,6 +47,7 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
       if (j.ok) {
         setHasil({ ok: true, teks: '✓ Ucapan terkirim. Terima kasih!' });
         setPesan('');
+        navigator.vibrate?.(20);
         router.refresh();
       } else {
         setHasil({ ok: false, teks: j.galat || j.alasan || 'Gagal mengirim. Coba lagi.' });
@@ -62,7 +63,7 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
       <div className="tb-band">
         <span className="tb-band-title"><IkonPesawat size={13} /> Buku Tamu · Ucapan &amp; Doa</span>
-        <span className="tb-band-meta">GUESTBOOK</span>
+        <span className="tb-band-meta">GUESTBOOK{ucapan.length > 0 ? ` · ${ucapan.length}` : ''}</span>
       </div>
       <div className="tb-seksi-isi">
         {hasil && (
@@ -114,8 +115,8 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
         {ucapan.length > 0 ? (
           <>
             <div className="tb-ucapan-daftar">
-              {daftar.map((u) => (
-                <article className="tb-ucapan-item" key={u.id}>
+              {daftar.map((u, i) => (
+                <article className={`tb-ucapan-item${i === 0 && hasil?.ok ? ' tb-ucapan-baru' : ''}`} key={u.id}>
                   <div className="tb-ucapan-kepala">
                     <span className="tb-ucapan-nama">{u.nama}</span>
                     <span>{u.waktu}</span>

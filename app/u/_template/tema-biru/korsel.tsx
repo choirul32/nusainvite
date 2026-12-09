@@ -11,6 +11,17 @@ import type { IsiHalaman } from './tipe';
    Di sini juga dijalankan "pas satu layar": tiap halaman diberi zoom turun bila
    isinya lebih tinggi dari tinggi halaman, supaya tamu tidak perlu menggulir.
    Batas bawah zoom 0.72 agar teks tetap terbaca. */
+/* Stempel besar di latar tiap halaman — muncul seperti cap saat halaman aktif. */
+const STEMPEL: Record<string, string> = {
+  tiket: 'BOARDING PASS',
+  profil: 'ITINERARY',
+  kisah: 'APPROVED',
+  lokasi: 'GATE',
+  amplop: 'TANDA KASIH',
+  rsvp: 'CHECK-IN',
+  ucapan: 'POSTCARD',
+};
+
 export default function Korsel({
   halaman, aktif, geser, menarik, lebar, nama, trek,
   onMulaiGeser, onGerakGeser, onLepasGeser, onKeHalaman,
@@ -110,6 +121,7 @@ export default function Korsel({
             aria-hidden={i !== aktif}
             inert={i !== aktif}
           >
+            {STEMPEL[h.kunci] && <span className="tb-stempel" aria-hidden>{STEMPEL[h.kunci]}</span>}
             <div className="tb-isi">{h.isi}</div>
           </section>
         ))}

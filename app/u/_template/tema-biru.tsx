@@ -14,7 +14,7 @@ import LayarLokasi, { LayarAmplop } from './tema-biru/layar-lokasi';
 import LayarRsvp from './tema-biru/layar-rsvp';
 import LayarUcapan from './tema-biru/layar-ucapan';
 import { adaProfil, namaSampul } from './tema-biru/teks';
-import type { Props, Konteks, IsiHalaman } from './tema-biru/tipe';
+import type { Props, Konteks, IsiHalaman, AsalFoto } from './tema-biru/tipe';
 
 /* Tema Biru Senja — hanya memegang state dan kerangka (korsel, navigasi, lightbox,
    musik). Isi tiap halaman ada di tema-biru/layar-*.tsx. */
@@ -50,6 +50,13 @@ export default function TemaBiru(props: Props) {
   const [tersalin, setTersalin] = useState(false);
   const [toast, setToast] = useState('');
   const [foto, setFoto] = useState<number | null>(null);
+  const [asalFoto, setAsalFoto] = useState<AsalFoto | null>(null);
+
+  /* Lightbox dibuka dari thumbnail: simpan kotak asal untuk animasi zoom. */
+  const bukaFoto = useCallback((i: number | null, asal?: AsalFoto | null) => {
+    setAsalFoto(asal ?? null);
+    setFoto(i);
+  }, []);
 
   /* Tilt tiket mengikuti kursor (hanya mouse; sentuhan dipakai untuk geser). */
   const miringX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
@@ -59,6 +66,9 @@ export default function TemaBiru(props: Props) {
     const r = e.currentTarget.getBoundingClientRect();
     miringY.set(((e.clientX - r.left) / r.width - 0.5) * 6);
     miringX.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
+    /* Kilau mengikuti kursor di atas tiket (CSS memakai dua variabel ini). */
+    e.currentTarget.style.setProperty('--tb-sheen-x', `${((e.clientX - r.left) / r.width) * 100}%`);
+    e.currentTarget.style.setProperty('--tb-sheen-y', `${((e.clientY - r.top) / r.height) * 100}%`);
   }, [kurangi, miringX, miringY]);
   const lepasMiring = useCallback(() => {
     miringX.set(0);
@@ -92,6 +102,7 @@ export default function TemaBiru(props: Props) {
       if (j.ok) {
         setHasilRsvp({ ok: true, teks: 'RSVP tersimpan. Terima kasih!' });
         setPesta((n) => n + 1);
+        navigator.vibrate?.(25);
         router.refresh();
       } else {
         setHasilRsvp({ ok: false, teks: j.galat || 'Gagal menyimpan. Coba lagi.' });
@@ -338,7 +349,7 @@ export default function TemaBiru(props: Props) {
   const v: Konteks = {
     acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, pratinjau, sesi1, sesi2, kodeSesi,
     urlFoto, urlQr: urlQr ?? null, kurangi, muncul, wadah, hadir, kadaluarsa, kirim,
-    hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto, keHalaman, indeksRsvp, indeksUcapan,
+    hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto: bukaFoto, keHalaman, indeksRsvp, indeksUcapan,
     miringTiket, lepasMiring, miringX, miringY,
   };
 
@@ -357,8 +368,17 @@ export default function TemaBiru(props: Props) {
     totalRef.current = totalHalaman;
   }, [totalHalaman]);
 
+  /* 0 di halaman pertama, 1 di halaman terakhir; dipakai langit senja progresif. */
+  const kemajuan = totalHalaman > 1
+    ? Math.min(1, Math.max(0, (halamanAktif - geser / (lebar || 1)) / (totalHalaman - 1)))
+    : 0;
+
   return (
-    <main className={`tb${mulai ? ' tb-mulai' : ''}`}>
+    <main className={`tb${mulai ? ' tb-mulai' : ''}`} style={{ '--tb-maju': kemajuan } as React.CSSProperties}>
+      <div className="tb-senja" aria-hidden>
+        <span className="tb-senja-bara" />
+        <span className="tb-bintang" />
+      </div>
       {/* Langit bergerak di layar pembuka (awan + pesawat melintas). */}
       {!mulai && (
         <div className="tbx-langit" aria-hidden>
@@ -413,7 +433,11 @@ export default function TemaBiru(props: Props) {
               aria-label={musikJalan ? 'Jeda musik latar' : 'Putar musik latar'}
               title={musikLabel || 'Musik latar Biru Senja'}
             >
-              {musikJalan ? '♪ Jeda' : '♪ Putar'}
+              {musikJalan ? (
+                <>
+                  <span className="tb-musik-bars" aria-hidden><i /><i /><i /></span> Jeda
+                </>
+              ) : '♪ Putar'}
             </button>
           )}
         </>
@@ -431,7 +455,8 @@ export default function TemaBiru(props: Props) {
         keterangan={acara.galeriKeterangan}
         srcFoto={urlFoto}
         kurangi={kurangi}
-        onTutup={() => setFoto(null)}
+        asal={asalFoto}
+        onTutup={() => { setFoto(null); setAsalFoto(null); }}
         onGeser={(i) => setFoto(i)}
       />
 

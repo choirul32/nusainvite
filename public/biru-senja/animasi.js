@@ -145,6 +145,8 @@
       var r = kartu.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - .5;
       var y = (e.clientY - r.top) / r.height - .5;
+      kartu.style.setProperty('--tb-sheen-x', ((x + .5) * 100) + '%');
+      kartu.style.setProperty('--tb-sheen-y', ((y + .5) * 100) + '%');
       kartu.style.transform = 'perspective(900px) rotateY(' + x * 4 + 'deg) rotateX(' + (-y * 4) + 'deg)';
     });
     sheet.addEventListener('pointerout', function (e) {
