@@ -410,9 +410,15 @@
 }
 .tb-tombol-isi { background: var(--tb-primary); color: #fff; }
 .tb-tombol-blok { width: 100%; }
+/* Ikon mengikuti warna teks tombol. Tanpa ini `.tb-ikon` memaksa warna biru tua,
+   sehingga ikon di tombol berlatar biru (mis. Buka Rute Google Maps) tidak terlihat. */
+.tb-tombol .tb-ikon { color: currentColor; }
 
 .tb-rekening { display: flex; flex-direction: column; gap: 3px; background: var(--tb-low); border: 1px solid var(--tb-secondary-container); border-radius: 12px; padding: 10px 12px; }
 .tb-rekening-nomor { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 13px; font-weight: 700; color: var(--tb-primary); letter-spacing: 0.06em; }
+
+.tb-qris { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--tb-outline); border-radius: 12px; padding: 10px; text-align: center; }
+.tb-qris img { display: block; width: 100%; max-width: 190px; border-radius: 8px; }
 
 .tb-fieldset { border: 1px solid var(--tb-outline); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
 .tb-fieldset legend { font-size: 11.5px; font-weight: 700; color: var(--tb-primary); padding: 0 4px; }

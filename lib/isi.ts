@@ -19,7 +19,7 @@ export type FotoTunggal = { lama: Partial<Record<SlotFoto, string>>; baru: Parti
    menimpa kuncinya sendiri — ini yang mencegah isi tab lain (amplop, galeri, teks)
    terhapus saat user menekan Simpan di tab yang tidak memuat kolom tersebut. */
 export const KUNCI_TEKS = [
-  'tagline', 'quote_teks', 'quote_sumber', 'dresscode', 'protokol', 'parkir',
+  'tagline', 'quote_teks', 'quote_sumber', 'dresscode', 'protokol', 'parkir', 'in_flight',
   'quote_penutup', 'maps_url', 'live_url', 'mempelai1', 'mempelai2', 'turut', 'kisah',
 ] as const;
 export const KUNCI_FOTO = ['galeri', 'galeri_keterangan', ...DAFTAR_SLOT.map((s) => SLOT_FOTO[s])] as const;
@@ -91,6 +91,7 @@ export function rakitIsi(
   taruh('dresscode', satuBaris(f.get('dresscode'), 80));
   taruh('protokol', banyakBaris(f.get('protokol'), 400));
   taruh('parkir', banyakBaris(f.get('parkir'), 200));
+  taruh('in_flight', satuBaris(f.get('in_flight'), 40));
   taruh('quote_penutup', banyakBaris(f.get('quote_penutup'), 200));
   taruh('kado_alamat', banyakBaris(f.get('kado_alamat'), 240));
 

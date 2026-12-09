@@ -19,6 +19,8 @@ export type Acara = {
   dresscode: string;
   mapsUrl: string;
   liveUrl: string;
+  /** Teks strip "In-flight" pada boarding pass tema biru. */
+  inFlight: string;
   galeri: string[];
   galeriKeterangan: string[];
   kisah: { tahun: string; judul: string; teks: string }[];
@@ -73,6 +75,7 @@ export function susunAcara(konfig: Record<string, unknown>): Acara {
     dresscode: String(konfig.dresscode || ''),
     mapsUrl: String(konfig.maps_url || ''),
     liveUrl: String(konfig.live_url || ''),
+    inFlight: String(konfig.in_flight || ''),
     galeri: Array.isArray(konfig.galeri) ? (konfig.galeri as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
     galeriKeterangan: Array.isArray(konfig.galeri_keterangan) ? (konfig.galeri_keterangan as string[]).filter((x) => typeof x === 'string').slice(0, 6) : [],
     kisah: Array.isArray(konfig.kisah)

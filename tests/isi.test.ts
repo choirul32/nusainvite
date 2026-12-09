@@ -16,11 +16,12 @@ const form = (o: Record<string, string | string[]>) => {
 const F = (n: string) => `1/0/${n.repeat(8)}-${n.repeat(4)}-${n.repeat(4)}-${n.repeat(4)}-${n.repeat(12)}.jpg`;
 
 test('kolom kosong menghapus kunci, kolom berisi disimpan rapi', () => {
-  const r = rakitIsi(form({ tagline: '  The   Wedding of ', quote_teks: 'Ayat\r\nbaris dua', dresscode: '', maps_url: '' }), [], null);
+  const r = rakitIsi(form({ tagline: '  The   Wedding of ', quote_teks: 'Ayat\r\nbaris dua', dresscode: '', maps_url: '', in_flight: '  Jamuan   Makan ' }), [], null);
   assert.ok(r.ok);
   if (!r.ok) return;
   assert.equal(r.set.tagline, 'The Wedding of');
   assert.equal(r.set.quote_teks, 'Ayat\nbaris dua');
+  assert.equal(r.set.in_flight, 'Jamuan Makan');
   assert.ok(r.hapus.includes('dresscode') && r.hapus.includes('maps_url') && r.hapus.includes('galeri') && r.hapus.includes('rekening'));
 });
 

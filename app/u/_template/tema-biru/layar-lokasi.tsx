@@ -72,7 +72,7 @@ export default function LayarLokasi({ v, aktif }: { v: Konteks; aktif: boolean }
 
 /* Layar 5: amplop digital (rekening & kado fisik). */
 export function LayarAmplop({ v, aktif }: { v: Konteks; aktif: boolean }) {
-  const { acara, muncul, salinRekening, tersalin } = v;
+  const { acara, muncul, salinRekening, tersalin, urlFoto } = v;
 
   return (
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
@@ -90,6 +90,13 @@ export function LayarAmplop({ v, aktif }: { v: Konteks; aktif: boolean }) {
               {tersalin ? '✓ Tersalin' : 'Salin nomor'}
             </button>
             {acara.rekening.atasNama && <div className="tb-info-sub">a.n. {acara.rekening.atasNama}</div>}
+          </div>
+        )}
+        {acara.qrisPath && (
+          <div className="tb-qris">
+            <div className="tb-info-label">QRIS</div>
+            <img src={urlFoto('qris')} alt="Kode QRIS untuk transfer" loading="lazy" />
+            <div className="tb-info-sub">Pindai dengan aplikasi bank atau e-wallet.</div>
           </div>
         )}
         {acara.kadoAlamat && (

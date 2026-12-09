@@ -80,6 +80,8 @@ export default function TabMempelai({
               <input id="quote_sumber" name="quote_sumber" defaultValue={teks(draft.quote_sumber)} maxLength={80} style={input} />
               <label htmlFor="dresscode" style={{ ...label, marginTop: 10 }}>DRESS CODE</label>
               <input id="dresscode" name="dresscode" defaultValue={teks(draft.dresscode)} maxLength={80} style={input} />
+              <label htmlFor="in_flight" style={{ ...label, marginTop: 10 }}>TEKS IN-FLIGHT (BOARDING PASS)</label>
+              <input id="in_flight" name="in_flight" defaultValue={teks(draft.in_flight)} maxLength={40} placeholder="Jamuan Makan" style={input} />
             </div>
           </div>
 

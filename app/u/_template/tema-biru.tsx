@@ -302,7 +302,7 @@ export default function TemaBiru(props: Props) {
      seluruh halaman itinerary (termasuk nama orang tua dan detail acara). */
   const tampilProfil = adaProfil(acara);
   const adaKisah = acara.kisah.length > 0 || acara.galeri.length > 0;
-  const adaAmplop = Boolean(acara.rekening || acara.kadoAlamat);
+  const adaAmplop = Boolean(acara.rekening || acara.kadoAlamat || acara.qrisPath);
 
   /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp. */
   const total = 1 + (tampilProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0) + 1;

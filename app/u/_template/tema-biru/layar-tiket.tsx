@@ -127,7 +127,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
           </div>
           <div>
             <div className="tb-strip-label">In-flight</div>
-            <div className="tb-strip-nilai">Jamuan Makan</div>
+            <div className="tb-strip-nilai">{acara.inFlight || 'Jamuan Makan'}</div>
           </div>
         </motion.div>
       </div>
