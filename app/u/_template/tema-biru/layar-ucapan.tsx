@@ -15,16 +15,27 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
   const { acara, guest, slug, ucapan, aksiUcapan, statusUcapan, muncul } = v;
   const router = useRouter();
   const [kirim, setKirim] = useState(false);
+  const [pesan, setPesan] = useState('');
+  const [tampilSemua, setTampilSemua] = useState(false);
   const [hasil, setHasil] = useState<{ ok: boolean; teks: string } | null>(
     statusUcapan
       ? { ok: statusUcapan === 'ok', teks: statusUcapan === 'ok' ? '✓ Ucapan terkirim. Terima kasih!' : statusUcapan }
       : null,
   );
 
+  /* Daftar bisa sampai 100 ucapan; render 20 terbaru dulu supaya layar tetap ringan. */
+  const batasTampil = 20;
+  const daftar = tampilSemua ? ucapan : ucapan.slice(0, batasTampil);
+
   const kirimUcapan = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (kirim) return;
+    if (kirim || !pesan.trim()) return;
     const form = e.currentTarget;
+    /* Peramban tanpa fetch (jarang): jatuhkan ke POST biasa yang sudah ada. */
+    if (typeof fetch !== 'function') {
+      HTMLFormElement.prototype.submit.call(form);
+      return;
+    }
     setKirim(true);
     try {
       const r = await fetch('/api/ucapan', {
@@ -35,7 +46,7 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; galat?: string; alasan?: string };
       if (j.ok) {
         setHasil({ ok: true, teks: '✓ Ucapan terkirim. Terima kasih!' });
-        form.reset();
+        setPesan('');
         router.refresh();
       } else {
         setHasil({ ok: false, teks: j.galat || j.alasan || 'Gagal mengirim. Coba lagi.' });
@@ -45,7 +56,7 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
     } finally {
       setKirim(false);
     }
-  }, [kirim, router]);
+  }, [kirim, pesan, router]);
 
   return (
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
@@ -72,13 +83,24 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
               rows={3}
               maxLength={500}
               required
+              value={pesan}
+              onChange={(e) => {
+                setPesan(e.target.value);
+                if (hasil) setHasil(null);
+              }}
               placeholder={`Tulis ucapan untuk ${acara.nama1} & ${acara.nama2}…`}
             />
             <div className="tb-ucapan-aksi">
-              <button type="submit" className="tb-tombol tb-tombol-isi" disabled={kirim}>
+              <button
+                type="submit"
+                className="tb-tombol tb-tombol-isi"
+                disabled={kirim}
+                aria-disabled={kirim || !pesan.trim()}
+              >
                 {kirim ? 'Mengirim…' : 'Kirim ucapan'}
               </button>
               <span className="tb-teks">Terkirim sebagai {guest.nama}.</span>
+              <span className="tb-teks tb-hitung-pesan" aria-hidden>{pesan.length}/500</span>
             </div>
           </form>
         ) : (
@@ -86,17 +108,28 @@ export default function LayarUcapan({ v, aktif }: { v: Konteks; aktif: boolean }
         )}
 
         {ucapan.length > 0 ? (
-          <div className="tb-ucapan-daftar">
-            {ucapan.map((u) => (
-              <article className="tb-ucapan-item" key={u.id}>
-                <div className="tb-ucapan-kepala">
-                  <span className="tb-ucapan-nama">{u.nama}</span>
-                  <span>{u.waktu}</span>
-                </div>
-                <p className="tb-ucapan-teks">{u.pesan}</p>
-              </article>
-            ))}
-          </div>
+          <>
+            <div className="tb-ucapan-daftar">
+              {daftar.map((u) => (
+                <article className="tb-ucapan-item" key={u.id}>
+                  <div className="tb-ucapan-kepala">
+                    <span className="tb-ucapan-nama">{u.nama}</span>
+                    <span>{u.waktu}</span>
+                  </div>
+                  <p className="tb-ucapan-teks">{u.pesan}</p>
+                </article>
+              ))}
+            </div>
+            {ucapan.length > batasTampil && (
+              <button
+                type="button"
+                className="tb-lihat-semua"
+                onClick={() => setTampilSemua((semua) => !semua)}
+              >
+                {tampilSemua ? 'Tampilkan lebih sedikit' : `Lihat semua (${ucapan.length})`}
+              </button>
+            )}
+          </>
         ) : (
           <p className="tb-teks">Jadilah yang pertama menulis ucapan.</p>
         )}

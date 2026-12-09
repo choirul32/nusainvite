@@ -6,7 +6,7 @@ import type { Konteks } from './tipe';
 
 /* Layar 6: konfirmasi RSVP + QR boarding pass. */
 export default function LayarRsvp({ v, aktif }: { v: Konteks; aktif: boolean }) {
-  const { guest, sesi, waktu, rsvp, batasTeks, token, urlQr, kurangi, muncul, hadir, kadaluarsa, kirim, hasilRsvp, kirimRsvp } = v;
+  const { guest, sesi, waktu, rsvp, batasTeks, token, urlQr, kurangi, muncul, hadir, kadaluarsa, kirim, hasilRsvp, kirimRsvp, keHalaman, indeksUcapan } = v;
 
   return (
     <motion.div className="tb-seksi" variants={muncul} initial="sembunyi" animate={aktif ? 'tampil' : 'sembunyi'}>
@@ -65,7 +65,9 @@ export default function LayarRsvp({ v, aktif }: { v: Konteks; aktif: boolean }) 
           </form>
         ) : (
           <div className="tb-pesan-err" style={{ background: '#fcecc8', borderColor: '#f0dca6', color: '#8a6109' }}>
-            Batas ubah RSVP sudah lewat. Hubungi panitia untuk perubahan.
+            {guest.nama
+              ? 'Batas ubah RSVP sudah lewat. Hubungi panitia untuk perubahan.'
+              : 'RSVP hanya bisa lewat tautan pribadi yang dikirim tuan rumah.'}
           </div>
         )}
 
@@ -80,6 +82,12 @@ export default function LayarRsvp({ v, aktif }: { v: Konteks; aktif: boolean }) 
               <div className="tb-info-sub">Satu tamu hanya bisa check-in sekali per sesi.</div>
             </div>
           </div>
+        )}
+
+        {indeksUcapan !== null && (
+          <button type="button" className="tb-tautan-kecil" onClick={() => keHalaman(indeksUcapan)}>
+            Tulis ucapan &amp; doa →
+          </button>
         )}
 
         <p className="tb-teks" style={{ fontSize: 11 }}>

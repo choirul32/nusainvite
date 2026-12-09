@@ -7,7 +7,7 @@ import type { Konteks } from './tipe';
 
 /* Layar 1: boarding pass pribadi — nama tamu, sesi, waktu, dan QR check-in. */
 export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean }) {
-  const { acara, guest, nama, sesi1, sesi2, kodeSesi, waktu, hadir, urlQr, token, kurangi, muncul, wadah, miringTiket, lepasMiring, miringX, miringY, keHalaman, indeksRsvp } = v;
+  const { acara, guest, nama, sesi1, sesi2, kodeSesi, waktu, hadir, urlQr, kurangi, muncul, wadah, miringTiket, lepasMiring, miringX, miringY, keHalaman, indeksRsvp, indeksUcapan } = v;
 
   return (
     <motion.div
@@ -29,13 +29,15 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
         </div>
 
         <div className="tb-body">
-          <motion.div className="tb-kepada" variants={muncul}>
-            <div>
-              <div className="tb-kepada-label">Kepada Yth.</div>
-              <div className="tb-kepada-nama">{guest.nama}</div>
-            </div>
-            <span className="tb-badge">{guest.kuota} orang</span>
-          </motion.div>
+          {guest.nama && (
+            <motion.div className="tb-kepada" variants={muncul}>
+              <div>
+                <div className="tb-kepada-label">Kepada Yth.</div>
+                <div className="tb-kepada-nama">{guest.nama}</div>
+              </div>
+              <span className="tb-badge">{guest.kuota} orang</span>
+            </motion.div>
+          )}
 
           <motion.div variants={muncul}>
             <div className="tb-eyebrow">{acara.tagline || 'The Wedding of'}</div>
@@ -49,23 +51,33 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
             <HitungMundur mulai={sesi1?.mulai} />
           </motion.div>
 
-          <motion.div className="tb-route" variants={muncul}>
-            <div>
-              <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi1?.nama)} /></div>
-              <div className="tb-route-kota">{sesi1?.nama || 'Akad'}</div>
-              <div className="tb-route-ket">(Pemberangkatan)</div>
-            </div>
-            <div className={`tb-route-garis${aktif ? ' tbx-route-jalan' : ''}`} aria-hidden>
-              <span className="tb-route-dash" />
-              <span className="tb-route-jejak" />
-              <span className="tb-route-pesawat"><IkonPesawatIsi size={18} /></span>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi2?.nama)} /></div>
-              <div className="tb-route-kota">{sesi2?.nama || 'Resepsi'}</div>
-              <div className="tb-route-ket">(Tujuan: Menikah)</div>
-            </div>
-          </motion.div>
+          {sesi1 && (sesi2 ? (
+            <motion.div className="tb-route" variants={muncul}>
+              <div>
+                <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi1.nama)} /></div>
+                <div className="tb-route-kota">{sesi1.nama}</div>
+                <div className="tb-route-ket">(Pemberangkatan)</div>
+              </div>
+              <div className={`tb-route-garis${aktif ? ' tbx-route-jalan' : ''}`} aria-hidden>
+                <span className="tb-route-dash" />
+                <span className="tb-route-jejak" />
+                <span className="tb-route-pesawat"><IkonPesawatIsi size={18} /></span>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi2.nama)} /></div>
+                <div className="tb-route-kota">{sesi2.nama}</div>
+                <div className="tb-route-ket">(Tujuan: Menikah)</div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div className="tb-route" variants={muncul} style={{ justifyContent: 'center' }}>
+              <div style={{ textAlign: 'center' }}>
+                <div className="tb-route-kode"><KodeBerputar teks={kodeSesi(sesi1.nama)} /></div>
+                <div className="tb-route-kota">{sesi1.nama}</div>
+                <div className="tb-route-ket">(Tujuan: Menikah)</div>
+              </div>
+            </motion.div>
+          ))}
 
           <motion.div className="tb-info" variants={muncul}>
             <div className="tb-info-baris">
@@ -97,7 +109,7 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
         <motion.div className="tb-strip" variants={muncul}>
           <div>
             <div className="tb-strip-label">Seat</div>
-            <div className="tb-strip-nilai">{guest.kategori || 'VIP'}</div>
+            <div className="tb-strip-nilai">{guest.kategori || 'Tamu'}</div>
           </div>
           <div>
             <div className="tb-strip-label">Class</div>
@@ -124,10 +136,10 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
         </div>
         <div className="tb-stub-isi">
           <div className="tb-qr">
-            {hadir && guest.qrToken ? (
-              <img src={urlQr ?? `/u/${token}/qr`} alt={`QR boarding pass ${guest.nama}`} width={148} height={148} />
+            {hadir && guest.qrToken && urlQr ? (
+              <img src={urlQr} alt={`QR boarding pass ${guest.nama}`} width={148} height={148} />
             ) : (
-              <svg width="148" height="148" viewBox="0 0 36 36" fill="currentColor" aria-label="QR muncul setelah konfirmasi hadir" style={{ color: 'var(--tb-muted)' }}>
+              <svg width="148" height="148" viewBox="0 0 36 36" fill="currentColor" aria-label={guest.nama ? 'QR muncul setelah konfirmasi hadir' : 'QR hanya untuk tautan pribadi'} style={{ color: 'var(--tb-muted)' }}>
                 <rect x="2" y="2" width="10" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="2.2" />
                 <rect x="5" y="5" width="4" height="4" />
                 <rect x="24" y="2" width="10" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="2.2" />
@@ -150,19 +162,30 @@ export default function LayarTiket({ v, aktif }: { v: Konteks; aktif: boolean })
             )}
           </div>
           <span className="tb-badge" style={{ background: 'var(--tb-secondary-container)', color: 'var(--tb-primary)' }}>
-            {hadir ? 'Scan saat masuk' : 'Scan RSVP'}
+            {hadir ? 'Scan saat masuk' : guest.nama ? 'Scan RSVP' : 'Tautan pribadi'}
           </span>
-          <span className="tb-serial">{hadir ? `PASS ${guest.nama.slice(0, 3).toUpperCase()}-${guest.kuota}` : 'Belum konfirmasi'}</span>
-          <motion.button
-            type="button"
-            onClick={() => keHalaman(indeksRsvp)}
-            className="tb-tombol tb-tombol-isi tb-tombol-blok"
-            whileHover={kurangi ? undefined : { y: -1 }}
-            whileTap={kurangi ? undefined : { scale: 0.97 }}
-            style={{ marginTop: 4 }}
-          >
-            {hadir ? 'Ubah konfirmasi' : 'Konfirmasi kehadiran'}
-          </motion.button>
+          <span className="tb-serial">{hadir ? `PASS ${guest.nama.slice(0, 3).toUpperCase()}-${guest.kuota}` : guest.nama ? 'Belum konfirmasi' : 'Butuh tautan pribadi'}</span>
+          {guest.nama ? (
+            <motion.button
+              type="button"
+              onClick={() => keHalaman(indeksRsvp)}
+              className="tb-tombol tb-tombol-isi tb-tombol-blok"
+              whileHover={kurangi ? undefined : { y: -1 }}
+              whileTap={kurangi ? undefined : { scale: 0.97 }}
+              style={{ marginTop: 4 }}
+            >
+              {hadir ? 'Ubah konfirmasi' : 'Konfirmasi kehadiran'}
+            </motion.button>
+          ) : (
+            <span className="tb-serial" style={{ lineHeight: 1.5, textAlign: 'center' }}>
+              Minta tautan pribadi ke tuan rumah untuk RSVP.
+            </span>
+          )}
+          {indeksUcapan !== null && (
+            <button type="button" className="tb-tautan-kecil" onClick={() => keHalaman(indeksUcapan)}>
+              Tulis ucapan &amp; doa
+            </button>
+          )}
         </div>
       </motion.aside>
     </motion.div>

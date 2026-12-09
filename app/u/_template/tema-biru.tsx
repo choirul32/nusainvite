@@ -312,6 +312,7 @@ export default function TemaBiru(props: Props) {
   /* Urutan: tiket, [profil], [kisah], lokasi, [amplop], rsvp, [ucapan].
      Indeks RSVP dihitung tanpa halaman ucapan supaya tombol tiket tetap tepat. */
   const indeksRsvp = 1 + (tampilProfil ? 1 : 0) + (adaKisah ? 1 : 0) + 1 + (adaAmplop ? 1 : 0);
+  const indeksUcapan = adaUcapan ? indeksRsvp + 1 : null;
 
   /* Callback stabil: kalau identitasnya berubah, timer transisi ikut diulang.
      Saat konten dimount, langsung antar ke layar yang punya pesan status dari
@@ -325,7 +326,7 @@ export default function TemaBiru(props: Props) {
   const v: Konteks = {
     acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, sesi1, sesi2, kodeSesi,
     urlFoto, urlQr: urlQr ?? null, kurangi, muncul, wadah, hadir, kadaluarsa, kirim,
-    hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto, keHalaman, indeksRsvp,
+    hasilRsvp, kirimRsvp, salinRekening, tersalin, setFoto, keHalaman, indeksRsvp, indeksUcapan,
     miringTiket, lepasMiring, miringX, miringY,
   };
 

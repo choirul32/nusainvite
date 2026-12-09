@@ -62,6 +62,8 @@ export type Konteks = {
   setFoto: (i: number | null) => void;
   keHalaman: (i: number) => void;
   indeksRsvp: number;
+  /** Indeks layar ucapan; null bila layar itu tidak dirender. */
+  indeksUcapan: number | null;
   miringTiket: (e: React.PointerEvent<HTMLElement>) => void;
   lepasMiring: () => void;
   miringX: MotionValue<number>;
