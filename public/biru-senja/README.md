@@ -15,6 +15,7 @@ menjadi HTML + CSS + JS biasa. **Tidak butuh Node, build, atau server** — cuku
 | `animasi.css` / `animasi.js` | Lapisan animasi: awan, pesawat lepas landas, cap CONFIRMED, pemindai QR, pesawat penunjuk halaman. |
 | `pas.css` / `pas.js` | Auto-fit: mengecilkan tiap halaman agar muat satu layar, dan menata isi jadi 2 kolom di landscape pendek. |
 | `gambar/` | Foto contoh (SVG pengganti). |
+| `audio/` | Musik latar bawaan (`biru-senja.mp3`). |
 
 ## Cara pakai
 
@@ -56,7 +57,7 @@ window.UNDANGAN = {
   },
   sesi: [{ id, nama, mulai, zona, lokasi }],
   tamu: { nama, kategori, kuota, rsvp, qrToken, qrUrl },
-  musik: null,
+  musik: 'audio/biru-senja.mp3',
 };
 ```
 
@@ -86,5 +87,6 @@ Foto bisa berupa path lokal (`gambar/foto.jpg`) atau URL penuh (`https://...`).
   path gambar untuk QR sungguhan.
 - **Tombol "Salin nomor"** memakai clipboard peramban. Bila peramban memblokir
   (umumnya saat dibuka lewat `file://`), muncul pesan untuk menekan lama nomornya.
-- **Musik latar**: isi `musik` dengan path berkas audio. Tombol putar/jeda muncul
-  di kiri bawah setelah undangan dibuka.
+- **Musik latar**: sudah terisi lagu instrumental bawaan (`audio/biru-senja.mp3`).
+  Ganti path-nya untuk memakai lagu lain, atau isi `null` bila tidak ingin musik.
+  Tombol putar/jeda muncul di kiri bawah setelah undangan dibuka.

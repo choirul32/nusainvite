@@ -111,6 +111,9 @@ export default function TemaBiru(props: Props) {
     }
   }, []);
 
+  /* Lagu instrumental bawaan Biru Senja; unggahan host di dashboard menimpanya. */
+  const musikSumber = musikUrl || '/musik/biru-senja.mp3';
+
   /* Musik hanya bisa mulai dari sentuhan pengguna (aturan autoplay). */
   const audioRef = useRef<HTMLAudioElement>(null);
   const [musikJalan, setMusikJalan] = useState(false);
@@ -375,9 +378,9 @@ export default function TemaBiru(props: Props) {
         </button>
       )}
 
-      {musikUrl && (
+      {musikSumber && (
         <>
-          <audio ref={audioRef} src={musikUrl} loop preload="none" onPlay={() => setMusikJalan(true)} onPause={() => setMusikJalan(false)} />
+          <audio ref={audioRef} src={musikSumber} loop preload="none" onPlay={() => setMusikJalan(true)} onPause={() => setMusikJalan(false)} />
           {mulai && (
             <button
               type="button"
@@ -385,7 +388,7 @@ export default function TemaBiru(props: Props) {
               onClick={ketukMusik}
               aria-pressed={musikJalan}
               aria-label={musikJalan ? 'Jeda musik latar' : 'Putar musik latar'}
-              title={musikLabel || undefined}
+              title={musikLabel || 'Musik latar Biru Senja'}
             >
               {musikJalan ? '♪ Jeda' : '♪ Putar'}
             </button>

@@ -83,7 +83,7 @@ window.UNDANGAN = {
     qrUrl: '',
   },
 
-  /* Isi dengan path berkas musik, mis. 'audio/lagu.mp3'. null = tanpa musik. */
-  musik: null,
-  musikLabel: '',
+  /* Kosongkan (null) bila tidak ingin musik latar. */
+  musik: 'audio/biru-senja.mp3',
+  musikLabel: 'Biru Senja — instrumental',
 };
