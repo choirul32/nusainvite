@@ -77,7 +77,7 @@
       linear-gradient(180deg,#FAF6ED 0%,#F4EDE0 55%,#EFE7D9 100%);
   }
   .layer{position:absolute;inset:0;will-change:transform;pointer-events:none}
-  .layer svg{width:100%;height:100%}
+  .layer .lyr{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 
   .stack{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -96,7 +96,7 @@
     content:"";position:absolute;inset:0;border-radius:inherit;
     border:1px solid rgba(173,135,79,.55);
   }
-  .photo-art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .photo-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
   .photo{
     position:relative;height:100%;border-radius:122px 122px 6px 6px;overflow:hidden;
     background:
@@ -258,69 +258,7 @@
   <div class="scene" id="scene">
     <!-- jauh -->
     <div class="layer" data-zoom="0.5" data-pointer="6">
-      <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <radialGradient id="bokehA" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
-            <stop offset="55%" stop-color="#F1E3CF" stop-opacity=".55"/>
-            <stop offset="100%" stop-color="#F1E3CF" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="bokehB" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#F7EBDD" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#F7EBDD" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="petalG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FDFAF3"/>
-            <stop offset="60%" stop-color="#EFE2CE"/>
-            <stop offset="100%" stop-color="#DCC7A9"/>
-          </linearGradient>
-        </defs>
-
-        <circle cx="318" cy="188" r="120" fill="url(#bokehA)"/>
-        <circle cx="70" cy="120" r="86" fill="url(#bokehB)" opacity=".8"/>
-        <circle cx="60" cy="742" r="130" fill="url(#bokehB)" opacity=".65"/>
-
-        <!-- bunga besar kanan atas -->
-        <g opacity=".75" transform="translate(330 150) rotate(-12)">
-          <g fill="url(#petalG)">
-            <ellipse cx="0" cy="-52" rx="26" ry="46"/>
-            <ellipse cx="50" cy="-16" rx="26" ry="46" transform="rotate(72 50 -16)"/>
-            <ellipse cx="31" cy="42" rx="26" ry="46" transform="rotate(144 31 42)"/>
-            <ellipse cx="-31" cy="42" rx="26" ry="46" transform="rotate(216 -31 42)"/>
-            <ellipse cx="-50" cy="-16" rx="26" ry="46" transform="rotate(288 -50 -16)"/>
-          </g>
-          <circle r="15" fill="#D6B786"/><circle r="6" fill="#C29B60"/>
-        </g>
-        <!-- bunga kiri bawah -->
-        <g opacity=".55" transform="translate(30 790) rotate(8) scale(.8)">
-          <g fill="url(#petalG)">
-            <ellipse cx="0" cy="-52" rx="26" ry="46"/>
-            <ellipse cx="50" cy="-16" rx="26" ry="46" transform="rotate(72 50 -16)"/>
-            <ellipse cx="31" cy="42" rx="26" ry="46" transform="rotate(144 31 42)"/>
-            <ellipse cx="-31" cy="42" rx="26" ry="46" transform="rotate(216 -31 42)"/>
-            <ellipse cx="-50" cy="-16" rx="26" ry="46" transform="rotate(288 -50 -16)"/>
-          </g>
-          <circle r="15" fill="#D6B786"/>
-        </g>
-
-        <!-- ranting halus -->
-        <g stroke="#B49C74" stroke-width="1" fill="none" opacity=".5">
-          <path d="M0 300 C 40 292, 78 272, 104 240"/>
-          <path d="M390 470 C 352 462, 322 440, 302 414"/>
-        </g>
-
-        <!-- ranting kecil kiri atas, penyeimbang -->
-        <g opacity=".38" transform="translate(16 84) rotate(12)">
-          <path d="M0 0 C 26 12, 44 34, 50 64" stroke="#8E9A7C" stroke-width="1.2" fill="none"/>
-          <g fill="#8E9A7C">
-            <ellipse cx="32" cy="14" rx="15" ry="5" transform="rotate(24 32 14)"/>
-            <ellipse cx="12" cy="20" rx="14" ry="5" transform="rotate(-18 12 20)"/>
-            <ellipse cx="44" cy="38" rx="14" ry="5" transform="rotate(34 44 38)"/>
-            <ellipse cx="24" cy="46" rx="12" ry="4.5" transform="rotate(-12 24 46)"/>
-            <ellipse cx="50" cy="62" rx="11" ry="4" transform="rotate(48 50 62)"/>
-          </g>
-        </g>
-      </svg>
+      <img class="lyr" src="lapis-belakang.webp" alt="" width="780" height="1688" decoding="async">
     </div>
 
     <!-- tengah: arch + nama -->
@@ -329,44 +267,7 @@
       <div class="arch-wrap">
         <div class="arch">
           <div class="photo">
-            <svg class="photo-art" viewBox="0 0 252 368" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <radialGradient id="glow" cx="50%" cy="38%" r="60%">
-                  <stop offset="0%" stop-color="#FFFDF6" stop-opacity=".85"/>
-                  <stop offset="100%" stop-color="#FFFDF6" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="leafP" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#93A181"/>
-                  <stop offset="100%" stop-color="#5E6B50"/>
-                </linearGradient>
-              </defs>
-              <rect width="252" height="368" fill="url(#glow)"/>
-              <!-- lengkung bunga mengikuti arch -->
-              <g fill="url(#leafP)" opacity=".5">
-                <ellipse cx="40" cy="150" rx="17" ry="6" transform="rotate(-52 40 150)"/>
-                <ellipse cx="58" cy="112" rx="16" ry="6" transform="rotate(-36 58 112)"/>
-                <ellipse cx="86" cy="84" rx="15" ry="5.5" transform="rotate(-22 86 84)"/>
-                <ellipse cx="120" cy="70" rx="14" ry="5" transform="rotate(-8 120 70)"/>
-                <ellipse cx="156" cy="72" rx="14" ry="5" transform="rotate(12 156 72)"/>
-                <ellipse cx="188" cy="88" rx="15" ry="5.5" transform="rotate(26 188 88)"/>
-                <ellipse cx="212" cy="116" rx="16" ry="6" transform="rotate(40 212 116)"/>
-                <ellipse cx="226" cy="152" rx="16" ry="6" transform="rotate(56 226 152)"/>
-              </g>
-              <!-- karangan bawah -->
-              <g opacity=".55">
-                <g fill="url(#leafP)">
-                  <ellipse cx="34" cy="336" rx="26" ry="9" transform="rotate(-18 34 336)"/>
-                  <ellipse cx="64" cy="352" rx="24" ry="8" transform="rotate(14 64 352)"/>
-                  <ellipse cx="220" cy="340" rx="26" ry="9" transform="rotate(22 220 340)"/>
-                  <ellipse cx="190" cy="356" rx="22" ry="8" transform="rotate(-12 190 356)"/>
-                </g>
-                <g fill="#F6EFE1" opacity=".9">
-                  <circle cx="96" cy="348" r="7"/><circle cx="108" cy="341" r="5"/>
-                  <circle cx="160" cy="350" r="6"/><circle cx="148" cy="343" r="4"/>
-                </g>
-              </g>
-              <rect width="252" height="368" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="0.8"/>
-            </svg>
+            <img class="photo-art" src="foto.webp" alt="" width="504" height="736" decoding="async">
             <div class="slot">
               <div class="mono">V &amp; N</div>
               <div class="cap">Foto mempelai</div>
@@ -379,46 +280,7 @@
 
     <!-- depan: dedaunan -->
     <div class="layer" data-zoom="4.2" data-pointer="26">
-      <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="leafA" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#4F5F45"/>
-            <stop offset="100%" stop-color="#7E8F6C"/>
-          </linearGradient>
-          <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#8A9A76"/>
-            <stop offset="100%" stop-color="#5D6C4F"/>
-          </linearGradient>
-          <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
-        </defs>
-
-        <g filter="url(#soft)" opacity=".92">
-          <path d="M-20 900 C 40 790, 46 690, 20 600" stroke="#4E5B43" stroke-width="2.4" fill="none"/>
-          <g fill="url(#leafA)">
-            <ellipse cx="24" cy="806" rx="34" ry="12" transform="rotate(-28 24 806)"/>
-            <ellipse cx="8" cy="742" rx="32" ry="11" transform="rotate(16 8 742)"/>
-            <ellipse cx="34" cy="686" rx="30" ry="11" transform="rotate(-34 34 686)"/>
-            <ellipse cx="14" cy="632" rx="26" ry="10" transform="rotate(10 14 632)"/>
-            <ellipse cx="26" cy="596" rx="22" ry="9" transform="rotate(-48 26 596)"/>
-          </g>
-          <g fill="url(#leafB)">
-            <ellipse cx="52" cy="860" rx="36" ry="13" transform="rotate(-8 52 860)"/>
-            <ellipse cx="-8" cy="852" rx="30" ry="11" transform="rotate(22 -8 852)"/>
-          </g>
-        </g>
-
-        <g filter="url(#soft)" opacity=".85" transform="translate(390 0)">
-          <path d="M20 900 C -30 800, -34 706, -10 636" stroke="#4E5B43" stroke-width="2.2" fill="none"/>
-          <g fill="url(#leafA)">
-            <ellipse cx="-16" cy="828" rx="32" ry="12" transform="rotate(26 -16 828)"/>
-            <ellipse cx="-2" cy="756" rx="30" ry="11" transform="rotate(-14 -2 756)"/>
-            <ellipse cx="-24" cy="694" rx="27" ry="10" transform="rotate(36 -24 694)"/>
-          </g>
-          <g fill="url(#leafB)">
-            <ellipse cx="-46" cy="886" rx="34" ry="12" transform="rotate(10 -46 886)"/>
-          </g>
-        </g>
-      </svg>
+      <img class="lyr" src="lapis-depan.webp" alt="" width="780" height="1688" decoding="async">
     </div>
   </div>
 
