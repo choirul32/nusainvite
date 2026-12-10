@@ -9,5 +9,6 @@
 import './boarding-pass.tsx';
 import './biru.tsx';
 import './bunga.tsx';
+import './tiket-konser.tsx';
 
 export {};

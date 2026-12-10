@@ -42,7 +42,7 @@ test('guests dapat nomor meja dan penanda ucapan', async () => {
   assert.equal(g.ucapan_hidden, false);
 });
 
-test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013', async () => {
+test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013/0020', async () => {
   const kolom = await db.query<{ column_name: string }>(
     `select column_name from information_schema.columns where table_name = 'templates'`,
   );
@@ -54,7 +54,7 @@ test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013'
   const rows = await db.query<{ kode: string; urutan: number }>(
     `select kode, urutan from templates where aktif order by urutan, id`,
   );
-  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'biru', 'bunga']);
+  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'biru', 'bunga', 'tiket-konser']);
   assert.equal(Number(rows[0].urutan), 0);
 });
 

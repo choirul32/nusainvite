@@ -4,17 +4,19 @@ import fs from 'node:fs';
 import { daftarTemplate } from '../lib/pesanan.ts';
 
 /* Fase 2.3: katalog template harus sejalan dengan komponen yang benar-benar ada.
-   Migrasi 0013 mendaftarkan biru + bunga; urutannya boarding-pass, biru, bunga. */
+   Migrasi 0013 mendaftarkan biru + bunga, 0020 menambahkan tiket-konser; urutannya
+   boarding-pass, biru, bunga, tiket-konser. */
 
 import { siapkanDb } from './bantu.ts';
 const { pg, db } = await siapkanDb();
 
-test('katalog berisi tiga template yang komponennya ada', async () => {
+test('katalog berisi template yang komponennya ada', async () => {
   const ts = await daftarTemplate(db);
   const kode = ts.map((t) => t.kode);
   assert.ok(kode.includes('boarding-pass'));
   assert.ok(kode.includes('biru'));
   assert.ok(kode.includes('bunga'));
+  assert.ok(kode.includes('tiket-konser'));
 
   /* Setiap kode di katalog harus punya berkas komponen di app/u/_template/<kode>.tsx.
      Ini yang mencegah bot menjual template yang tidak bisa dirender. */
@@ -29,9 +31,9 @@ test('harga template baru sama dengan HARGA tunggal', async () => {
   for (const t of ts) assert.equal(Number(t.harga), 49000, `${t.kode} harga ${t.harga}`);
 });
 
-test('urutan katalog: boarding-pass dulu, lalu biru, lalu bunga', async () => {
+test('urutan katalog: boarding-pass, biru, bunga, tiket-konser', async () => {
   const kode = (await daftarTemplate(db)).map((t) => t.kode);
-  assert.deepEqual(kode, ['boarding-pass', 'biru', 'bunga']);
+  assert.deepEqual(kode, ['boarding-pass', 'biru', 'bunga', 'tiket-konser']);
 });
 
 test('migrasi 0013 idempoten (dijalankan ulang tidak menggandakan)', async () => {
