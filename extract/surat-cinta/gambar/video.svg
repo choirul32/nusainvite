@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Ilustrasi sampul video pre-wedding">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FADBDA"/>
+      <stop offset="0.6" stop-color="#FFF1E5"/>
+      <stop offset="1" stop-color="#F6C9C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="196" r="74" fill="#D9A036" opacity="0.9"/>
+  <path d="M0 268q120-60 240-18t220-26 180 22v114H0Z" fill="#FFF8F4"/>
+  <path d="M0 300q140-40 260 0t380-8v68H0Z" fill="#2D6766" opacity="0.5"/>
+  <g fill="#5B0211">
+    <circle cx="286" cy="206" r="18"/>
+    <path d="M268 300c0-32 8-58 18-58s18 26 18 58Z"/>
+    <circle cx="354" cy="206" r="18"/>
+    <path d="M336 300c0-32 8-58 18-58s18 26 18 58Z"/>
+  </g>
+  <path d="M304 246q16 10 32 0" fill="none" stroke="#5B0211" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="#8A6A3E" stroke-width="3">
+    <path d="M320 60v36M302 78h36"/>
+  </g>
+</svg>

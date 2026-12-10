@@ -1,48 +1,164 @@
 import Link from 'next/link';
 
-/* Beranda publik: pintu masuk admin/petugas. Tamu tidak lewat sini —
-   mereka membuka tautan pribadi /{slug}/to/{token} yang dikirim klien. */
-export default function Beranda() {
+export const metadata = {
+  title: 'Katalog template — Nusainvite',
+  description: 'Pilih desain undangan pernikahan digital: boarding pass, biru senja, tiket konser, dan surat cinta. Setiap kartu bisa langsung dipreview.',
+};
+
+type Kartu = {
+  kode: string;
+  nama: string;
+  deskripsi: string;
+  gambar: string;
+  demo: string;
+  orientasi: string;
+  ciri: string[];
+};
+
+/* Katalog statis: hanya template yang punya demo mandiri di public/.
+   Template baru cukup ditambah di sini setelah halamannya tersedia. */
+const TEMPLATE: Kartu[] = [
+  {
+    kode: 'boarding-pass',
+    nama: 'Boarding Pass',
+    deskripsi: 'Undangan berbentuk tiket pesawat. Satu layar per geseran, dibaca mendatar.',
+    gambar: '/preview/boarding-pass.png',
+    demo: '/boarding-pass',
+    orientasi: 'Landscape',
+    ciri: ['Swipe per layar', 'Tiket + nomor meja', 'QR check-in'],
+  },
+  {
+    kode: 'biru-senja',
+    nama: 'Biru Senja',
+    deskripsi: 'Langit biru yang bergerak, pintu masuk dua langkah, dan halaman yang menyesuaikan layar.',
+    gambar: '/preview/biru-senja.png',
+    demo: '/biru-senja',
+    orientasi: 'Landscape',
+    ciri: ['Auto-fit layar', 'Animasi awan', 'Tema terang'],
+  },
+  {
+    kode: 'tiket-konser',
+    nama: 'Tiket Konser',
+    deskripsi: 'Sampul tiket VIP yang disobek, hitung mundur showtime, dan galeri bergaya panggung.',
+    gambar: '/preview/tiket-konser.png',
+    demo: '/tiket-konser',
+    orientasi: 'Portrait',
+    ciri: ['Scroll vertikal', 'Hitung mundur', 'Galeri lightbox'],
+  },
+  {
+    kode: 'surat-cinta',
+    nama: 'Surat Cinta',
+    deskripsi: 'Amplop dengan segel lilin yang dibuka menjadi lembaran surat. Krem, burgundy, dan emas.',
+    gambar: '/preview/surat-cinta.png',
+    demo: '/surat-cinta',
+    orientasi: 'Portrait',
+    ciri: ['Segel lilin', 'RSVP per sesi', 'Tipografi serif'],
+  },
+];
+
+export default function Katalog() {
   const bot = process.env.NEXT_PUBLIC_TELEGRAM_BOT || 'NusaInviteBot';
+
   return (
-    <main style={{ minHeight: '100vh', background: '#14233B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-      <div style={{ maxWidth: 560, width: '100%' }}>
-        <div style={{ fontSize: 11, letterSpacing: '.18em', color: '#F2A93B' }}>NUSAINVITE · LOVE AIRLINES</div>
-        <h1 style={{ fontSize: 40, lineHeight: 1.1, margin: '14px 0 14px' }}>
-          Undangan yang terasa<br />
-          <span style={{ color: '#F2A93B' }}>seperti naik pesawat.</span>
-        </h1>
-        <p style={{ color: '#C9D0E0', lineHeight: 1.7, fontSize: 16 }}>
-          Satu boarding pass pribadi untuk setiap tamu, RSVP per sesi, dan check-in QR di hari-H.
-          Pengelola menjalankan semuanya dari bot Telegram.
-        </p>
+    <main className="kt">
+      <style>{`
+        .kt { min-height: 100vh; color: #fff; padding: 34px 20px 56px;
+          background:
+            radial-gradient(circle at 12% 0%, rgba(242,169,59,.12), transparent 42%),
+            radial-gradient(circle at 92% 18%, rgba(64,120,255,.12), transparent 46%),
+            #0F1B2C; }
+        .kt-head { max-width: 1080px; margin: 0 auto 26px; display: flex; align-items: flex-start;
+          justify-content: space-between; gap: 22px; }
+        .kt-eyebrow { font-size: 11px; letter-spacing: .18em; color: #F2A93B; }
+        .kt-head h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.08; margin: 10px 0 10px; }
+        .kt-head p { color: #C9D0E0; max-width: 620px; line-height: 1.7; font-size: 15.5px; margin: 0; }
+        .kt-masuk { flex-shrink: 0; border: 1.5px solid #3A4A66; color: #fff; text-decoration: none;
+          padding: 9px 14px; border-radius: 10px; font-size: 13px; }
+        .kt-masuk:hover { border-color: #F2A93B; color: #F2A93B; }
+        .kt-grid { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .kt-card { background: #16253B; border: 1px solid #2E405C; border-radius: 18px;
+          overflow: hidden; display: flex; flex-direction: column; }
+        .kt-preview { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden;
+          background: #0E1A2B; }
+        .kt-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top;
+          display: block; transition: transform .35s ease; }
+        .kt-card:hover .kt-preview img { transform: scale(1.03); }
+        .kt-open { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 11.5px;
+          padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2);
+          background: rgba(10,17,28,.72); backdrop-filter: blur(6px); }
+        .kt-body { padding: 15px 16px 17px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+        .kt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .kt-top h2 { font-size: 19px; margin: 0; }
+        .kt-tag { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: #F2A93B;
+          border: 1px solid #3A4A66; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+        .kt-desc { margin: 0; color: #C9D0E0; font-size: 13px; line-height: 1.6; }
+        .kt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 2px; }
+        .kt-chip { font-size: 10.5px; color: #9FB0CA; background: #1E3049; border-radius: 999px;
+          padding: 4px 8px; }
+        .kt-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+          background: #F2A93B; color: #14233B; text-decoration: none; font-weight: 800;
+          font-size: 13.5px; padding: 10px 13px; border-radius: 11px; margin-top: 4px; }
+        .kt-btn:hover { background: #FFC15C; }
+        .kt-foot { max-width: 1080px; margin: 34px auto 0; display: flex; gap: 16px; flex-wrap: wrap;
+          color: #8B98B0; font-size: 12.5px; border-top: 1px solid #24344E; padding-top: 18px; }
+        .kt-foot a { color: #C9D0E0; text-decoration: none; }
+        .kt-foot a:hover { color: #F2A93B; }
+        @media (max-width: 560px) {
+          .kt { padding: 26px 14px 44px; }
+          .kt-head { flex-direction: column; }
+        }
+      `}</style>
 
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 26 }}>
-          <Link
-            href="/masuk"
-            style={{ background: '#F2A93B', color: '#14233B', textDecoration: 'none', fontWeight: 700, padding: '13px 20px', borderRadius: 12 }}
-          >
-            Masuk pengelola
-          </Link>
-          <Link
-            href="/template"
-            style={{ border: '1.5px solid #3A4A66', color: '#fff', textDecoration: 'none', padding: '12px 20px', borderRadius: 12 }}
-          >
-            Lihat paket &amp; contoh
-          </Link>
-          <a
-            href={`https://t.me/${bot}`}
-            style={{ border: '1.5px solid #3A4A66', color: '#fff', textDecoration: 'none', padding: '12px 20px', borderRadius: 12 }}
-          >
-            Buka bot Telegram
-          </a>
+      <header className="kt-head">
+        <div>
+          <div className="kt-eyebrow">NUSAINVITE · KATALOG</div>
+          <h1>Pilih desain undanganmu.</h1>
+          <p>
+            Empat template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
+            tautan tamu, RSVP per sesi, dan QR check-in yang sama.
+          </p>
         </div>
+        <Link href="/masuk" className="kt-masuk">Masuk pengelola</Link>
+      </header>
 
-        <p style={{ color: '#8B98B0', fontSize: 13, marginTop: 26, lineHeight: 1.6 }}>
-          Tamu tidak perlu masuk: buka tautan undangan yang dikirim tuan rumah acara. Punya kode masuk?{' '}
-          <Link href="/masuk" style={{ color: '#F2A93B' }}>Tempel di halaman masuk</Link>.
-        </p>
-      </div>
+      <section className="kt-grid" aria-label="Daftar template undangan">
+        {TEMPLATE.map((t) => (
+          <article className="kt-card" key={t.kode}>
+            <a
+              className="kt-preview"
+              href={t.demo}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Buka preview template ${t.nama}`}
+            >
+              <img src={t.gambar} alt={`Preview template ${t.nama}`} loading="lazy" />
+              <span className="kt-open">Buka preview</span>
+            </a>
+            <div className="kt-body">
+              <div className="kt-top">
+                <h2>{t.nama}</h2>
+                <span className="kt-tag">{t.orientasi}</span>
+              </div>
+              <p className="kt-desc">{t.deskripsi}</p>
+              <div className="kt-chips">
+                {t.ciri.map((c) => <span className="kt-chip" key={c}>{c}</span>)}
+              </div>
+              <a className="kt-btn" href={t.demo} target="_blank" rel="noreferrer">
+                <span>Lihat template</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <footer className="kt-foot">
+        <Link href="/template">Paket &amp; harga</Link>
+        <a href={`https://t.me/${bot}`}>Bot Telegram</a>
+        <Link href="/privasi">Kebijakan privasi</Link>
+        <Link href="/masuk">Masuk pengelola</Link>
+      </footer>
     </main>
   );
 }

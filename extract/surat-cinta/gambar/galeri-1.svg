@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Ilustrasi beranda rumah tua">
+  <rect width="480" height="480" fill="#FFF8F4"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DDC0BF" stroke-width="2"/>
+  <circle cx="366" cy="112" r="44" fill="#FADBDA"/>
+  <path d="M96 340V232l144-84 144 84v108Z" fill="#FFF1E5" stroke="#5B0211" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M84 240 240 148l156 92" fill="none" stroke="#8A6A3E" stroke-width="6" stroke-linecap="round"/>
+  <rect x="214" y="258" width="52" height="82" fill="#5B0211"/>
+  <rect x="128" y="266" width="52" height="52" fill="none" stroke="#8A6A3E" stroke-width="4"/>
+  <rect x="300" y="266" width="52" height="52" fill="none" stroke="#8A6A3E" stroke-width="4"/>
+  <path d="M128 292h52M154 266v52M300 292h52M326 266v52" stroke="#8A6A3E" stroke-width="3"/>
+  <g fill="none" stroke="#2D6766" stroke-width="4" stroke-linecap="round">
+    <path d="M104 390v-40c0-16 10-26 22-26s22 10 22 26v40"/>
+    <path d="M96 372c-16-4-24-16-22-30 14-2 24 4 30 16M148 372c16-4 24-16 22-30-14-2-24 4-30 16"/>
+    <path d="M356 390v-46c0-14 8-24 18-24s18 10 18 24v46"/>
+  </g>
+  <path d="M64 392h352" stroke="#8A6A3E" stroke-width="4" stroke-linecap="round"/>
+</svg>

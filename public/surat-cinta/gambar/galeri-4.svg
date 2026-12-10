@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Ilustrasi senja di tepi telaga">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FADBDA"/>
+      <stop offset="1" stop-color="#FFF1E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#FFF8F4"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DDC0BF" stroke-width="2"/>
+  <rect x="40" y="40" width="400" height="220" fill="url(#sky)"/>
+  <circle cx="240" cy="212" r="58" fill="#D9A036"/>
+  <path d="M40 260q70-46 140-14t140-16 120 20v210H40Z" fill="#FFF1E5"/>
+  <path d="M40 292q90-34 180 0t220-6v194H40Z" fill="#2D6766" opacity="0.55"/>
+  <g stroke="#FFF8F4" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <path d="M120 330h70M180 358h90M250 386h80M120 386h60M290 330h70"/>
+  </g>
+  <g fill="none" stroke="#00302F" stroke-width="4" stroke-linecap="round">
+    <path d="M330 260v-28M330 232c-12-4-18-14-18-26 12 0 18 8 18 18M330 240c12-4 18-14 18-26-12 0-18 8-18 18"/>
+  </g>
+  <path d="M64 432h352" stroke="#8A6A3E" stroke-width="4" stroke-linecap="round"/>
+</svg>

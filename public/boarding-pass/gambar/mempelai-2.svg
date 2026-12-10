@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#f4f1ea"/>
+  <circle cx="240" cy="186" r="74" fill="#c9d0e0"/>
+  <path d="M240 286c-70 0-118 44-128 106h256c-10-62-58-106-128-106z" fill="#c9d0e0"/>
+  <text x="240" y="444" font-family="system-ui, sans-serif" font-size="20" fill="#8a93a8" text-anchor="middle">Foto mempelai 2</text>
+</svg>

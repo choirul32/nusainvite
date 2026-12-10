@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Ilustrasi teras batu dengan lengkungan">
+  <rect width="480" height="480" fill="#FFF8F4"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DDC0BF" stroke-width="2"/>
+  <path d="M80 400V216a72 72 0 0 1 144 0v184M256 400V216a72 72 0 0 1 144 0v184" fill="#FFF1E5" stroke="#8A6A3E" stroke-width="5"/>
+  <path d="M112 400V228a40 40 0 0 1 80 0v172M288 400V228a40 40 0 0 1 80 0v172" fill="none" stroke="#5B0211" stroke-width="3"/>
+  <path d="M60 400h360M60 180h360" stroke="#DDC0BF" stroke-width="4"/>
+  <g fill="none" stroke="#2D6766" stroke-width="4" stroke-linecap="round">
+    <path d="M64 400v-54c0-16 10-26 22-26s22 10 22 26v54"/>
+    <path d="M64 370c-14-4-20-16-18-30 12-2 20 4 24 14M108 370c14-4 20-16 18-30-12-2-20 4-24 14"/>
+    <path d="M416 400v-54c0-16-10-26-22-26s-22 10-22 26v54"/>
+    <path d="M416 370c14-4 20-16 18-30-12-2-20 4-24 14M372 370c-14-4-20-16-18-30 12-2 20 4 24 14"/>
+  </g>
+  <g fill="#D9A036" opacity="0.55">
+    <circle cx="184" cy="140" r="12"/>
+    <circle cx="288" cy="160" r="9"/>
+  </g>
+  <path d="M216 400v-40M264 400v-40" stroke="#8A6A3E" stroke-width="4"/>
+</svg>

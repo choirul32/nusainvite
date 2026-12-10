@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Ilustrasi rangkaian mawar">
+  <rect width="480" height="480" fill="#FFF8F4"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DDC0BF" stroke-width="2"/>
+  <g fill="none" stroke="#2D6766" stroke-width="4" stroke-linecap="round">
+    <path d="M240 400V228M240 288c-30-6-44-26-44-52 26 0 44 18 44 44M240 328c34-6 50-26 50-54-30 0-50 20-50 48"/>
+  </g>
+  <g fill="#7A1C24">
+    <circle cx="240" cy="196" r="42"/>
+    <circle cx="180" cy="230" r="34"/>
+    <circle cx="300" cy="230" r="34"/>
+    <circle cx="210" cy="164" r="26"/>
+    <circle cx="272" cy="164" r="26"/>
+  </g>
+  <g fill="none" stroke="#FFEDEC" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M228 196c0-8 5-14 12-14s12 6 12 14-5 14-12 14-12-6-12-14Z"/>
+    <path d="M170 230c0-7 4-12 10-12s10 5 10 12-4 12-10 12-10-5-10-12Z"/>
+    <path d="M290 230c0-7 4-12 10-12s10 5 10 12-4 12-10 12-10-5-10-12Z"/>
+    <path d="M202 164c0-5 3-9 8-9s8 4 8 9-3 9-8 9-8-4-8-9Z"/>
+    <path d="M264 164c0-5 3-9 8-9s8 4 8 9-3 9-8 9-8-4-8-9Z"/>
+  </g>
+  <path d="M198 400h84l-12 32h-60Z" fill="#8A6A3E"/>
+  <path d="M96 432h288" stroke="#DDC0BF" stroke-width="2"/>
+</svg>

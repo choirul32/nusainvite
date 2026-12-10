@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" width="480" height="640" role="img" aria-label="Ilustrasi mempelai pria">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8F4"/>
+      <stop offset="1" stop-color="#FADBDA"/>
+    </linearGradient>
+    <clipPath id="arch">
+      <path d="M80 640V300a160 160 0 0 1 320 0v340Z"/>
+    </clipPath>
+  </defs>
+  <rect width="480" height="640" fill="url(#bg)"/>
+  <g clip-path="url(#arch)">
+    <rect x="80" y="140" width="320" height="500" fill="#F6C9C8"/>
+    <circle cx="240" cy="300" r="150" fill="#FFF1E5" opacity="0.7"/>
+  </g>
+  <path d="M80 640V300a160 160 0 0 1 320 0v340" fill="none" stroke="#8A6A3E" stroke-width="3"/>
+  <g fill="none" stroke="#00302F" stroke-width="2.4" stroke-linecap="round">
+    <path d="M120 470c-14-30-8-58 16-74M120 470c-30 4-48-10-54-34M360 470c14-30 8-58-16-74M360 470c30 4 48-10 54-34"/>
+    <path d="M120 470c0-18 8-30 20-38M360 470c0-18-8-30-20-38"/>
+  </g>
+  <g fill="#8A6A3E">
+    <ellipse cx="104" cy="404" rx="10" ry="22" transform="rotate(-28 104 404)"/>
+    <ellipse cx="140" cy="420" rx="9" ry="20" transform="rotate(22 140 420)"/>
+    <ellipse cx="376" cy="404" rx="10" ry="22" transform="rotate(28 376 404)"/>
+    <ellipse cx="340" cy="420" rx="9" ry="20" transform="rotate(-22 340 420)"/>
+  </g>
+  <text x="240" y="368" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="190" fill="#00302F">B</text>
+  <text x="240" y="540" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="26" fill="#8A6A3E">Baskara</text>
+</svg>

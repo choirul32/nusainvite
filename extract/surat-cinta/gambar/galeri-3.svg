@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Ilustrasi konservatori botani">
+  <rect width="480" height="480" fill="#FFF8F4"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DDC0BF" stroke-width="2"/>
+  <path d="M96 400V200a144 144 0 0 1 288 0v200" fill="#FFF1E5" stroke="#8A6A3E" stroke-width="5"/>
+  <path d="M240 56v344M168 78c-18 60-18 164 0 322M312 78c18 60 18 164 0 322" fill="none" stroke="#DDC0BF" stroke-width="3"/>
+  <g fill="none" stroke="#2D6766" stroke-width="4" stroke-linecap="round">
+    <path d="M176 372v-52M176 320c-18-8-28-24-28-42 18 0 28 12 28 28M176 336c18-8 28-24 28-42-18 0-28 12-28 28"/>
+    <path d="M240 372v-66M240 306c-16-10-24-28-22-46 16 2 24 14 22 32M240 330c16-10 24-28 22-46-16 2-24 14-22 32"/>
+    <path d="M304 372v-52M304 320c-18-8-28-24-28-42 18 0 28 12 28 28M304 336c18-8 28-24 28-42-18 0-28 12-28 28"/>
+  </g>
+  <path d="M144 372h192l-20 44H164Z" fill="#8A6A3E" opacity="0.85"/>
+  <path d="M72 416h336" stroke="#5B0211" stroke-width="5" stroke-linecap="round"/>
+</svg>
