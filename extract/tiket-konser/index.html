@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan — Raisa Putri &amp; Dimas Pratama (Konser Cinta Edisi VIP)</title>
+  <style>
+    :root {
+      --bg-void: #0a0b12;
+      --bg-stage: #121524;
+      --ticket-cream: #fbf7ef;
+      --ticket-sand: #f2eadc;
+      --ticket-ink: #171926;
+      --ticket-muted: #5a6078;
+      --gold: #d9a036;
+      --gold-bright: #f4c668;
+      --rose-stage: #e0536d;
+      --navy-stage: #162e58;
+      --emerald-stage: #2f7a5e;
+      --border-soft: rgba(23, 25, 38, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--ticket-cream);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(217, 160, 54, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(224, 83, 109, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(22, 46, 88, 0.35), transparent 55%),
+        var(--bg-void);
+      position: relative;
+    }
+
+    /* === STAGE SPOTLIGHT & FLOATING PARTICLES === */
+    .stage-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -20%;
+      width: 52vw;
+      height: 120vh;
+      background: conic-gradient(from 170deg at 50% 0%, transparent 0deg, rgba(244, 198, 104, 0.08) 18deg, transparent 36deg);
+      transform-origin: 50% 0%;
+      filter: blur(8px);
+    }
+
+    .spotlight.left {
+      left: -8%;
+      animation: sweepLeft 9s ease-in-out infinite alternate;
+    }
+
+    .spotlight.right {
+      right: -8%;
+      background: conic-gradient(from 170deg at 50% 0%, transparent 0deg, rgba(224, 83, 109, 0.07) 18deg, transparent 36deg);
+      animation: sweepRight 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLeft {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(14deg); }
+    }
+
+    @keyframes sweepRight {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-14deg); }
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-bright), transparent 70%);
+      opacity: 0;
+      animation: floatSparkle linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(105vh) scale(0.4);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* === COVER GATE / CURTAIN (SAMPUL TIKET KONSER) === */
+    .cover-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(217, 160, 54, 0.22), transparent 58%),
+        linear-gradient(160deg, #0b0d17 0%, #161a2e 52%, #0a0b12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease, visibility 0.95s;
+    }
+
+    .cover-gate.opened {
+      transform: translateY(-105%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-pass {
+      width: 100%;
+      max-width: 440px;
+      background: var(--ticket-cream);
+      color: var(--ticket-ink);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(244, 198, 104, 0.35);
+      animation: passEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes passEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .cover-top-banner {
+      background: linear-gradient(135deg, var(--navy-stage), #0e182e);
+      color: var(--ticket-cream);
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose-stage);
+      box-shadow: 0 0 0 0 rgba(224, 83, 109, 0.7);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(224, 83, 109, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(224, 83, 109, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(224, 83, 109, 0); }
+    }
+
+    .cover-art {
+      background: #f6ede0;
+      padding: 16px 20px 0;
+      text-align: center;
+      border-bottom: 1px dashed rgba(23, 25, 38, 0.2);
+    }
+
+    .cover-art img {
+      width: 100%;
+      max-height: 205px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cover-body {
+      padding: 22px 24px 26px;
+      text-align: center;
+    }
+
+    .cover-tour-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--rose-stage);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cover-names {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1.05;
+      font-weight: 700;
+      color: var(--ticket-ink);
+      margin-bottom: 10px;
+    }
+
+    .cover-guest-box {
+      background: var(--ticket-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+    }
+
+    .cover-guest-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ticket-muted);
+    }
+
+    .cover-guest-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-stage);
+      margin-top: 3px;
+    }
+
+    .btn-open-ticket {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy-stage), var(--rose-stage));
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(224, 83, 109, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-open-ticket:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(224, 83, 109, 0.48);
+    }
+
+    /* === MAIN CONTAINER & TICKET ARCHITECTURE === */
+    .stage-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 16px 110px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-bar-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244, 198, 104, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 198, 104, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--gold-bright);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.6s infinite alternate; }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.45s 0.15s infinite alternate; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.7s 0.25s infinite alternate; }
+    .music-pill.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.5s 0.1s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* === REALISTIC CONCERT TICKET CARD === */
+    .ticket-sheet {
+      background: var(--ticket-cream);
+      color: var(--ticket-ink);
+      border-radius: 26px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      margin-bottom: 22px;
+      position: relative;
+      transition: transform 0.35s ease;
+    }
+
+    /* Perforated Tear Line with Side Notches */
+    .perforation {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      background: var(--ticket-cream);
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-void);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .perforation::before { left: -13px; }
+    .perforation::after { right: -13px; }
+
+    .perforation-line {
+      width: 100%;
+      border-top: 2px dashed rgba(23, 25, 38, 0.22);
+      margin: 0 18px;
+    }
+
+    /* === HERO TICKET === */
+    .hero-header {
+      background: linear-gradient(135deg, #132547 0%, #1f3b70 60%, #9c3850 100%);
+      color: var(--ticket-cream);
+      padding: 22px 24px 20px;
+      position: relative;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-vip {
+      background: var(--gold);
+      color: #141622;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.1em;
+    }
+
+    .badge-serial {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(251, 247, 239, 0.8);
+    }
+
+    .hero-tour-subtitle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      line-height: 1.02;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-tagline {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(251, 247, 239, 0.88);
+    }
+
+    .hero-illustration {
+      background: #f5ecde;
+      padding: 14px 20px 0;
+      text-align: center;
+    }
+
+    .hero-illustration img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Ticket Metadata Grid (Gate, Row, Seat, Date) */
+    .ticket-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--ticket-sand);
+    }
+
+    .meta-cell {
+      padding: 12px 10px;
+      text-align: center;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ticket-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ticket-ink);
+    }
+
+    /* Countdown Row inside Hero Ticket */
+    .countdown-box {
+      padding: 18px 22px 20px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-stage);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cd-item {
+      background: var(--ticket-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy-stage);
+      line-height: 1.1;
+    }
+
+    .cd-unit {
+      font-size: 10.5px;
+      color: var(--ticket-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* === SECTION HEADER STYLING === */
+    .sec-pad {
+      padding: 24px 22px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-stage);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sec-heading {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ticket-ink);
+      margin-bottom: 8px;
+    }
+
+    .sec-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ticket-muted);
+      margin-bottom: 18px;
+    }
+
+    /* === HEADLINERS (MEMPELAI) === */
+    .headliner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .artist-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--ticket-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(23, 25, 38, 0.08);
+    }
+
+    .artist-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .artist-role {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-stage);
+      font-weight: 700;
+    }
+
+    .artist-name {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ticket-ink);
+      margin: 2px 0 4px;
+    }
+
+    .artist-parents {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ticket-muted);
+    }
+
+    .artist-ig {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--navy-stage);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* === SETLIST / RUNDOWN KONSER (AKAD & RESEPSI) === */
+    .setlist-item {
+      background: var(--ticket-sand);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--navy-stage);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .setlist-item.encore {
+      border-left-color: var(--rose-stage);
+    }
+
+    .set-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(22, 46, 88, 0.1);
+      color: var(--navy-stage);
+      margin-bottom: 6px;
+    }
+
+    .setlist-item.encore .set-badge {
+      background: rgba(224, 83, 109, 0.12);
+      color: var(--rose-stage);
+    }
+
+    .set-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .set-meta {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ticket-ink);
+      margin-bottom: 12px;
+    }
+
+    .set-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--ticket-ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--navy-stage);
+      color: #fff;
+      border-color: var(--navy-stage);
+    }
+
+    /* === TOUR TIMELINE (KISAH CINTA) === */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px dashed rgba(22, 46, 88, 0.3);
+      margin-left: 6px;
+    }
+
+    .tl-node {
+      position: relative;
+      margin-bottom: 18px;
+      background: var(--ticket-sand);
+      border-radius: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .tl-node::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--rose-stage);
+      border: 3px solid var(--ticket-cream);
+      box-shadow: 0 0 0 2px var(--rose-stage);
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-stage);
+    }
+
+    .tl-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 2px 0 4px;
+    }
+
+    .tl-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ticket-muted);
+    }
+
+    /* === SOUNDCHECK GALLERY === */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .gal-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--ticket-sand);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gal-card:hover {
+      transform: scale(1.04);
+    }
+
+    .gal-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gal-cap {
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ticket-ink);
+    }
+
+    /* === DRESS CODE & MERCH / AMPLOP DIGITAL === */
+    .dresscode-swatches {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .swatch {
+      flex: 1;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .gift-card {
+      background: linear-gradient(135deg, #162e58, #244785);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gift-bank {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .gift-rek {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 6px 0 2px;
+    }
+
+    .gift-owner {
+      font-size: 12.5px;
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: var(--gold);
+      color: #141622;
+    }
+
+    /* === RSVP & FAN CHANT (UCAPAN TAMU) === */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ticket-ink);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(23, 25, 38, 0.22);
+      background: #fff;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ticket-ink);
+    }
+
+    .form-textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-stage), var(--rose-stage));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(22, 46, 88, 0.25);
+    }
+
+    .wishes-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      background: var(--ticket-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .wish-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(47, 122, 94, 0.14);
+      color: var(--emerald-stage);
+      font-weight: 700;
+    }
+
+    .wish-status.absent {
+      background: rgba(224, 83, 109, 0.14);
+      color: var(--rose-stage);
+    }
+
+    .wish-msg {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ticket-muted);
+    }
+
+    /* === TICKET STUB BARCODE FOOTER === */
+    .ticket-stub-footer {
+      background: var(--ticket-sand);
+      padding: 18px 22px 22px;
+      text-align: center;
+    }
+
+    .barcode-bars {
+      height: 44px;
+      width: 82%;
+      margin: 0 auto 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #171926 0px, #171926 3px,
+        transparent 3px, transparent 6px,
+        #171926 6px, #171926 7px,
+        transparent 7px, transparent 11px,
+        #171926 11px, #171926 15px,
+        transparent 15px, transparent 18px
+      );
+      opacity: 0.85;
+    }
+
+    .stub-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--ticket-muted);
+    }
+
+    /* === FLOATING BOTTOM NAVIGATION DOCK === */
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(18, 21, 36, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .dock-link {
+      color: rgba(251, 247, 239, 0.78);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .dock-link:hover, .dock-link.active {
+      background: var(--gold);
+      color: #141622;
+    }
+
+    /* === SCROLL REVEAL ANIMATION === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* === LIGHTBOX MODAL === */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 11, 18, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: var(--ticket-cream);
+      color: var(--ticket-ink);
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: var(--ticket-sand);
+    }
+
+    /* === TOAST NOTIFICATION === */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 1100;
+      background: var(--gold);
+      color: #141622;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .hero-title { font-size: 35px; }
+      .ticket-meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .meta-cell:nth-child(2) { border-right: none; }
+      .meta-cell:nth-child(1), .meta-cell:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gal-card img { height: 175px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AMBIENT STAGE LIGHTS & PARTICLES -->
+  <div class="stage-ambient" aria-hidden="true">
+    <div class="spotlight left"></div>
+    <div class="spotlight right"></div>
+    <div id="particles-container"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Tersalin ke clipboard!</div>
+
+  <!-- COVER CURTAIN (TIKET MASUK KONSER) -->
+  <div class="cover-gate" id="coverGate">
+    <div class="cover-pass">
+      <div class="cover-top-banner">
+        <span class="live-dot">VIP ALL-ACCESS PASS</span>
+        <span>NO. #RD-2026-88</span>
+      </div>
+      <div class="cover-art">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMzAiIHI9IjE5MCIgZmlsbD0iI2VlZjRmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOCwyMzgpIHNjYWxlKDEuMykiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Ilustrasi Mempelai" />
+      </div>
+      <div class="cover-body">
+        <div class="cover-tour-tag">The Symphony of Love • Live in Concert</div>
+        <h1 class="cover-names">Raisa &amp; Dimas</h1>
+        <p style="font-size:13px; color:var(--ticket-muted);">Minggu, 20 Desember 2026 • Balai Sarbini Hall, Jakarta</p>
+        <div class="cover-guest-box">
+          <div class="cover-guest-label">Pemegang Tiket Kehormatan</div>
+          <div class="cover-guest-name" id="guestNameCover">Keluarga Besar &amp; Sahabat VIP</div>
+        </div>
+        <button class="btn-open-ticket" id="btnOpenTicket" type="button">
+          <span>Sobek &amp; Buka Tiket Konser</span>
+          <span>&#10140;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN TICKET EXPERIENCE -->
+  <main class="stage-wrapper">
+
+    <!-- TOP BAR WITH SYNTH MUSIC PLAYER -->
+    <div class="top-bar">
+      <span class="top-bar-title">ADMIT ONE • VIP STAGE</span>
+      <button class="music-pill" id="musicToggle" type="button" title="Putar / Jeda Musik Latar">
+        <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+        <span id="musicLabel">Putar Backsound</span>
+      </button>
+    </div>
+
+    <!-- 1. HERO CONCERT TICKET -->
+    <section class="ticket-sheet reveal" id="sec-tiket">
+      <div class="hero-header">
+        <div class="hero-badges">
+          <span class="badge-vip">VIP FRONT ROW</span>
+          <span class="badge-serial">TOUR 2026 • JKT-ID</span>
+        </div>
+        <div class="hero-tour-subtitle">World Tour of Two Hearts</div>
+        <h2 class="hero-title">Raisa Putri &amp; Dimas Pratama</h2>
+        <p class="hero-tagline">Dua nada yang berbeda akhirnya berpadu dalam satu simfoni abadi. Kami mengundang Anda hadir menjadi saksi konser cinta terindah kami.</p>
+      </div>
+
+      <div class="hero-illustration">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMzAiIHI9IjE5MCIgZmlsbD0iI2VlZjRmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOCwyMzgpIHNjYWxlKDEuMykiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Raisa &amp; Dimas" />
+      </div>
+
+      <div class="ticket-meta-grid">
+        <div class="meta-cell">
+          <div class="meta-k">Tanggal</div>
+          <div class="meta-v">20 DES 26</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Gate Open</div>
+          <div class="meta-v">08:00 WIB</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Section</div>
+          <div class="meta-v">ROYAL VIP</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Seat</div>
+          <div class="meta-v">A-01 / FREE</div>
+        </div>
+      </div>
+
+      <div class="perforation"><div class="perforation-line"></div></div>
+
+      <div class="countdown-box">
+        <div class="countdown-label">Hitung Mundur Menuju Showtime</div>
+        <div class="countdown-grid">
+          <div class="cd-item"><div class="cd-num" id="cd-days">12</div><div class="cd-unit">Hari</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-hours">08</div><div class="cd-unit">Jam</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-mins">45</div><div class="cd-unit">Menit</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-secs">30</div><div class="cd-unit">Detik</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HEADLINERS (PROFIL MEMPELAI) -->
+    <section class="ticket-sheet reveal" id="sec-mempelai">
+      <div class="sec-pad">
+        <div class="sec-kicker">Main Headliners</div>
+        <h3 class="sec-heading">Bintang Utama Panggung</h3>
+        <p class="sec-desc">Dengan memohon rahmat dan ridho Allah SWT, perkenankan kami memperkenalkan dua insan yang akan melangsungkan pernikahan:</p>
+
+        <div class="headliner-grid">
+          <article class="artist-card">
+            <img class="artist-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmYmUxZTQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAsMjI1KSBzY2FsZSgyLjQpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PC9zdmc+" alt="Raisa Putri" />
+            <div>
+              <div class="artist-role">Lead Vocal • Mempelai Wanita</div>
+              <h4 class="artist-name">Raisa Putri Maharani, S.Ds.</h4>
+              <p class="artist-parents">Putri pertama dari Bapak H. Hendra Wijaya &amp; Ibu Hj. Ratna Kusuma</p>
+              <a class="artist-ig" href="#sec-mempelai">@raisaputri.art</a>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <img class="artist-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAsMjI1KSBzY2FsZSgyLjQpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48L3N2Zz4=" alt="Dimas Pratama" />
+            <div>
+              <div class="artist-role">Music Director • Mempelai Pria</div>
+              <h4 class="artist-name">Dimas Pratama Nugroho, S.T.</h4>
+              <p class="artist-parents">Putra kedua dari Bapak Ir. Bambang Nugroho &amp; Ibu Sari Indrawati</p>
+              <a class="artist-ig" href="#sec-mempelai">@dimaspratama.id</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONCERT SETLIST (JADWAL ACARA) -->
+    <section class="ticket-sheet reveal" id="sec-jadwal">
+      <div class="sec-pad">
+        <div class="sec-kicker">Official Setlist &amp; Venue</div>
+        <h3 class="sec-heading">Susunan Pertunjukan</h3>
+        <p class="sec-desc">Pastikan tiket Anda siap sebelum pintu gerbang dibuka. Berikut jadwal lengkap rangkaian acara kami:</p>
+
+        <div class="setlist-item">
+          <span class="set-badge">Act I • Sacred Opening</span>
+          <h4 class="set-title">Akad Nikah</h4>
+          <div class="set-meta">
+            <strong>Minggu, 20 Desember 2026</strong><br />
+            Pukul 08.00 – 10.00 WIB<br />
+            <em>Main Sanctuary — Balai Sarbini Hall, Jl. Jend. Sudirman Kav. 50, Jakarta Selatan</em>
+          </div>
+          <div class="set-actions">
+            <a class="btn-mini" href="https://maps.google.com/?q=Balai+Sarbini+Jakarta" target="_blank" rel="noopener">&#128205; Buka Google Maps</a>
+            <button class="btn-mini" type="button" onclick="downloadICS('Akad Nikah Raisa & Dimas', '20261220T010000Z', '20261220T030000Z')">&#128197; Simpan Kalender</button>
+          </div>
+        </div>
+
+        <div class="setlist-item encore">
+          <span class="set-badge">Act II • Grand Concert Reception</span>
+          <h4 class="set-title">Resepsi &amp; Intimate Gala</h4>
+          <div class="set-meta">
+            <strong>Minggu, 20 Desember 2026</strong><br />
+            Pukul 11.30 – 14.30 WIB (Live Acoustic &amp; Dinner)<br />
+            <em>Grand Ballroom — Balai Sarbini Hall, Jakarta Selatan</em>
+          </div>
+          <div class="set-actions">
+            <a class="btn-mini" href="https://maps.google.com/?q=Balai+Sarbini+Jakarta" target="_blank" rel="noopener">&#128205; Petunjuk Arah</a>
+            <button class="btn-mini" type="button" onclick="downloadICS('Resepsi Konser Cinta Raisa & Dimas', '20261220T043000Z', '20261220T073000Z')">&#128197; Simpan Kalender</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOUR HISTORY (KISAH CINTA) & GALLERY -->
+    <section class="ticket-sheet reveal" id="sec-kisah">
+      <div class="sec-pad">
+        <div class="sec-kicker">Discography of Us</div>
+        <h3 class="sec-heading">Perjalanan Tur Cinta</h3>
+        <p class="sec-desc">Empat babak perjalanan yang membawa kami hingga ke panggung pelaminan hari ini.</p>
+
+        <div class="timeline">
+          <div class="tl-node">
+            <div class="tl-year">TRACK 01 • OKTOBER 2021</div>
+            <div class="tl-title">First Soundcheck di Festival Musik Kampus</div>
+            <div class="tl-text">Pertemuan tak sengaja di balik panggung saat sama-sama menjadi panitia acara akustik tahunan.</div>
+          </div>
+          <div class="tl-node">
+            <div class="tl-year">TRACK 02 • JUNI 2023</div>
+            <div class="tl-title">Duet Pertama &amp; Komitmen</div>
+            <div class="tl-text">Setelah dua tahun berteman dan berbagi playlist favorit, kami sepakat melangkah dalam satu irama.</div>
+          </div>
+          <div class="tl-node">
+            <div class="tl-year">TRACK 03 • AGUSTUS 2025</div>
+            <div class="tl-title">Lamaran di Bawah Langit Senja</div>
+            <div class="tl-text">Di hadapan kedua keluarga besar, sebuah cincin disematkan sebagai janji menuju konser seumur hidup.</div>
+          </div>
+          <div class="tl-node">
+            <div class="tl-year">TRACK 04 • DESEMBER 2026</div>
+            <div class="tl-title">The Grand Finale: Hari Pernikahan</div>
+            <div class="tl-text">Babak baru dimulai secara resmi—menjadi pasangan sehidup semati dengan restu Anda semua.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <div class="sec-kicker">Backstage &amp; Soundcheck</div>
+          <h4 class="sec-heading" style="font-size:24px;">Galeri Momen</h4>
+          <div class="gallery-grid">
+            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmZGYwZTYiLz48cGF0aCBkPSJNMTQwIDQ4MFYyMjBBMTgwIDE4MCAwIDAgMSA1MDAgMjIwVjQ4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2I5NjdhIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIyMjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iMTQ2IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjEzMCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIzNjciIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSI0NDciIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxMzAiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2Y0YjZiYyIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjIyMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTgsMjYwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==', 'Babak I — Harmoni Awal di Taman Kota')">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmZGYwZTYiLz48cGF0aCBkPSJNMTQwIDQ4MFYyMjBBMTgwIDE4MCAwIDAgMSA1MDAgMjIwVjQ4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2I5NjdhIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIyMjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iMTQ2IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjEzMCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIzNjciIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSI0NDciIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxMzAiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2Y0YjZiYyIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjIyMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTgsMjYwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==" alt="Galeri 1" />
+              <div class="gal-cap">Harmoni Awal</div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNjZmUzZmIiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIxMDAiIHI9IjUwIiBmaWxsPSIjZjljOTZiIi8+PHBhdGggZD0iTTAgMzYwUTE2MCAyOTAgMzIwIDM2MFQ2NDAgMzQwVjQ4MEgwWiIgZmlsbD0iI2E5YzlhNCIvPjxwYXRoIGQ9Ik03MCAxMTBsOTAtMTgtNjAgNDYtNi0yMHoiIGZpbGw9IiMwMDQ0ODMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjAsMjUwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==', 'Babak II — Senja &amp; Pesawat Kertas Impian')">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNjZmUzZmIiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIxMDAiIHI9IjUwIiBmaWxsPSIjZjljOTZiIi8+PHBhdGggZD0iTTAgMzYwUTE2MCAyOTAgMzIwIDM2MFQ2NDAgMzQwVjQ4MEgwWiIgZmlsbD0iI2E5YzlhNCIvPjxwYXRoIGQ9Ik03MCAxMTBsOTAtMTgtNjAgNDYtNi0yMHoiIGZpbGw9IiMwMDQ0ODMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjAsMjUwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==" alt="Galeri 2" />
+              <div class="gal-cap">Langit Senja</div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNlMmVmZTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLDI3MCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=', 'Babak III — Restu Keluarga Tercinta')">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNlMmVmZTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLDI3MCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Galeri 3" />
+              <div class="gal-cap">Restu Keluarga</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DRESS CODE & DIGITAL GIFT -->
+    <section class="ticket-sheet reveal">
+      <div class="sec-pad">
+        <div class="sec-kicker">Audience Dress Code &amp; Gift</div>
+        <h3 class="sec-heading">Panduan Tamu VIP</h3>
+        <p class="sec-desc">Kenakan busana terbaik Anda dengan nuansa warna konser malam/siang berikut agar selaras di foto bersama:</p>
+
+        <div class="dresscode-swatches">
+          <div class="swatch" style="background:#162e58;">Midnight Navy</div>
+          <div class="swatch" style="background:#d9a036; color:#141622;">Warm Gold</div>
+          <div class="swatch" style="background:#e8dcc8; color:#141622; border:1px solid rgba(0,0,0,0.12);">Ivory Cream</div>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-bank">BANK BCA • KADO DIGITAL</div>
+          <div class="gift-rek" id="rek1">5420 8891 2026</div>
+          <div class="gift-owner">a.n. Raisa Putri Maharani</div>
+          <button class="btn-copy" type="button" onclick="copyText('542088912026')">Salin Nomor Rekening</button>
+        </div>
+
+        <div class="gift-card" style="background: linear-gradient(135deg, #7c2d41, #a83c56);">
+          <div class="gift-bank">BANK MANDIRI • KADO DIGITAL</div>
+          <div class="gift-rek" id="rek2">1240 0098 7712</div>
+          <div class="gift-owner">a.n. Dimas Pratama Nugroho</div>
+          <button class="btn-copy" type="button" onclick="copyText('124000987712')">Salin Nomor Rekening</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RSVP & FAN CHANT (UCAPAN DOA) -->
+    <section class="ticket-sheet reveal" id="sec-rsvp">
+      <div class="sec-pad">
+        <div class="sec-kicker">Check-In &amp; Fan Chant</div>
+        <h3 class="sec-heading">Konfirmasi Kehadiran</h3>
+        <p class="sec-desc">Silakan lakukan check-in tiket Anda dan tinggalkan doa restu untuk kedua mempelai.</p>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="namaTamu">Nama Lengkap Tamu</label>
+            <input class="form-input" id="namaTamu" type="text" placeholder="Contoh: Nadya Safira &amp; Partner" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="statusHadir">Status Kehadiran</label>
+            <select class="form-select" id="statusHadir">
+              <option value="Hadir VIP">Hadir — Siap Meramaikan Konser Cinta</option>
+              <option value="Hadir Akad">Hadir — Khusus Akad Nikah</option>
+              <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ucapanTamu">Ucapan &amp; Doa Restu</label>
+            <textarea class="form-textarea" id="ucapanTamu" placeholder="Tulis pesan hangat dan doa terbaik untuk Raisa &amp; Dimas..." required></textarea>
+          </div>
+          <button class="btn-submit" type="submit">Kirim Konfirmasi &amp; Ucapan</button>
+        </form>
+
+        <div class="wishes-list" id="wishesList"></div>
+      </div>
+
+      <div class="perforation"><div class="perforation-line"></div></div>
+
+      <div class="ticket-stub-footer">
+        <div class="barcode-bars" aria-hidden="true"></div>
+        <div class="stub-code">VIP-20122026-RAISA-DIMAS-ADMIT-ONE</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING DOCK NAVIGATION -->
+  <nav class="bottom-dock" aria-label="Navigasi Undangan">
+    <a class="dock-link active" href="#sec-tiket">Tiket</a>
+    <a class="dock-link" href="#sec-mempelai">Mempelai</a>
+    <a class="dock-link" href="#sec-jadwal">Jadwal</a>
+    <a class="dock-link" href="#sec-kisah">Kisah</a>
+    <a class="dock-link" href="#sec-rsvp">RSVP</a>
+  </nav>
+
+  <!-- LIGHTBOX PREVIEW -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Preview Galeri" />
+      <p id="lightboxCap" style="margin:12px 0; font-weight:700; font-size:14px;"></p>
+      <button class="btn-mini" type="button" onclick="closeLightbox()">Tutup Pratinjau</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Dynamic Guest Name from URL (?to=Nama+Tamu)
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get('to') || params.get('kepada');
+    if (guestParam) {
+      document.getElementById('guestNameCover').textContent = guestParam;
+      document.getElementById('namaTamu').value = guestParam;
+    }
+
+    // 2. Generate Floating Stage Sparkles
+    const pContainer = document.getElementById('particles-container');
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'particle';
+      const size = Math.random() * 5 + 2;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = (Math.random() * 100) + '%';
+      dot.style.animationDuration = (Math.random() * 10 + 9) + 's';
+      dot.style.animationDelay = (Math.random() * 8) + 's';
+      pContainer.appendChild(dot);
+    }
+
+    // 3. Gentle Web Audio Ambient Chord Backsound (Zero external MP3 dependency!)
+    let audioCtx = null;
+    let isPlaying = false;
+    let chordTimer = null;
+
+    function playAmbientNote() {
+      if (!isPlaying) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 349.23], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ];
+      const idx = Math.floor(Date.now() / 3200) % chords.length;
+      const now = audioCtx.currentTime;
+
+      chords[idx].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.12);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + i * 0.12 + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 3.0);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.12);
+        osc.stop(now + i * 0.12 + 3.1);
+      });
+    }
+
+    function toggleMusic(forcePlay = false) {
+      const btn = document.getElementById('musicToggle');
+      const label = document.getElementById('musicLabel');
+      if (forcePlay || !isPlaying) {
+        isPlaying = true;
+        btn.classList.add('playing');
+        label.textContent = 'Musik Aktif';
+        playAmbientNote();
+        clearInterval(chordTimer);
+        chordTimer = setInterval(playAmbientNote, 3200);
+      } else {
+        isPlaying = false;
+        btn.classList.remove('playing');
+        label.textContent = 'Putar Backsound';
+        clearInterval(chordTimer);
+      }
+    }
+
+    document.getElementById('musicToggle').addEventListener('click', () => toggleMusic(false));
+
+    // 4. Open Cover Curtain
+    document.getElementById('btnOpenTicket').addEventListener('click', () => {
+      document.getElementById('coverGate').classList.add('opened');
+      toggleMusic(true);
+      triggerReveals();
+    });
+
+    // 5. Live Countdown Timer (Target: Dec 20, 2026 08:00 WIB)
+    const targetDate = new Date('2026-12-20T08:00:00+07:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 6. Scroll Reveal Observer & Active Dock Highlight
+    const reveals = document.querySelectorAll('.reveal');
+    function triggerReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+    }
+    triggerReveals();
+
+    const dockLinks = document.querySelectorAll('.dock-link');
+    const sections = ['sec-tiket', 'sec-mempelai', 'sec-jadwal', 'sec-kisah', 'sec-rsvp'].map(id => document.getElementById(id));
+    window.addEventListener('scroll', () => {
+      let current = 'sec-tiket';
+      sections.forEach(sec => {
+        if (sec && window.scrollY >= sec.offsetTop - 220) {
+          current = sec.id;
+        }
+      });
+      dockLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // 7. Dummy Initial Wishes + Interactive RSVP Submission
+    const initialWishes = [
+      { name: 'Alya Rahmadani & Reza', status: 'Hadir VIP', msg: 'Selamat naik ke panggung kehidupan baru Raisa & Dimas! Semoga harmoninya abadi sampai akhir hayat.' },
+      { name: 'Bima Sakti Prakoso', status: 'Hadir VIP', msg: 'Tiket VIP sudah diamankan! Sampai ketemu di Balai Sarbini bro Dimas, lancar jaya sampai hari-H.' },
+      { name: 'Dr. Kartika Sari, M.Psi.', status: 'Hadir Akad', msg: 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
+      { name: 'Kevin & Tim Akustik Kampus', status: 'Hadir VIP', msg: 'Dari soundcheck kampus akhirnya sold out pelaminan! Bahagia selalu kalian berdua.' }
+    ];
+
+    const wishesList = document.getElementById('wishesList');
+    function renderWish(item, prepend = false) {
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      const isAbsent = item.status.toLowerCase().includes('berhalangan');
+      div.innerHTML = `
+        <div class="wish-top">
+          <span class="wish-author">${item.name}</span>
+          <span class="wish-status ${isAbsent ? 'absent' : ''}">${item.status}</span>
+        </div>
+        <p class="wish-msg">${item.msg}</p>
+      `;
+      if (prepend) wishesList.prepend(div);
+      else wishesList.appendChild(div);
+    }
+    initialWishes.forEach(w => renderWish(w));
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('namaTamu').value.trim();
+      const status = document.getElementById('statusHadir').value;
+      const msg = document.getElementById('ucapanTamu').value.trim();
+      if (!name || !msg) return;
+      renderWish({ name, status, msg }, true);
+      document.getElementById('ucapanTamu').value = '';
+      showToast('Konfirmasi tiket & ucapan berhasil dikirim!');
+    });
+
+    // 8. Utilities: Copy Text, Toast, Lightbox, ICS Calendar
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyText(val) {
+      navigator.clipboard.writeText(val).then(() => {
+        showToast('Nomor rekening ' + val + ' berhasil disalin!');
+      });
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function downloadICS(title, startUTC, endUTC) {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'SUMMARY:' + title,
+        'DTSTART:' + startUTC,
+        'DTEND:' + endUTC,
+        'LOCATION:Balai Sarbini Hall, Jakarta Selatan',
+        'DESCRIPTION:Undangan Pernikahan Raisa Putri & Dimas Pratama (Konser Cinta VIP)',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tiket-konser-raisa-dimas.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Jadwal acara diunduh ke kalender!');
+    }
+  </script>
+</body>
+</html>

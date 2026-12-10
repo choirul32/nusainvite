@@ -23,6 +23,7 @@ export default function configFase(phase: string): NextConfig {
     async redirects() {
       return [
         { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
+        { source: '/tiket-konser', destination: '/tiket-konser/index.html', permanent: false },
       ];
     },
     // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
