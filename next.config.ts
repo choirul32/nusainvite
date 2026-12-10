@@ -25,7 +25,6 @@ export default function configFase(phase: string): NextConfig {
         { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
         { source: '/tiket-konser', destination: '/tiket-konser/index.html', permanent: false },
         { source: '/surat-cinta', destination: '/surat-cinta/index.html', permanent: false },
-        { source: '/boarding-pass', destination: '/boarding-pass/index.html', permanent: false },
       ];
     },
     // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Katalog template — Nusainvite',
-  description: 'Pilih desain undangan pernikahan digital: boarding pass, biru senja, tiket konser, dan surat cinta. Setiap kartu bisa langsung dipreview.',
+  description: 'Pilih desain undangan pernikahan digital: boarding pass, tiket konser, dan surat cinta. Setiap kartu bisa langsung dipreview.',
 };
 
 type Kartu = {
@@ -19,18 +19,9 @@ type Kartu = {
    Template baru cukup ditambah di sini setelah halamannya tersedia. */
 const TEMPLATE: Kartu[] = [
   {
-    kode: 'boarding-pass',
-    nama: 'Boarding Pass',
-    deskripsi: 'Undangan berbentuk tiket pesawat. Satu layar per geseran, dibaca mendatar.',
-    gambar: '/preview/boarding-pass.png',
-    demo: '/boarding-pass',
-    orientasi: 'Landscape',
-    ciri: ['Swipe per layar', 'Tiket + nomor meja', 'QR check-in'],
-  },
-  {
     kode: 'biru-senja',
-    nama: 'Biru Senja',
-    deskripsi: 'Langit biru yang bergerak, pintu masuk dua langkah, dan halaman yang menyesuaikan layar.',
+    nama: 'Boarding Pass',
+    deskripsi: 'Nuansa boarding pass dengan langit biru bergerak, pintu masuk dua langkah, dan halaman yang menyesuaikan layar.',
     gambar: '/preview/biru-senja.png',
     demo: '/biru-senja',
     orientasi: 'Landscape',
@@ -115,7 +106,7 @@ export default function Katalog() {
           <div className="kt-eyebrow">NUSAINVITE · KATALOG</div>
           <h1>Pilih desain undanganmu.</h1>
           <p>
-            Empat template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
+            Tiga template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
             tautan tamu, RSVP per sesi, dan QR check-in yang sama.
           </p>
         </div>
