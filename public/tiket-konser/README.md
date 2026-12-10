@@ -20,13 +20,17 @@ Berjalan offline. Tidak perlu install apa pun.
 
 ## Halaman
 
-1. **Sampul tiket** — tiket VIP dengan nama pemegang tiket dan tombol "Sobek & Buka Tiket".
-2. **Tiket utama** — judul, ilustrasi, strip Tanggal/Gate Open/Section/Seat, dan hitung mundur.
+1. **Sampul tirai panggung** — tiket VIP di depan tirai beludru. Tamu menarik (atau mengetuk) sobekan tiket:
+   sobekan jatuh dengan tepi bergerigi, bunyi kertas + getar, tirai terbuka, tiga lampu sorot menyala dengan dentuman.
+   Sobekan lalu menempel di top bar sebagai "ADMIT ONE · nama tamu".
+2. **Tiket utama** — poster gelap, panggung SVG (siluet mempelai, lampu, penonton ber-lightstick), strip
+   Tanggal/Gate/Section/Seat, dan hitung mundur papan LED.
 3. **Headliner** — profil kedua mempelai dengan peran panggung, orang tua, dan Instagram.
-4. **Setlist** — jadwal tiap sesi (akad/resepsi) dengan tombol Maps dan Simpan Kalender.
-5. **Kisah & galeri** — timeline perjalanan dan galeri yang bisa diketuk (lightbox).
+4. **Setlist** (layar gelap, gaya tracklist 01/02) — jadwal tiap sesi (akad/resepsi) dengan tombol Maps dan Simpan Kalender.
+5. **Kisah & galeri** — "tour dates" perjalanan (babak terakhir dicap SOLD OUT) dan galeri yang bisa diketuk (lightbox).
 6. **Dress code & kado digital** — palet warna dan kartu rekening dengan tombol salin.
-7. **RSVP & ucapan** — form konfirmasi + daftar ucapan, ditutup stub barcode.
+7. **RSVP & ucapan** — form konfirmasi, LED fan chant berjalan, daftar ucapan. Setelah kirim, stub barcode
+   dicap "CHECKED IN" (atau "DOA TERKIRIM" bila berhalangan) dan chip di top bar ikut berubah.
 
 ## Menyesuaikan data
 
@@ -47,8 +51,9 @@ Cari teks contoh lalu ganti langsung di `index.html`:
 
 - **RSVP & ucapan** hanya tersimpan di memori — tanpa backend, jadi hilang saat halaman
   dimuat ulang.
-- **Font** memakai cadangan sistem (Georgia / system-ui / monospace), bukan Google Fonts,
-  supaya tetap jalan offline dan tidak melanggar CSP situs.
+- **Font** di-host sendiri di `font/` (Anton, Space Mono, Cormorant Garamond italic, PT Sans; semua OFL),
+  jadi tetap jalan offline dan lolos CSP situs (`font-src 'self'`).
+- Gerakan dikurangi otomatis bila perangkat memakai `prefers-reduced-motion`.
 - Tombol **Simpan Kalender** mengunduh berkas `.ics`; tanggal mulai/selesai masih
   ditulis tetap di pemanggilan `downloadICS(...)`.
 - Versi situs dibuka di `/tiket-konser` (dialihkan ke `/tiket-konser/index.html`).

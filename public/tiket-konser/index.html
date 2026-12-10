@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Undangan Pernikahan — Raisa Putri &amp; Dimas Pratama (Konser Cinta Edisi VIP)</title>
   <style>
+    @font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url(font/anton-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url(font/space-mono-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 700; font-display: swap; src: url(font/space-mono-700.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url(font/cormorant-600-italic.woff2) format('woff2'); }
+    @font-face { font-family: 'PT Sans'; font-weight: 400; font-display: swap; src: url(font/pt-sans-400.woff2) format('woff2'); }
+    @font-face { font-family: 'PT Sans'; font-weight: 700; font-display: swap; src: url(font/pt-sans-700.woff2) format('woff2'); }
+
     :root {
-      --bg-void: #0a0b12;
+      --bg-void: #07070c;
       --bg-stage: #121524;
       --ticket-cream: #fbf7ef;
       --ticket-sand: #f2eadc;
@@ -18,9 +25,12 @@
       --navy-stage: #162e58;
       --emerald-stage: #2f7a5e;
       --border-soft: rgba(23, 25, 38, 0.14);
+      --led: #ffb43a;
+      --velvet: #6e0f1f;
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Space Mono', monospace;
+      --font-sans: 'PT Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
     }
 
     * {
@@ -112,77 +122,171 @@
       }
     }
 
-    /* === COVER GATE / CURTAIN (SAMPUL TIKET KONSER) === */
+    /* === COVER GATE: TIRAI PANGGUNG + TIKET YANG BENAR-BENAR DISOBEK === */
     .cover-gate {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(217, 160, 54, 0.22), transparent 58%),
-        linear-gradient(160deg, #0b0d17 0%, #161a2e 52%, #0a0b12 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease, visibility 0.95s;
+      padding: 76px 20px 24px;
+      overflow: hidden;
+      transition: opacity 0.6s ease 0.2s, visibility 0s linear 0.8s;
     }
 
-    .cover-gate.opened {
-      transform: translateY(-105%);
+    .cover-gate.done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(0, 0, 0, 0.42) 0px, rgba(0, 0, 0, 0.08) 9px,
+          rgba(255, 255, 255, 0.07) 18px, rgba(0, 0, 0, 0.1) 27px,
+          rgba(0, 0, 0, 0.42) 36px),
+        linear-gradient(180deg, #9a1a2f 0%, var(--velvet) 55%, #2b040b 100%);
+      transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    .curtain.l { left: 0; box-shadow: inset -30px 0 40px rgba(0, 0, 0, 0.55); }
+    .curtain.r { right: 0; box-shadow: inset 30px 0 40px rgba(0, 0, 0, 0.55); }
+
+    .cover-gate.open .curtain.l { transform: translateX(-102%) skewX(-4deg); }
+    .cover-gate.open .curtain.r { transform: translateX(102%) skewX(4deg); }
+
+    .valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 3;
+      background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 4px, transparent 4px 30px),
+        linear-gradient(180deg, #5a0915, #85162a);
+      -webkit-mask: radial-gradient(22px 14px at 50% 100%, #0000 96%, #000) 0 0 / 44px 100%;
+      mask: radial-gradient(22px 14px at 50% 100%, #0000 96%, #000) 0 0 / 44px 100%;
+      border-bottom: 3px solid var(--gold);
+      transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1) 0.25s;
+    }
+
+    .cover-gate.open .valance { transform: translateY(-110%); }
+
+    .gate-floor {
+      position: absolute;
+      left: 50%;
+      bottom: -18vh;
+      width: 140vw;
+      height: 50vh;
+      transform: translateX(-50%);
+      z-index: 1;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255, 180, 58, 0.28), transparent 62%);
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .cover-gate.open .gate-floor { opacity: 0; }
+
+    .gate-beam {
+      position: absolute;
+      top: -10vh;
+      width: 70vw;
+      height: 130vh;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 50% 0;
+      background: conic-gradient(from 168deg at 50% 0%, transparent 0deg, rgba(255, 228, 170, 0.5) 12deg, transparent 24deg);
+      filter: blur(6px);
+      mix-blend-mode: screen;
+    }
+
+    .gate-beam.b1 { left: -20vw; transform: rotate(-22deg); }
+    .gate-beam.b2 { left: 15vw; }
+    .gate-beam.b3 { right: -20vw; transform: rotate(22deg); }
+
+    .cover-gate.open .gate-beam { animation: beamOn 1.6s ease forwards; }
+    .cover-gate.open .gate-beam.b1 { animation-delay: 0.15s; }
+    .cover-gate.open .gate-beam.b3 { animation-delay: 0.4s; }
+    .cover-gate.open .gate-beam.b2 { animation-delay: 0.65s; }
+
+    @keyframes beamOn {
+      0% { opacity: 0; }
+      8% { opacity: 1; }
+      14% { opacity: 0.35; }
+      22% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
     .cover-pass {
+      position: relative;
+      z-index: 4;
       width: 100%;
-      max-width: 440px;
-      background: var(--ticket-cream);
-      color: var(--ticket-ink);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(244, 198, 104, 0.35);
+      max-width: 360px;
+      filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.7));
       animation: passEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes passEntrance {
-      from {
-        opacity: 0;
-        transform: translateY(36px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(40px) rotate(-3deg) scale(0.94); }
+      to { opacity: 1; transform: none; }
     }
 
-    .cover-top-banner {
-      background: linear-gradient(135deg, var(--navy-stage), #0e182e);
+    .pass-main,
+    .pass-stub {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.7), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(217, 160, 54, 0.12), transparent 45%),
+        var(--ticket-cream);
+      color: var(--ticket-ink);
+    }
+
+    .pass-main {
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      -webkit-mask:
+        radial-gradient(circle 11px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 11px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+      transition: transform 0.75s cubic-bezier(0.55, 0, 0.3, 1), opacity 0.6s ease;
+    }
+
+    .pass-head {
+      background: var(--ticket-ink);
       color: var(--ticket-cream);
-      padding: 16px 22px;
+      padding: 11px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
     }
 
     .live-dot {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       color: var(--gold-bright);
       font-weight: 700;
     }
 
     .live-dot::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--rose-stage);
-      box-shadow: 0 0 0 0 rgba(224, 83, 109, 0.7);
       animation: pulseDot 1.6s infinite;
     }
 
@@ -192,92 +296,207 @@
       100% { box-shadow: 0 0 0 0 rgba(224, 83, 109, 0); }
     }
 
-    .cover-art {
-      background: #f6ede0;
-      padding: 16px 20px 0;
-      text-align: center;
-      border-bottom: 1px dashed rgba(23, 25, 38, 0.2);
-    }
-
-    .cover-art img {
-      width: 100%;
-      max-height: 205px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .cover-body {
-      padding: 22px 24px 26px;
+    .pass-poster {
+      padding: 22px 20px 16px;
       text-align: center;
     }
 
-    .cover-tour-tag {
+    .pass-kicker {
       font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
       color: var(--rose-stage);
       font-weight: 700;
-      margin-bottom: 6px;
     }
 
     .cover-names {
-      font-family: var(--font-serif);
-      font-size: 38px;
-      line-height: 1.05;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 62px;
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: var(--ticket-ink);
-      margin-bottom: 10px;
+      margin: 10px 0 8px;
     }
 
-    .cover-guest-box {
+    .cover-names .amp,
+    .amp {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.62em;
+      line-height: 0.9;
+      text-transform: none;
+      color: var(--gold);
+    }
+
+    .pass-tour {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--ticket-muted);
+    }
+
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      border-top: 1.5px dashed rgba(23, 25, 38, 0.2);
+      margin: 0 18px;
+    }
+
+    .pass-grid > div {
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .pass-grid > div + div { border-left: 1px solid var(--border-soft); }
+
+    .pass-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--ticket-muted);
+    }
+
+    .pass-v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .pass-guest {
+      margin: 4px 18px 20px;
+      padding: 10px 14px;
       background: var(--ticket-sand);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin: 14px 0 18px;
+      border-radius: 10px;
+      text-align: center;
     }
 
     .cover-guest-label {
       font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ticket-muted);
     }
 
     .cover-guest-name {
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--navy-stage);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .btn-open-ticket {
-      width: 100%;
+    .pass-stub {
+      position: relative;
+      border-radius: 0 0 18px 18px;
+      padding: 16px 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
       border: none;
-      border-radius: 999px;
-      padding: 15px 22px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-      background: linear-gradient(135deg, var(--navy-stage), var(--rose-stage));
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(224, 83, 109, 0.35);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      width: 100%;
+      font: inherit;
+      text-align: left;
+      -webkit-mask:
+        radial-gradient(circle 11px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 11px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+      animation: stubHint 3.2s ease-in-out 1.6s infinite;
+    }
+
+    .pass-stub::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      border-top: 2px dashed rgba(23, 25, 38, 0.28);
+    }
+
+    .pass-stub:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+
+    @keyframes stubHint {
+      0%, 70%, 100% { transform: none; }
+      76% { transform: translateY(5px) rotate(0.8deg); }
+      84% { transform: translateY(1px) rotate(-0.4deg); }
+      90% { transform: translateY(3px) rotate(0.3deg); }
+    }
+
+    .stub-cut {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stub-cta {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--rose-stage);
     }
 
-    .btn-open-ticket:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(224, 83, 109, 0.48);
+    .stub-cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .stub-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ticket-muted);
+      margin-top: 2px;
+    }
+
+    .stub-barcode {
+      width: 74px;
+      height: 40px;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(90deg,
+        var(--ticket-ink) 0 2px, transparent 2px 4px,
+        var(--ticket-ink) 4px 5px, transparent 5px 8px,
+        var(--ticket-ink) 8px 11px, transparent 11px 13px);
+      opacity: 0.85;
+    }
+
+    /* Saat disobek: tepi bergerigi, sobekan jatuh, tiket utama terbang ke panggung */
+    .cover-gate.torn .pass-stub {
+      animation: none;
+      -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px 100%;
+      mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px 100%;
+      transition: transform 0.95s cubic-bezier(0.55, 0, 0.8, 0.4), opacity 0.95s ease;
+      transform: translate(30px, 85vh) rotate(24deg) !important;
+      opacity: 0;
+    }
+
+    .cover-gate.torn .pass-stub::before { display: none; }
+
+    .cover-gate.torn .pass-main {
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 100%;
+      mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 100%;
+    }
+
+    .cover-gate.open .pass-main {
+      transform: translateY(-40px) scale(1.12);
+      opacity: 0;
+    }
+
+    .stub-dragging { animation: none !important; cursor: grabbing; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pass-stub, .cover-pass { animation: none; }
+      .curtain, .valance, .pass-main { transition-duration: 0.01s; }
+      .cover-gate.open .gate-beam { animation: none; }
     }
 
     /* === MAIN CONTAINER & TICKET ARCHITECTURE === */
@@ -1084,12 +1303,385 @@
     }
 
     @media (max-width: 420px) {
-      .hero-title { font-size: 35px; }
       .ticket-meta-grid { grid-template-columns: repeat(2, 1fr); }
       .meta-cell:nth-child(2) { border-right: none; }
       .meta-cell:nth-child(1), .meta-cell:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
       .gallery-grid { grid-template-columns: 1fr; }
       .gal-card img { height: 175px; }
+    }
+
+    /* =====================================================================
+       POLISH "MALAM KONSER": tipografi poster, ritme tiket ↔ layar panggung
+       ===================================================================== */
+    body { font-size: 15px; }
+
+    .sec-heading {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sec-kicker { letter-spacing: 0.2em; }
+
+    /* --- Stub sobekan yang dibawa tamu (top bar) --- */
+    .top-bar { padding: 8px 10px 8px 12px; }
+
+    .stub-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      padding: 6px 12px 6px 16px;
+      background: var(--ticket-cream);
+      color: var(--ticket-ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      border-radius: 0 8px 8px 0;
+      -webkit-mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 10px;
+      mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 10px;
+      opacity: 0;
+      transform: translateY(-14px) rotate(-6deg);
+      transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.4s ease;
+    }
+
+    .stub-chip.show { opacity: 1; transform: rotate(-2deg); }
+    .stub-chip-k { color: var(--rose-stage); font-weight: 700; white-space: nowrap; }
+    .stub-chip-v { font-weight: 700; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stub-chip.checked { background: #dcefe5; }
+    .stub-chip.checked .stub-chip-k { color: var(--emerald-stage); }
+
+    /* --- Lightstick pengganti equalizer --- */
+    .lightstick {
+      width: 6px;
+      height: 15px;
+      border-radius: 3px 3px 2px 2px;
+      background: linear-gradient(180deg, #fff3cf 0 55%, #6b5a3a 55% 100%);
+      box-shadow: 0 -2px 6px rgba(255, 180, 58, 0.25);
+      transform-origin: 50% 100%;
+    }
+
+    .music-pill.playing .lightstick { animation: stickPulse 0.8s ease-in-out infinite; }
+
+    @keyframes stickPulse {
+      0%, 100% { transform: rotate(-14deg); box-shadow: 0 -3px 8px rgba(255, 180, 58, 0.5); }
+      50% { transform: rotate(14deg); box-shadow: 0 -4px 16px rgba(255, 200, 100, 0.95); }
+    }
+
+    /* --- Hero: poster gelap + panggung --- */
+    .hero-sheet {
+      background: #0d0b15;
+      color: var(--ticket-cream);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 180, 58, 0.18);
+    }
+
+    .hero-poster {
+      padding: 22px 22px 6px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(224, 83, 109, 0.22), transparent 70%);
+    }
+
+    .hero-badges { margin-bottom: 18px; }
+
+    .hero-tour-subtitle { color: var(--led); letter-spacing: 0.22em; margin-bottom: 8px; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 50px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+      text-shadow: 0 0 30px rgba(255, 180, 58, 0.25);
+    }
+
+    .hero-title .amp { font-size: 0.7em; margin: 2px 0; }
+
+    .hero-tagline { color: rgba(251, 247, 239, 0.75); max-width: 34ch; margin: 0 auto; }
+
+    .hero-stage { margin-top: 8px; line-height: 0; }
+    .stage-svg { width: 100%; height: auto; display: block; }
+
+    .sg-cone { animation: coneSway 7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+    .sg-cone.c1 { animation-duration: 6s; }
+    .sg-cone.c3 { animation-duration: 8s; animation-delay: -3s; }
+    .sg-cone.c2 { animation: conePulse 3.2s ease-in-out infinite; }
+
+    @keyframes coneSway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    @keyframes conePulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+
+    .sg-stick { animation: stickSway 1.6s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1); transform-box: fill-box; transform-origin: 50% 100%; }
+    @keyframes stickSway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+    .hero-sheet .ticket-meta-grid { border-top: none; }
+    .hero-sheet .perforation { background: transparent; }
+    .hero-sheet .perforation-line { border-top-color: rgba(255, 180, 58, 0.3); }
+
+    /* --- Papan LED hitung mundur --- */
+    .countdown-label { color: var(--ticket-muted); }
+
+    .led-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 14px 8px 12px;
+      border-radius: 14px;
+      background: #0b0a10;
+      box-shadow: inset 0 0 0 1px rgba(255, 180, 58, 0.15), inset 0 8px 20px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .led-board::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 0.9px, rgba(11, 10, 16, 0.55) 1.3px) 0 0 / 4px 4px;
+    }
+
+    .led-board .cd-item { background: none; border: none; padding: 0; perspective: 300px; }
+    .led-board .cd-item + .cd-item { border-left: 1px solid rgba(255, 180, 58, 0.12); }
+
+    .led-board .cd-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.04em;
+      color: var(--led);
+      text-shadow: 0 0 6px rgba(255, 180, 58, 0.85), 0 0 18px rgba(255, 140, 30, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .led-board .cd-num.flip { animation: ledFlip 0.42s cubic-bezier(0.3, 1.4, 0.5, 1); }
+
+    @keyframes ledFlip {
+      from { transform: rotateX(-80deg); opacity: 0.2; }
+      to { transform: none; opacity: 1; }
+    }
+
+    .led-board .cd-unit {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 180, 58, 0.55);
+      margin-top: 4px;
+    }
+
+    /* --- Layar panggung (bagian gelap yang berselang-seling) --- */
+    .screen-sheet {
+      background: linear-gradient(180deg, #16111f 0%, #0c0a13 100%);
+      color: var(--ticket-cream);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 180, 58, 0.16);
+    }
+
+    .screen-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 120px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle, rgba(255, 180, 58, 0.22) 1px, transparent 1.4px) 0 0 / 9px 9px;
+      -webkit-mask: linear-gradient(180deg, #000, transparent);
+      mask: linear-gradient(180deg, #000, transparent);
+    }
+
+    .screen-sheet .sec-pad { position: relative; }
+    .screen-sheet .sec-kicker { color: var(--led); }
+    .screen-sheet .sec-heading { color: var(--ticket-cream); }
+    .screen-sheet .sec-desc { color: rgba(251, 247, 239, 0.68); }
+
+    /* Setlist = tracklist */
+    .screen-sheet .setlist-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: none;
+      border-radius: 16px;
+    }
+
+    .track-no {
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 0.9;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(217, 160, 54, 0.35);
+    }
+
+    .setlist-item.encore .track-no { color: var(--rose-stage); text-shadow: 0 0 20px rgba(224, 83, 109, 0.35); }
+
+    .screen-sheet .set-badge { background: rgba(255, 180, 58, 0.12); color: var(--led); }
+    .screen-sheet .setlist-item.encore .set-badge { background: rgba(224, 83, 109, 0.16); color: #ff8aa1; }
+
+    .set-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .screen-sheet .set-meta { color: rgba(251, 247, 239, 0.85); }
+    .screen-sheet .set-meta em { color: rgba(251, 247, 239, 0.6); }
+
+    .screen-sheet .btn-mini {
+      background: transparent;
+      color: var(--ticket-cream);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .screen-sheet .btn-mini:hover { background: var(--gold); color: var(--ticket-ink); border-color: var(--gold); }
+
+    .screen-sheet .gift-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+    .screen-sheet .swatch { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+
+    /* --- Headliners --- */
+    .artist-avatar { border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(217, 160, 54, 0.15), 0 8px 18px rgba(0, 0, 0, 0.15); border-radius: 50%; }
+
+    .artist-name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    /* --- Kisah = daftar tanggal tur --- */
+    .timeline { padding-left: 0; border-left: none; margin-left: 0; border-top: 2px solid var(--ticket-ink); }
+
+    .tl-node {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      column-gap: 14px;
+      background: none;
+      border: none;
+      border-bottom: 1.5px dashed rgba(23, 25, 38, 0.22);
+      border-radius: 0;
+      padding: 14px 0;
+      margin: 0;
+    }
+
+    .tl-node::before { display: none; }
+
+    .tl-year { grid-row: span 2; color: var(--ticket-ink); }
+    .tl-year b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0.02em; }
+    .tl-year span { display: block; margin-top: 4px; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose-stage); }
+    .tl-title { margin-top: 0; }
+
+    .tl-node.finale { position: relative; }
+
+    .tl-stamp {
+      position: absolute;
+      right: 0;
+      top: 8px;
+      padding: 2px 9px;
+      border: 2px solid var(--rose-stage);
+      border-radius: 6px;
+      color: var(--rose-stage);
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-12deg);
+      opacity: 0.85;
+    }
+
+    .tl-node.finale .tl-title { padding-right: 76px; }
+
+    /* --- Fan chant LED berjalan --- */
+    .chant-led {
+      position: relative;
+      margin-top: 18px;
+      border-radius: 10px;
+      background: #0b0a10;
+      overflow: hidden;
+      padding: 10px 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 180, 58, 0.15);
+    }
+
+    .chant-led::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #0b0a10, transparent 12%, transparent 88%, #0b0a10),
+        radial-gradient(circle, transparent 0.8px, rgba(11, 10, 16, 0.5) 1.2px) 0 0 / 3px 3px;
+    }
+
+    .chant-track {
+      display: inline-flex;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--led);
+      text-shadow: 0 0 6px rgba(255, 180, 58, 0.8);
+      animation: chantScroll var(--dur, 40s) linear infinite;
+    }
+
+    .chant-track span { padding-right: 40px; }
+
+    @keyframes chantScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* --- Stempel check-in pada stub --- */
+    .ticket-stub-footer { position: relative; overflow: hidden; }
+
+    .checkin-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      padding: 4px 14px 6px;
+      border: 3px solid var(--emerald-stage);
+      border-radius: 8px;
+      color: var(--emerald-stage);
+      background: rgba(251, 247, 239, 0.94);
+      box-shadow: 0 0 0 4px rgba(251, 247, 239, 0.94);
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-10deg) scale(2.4);
+      pointer-events: none;
+    }
+
+    .checkin-stamp small {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .checkin-stamp.stamped { animation: stampIn 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) forwards; }
+
+    @keyframes stampIn {
+      to { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+    }
+
+    @media (max-width: 420px) {
+      .cover-names { font-size: 54px; }
+      .hero-title { font-size: 42px; }
+      .led-board .cd-num { font-size: 26px; }
+      .sec-heading { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -1105,29 +1697,47 @@
   <!-- TOAST -->
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
 
-  <!-- COVER CURTAIN (TIKET MASUK KONSER) -->
+  <!-- SAMPUL: TIRAI PANGGUNG + TIKET YANG DISOBEK -->
   <div class="cover-gate" id="coverGate">
-    <div class="cover-pass">
-      <div class="cover-top-banner">
-        <span class="live-dot">VIP ALL-ACCESS PASS</span>
-        <span>NO. #RD-2026-88</span>
-      </div>
-      <div class="cover-art">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMzAiIHI9IjE5MCIgZmlsbD0iI2VlZjRmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOCwyMzgpIHNjYWxlKDEuMykiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Ilustrasi Mempelai" />
-      </div>
-      <div class="cover-body">
-        <div class="cover-tour-tag">The Symphony of Love • Live in Concert</div>
-        <h1 class="cover-names">Raisa &amp; Dimas</h1>
-        <p style="font-size:13px; color:var(--ticket-muted);">Minggu, 20 Desember 2026 • Balai Sarbini Hall, Jakarta</p>
-        <div class="cover-guest-box">
-          <div class="cover-guest-label">Pemegang Tiket Kehormatan</div>
+    <div class="curtain l" aria-hidden="true"></div>
+    <div class="curtain r" aria-hidden="true"></div>
+    <div class="valance" aria-hidden="true"></div>
+    <div class="gate-floor" aria-hidden="true"></div>
+    <div class="gate-beam b1" aria-hidden="true"></div>
+    <div class="gate-beam b2" aria-hidden="true"></div>
+    <div class="gate-beam b3" aria-hidden="true"></div>
+
+    <div class="cover-pass" id="coverPass">
+      <div class="pass-main">
+        <div class="pass-head">
+          <span class="live-dot">ADMIT ONE</span>
+          <span>VIP · NO. RD-0088</span>
+        </div>
+        <div class="pass-poster">
+          <div class="pass-kicker">NUSA LIVE PRESENTS</div>
+          <h1 class="cover-names">Raisa<span class="amp">&amp;</span>Dimas</h1>
+          <div class="pass-tour">THE SYMPHONY OF LOVE · TOUR 2026</div>
+        </div>
+        <div class="pass-grid">
+          <div><div class="pass-k">DATE</div><div class="pass-v">20.12.26</div></div>
+          <div><div class="pass-k">GATE</div><div class="pass-v">08:00</div></div>
+          <div><div class="pass-k">SEAT</div><div class="pass-v">A-01</div></div>
+        </div>
+        <div class="pass-guest">
+          <div class="cover-guest-label">Pemegang Tiket</div>
           <div class="cover-guest-name" id="guestNameCover">Keluarga Besar &amp; Sahabat VIP</div>
         </div>
-        <button class="btn-open-ticket" id="btnOpenTicket" type="button">
-          <span>Sobek &amp; Buka Tiket Konser</span>
-          <span>&#10140;</span>
-        </button>
       </div>
+      <button class="pass-stub" id="btnOpenTicket" type="button" aria-label="Sobek tiket dan buka undangan">
+        <span class="stub-cut">
+          <span class="stub-cta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>
+            Sobek di sini
+          </span>
+          <span class="stub-sub" style="display:block;">Tarik ke bawah atau ketuk untuk masuk</span>
+        </span>
+        <span class="stub-barcode" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 
@@ -1136,57 +1746,53 @@
 
     <!-- TOP BAR WITH SYNTH MUSIC PLAYER -->
     <div class="top-bar">
-      <span class="top-bar-title">ADMIT ONE • VIP STAGE</span>
+      <span class="stub-chip" id="stubChip" aria-live="polite">
+        <span class="stub-chip-k">ADMIT ONE</span>
+        <span class="stub-chip-v" id="stubChipName">Tamu VIP</span>
+      </span>
       <button class="music-pill" id="musicToggle" type="button" title="Putar / Jeda Musik Latar">
-        <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+        <span class="lightstick" aria-hidden="true"></span>
         <span id="musicLabel">Putar Backsound</span>
       </button>
     </div>
 
     <!-- 1. HERO CONCERT TICKET -->
-    <section class="ticket-sheet reveal" id="sec-tiket">
-      <div class="hero-header">
+    <section class="ticket-sheet hero-sheet reveal" id="sec-tiket">
+      <div class="hero-poster">
         <div class="hero-badges">
           <span class="badge-vip">VIP FRONT ROW</span>
-          <span class="badge-serial">TOUR 2026 • JKT-ID</span>
+          <span class="badge-serial">TOUR 2026 · JKT-ID</span>
         </div>
         <div class="hero-tour-subtitle">World Tour of Two Hearts</div>
-        <h2 class="hero-title">Raisa Putri &amp; Dimas Pratama</h2>
-        <p class="hero-tagline">Dua nada yang berbeda akhirnya berpadu dalam satu simfoni abadi. Kami mengundang Anda hadir menjadi saksi konser cinta terindah kami.</p>
+        <h2 class="hero-title">Raisa Putri<span class="amp">&amp;</span>Dimas Pratama</h2>
+        <p class="hero-tagline">Dua nada yang berbeda akhirnya berpadu dalam satu simfoni. Kami mengundang Anda hadir menjadi saksi konser cinta terindah kami.</p>
       </div>
 
-      <div class="hero-illustration">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMzAiIHI9IjE5MCIgZmlsbD0iI2VlZjRmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOCwyMzgpIHNjYWxlKDEuMykiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Raisa &amp; Dimas" />
-      </div>
+      <div class="hero-stage"><svg class="stage-svg" viewBox="0 0 400 250" role="img" aria-label="Siluet kedua mempelai di atas panggung, disorot lampu, di depan penonton"><defs>
+<linearGradient id="sgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a16"/><stop offset=".7" stop-color="#1a1024"/><stop offset="1" stop-color="#07070c"/></linearGradient>
+<linearGradient id="sgCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".75"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></linearGradient>
+<linearGradient id="sgConeR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a95" stop-opacity=".55"/><stop offset="1" stop-color="#e0536d" stop-opacity="0"/></linearGradient>
+<radialGradient id="sgSpot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1d0" stop-opacity=".95"/><stop offset=".55" stop-color="#ffb43a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
+<filter id="sgBlur"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="sgStick" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dc"/><stop offset=".4" stop-color="#ffb43a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
+</defs><rect width="400" height="250" fill="url(#sgBg)"/><g opacity=".18" fill="#ffb43a"><circle cx="14" cy="36" r="1.1"/><circle cx="23" cy="36" r="1.1"/><circle cx="41" cy="36" r="1.1"/><circle cx="50" cy="36" r="1.1"/><circle cx="59" cy="36" r="1.1"/><circle cx="68" cy="36" r="1.1"/><circle cx="77" cy="36" r="1.1"/><circle cx="86" cy="36" r="1.1"/><circle cx="95" cy="36" r="1.1"/><circle cx="104" cy="36" r="1.1"/><circle cx="113" cy="36" r="1.1"/><circle cx="122" cy="36" r="1.1"/><circle cx="140" cy="36" r="1.1"/><circle cx="149" cy="36" r="1.1"/><circle cx="185" cy="36" r="1.1"/><circle cx="203" cy="36" r="1.1"/><circle cx="221" cy="36" r="1.1"/><circle cx="230" cy="36" r="1.1"/><circle cx="239" cy="36" r="1.1"/><circle cx="248" cy="36" r="1.1"/><circle cx="266" cy="36" r="1.1"/><circle cx="293" cy="36" r="1.1"/><circle cx="302" cy="36" r="1.1"/><circle cx="311" cy="36" r="1.1"/><circle cx="320" cy="36" r="1.1"/><circle cx="329" cy="36" r="1.1"/><circle cx="347" cy="36" r="1.1"/><circle cx="356" cy="36" r="1.1"/><circle cx="374" cy="36" r="1.1"/><circle cx="383" cy="36" r="1.1"/><circle cx="23" cy="45" r="1.1"/><circle cx="41" cy="45" r="1.1"/><circle cx="68" cy="45" r="1.1"/><circle cx="86" cy="45" r="1.1"/><circle cx="95" cy="45" r="1.1"/><circle cx="113" cy="45" r="1.1"/><circle cx="122" cy="45" r="1.1"/><circle cx="131" cy="45" r="1.1"/><circle cx="176" cy="45" r="1.1"/><circle cx="212" cy="45" r="1.1"/><circle cx="239" cy="45" r="1.1"/><circle cx="257" cy="45" r="1.1"/><circle cx="302" cy="45" r="1.1"/><circle cx="311" cy="45" r="1.1"/><circle cx="329" cy="45" r="1.1"/><circle cx="338" cy="45" r="1.1"/><circle cx="347" cy="45" r="1.1"/><circle cx="356" cy="45" r="1.1"/><circle cx="365" cy="45" r="1.1"/><circle cx="383" cy="45" r="1.1"/><circle cx="392" cy="45" r="1.1"/><circle cx="14" cy="54" r="1.1"/><circle cx="32" cy="54" r="1.1"/><circle cx="41" cy="54" r="1.1"/><circle cx="50" cy="54" r="1.1"/><circle cx="86" cy="54" r="1.1"/><circle cx="95" cy="54" r="1.1"/><circle cx="104" cy="54" r="1.1"/><circle cx="131" cy="54" r="1.1"/><circle cx="140" cy="54" r="1.1"/><circle cx="149" cy="54" r="1.1"/><circle cx="158" cy="54" r="1.1"/><circle cx="167" cy="54" r="1.1"/><circle cx="185" cy="54" r="1.1"/><circle cx="194" cy="54" r="1.1"/><circle cx="203" cy="54" r="1.1"/><circle cx="212" cy="54" r="1.1"/><circle cx="248" cy="54" r="1.1"/><circle cx="275" cy="54" r="1.1"/><circle cx="320" cy="54" r="1.1"/><circle cx="329" cy="54" r="1.1"/><circle cx="338" cy="54" r="1.1"/><circle cx="356" cy="54" r="1.1"/><circle cx="365" cy="54" r="1.1"/><circle cx="374" cy="54" r="1.1"/><circle cx="383" cy="54" r="1.1"/><circle cx="392" cy="54" r="1.1"/><circle cx="14" cy="63" r="1.1"/><circle cx="23" cy="63" r="1.1"/><circle cx="32" cy="63" r="1.1"/><circle cx="41" cy="63" r="1.1"/><circle cx="50" cy="63" r="1.1"/><circle cx="59" cy="63" r="1.1"/><circle cx="86" cy="63" r="1.1"/><circle cx="95" cy="63" r="1.1"/><circle cx="104" cy="63" r="1.1"/><circle cx="113" cy="63" r="1.1"/><circle cx="122" cy="63" r="1.1"/><circle cx="149" cy="63" r="1.1"/><circle cx="158" cy="63" r="1.1"/><circle cx="167" cy="63" r="1.1"/><circle cx="176" cy="63" r="1.1"/><circle cx="185" cy="63" r="1.1"/><circle cx="194" cy="63" r="1.1"/><circle cx="212" cy="63" r="1.1"/><circle cx="221" cy="63" r="1.1"/><circle cx="239" cy="63" r="1.1"/><circle cx="248" cy="63" r="1.1"/><circle cx="257" cy="63" r="1.1"/><circle cx="266" cy="63" r="1.1"/><circle cx="275" cy="63" r="1.1"/><circle cx="311" cy="63" r="1.1"/><circle cx="320" cy="63" r="1.1"/><circle cx="329" cy="63" r="1.1"/><circle cx="347" cy="63" r="1.1"/><circle cx="365" cy="63" r="1.1"/><circle cx="374" cy="63" r="1.1"/><circle cx="50" cy="72" r="1.1"/><circle cx="59" cy="72" r="1.1"/><circle cx="68" cy="72" r="1.1"/><circle cx="77" cy="72" r="1.1"/><circle cx="86" cy="72" r="1.1"/><circle cx="95" cy="72" r="1.1"/><circle cx="104" cy="72" r="1.1"/><circle cx="131" cy="72" r="1.1"/><circle cx="167" cy="72" r="1.1"/><circle cx="176" cy="72" r="1.1"/><circle cx="185" cy="72" r="1.1"/><circle cx="194" cy="72" r="1.1"/><circle cx="203" cy="72" r="1.1"/><circle cx="239" cy="72" r="1.1"/><circle cx="266" cy="72" r="1.1"/><circle cx="311" cy="72" r="1.1"/><circle cx="320" cy="72" r="1.1"/><circle cx="338" cy="72" r="1.1"/><circle cx="365" cy="72" r="1.1"/><circle cx="374" cy="72" r="1.1"/><circle cx="14" cy="81" r="1.1"/><circle cx="23" cy="81" r="1.1"/><circle cx="32" cy="81" r="1.1"/><circle cx="59" cy="81" r="1.1"/><circle cx="95" cy="81" r="1.1"/><circle cx="104" cy="81" r="1.1"/><circle cx="113" cy="81" r="1.1"/><circle cx="122" cy="81" r="1.1"/><circle cx="149" cy="81" r="1.1"/><circle cx="167" cy="81" r="1.1"/><circle cx="194" cy="81" r="1.1"/><circle cx="203" cy="81" r="1.1"/><circle cx="212" cy="81" r="1.1"/><circle cx="221" cy="81" r="1.1"/><circle cx="239" cy="81" r="1.1"/><circle cx="248" cy="81" r="1.1"/><circle cx="257" cy="81" r="1.1"/><circle cx="275" cy="81" r="1.1"/><circle cx="284" cy="81" r="1.1"/><circle cx="311" cy="81" r="1.1"/><circle cx="329" cy="81" r="1.1"/><circle cx="338" cy="81" r="1.1"/><circle cx="347" cy="81" r="1.1"/><circle cx="356" cy="81" r="1.1"/><circle cx="365" cy="81" r="1.1"/><circle cx="374" cy="81" r="1.1"/><circle cx="383" cy="81" r="1.1"/><circle cx="14" cy="90" r="1.1"/><circle cx="23" cy="90" r="1.1"/><circle cx="50" cy="90" r="1.1"/><circle cx="59" cy="90" r="1.1"/><circle cx="86" cy="90" r="1.1"/><circle cx="104" cy="90" r="1.1"/><circle cx="113" cy="90" r="1.1"/><circle cx="131" cy="90" r="1.1"/><circle cx="167" cy="90" r="1.1"/><circle cx="185" cy="90" r="1.1"/><circle cx="194" cy="90" r="1.1"/><circle cx="212" cy="90" r="1.1"/><circle cx="221" cy="90" r="1.1"/><circle cx="230" cy="90" r="1.1"/><circle cx="275" cy="90" r="1.1"/><circle cx="311" cy="90" r="1.1"/><circle cx="320" cy="90" r="1.1"/><circle cx="329" cy="90" r="1.1"/><circle cx="338" cy="90" r="1.1"/><circle cx="347" cy="90" r="1.1"/><circle cx="356" cy="90" r="1.1"/><circle cx="392" cy="90" r="1.1"/><circle cx="32" cy="99" r="1.1"/><circle cx="59" cy="99" r="1.1"/><circle cx="77" cy="99" r="1.1"/><circle cx="86" cy="99" r="1.1"/><circle cx="113" cy="99" r="1.1"/><circle cx="122" cy="99" r="1.1"/><circle cx="131" cy="99" r="1.1"/><circle cx="140" cy="99" r="1.1"/><circle cx="149" cy="99" r="1.1"/><circle cx="158" cy="99" r="1.1"/><circle cx="176" cy="99" r="1.1"/><circle cx="194" cy="99" r="1.1"/><circle cx="203" cy="99" r="1.1"/><circle cx="212" cy="99" r="1.1"/><circle cx="230" cy="99" r="1.1"/><circle cx="239" cy="99" r="1.1"/><circle cx="275" cy="99" r="1.1"/><circle cx="284" cy="99" r="1.1"/><circle cx="293" cy="99" r="1.1"/><circle cx="311" cy="99" r="1.1"/><circle cx="320" cy="99" r="1.1"/><circle cx="329" cy="99" r="1.1"/><circle cx="356" cy="99" r="1.1"/><circle cx="365" cy="99" r="1.1"/><circle cx="14" cy="108" r="1.1"/><circle cx="23" cy="108" r="1.1"/><circle cx="41" cy="108" r="1.1"/><circle cx="50" cy="108" r="1.1"/><circle cx="86" cy="108" r="1.1"/><circle cx="104" cy="108" r="1.1"/><circle cx="122" cy="108" r="1.1"/><circle cx="131" cy="108" r="1.1"/><circle cx="158" cy="108" r="1.1"/><circle cx="167" cy="108" r="1.1"/><circle cx="176" cy="108" r="1.1"/><circle cx="185" cy="108" r="1.1"/><circle cx="194" cy="108" r="1.1"/><circle cx="203" cy="108" r="1.1"/><circle cx="212" cy="108" r="1.1"/><circle cx="221" cy="108" r="1.1"/><circle cx="230" cy="108" r="1.1"/><circle cx="239" cy="108" r="1.1"/><circle cx="257" cy="108" r="1.1"/><circle cx="266" cy="108" r="1.1"/><circle cx="275" cy="108" r="1.1"/><circle cx="284" cy="108" r="1.1"/><circle cx="293" cy="108" r="1.1"/><circle cx="302" cy="108" r="1.1"/><circle cx="311" cy="108" r="1.1"/><circle cx="338" cy="108" r="1.1"/><circle cx="347" cy="108" r="1.1"/><circle cx="365" cy="108" r="1.1"/><circle cx="383" cy="108" r="1.1"/><circle cx="392" cy="108" r="1.1"/><circle cx="23" cy="117" r="1.1"/><circle cx="32" cy="117" r="1.1"/><circle cx="59" cy="117" r="1.1"/><circle cx="95" cy="117" r="1.1"/><circle cx="104" cy="117" r="1.1"/><circle cx="113" cy="117" r="1.1"/><circle cx="122" cy="117" r="1.1"/><circle cx="131" cy="117" r="1.1"/><circle cx="149" cy="117" r="1.1"/><circle cx="158" cy="117" r="1.1"/><circle cx="167" cy="117" r="1.1"/><circle cx="203" cy="117" r="1.1"/><circle cx="212" cy="117" r="1.1"/><circle cx="221" cy="117" r="1.1"/><circle cx="230" cy="117" r="1.1"/><circle cx="239" cy="117" r="1.1"/><circle cx="248" cy="117" r="1.1"/><circle cx="257" cy="117" r="1.1"/><circle cx="284" cy="117" r="1.1"/><circle cx="293" cy="117" r="1.1"/><circle cx="311" cy="117" r="1.1"/><circle cx="320" cy="117" r="1.1"/><circle cx="329" cy="117" r="1.1"/><circle cx="338" cy="117" r="1.1"/><circle cx="347" cy="117" r="1.1"/><circle cx="356" cy="117" r="1.1"/><circle cx="365" cy="117" r="1.1"/><circle cx="374" cy="117" r="1.1"/><circle cx="383" cy="117" r="1.1"/><circle cx="392" cy="117" r="1.1"/><circle cx="14" cy="126" r="1.1"/><circle cx="23" cy="126" r="1.1"/><circle cx="32" cy="126" r="1.1"/><circle cx="41" cy="126" r="1.1"/><circle cx="50" cy="126" r="1.1"/><circle cx="59" cy="126" r="1.1"/><circle cx="77" cy="126" r="1.1"/><circle cx="122" cy="126" r="1.1"/><circle cx="131" cy="126" r="1.1"/><circle cx="149" cy="126" r="1.1"/><circle cx="176" cy="126" r="1.1"/><circle cx="230" cy="126" r="1.1"/><circle cx="239" cy="126" r="1.1"/><circle cx="248" cy="126" r="1.1"/><circle cx="320" cy="126" r="1.1"/><circle cx="329" cy="126" r="1.1"/><circle cx="338" cy="126" r="1.1"/><circle cx="347" cy="126" r="1.1"/><circle cx="356" cy="126" r="1.1"/><circle cx="23" cy="135" r="1.1"/><circle cx="32" cy="135" r="1.1"/><circle cx="59" cy="135" r="1.1"/><circle cx="68" cy="135" r="1.1"/><circle cx="86" cy="135" r="1.1"/><circle cx="104" cy="135" r="1.1"/><circle cx="113" cy="135" r="1.1"/><circle cx="122" cy="135" r="1.1"/><circle cx="140" cy="135" r="1.1"/><circle cx="167" cy="135" r="1.1"/><circle cx="176" cy="135" r="1.1"/><circle cx="185" cy="135" r="1.1"/><circle cx="230" cy="135" r="1.1"/><circle cx="239" cy="135" r="1.1"/><circle cx="248" cy="135" r="1.1"/><circle cx="266" cy="135" r="1.1"/><circle cx="284" cy="135" r="1.1"/><circle cx="293" cy="135" r="1.1"/><circle cx="302" cy="135" r="1.1"/><circle cx="338" cy="135" r="1.1"/><circle cx="347" cy="135" r="1.1"/><circle cx="356" cy="135" r="1.1"/><circle cx="365" cy="135" r="1.1"/><circle cx="374" cy="135" r="1.1"/><circle cx="392" cy="135" r="1.1"/><circle cx="32" cy="144" r="1.1"/><circle cx="41" cy="144" r="1.1"/><circle cx="68" cy="144" r="1.1"/><circle cx="77" cy="144" r="1.1"/><circle cx="86" cy="144" r="1.1"/><circle cx="104" cy="144" r="1.1"/><circle cx="122" cy="144" r="1.1"/><circle cx="131" cy="144" r="1.1"/><circle cx="149" cy="144" r="1.1"/><circle cx="167" cy="144" r="1.1"/><circle cx="194" cy="144" r="1.1"/><circle cx="212" cy="144" r="1.1"/><circle cx="221" cy="144" r="1.1"/><circle cx="230" cy="144" r="1.1"/><circle cx="239" cy="144" r="1.1"/><circle cx="248" cy="144" r="1.1"/><circle cx="257" cy="144" r="1.1"/><circle cx="266" cy="144" r="1.1"/><circle cx="275" cy="144" r="1.1"/><circle cx="284" cy="144" r="1.1"/><circle cx="302" cy="144" r="1.1"/><circle cx="329" cy="144" r="1.1"/><circle cx="365" cy="144" r="1.1"/><circle cx="374" cy="144" r="1.1"/><circle cx="383" cy="144" r="1.1"/></g><g class="sg-cones" filter="url(#sgBlur)"><polygon class="sg-cone c1" points="70,22 82,22 210,232 140,232" fill="url(#sgConeR)"/><polygon class="sg-cone c2" points="194,22 206,22 245,232 155,232" fill="url(#sgCone)"/><polygon class="sg-cone c3" points="318,22 330,22 260,232 190,232" fill="url(#sgConeR)"/></g><g stroke="#3a3346" stroke-width="1.4" fill="none"><line x1="0" y1="14" x2="400" y2="14"/><line x1="0" y1="24" x2="400" y2="24"/><line x1="0" y1="14" x2="12" y2="24"/><line x1="12" y1="14" x2="24" y2="24"/><line x1="24" y1="14" x2="36" y2="24"/><line x1="36" y1="14" x2="48" y2="24"/><line x1="48" y1="14" x2="60" y2="24"/><line x1="60" y1="14" x2="72" y2="24"/><line x1="72" y1="14" x2="84" y2="24"/><line x1="84" y1="14" x2="96" y2="24"/><line x1="96" y1="14" x2="108" y2="24"/><line x1="108" y1="14" x2="120" y2="24"/><line x1="120" y1="14" x2="132" y2="24"/><line x1="132" y1="14" x2="144" y2="24"/><line x1="144" y1="14" x2="156" y2="24"/><line x1="156" y1="14" x2="168" y2="24"/><line x1="168" y1="14" x2="180" y2="24"/><line x1="180" y1="14" x2="192" y2="24"/><line x1="192" y1="14" x2="204" y2="24"/><line x1="204" y1="14" x2="216" y2="24"/><line x1="216" y1="14" x2="228" y2="24"/><line x1="228" y1="14" x2="240" y2="24"/><line x1="240" y1="14" x2="252" y2="24"/><line x1="252" y1="14" x2="264" y2="24"/><line x1="264" y1="14" x2="276" y2="24"/><line x1="276" y1="14" x2="288" y2="24"/><line x1="288" y1="14" x2="300" y2="24"/><line x1="300" y1="14" x2="312" y2="24"/><line x1="312" y1="14" x2="324" y2="24"/><line x1="324" y1="14" x2="336" y2="24"/><line x1="336" y1="14" x2="348" y2="24"/><line x1="348" y1="14" x2="360" y2="24"/><line x1="360" y1="14" x2="372" y2="24"/><line x1="372" y1="14" x2="384" y2="24"/><line x1="384" y1="14" x2="396" y2="24"/><line x1="396" y1="14" x2="408" y2="24"/></g><rect x="68" y="22" width="16" height="9" rx="2" fill="#1d1826"/><ellipse cx="76" cy="31" rx="6" ry="2.4" fill="#ff9db0"/><rect x="192" y="22" width="16" height="9" rx="2" fill="#1d1826"/><ellipse cx="200" cy="31" rx="6" ry="2.4" fill="#fff1d0"/><rect x="316" y="22" width="16" height="9" rx="2" fill="#1d1826"/><ellipse cx="324" cy="31" rx="6" ry="2.4" fill="#ff9db0"/><rect x="0" y="226" width="400" height="24" fill="#0e0b15"/><rect x="0" y="224" width="400" height="3" fill="#d9a036" opacity=".55"/><ellipse cx="200" cy="228" rx="78" ry="10" fill="url(#sgSpot)"/><g fill="#08070d"><path d="M180 143 C170 150 163 175 160 226 L176 226 C172 196 176 166 186 150 Z" opacity=".75"/><circle cx="186" cy="152" r="9.5"/><path d="M181 162 C186 159 191 159 195 163 L198 186 C204 202 210 214 214 228 L158 228 C163 214 170 200 177 186 Z"/><circle cx="219" cy="146" r="10.5"/><path d="M203 166 C212 159 227 159 235 166 L238 200 L232 201 L230 228 L222 228 L220 204 L218 228 L210 228 L208 201 L201 200 Z"/><path d="M196 180 C200 186 205 186 205 182 L203 176 Z"/></g><circle cx="198" cy="184" r="4" fill="#e0536d"/><circle cx="195" cy="181" r="2.4" fill="#f4c668"/><g fill="#040408"><circle cx="-6" cy="244" r="9.1"/><rect x="-21" y="250" width="29" height="30" rx="8"/><circle cx="13" cy="243" r="8.8"/><rect x="-1" y="249" width="28" height="30" rx="8"/><circle cx="35" cy="245" r="8.7"/><rect x="21" y="251" width="28" height="30" rx="8"/><path d="M39 247 L43.55993402733765 199 L39.55993402733765 201 L34 249 Z"/><circle cx="54" cy="249" r="10.7"/><rect x="37" y="256" width="34" height="30" rx="8"/><circle cx="76" cy="251" r="9.6"/><rect x="60" y="258" width="31" height="30" rx="8"/><circle cx="93" cy="249" r="9.4"/><rect x="78" y="256" width="30" height="30" rx="8"/><circle cx="114" cy="247" r="9.5"/><rect x="99" y="254" width="30" height="30" rx="8"/><circle cx="135" cy="245" r="9.4"/><rect x="120" y="252" width="30" height="30" rx="8"/><path d="M139 247 L145.2981742306592 200 L141.2981742306592 202 L134 249 Z"/><circle cx="157" cy="247" r="9.2"/><rect x="143" y="253" width="29" height="30" rx="8"/><path d="M161 249 L171.46939118669405 203 L167.46939118669405 205 L156 251 Z"/><circle cx="177" cy="245" r="9.9"/><rect x="161" y="252" width="32" height="30" rx="8"/><path d="M181 247 L191.22996563061696 208 L187.22996563061696 210 L176 249 Z"/><circle cx="197" cy="248" r="11.0"/><rect x="180" y="256" width="35" height="30" rx="8"/><circle cx="215" cy="246" r="8.7"/><rect x="201" y="252" width="28" height="30" rx="8"/><path d="M211 248 L204.37804060904537 209 L208.37804060904537 211 L216 250 Z"/><circle cx="235" cy="246" r="10.7"/><rect x="218" y="253" width="34" height="30" rx="8"/><circle cx="255" cy="249" r="10.2"/><rect x="238" y="256" width="33" height="30" rx="8"/><path d="M259 251 L265.84564956371617 203 L261.84564956371617 205 L254 253 Z"/><circle cx="272" cy="247" r="9.7"/><rect x="257" y="254" width="31" height="30" rx="8"/><path d="M268 249 L265.2800661892682 209 L269.2800661892682 211 L273 251 Z"/><circle cx="296" cy="249" r="9.2"/><rect x="281" y="255" width="29" height="30" rx="8"/><circle cx="319" cy="243" r="8.4"/><rect x="306" y="249" width="27" height="30" rx="8"/><circle cx="342" cy="250" r="10.9"/><rect x="324" y="258" width="35" height="30" rx="8"/><circle cx="359" cy="251" r="10.6"/><rect x="342" y="258" width="34" height="30" rx="8"/><circle cx="378" cy="244" r="8.7"/><rect x="364" y="250" width="28" height="30" rx="8"/><path d="M374 246 L364.8322596924659 209 L368.8322596924659 211 L379 248 Z"/><circle cx="399" cy="243" r="8.0"/><rect x="386" y="249" width="26" height="30" rx="8"/></g><g class="sg-sticks"><g class="sg-stick" style="--d:0.00s"><rect x="40.0" y="190" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="41.6" cy="192" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:0.23s"><rect x="141.7" y="191" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="143.3" cy="193" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:0.46s"><rect x="167.9" y="194" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="169.5" cy="196" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:0.69s"><rect x="187.6" y="199" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="189.2" cy="201" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:0.92s"><rect x="204.8" y="200" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="206.4" cy="202" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:1.15s"><rect x="262.2" y="194" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="263.8" cy="196" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:1.38s"><rect x="265.7" y="200" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="267.3" cy="202" r="8" fill="url(#sgStick)"/></g><g class="sg-stick" style="--d:0.21s"><rect x="365.2" y="200" width="3.2" height="10" rx="1.6" fill="#ffe7b0"/><circle cx="366.8" cy="202" r="8" fill="url(#sgStick)"/></g></g></svg></div>
 
       <div class="ticket-meta-grid">
-        <div class="meta-cell">
-          <div class="meta-k">Tanggal</div>
-          <div class="meta-v">20 DES 26</div>
-        </div>
-        <div class="meta-cell">
-          <div class="meta-k">Gate Open</div>
-          <div class="meta-v">08:00 WIB</div>
-        </div>
-        <div class="meta-cell">
-          <div class="meta-k">Section</div>
-          <div class="meta-v">ROYAL VIP</div>
-        </div>
-        <div class="meta-cell">
-          <div class="meta-k">Seat</div>
-          <div class="meta-v">A-01 / FREE</div>
-        </div>
+        <div class="meta-cell"><div class="meta-k">Tanggal</div><div class="meta-v">20 DES 26</div></div>
+        <div class="meta-cell"><div class="meta-k">Gate Open</div><div class="meta-v">08:00 WIB</div></div>
+        <div class="meta-cell"><div class="meta-k">Section</div><div class="meta-v">ROYAL VIP</div></div>
+        <div class="meta-cell"><div class="meta-k">Seat</div><div class="meta-v">A-01 / FREE</div></div>
       </div>
 
       <div class="perforation"><div class="perforation-line"></div></div>
 
       <div class="countdown-box">
-        <div class="countdown-label">Hitung Mundur Menuju Showtime</div>
-        <div class="countdown-grid">
-          <div class="cd-item"><div class="cd-num" id="cd-days">12</div><div class="cd-unit">Hari</div></div>
-          <div class="cd-item"><div class="cd-num" id="cd-hours">08</div><div class="cd-unit">Jam</div></div>
-          <div class="cd-item"><div class="cd-num" id="cd-mins">45</div><div class="cd-unit">Menit</div></div>
-          <div class="cd-item"><div class="cd-num" id="cd-secs">30</div><div class="cd-unit">Detik</div></div>
+        <div class="countdown-label">Showtime dalam</div>
+        <div class="led-board">
+          <div class="cd-item"><div class="cd-num" id="cd-days">00</div><div class="cd-unit">Hari</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">Jam</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-mins">00</div><div class="cd-unit">Menit</div></div>
+          <div class="cd-item"><div class="cd-num" id="cd-secs">00</div><div class="cd-unit">Detik</div></div>
         </div>
       </div>
     </section>
@@ -1223,14 +1829,16 @@
     </section>
 
     <!-- 3. CONCERT SETLIST (JADWAL ACARA) -->
-    <section class="ticket-sheet reveal" id="sec-jadwal">
+    <section class="ticket-sheet screen-sheet reveal" id="sec-jadwal">
       <div class="sec-pad">
         <div class="sec-kicker">Official Setlist &amp; Venue</div>
         <h3 class="sec-heading">Susunan Pertunjukan</h3>
         <p class="sec-desc">Pastikan tiket Anda siap sebelum pintu gerbang dibuka. Berikut jadwal lengkap rangkaian acara kami:</p>
 
         <div class="setlist-item">
-          <span class="set-badge">Act I • Sacred Opening</span>
+          <div class="track-no">01</div>
+          <div class="track-body">
+          <span class="set-badge">Sacred Opening · 2 jam</span>
           <h4 class="set-title">Akad Nikah</h4>
           <div class="set-meta">
             <strong>Minggu, 20 Desember 2026</strong><br />
@@ -1241,10 +1849,13 @@
             <a class="btn-mini" href="https://maps.google.com/?q=Balai+Sarbini+Jakarta" target="_blank" rel="noopener">&#128205; Buka Google Maps</a>
             <button class="btn-mini" type="button" onclick="downloadICS('Akad Nikah Raisa & Dimas', '20261220T010000Z', '20261220T030000Z')">&#128197; Simpan Kalender</button>
           </div>
+          </div>
         </div>
 
         <div class="setlist-item encore">
-          <span class="set-badge">Act II • Grand Concert Reception</span>
+          <div class="track-no">02</div>
+          <div class="track-body">
+          <span class="set-badge">Grand Reception · 3 jam</span>
           <h4 class="set-title">Resepsi &amp; Intimate Gala</h4>
           <div class="set-meta">
             <strong>Minggu, 20 Desember 2026</strong><br />
@@ -1255,6 +1866,7 @@
             <a class="btn-mini" href="https://maps.google.com/?q=Balai+Sarbini+Jakarta" target="_blank" rel="noopener">&#128205; Petunjuk Arah</a>
             <button class="btn-mini" type="button" onclick="downloadICS('Resepsi Konser Cinta Raisa & Dimas', '20261220T043000Z', '20261220T073000Z')">&#128197; Simpan Kalender</button>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1262,28 +1874,29 @@
     <!-- 4. TOUR HISTORY (KISAH CINTA) & GALLERY -->
     <section class="ticket-sheet reveal" id="sec-kisah">
       <div class="sec-pad">
-        <div class="sec-kicker">Discography of Us</div>
+        <div class="sec-kicker">Tour Dates · Discography of Us</div>
         <h3 class="sec-heading">Perjalanan Tur Cinta</h3>
         <p class="sec-desc">Empat babak perjalanan yang membawa kami hingga ke panggung pelaminan hari ini.</p>
 
         <div class="timeline">
           <div class="tl-node">
-            <div class="tl-year">TRACK 01 • OKTOBER 2021</div>
+            <div class="tl-year"><b>OKT 2021</b><span>Opening Night</span></div>
             <div class="tl-title">First Soundcheck di Festival Musik Kampus</div>
             <div class="tl-text">Pertemuan tak sengaja di balik panggung saat sama-sama menjadi panitia acara akustik tahunan.</div>
           </div>
           <div class="tl-node">
-            <div class="tl-year">TRACK 02 • JUNI 2023</div>
+            <div class="tl-year"><b>JUN 2023</b><span>First Duet</span></div>
             <div class="tl-title">Duet Pertama &amp; Komitmen</div>
             <div class="tl-text">Setelah dua tahun berteman dan berbagi playlist favorit, kami sepakat melangkah dalam satu irama.</div>
           </div>
           <div class="tl-node">
-            <div class="tl-year">TRACK 03 • AGUSTUS 2025</div>
+            <div class="tl-year"><b>AGU 2025</b><span>The Proposal</span></div>
             <div class="tl-title">Lamaran di Bawah Langit Senja</div>
             <div class="tl-text">Di hadapan kedua keluarga besar, sebuah cincin disematkan sebagai janji menuju konser seumur hidup.</div>
           </div>
-          <div class="tl-node">
-            <div class="tl-year">TRACK 04 • DESEMBER 2026</div>
+          <div class="tl-node finale">
+            <span class="tl-stamp" aria-hidden="true">Sold Out</span>
+            <div class="tl-year"><b>DES 2026</b><span>Grand Finale</span></div>
             <div class="tl-title">The Grand Finale: Hari Pernikahan</div>
             <div class="tl-text">Babak baru dimulai secara resmi—menjadi pasangan sehidup semati dengan restu Anda semua.</div>
           </div>
@@ -1311,7 +1924,7 @@
     </section>
 
     <!-- 5. DRESS CODE & DIGITAL GIFT -->
-    <section class="ticket-sheet reveal">
+    <section class="ticket-sheet screen-sheet reveal" id="sec-hadiah">
       <div class="sec-pad">
         <div class="sec-kicker">Audience Dress Code &amp; Gift</div>
         <h3 class="sec-heading">Panduan Tamu VIP</h3>
@@ -1366,12 +1979,14 @@
           <button class="btn-submit" type="submit">Kirim Konfirmasi &amp; Ucapan</button>
         </form>
 
+        <div class="chant-led" aria-hidden="true"><div class="chant-track" id="chantTrack"></div></div>
         <div class="wishes-list" id="wishesList"></div>
       </div>
 
       <div class="perforation"><div class="perforation-line"></div></div>
 
       <div class="ticket-stub-footer">
+        <div class="checkin-stamp" id="checkinStamp" aria-hidden="true">Checked In<small id="checkinName"></small></div>
         <div class="barcode-bars" aria-hidden="true"></div>
         <div class="stub-code">VIP-20122026-RAISA-DIMAS-ADMIT-ONE</div>
       </div>
@@ -1404,7 +2019,9 @@
     if (guestParam) {
       document.getElementById('guestNameCover').textContent = guestParam;
       document.getElementById('namaTamu').value = guestParam;
+      document.getElementById('stubChipName').textContent = guestParam;
     }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 2. Generate Floating Stage Sparkles
     const pContainer = document.getElementById('particles-container');
@@ -1423,14 +2040,82 @@
     // 3. Gentle Web Audio Ambient Chord Backsound (Zero external MP3 dependency!)
     let audioCtx = null;
     let isPlaying = false;
+
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function noiseBuffer(ctx, seconds) {
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        // derau kasar dengan "serat" acak supaya terdengar seperti kertas, bukan desis
+        const grain = Math.random() < 0.08 ? 1 : 0.35;
+        data[i] = (Math.random() * 2 - 1) * grain;
+      }
+      return buf;
+    }
+
+    // Bunyi kertas disobek
+    function playTear() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(ctx, 0.42);
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(1600, now);
+      bp.frequency.linearRampToValueAtTime(3600, now + 0.38);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.5, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      src.start(now);
+    }
+
+    // Dentuman lampu panggung menyala + sorak penonton yang membesar
+    function playShowStart() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [0.15, 0.4, 0.65].forEach((t) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(130, now + t);
+        o.frequency.exponentialRampToValueAtTime(42, now + t + 0.28);
+        g.gain.setValueAtTime(0.55, now + t);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.34);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + t); o.stop(now + t + 0.36);
+      });
+      const crowd = ctx.createBufferSource();
+      crowd.buffer = noiseBuffer(ctx, 2.6);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'bandpass';
+      lp.frequency.value = 900;
+      lp.Q.value = 0.5;
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.0001, now + 0.5);
+      cg.gain.exponentialRampToValueAtTime(0.09, now + 1.3);
+      cg.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+      crowd.connect(lp); lp.connect(cg); cg.connect(ctx.destination);
+      crowd.start(now + 0.5);
+    }
     let chordTimer = null;
 
     function playAmbientNote() {
       if (!isPlaying) return;
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!getCtx()) return;
 
       const chords = [
         [261.63, 329.63, 392.00, 493.88], // Cmaj7
@@ -1476,11 +2161,64 @@
 
     document.getElementById('musicToggle').addEventListener('click', () => toggleMusic(false));
 
-    // 4. Open Cover Curtain
-    document.getElementById('btnOpenTicket').addEventListener('click', () => {
-      document.getElementById('coverGate').classList.add('opened');
-      toggleMusic(true);
-      triggerReveals();
+    // 4. Sobek tiket: tarik sobekan ke bawah (atau ketuk / Enter) → tirai terbuka, lampu menyala
+    const gate = document.getElementById('coverGate');
+    const stub = document.getElementById('btnOpenTicket');
+    const stubChip = document.getElementById('stubChip');
+    let opened = false;
+    let dragStartY = null;
+    let dragged = false;
+
+    document.documentElement.style.overflow = 'hidden';
+
+    function tearTicket() {
+      if (opened) return;
+      opened = true;
+      gate.classList.add('torn');
+      playTear();
+      if (navigator.vibrate) navigator.vibrate([18, 30, 12]);
+      const slow = reduceMotion ? 0.2 : 1;
+      setTimeout(() => {
+        gate.classList.add('open');
+        playShowStart();
+        toggleMusic(true);
+      }, 450 * slow);
+      setTimeout(() => {
+        gate.classList.add('done');
+        document.documentElement.style.overflow = '';
+        stubChip.classList.add('show');
+      }, 2000 * slow);
+    }
+
+    stub.addEventListener('pointerdown', (e) => {
+      if (opened) return;
+      dragStartY = e.clientY;
+      dragged = false;
+      stub.setPointerCapture(e.pointerId);
+      stub.classList.add('stub-dragging');
+    });
+
+    stub.addEventListener('pointermove', (e) => {
+      if (dragStartY === null || opened) return;
+      const dy = Math.max(0, e.clientY - dragStartY);
+      if (dy > 6) dragged = true;
+      stub.style.transform = `translateY(${dy * 0.55}px) rotate(${Math.min(dy * 0.07, 7)}deg)`;
+      if (dy > 80) tearTicket();
+    });
+
+    function endDrag() {
+      if (dragStartY === null) return;
+      dragStartY = null;
+      stub.classList.remove('stub-dragging');
+      if (!opened) stub.style.transform = '';
+    }
+    stub.addEventListener('pointerup', endDrag);
+    stub.addEventListener('pointercancel', endDrag);
+
+    // Ketuk biasa atau keyboard tetap membuka; tarikan yang belum cukup jauh tidak.
+    stub.addEventListener('click', () => {
+      if (dragged) { dragged = false; return; }
+      tearTicket();
     });
 
     // 5. Live Countdown Timer (Target: Dec 20, 2026 08:00 WIB)
@@ -1492,10 +2230,20 @@
       const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const m = Math.floor((diff / (1000 * 60)) % 60);
       const s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      setLed('cd-days', d);
+      setLed('cd-hours', h);
+      setLed('cd-mins', m);
+      setLed('cd-secs', s);
+    }
+
+    function setLed(id, value) {
+      const el = document.getElementById(id);
+      const txt = String(value).padStart(2, '0');
+      if (el.textContent === txt) return;
+      el.textContent = txt;
+      el.classList.remove('flip');
+      void el.offsetWidth;
+      el.classList.add('flip');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -1537,20 +2285,37 @@
     ];
 
     const wishesList = document.getElementById('wishesList');
-    function renderWish(item, prepend = false) {
-      const div = document.createElement('div');
-      div.className = 'wish-item';
-      const isAbsent = item.status.toLowerCase().includes('berhalangan');
-      div.innerHTML = `
-        <div class="wish-top">
-          <span class="wish-author">${item.name}</span>
-          <span class="wish-status ${isAbsent ? 'absent' : ''}">${item.status}</span>
-        </div>
-        <p class="wish-msg">${item.msg}</p>
-      `;
-      if (prepend) wishesList.prepend(div);
-      else wishesList.appendChild(div);
+    const allWishes = [];
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
+
+    // Teks tamu dipasang lewat textContent, bukan innerHTML, supaya ?to= atau isi form tidak bisa menyisipkan HTML.
+    function renderWish(item, prepend = false) {
+      const div = el('div', 'wish-item');
+      const isAbsent = item.status.toLowerCase().includes('berhalangan');
+      const top = el('div', 'wish-top');
+      top.append(el('span', 'wish-author', item.name), el('span', 'wish-status' + (isAbsent ? ' absent' : ''), item.status));
+      div.append(top, el('p', 'wish-msg', item.msg));
+      if (prepend) { wishesList.prepend(div); allWishes.unshift(item); }
+      else { wishesList.appendChild(div); allWishes.push(item); }
+      updateChant();
+    }
+
+    const chantTrack = document.getElementById('chantTrack');
+    function updateChant() {
+      chantTrack.textContent = '';
+      const line = allWishes.slice(0, 8).map(w => `♥ ${w.name.toUpperCase()}: ${w.msg}`);
+      // isi digandakan supaya geser -50% menyambung mulus
+      [...line, ...line].forEach(t => chantTrack.append(el('span', '', t)));
+      const chars = line.join('').length;
+      chantTrack.style.setProperty('--dur', Math.max(24, chars * 0.12) + 's');
+    }
+
     initialWishes.forEach(w => renderWish(w));
 
     document.getElementById('rsvpForm').addEventListener('submit', (e) => {
@@ -1561,7 +2326,21 @@
       if (!name || !msg) return;
       renderWish({ name, status, msg }, true);
       document.getElementById('ucapanTamu').value = '';
-      showToast('Konfirmasi tiket & ucapan berhasil dikirim!');
+
+      // Stub yang dibawa sejak sampul kini dicap "checked in"
+      const absent = status.toLowerCase().includes('berhalangan');
+      const stamp = document.getElementById('checkinStamp');
+      stamp.firstChild.textContent = absent ? 'Doa Terkirim' : 'Checked In';
+      document.getElementById('checkinName').textContent = name.toUpperCase();
+      stamp.classList.remove('stamped');
+      void stamp.offsetWidth;
+      stamp.classList.add('stamped');
+      stubChip.classList.add('checked');
+      stubChip.querySelector('.stub-chip-k').textContent = absent ? '♥ TERKIRIM' : '✓ CHECKED IN';
+      document.getElementById('stubChipName').textContent = name;
+      if (navigator.vibrate) navigator.vibrate(25);
+      setTimeout(() => stamp.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 150);
+      showToast(absent ? 'Doa restu Anda terkirim. Terima kasih!' : 'Check-in berhasil! Sampai jumpa di venue.');
     });
 
     // 8. Utilities: Copy Text, Toast, Lightbox, ICS Calendar
