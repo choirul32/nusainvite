@@ -26,6 +26,12 @@ test('kode tidak dikenal atau kosong jatuh ke template bawaan', () => {
   assert.equal(templateUntuk('')?.kode, TEMPLATE_BAWAAN);
 });
 
+test('kode lama biru dialiaskan ke boarding-pass', () => {
+  daftarkanTemplate(buat('boarding-pass'));
+  assert.equal(templateUntuk('biru')?.kode, 'boarding-pass');
+  assert.equal(templateTersedia('biru'), true);
+});
+
 test('mendaftarkan kode yang sama dua kali tidak menggandakan entri', () => {
   const sebelum = daftarTerdaftar().length;
   daftarkanTemplate(buat(TEMPLATE_BAWAAN));

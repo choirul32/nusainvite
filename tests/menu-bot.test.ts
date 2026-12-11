@@ -67,7 +67,7 @@ test('/template memberi tombol Pilih ini per paket; /pesan tanpa argumen minta p
   await tanganiUpdate(deps, teks(TAMU, '/template'));
   assert.ok(dari('sendMessage').filter((p) => p.body.chat_id === TAMU).flatMap(data).includes('menu:/pilih boarding-pass'));
 
-  /* Katalog sekarang berisi 3 template (boarding-pass, biru, bunga), jadi /pesan tanpa
+  /* Katalog sekarang berisi 2 template (boarding-pass, bunga), jadi /pesan tanpa
      argumen tidak boleh menebak: bot harus meminta klien memilih dulu. */
   await tanganiUpdate(deps, tekan('menu:/pesan', TAMU));
   const [kosong] = await db.query<{ n: string }>(`select count(*)::text n from orders where tg_id = $1`, [TAMU]);

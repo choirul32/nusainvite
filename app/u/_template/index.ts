@@ -20,6 +20,18 @@ export const TEMPLATE_BAWAAN = 'boarding-pass';
 const daftar: EntriTemplate[] = [];
 const peta = new Map<string, EntriTemplate>();
 
+/* Kode lama yang masih dipakai undangan terbit. `biru` sekarang memakai komponen
+   `boarding-pass`, jadi baris template lamanya boleh dipensiunkan tanpa memutus
+   tautan yang sudah beredar. */
+const ALIAS: Record<string, string> = { biru: 'boarding-pass' };
+
+function cari(kode: string): EntriTemplate | null {
+  const langsung = peta.get(kode);
+  if (langsung) return langsung;
+  const kanonik = ALIAS[kode];
+  return kanonik ? peta.get(kanonik) ?? null : null;
+}
+
 /** Didaftarkan oleh berkas template di fase 2.2/2.3. Idempoten untuk hot reload. */
 export function daftarkanTemplate(entri: EntriTemplate): void {
   peta.set(entri.kode, entri);
@@ -30,7 +42,8 @@ export function daftarkanTemplate(entri: EntriTemplate): void {
 }
 
 export function templateUntuk(kode: string | null | undefined): EntriTemplate | null {
-  return peta.get(String(kode || TEMPLATE_BAWAAN)) ?? peta.get(TEMPLATE_BAWAAN) ?? null;
+  const diminta = String(kode || TEMPLATE_BAWAAN);
+  return cari(diminta) ?? cari(TEMPLATE_BAWAAN) ?? null;
 }
 
 export function daftarTerdaftar(): EntriTemplate[] {
@@ -38,5 +51,6 @@ export function daftarTerdaftar(): EntriTemplate[] {
 }
 
 export function templateTersedia(kode: string | null | undefined): boolean {
-  return peta.has(String(kode || ''));
+  const k = String(kode || '');
+  return k !== '' && cari(k) !== null;
 }

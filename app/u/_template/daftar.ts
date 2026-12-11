@@ -7,7 +7,6 @@
    3. daftarkan barisnya di tabel `templates` (migrasi baru) setelah komponennya teruji. */
 
 import './boarding-pass.tsx';
-import './biru.tsx';
 import './bunga.tsx';
 
 export {};

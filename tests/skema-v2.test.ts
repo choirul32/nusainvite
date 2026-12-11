@@ -50,11 +50,11 @@ test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013'
   for (const k of ['urutan', 'demo_slug']) assert.ok(nama.includes(k), `templates.${k} belum ada`);
 
   /* 0011 tidak menambah baris (komponennya belum ada saat itu). Baris biru/bunga masuk
-     di 0013, setelah app/u/_template/{biru,bunga}.tsx dibuat. */
+     di 0013; 0020 memensiunkan biru karena desainnya sekarang dipakai boarding-pass. */
   const rows = await db.query<{ kode: string; urutan: number }>(
     `select kode, urutan from templates where aktif order by urutan, id`,
   );
-  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'biru', 'bunga']);
+  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'bunga']);
   assert.equal(Number(rows[0].urutan), 0);
 });
 

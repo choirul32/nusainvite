@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { contohProps } from '@/app/u/_template/contoh';
-import { daftarTerdaftar, templateUntuk } from '@/app/u/_template/index';
+import { daftarTerdaftar } from '@/app/u/_template/index';
 import '@/app/u/_template/daftar';
 
 export const dynamic = 'force-dynamic';
@@ -17,21 +17,20 @@ export default async function HalamanTemplate({ searchParams }: {
   const s = await sesiAdminBaru();
   if (!s) return null;
   const p = await searchParams;
-  const kode = p.kode || 'boarding-pass';
+  /* `biru` adalah kode lama untuk komponen yang sekarang bernama boarding-pass. */
+  const diminta = p.kode || 'boarding-pass';
+  const kode = diminta === 'biru' ? 'boarding-pass' : diminta;
   const tampilkanTamu = p.tamu !== '0';
 
-  const entri = templateUntuk(kode);
   const props = contohProps({ tamu: tampilkanTamu, lengkap: true });
 
   /* Daftar diambil dari registry, bukan ditulis tangan: template yang belum punya komponen
      tidak boleh muncul di sini. */
   const daftar = daftarTerdaftar().map((t) => ({ kode: t.kode, nama: t.nama }));
 
-  /* Pencarian harus PERSIS. templateUntuk() punya fallback ke template bawaan demi ketahanan
-     runtime, tetapi fallback itu menyembunyikan kesalahan di halaman pratinjau: kode tak dikenal
-     akan tampil sebagai boarding pass, bukan pesan "belum ada komponen". */
+  /* Pencarian harus PERSIS: kode tak dikenal tampil sebagai pesan "belum ada komponen",
+     bukan diam-diam jatuh ke template bawaan. */
   const tepat = daftarTerdaftar().find((t) => t.kode === kode) ?? null;
-  void entri;
 
   return (
     <div>
