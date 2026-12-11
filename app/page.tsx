@@ -54,6 +54,15 @@ const TEMPLATE: Kartu[] = [
     orientasi: 'Portrait',
     ciri: ['Lampu galeri', 'Dinding geser', 'Mode malam'],
   },
+  {
+    kode: 'peta-petualangan',
+    nama: 'Peta Petualangan',
+    deskripsi: 'Gulungan peta bersegel dibuka, jejak tergambar sampai kastil. Tiap stage yang dilewati dapat cap checkpoint dan XP.',
+    gambar: '/preview/peta-petualangan.png',
+    demo: '/peta-petualangan',
+    orientasi: 'Portrait',
+    ciri: ['Gulungan peta', 'Checkpoint & XP', 'Peti harta'],
+  },
 ];
 
 export default function Katalog() {

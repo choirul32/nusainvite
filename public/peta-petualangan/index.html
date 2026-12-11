@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1614" />
+  <title>Quest: Happily Ever After — Petualangan Cinta Nadya &amp; Arka</title>
+  <meta name="description" content="Undangan pernikahan Nadya &amp; Arka bergaya peta petualangan. Minggu, 27 Desember 2026, Royal Ambarrukmo Yogyakarta." />
+  <style>
+    /* Font lokal: CSP situs memblokir Google Fonts (font-src 'self'). */
+    @font-face { font-family: 'Cinzel'; font-weight: 600 800; font-display: swap; src: url(font/cinzel.woff2) format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; font-display: swap; src: url(font/plus-jakarta-sans.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url(font/space-mono-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 700; font-display: swap; src: url(font/space-mono-700.woff2) format('woff2'); }
+
+    :root {
+      --hutan: #0b1614;
+      --hutan-2: #132622;
+      --hutan-3: #1c3530;
+      --perkamen: #fbf4e4;
+      --perkamen-2: #efe2c6;
+      --tinta: #241c15;
+      --tinta-2: #635343;
+      --emas: #d49b2a;
+      --emas-terang: #f7ca5b;
+      --zamrud: #267356;
+      --merah: #b83b3b;
+      --langit: #3b7ea1;
+      --garis: rgba(36, 28, 21, .16);
+      --fantasi: 'Cinzel', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh; overflow-x: hidden; color: var(--perkamen); font-family: var(--sans);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 155, 42, .12), transparent 42%),
+        radial-gradient(circle at 85% 40%, rgba(38, 115, 86, .16), transparent 46%),
+        radial-gradient(circle at 40% 92%, rgba(59, 126, 161, .12), transparent 50%),
+        var(--hutan);
+      background-attachment: fixed;
+    }
+    body.terkunci { overflow: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    .ikon { width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* kunang-kunang: hanya transform & opacity */
+    .kunang { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .kunang span {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: radial-gradient(circle, #ffe484 0%, rgba(212, 155, 42, 0) 70%);
+      animation: kunang ease-in-out infinite alternate;
+    }
+    @keyframes kunang { 0% { transform: translate(0, 0) scale(.7); opacity: .2; } 50% { opacity: .9; } 100% { transform: translate(24px, -40px) scale(1.2); opacity: .3; } }
+
+    /* ================= GERBANG: gulungan peta ================= */
+    .gerbang {
+      position: fixed; inset: 0; z-index: 999; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 16px; text-align: center;
+      background: radial-gradient(ellipse at 50% 40%, rgba(38, 115, 86, .28), transparent 65%), var(--hutan);
+      transition: opacity .8s ease, visibility .8s;
+    }
+    .gerbang.selesai { opacity: 0; visibility: hidden; pointer-events: none; }
+    .g-atas { font: 700 10.5px/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--emas-terang); }
+    .g-tamu { font: 700 22px/1.25 var(--fantasi); margin: 6px 0 22px; color: var(--perkamen); overflow-wrap: anywhere; max-width: 360px; }
+
+    .gulungan { position: relative; width: min(calc(100% - 24px), 360px); }
+    .tongkat {
+      position: relative; z-index: 3; height: 22px; margin: 0 -12px; border-radius: 11px;
+      background: linear-gradient(180deg, #8a5a2b, #c88a45 35%, #6e4420 80%, #4a2d14);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
+      transition: transform 1.1s cubic-bezier(.65, 0, .35, 1);
+    }
+    .tongkat::before, .tongkat::after {
+      content: ""; position: absolute; top: -4px; width: 16px; height: 30px; border-radius: 6px;
+      background: linear-gradient(180deg, #f7ca5b, #a87818);
+    }
+    .tongkat::before { left: -6px; } .tongkat::after { right: -6px; }
+    .kertas {
+      position: relative; z-index: 2; height: 380px; margin: -11px 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(140, 98, 40, .22)),
+        linear-gradient(180deg, #f3e4c2, #fbf2dc 20%, #fbf2dc 80%, #eedcb4);
+      clip-path: inset(calc(50% - 14px) 0 calc(50% - 14px) 0);
+      transition: clip-path 1.1s cubic-bezier(.65, 0, .35, 1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px 16px; color: var(--tinta);
+    }
+    /* Saat tergulung, kedua tongkat rapat di tengah */
+    .gulungan .t-atas { transform: translateY(165px); }
+    .gulungan .t-bawah { transform: translateY(-165px); }
+    .gerbang.buka .t-atas, .gerbang.buka .t-bawah { transform: none; }
+    .gerbang.buka .kertas { clip-path: inset(0 0 0 0); }
+
+    .pita {
+      position: absolute; z-index: 4; left: 50%; top: 50%; width: 30px; height: 70px;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, #8f2727, #c94545 50%, #8f2727);
+      transition: opacity .3s ease, transform .5s ease;
+    }
+    .segel {
+      position: absolute; z-index: 5; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+      border: 0; border-radius: 50%; cursor: pointer;
+      background: radial-gradient(circle at 38% 32%, #d65a4a, #a3302a 55%, #6e1a16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .45), inset 0 -4px 8px rgba(0, 0, 0, .3);
+      display: grid; place-items: center;
+      font: 800 20px/1 var(--fantasi); color: #f7d6c0; letter-spacing: .04em;
+      animation: denyut 2.4s ease-in-out infinite;
+    }
+    .segel::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px dashed rgba(247, 214, 192, .55); }
+    @keyframes denyut { 0%, 100% { box-shadow: 0 6px 16px rgba(0, 0, 0, .45), 0 0 0 0 rgba(247, 202, 91, .45); } 50% { box-shadow: 0 6px 16px rgba(0, 0, 0, .45), 0 0 0 14px rgba(247, 202, 91, 0); } }
+    .segel:focus-visible { outline: 3px solid var(--emas-terang); outline-offset: 4px; }
+    .belahan { position: absolute; top: 0; width: 50%; height: 100%; overflow: hidden; pointer-events: none; opacity: 0; }
+    .gerbang.retak .segel { animation: none; background: transparent; box-shadow: none; color: transparent; }
+    .gerbang.retak .segel::after { display: none; }
+    .gerbang.retak .belahan { opacity: 1; }
+    .belahan::before { content: ""; position: absolute; top: 0; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #d65a4a, #a3302a 55%, #6e1a16); }
+    .belahan.kiri { left: 0; } .belahan.kiri::before { left: 0; }
+    .belahan.kanan { right: 0; } .belahan.kanan::before { right: 0; }
+    .gerbang.buka .belahan.kiri { transform: translate(-60px, 120px) rotate(-40deg); opacity: 0; transition: transform .8s ease-in, opacity .8s ease-in; }
+    .gerbang.buka .belahan.kanan { transform: translate(60px, 130px) rotate(40deg); opacity: 0; transition: transform .8s ease-in, opacity .8s ease-in; }
+    .gerbang.retak .pita { opacity: 0; transform: translate(-50%, 40px); }
+
+    .k-isi { opacity: 0; transition: opacity .5s ease .9s; width: 100%; }
+    .gerbang.buka .k-isi { opacity: 1; }
+    .k-kicker { font: 700 9.5px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--zamrud); }
+    .k-judul { font: 800 25px/1.1 var(--fantasi); margin: 7px 0 4px; }
+    .k-sub { font-size: 12.5px; color: var(--tinta-2); }
+    .peta { width: 100%; height: auto; display: block; margin-top: 8px; overflow: visible; }
+    .peta .jalur { fill: none; stroke: #8c6a3c; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 7; }
+    .peta .jalur-isi { fill: none; stroke: var(--merah); stroke-width: 3.2; stroke-linecap: round; }
+    .bidak { transition: transform .1s linear; }
+
+    .btn-mulai {
+      margin-top: 22px; padding: 14px 22px; min-width: 240px; cursor: pointer;
+      border: 2px solid var(--emas-terang); border-radius: 12px;
+      background: linear-gradient(180deg, #2e8a66, #1d5c44); color: #fff;
+      font: 800 13px/1 var(--fantasi); letter-spacing: .06em;
+      box-shadow: 0 6px 0 #123b2c, 0 12px 24px rgba(0, 0, 0, .35);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .gerbang.siap .btn-mulai { opacity: 1; transform: none; pointer-events: auto; }
+    .btn-mulai:active { transform: translateY(3px); box-shadow: 0 3px 0 #123b2c, 0 8px 18px rgba(0, 0, 0, .35); }
+    .g-petunjuk { margin-top: 16px; font: 400 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(251, 244, 228, .55); transition: opacity .3s; }
+    .gerbang.retak .g-petunjuk { opacity: 0; }
+
+    /* ================= HUD ================= */
+    .hud {
+      position: sticky; top: 0; z-index: 80;
+      padding: 9px 14px 10px; padding-top: max(9px, env(safe-area-inset-top));
+      background: rgba(11, 22, 20, .96); border-bottom: 2px solid rgba(212, 155, 42, .5);
+    }
+    .hud-baris { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hud-stage { font: 700 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--emas-terang); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-xp { font: 700 10.5px/1 var(--mono); color: var(--perkamen); white-space: nowrap; }
+    .tbl {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; cursor: pointer;
+      border: 1px solid rgba(212, 155, 42, .55); border-radius: 8px; background: transparent;
+      font: 700 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--emas-terang);
+    }
+    .tbl[aria-pressed="true"] { background: var(--emas); color: var(--hutan); }
+    .tbl .ikon { width: 13px; height: 13px; }
+    /* peta mini: titik tiap stage + bidak tamu */
+    .mini { position: relative; height: 16px; margin-top: 8px; }
+    .mini::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7px; border-top: 2px dashed rgba(212, 155, 42, .35); }
+    .mini-isi { position: absolute; left: 6px; top: 7px; height: 2px; background: var(--emas-terang); width: 0; transition: width .6s ease; }
+    .mini-titik { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hutan-3); border: 2px solid rgba(212, 155, 42, .5); transition: background-color .3s, border-color .3s; }
+    .mini-titik.lewat { background: var(--emas); border-color: var(--emas-terang); }
+    .mini-titik.akhir { width: 14px; height: 14px; top: 1px; margin-left: -7px; border-radius: 3px; border-color: var(--merah); }
+    .mini-bidak {
+      position: absolute; top: -5px; left: 6px; width: 16px; height: 20px; margin-left: -8px;
+      transition: left .6s cubic-bezier(.34, 1.4, .64, 1);
+    }
+
+    /* ================= DUNIA & STAGE ================= */
+    .dunia { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 26px 14px 120px; }
+    .stage {
+      position: relative; background: var(--perkamen); color: var(--tinta);
+      border-radius: 20px; border: 2px solid rgba(212, 155, 42, .55);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .45); overflow: hidden;
+    }
+    .stage-kepala {
+      position: relative;
+      padding: 16px 18px 14px; background: var(--hutan-2); color: var(--perkamen);
+      border-bottom: 3px solid var(--emas);
+    }
+    .stage-no { padding-right: 96px; font: 700 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--emas-terang); }
+    .stage-kepala h2 { font: 800 23px/1.12 var(--fantasi); margin-top: 6px; }
+    .lencana { position: absolute; right: 14px; top: 11px; padding: 5px 9px; border: 1px solid var(--emas); border-radius: 999px; font: 700 9.5px/1 var(--mono); color: var(--emas-terang); text-transform: uppercase; letter-spacing: .06em; }
+    .stage-badan { padding: 18px; }
+    .pengantar { font-size: 13.5px; line-height: 1.6; color: var(--tinta-2); margin-bottom: 14px; }
+
+    /* cap CHECKPOINT saat stage dicapai */
+    .cek {
+      position: absolute; right: 12px; top: 7px; z-index: 2;
+      padding: 3px 7px; border: 2.5px solid var(--emas-terang); border-radius: 6px;
+      font: 700 10px/1.1 var(--mono); letter-spacing: .12em; color: var(--emas-terang); text-align: center;
+      transform: rotate(8deg) scale(2); opacity: 0; pointer-events: none;
+    }
+    .cek small { display: block; font-size: 9px; letter-spacing: .08em; }
+    .stage.tercapai .cek { animation: cap .35s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+    .stage.tercapai .lencana { opacity: 0; }
+    .lencana { transition: opacity .2s; }
+    .tamat .stage-no { padding: 0 74px; }
+    @keyframes cap { to { opacity: .95; transform: rotate(8deg) scale(1); } }
+
+    .muncul { transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+    .js .muncul { opacity: 0; transform: translateY(20px); }
+    .js .muncul.tampak { opacity: 1; transform: none; }
+
+    /* jejak kaki antar stage, muncul satu per satu */
+    .jejak { position: relative; height: 78px; margin: 0 auto; width: 60px; }
+    .jejak i {
+      position: absolute; width: 9px; height: 13px; border-radius: 50% 50% 45% 45%;
+      background: var(--emas-terang); opacity: 0; transform: scale(.4);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .jejak.jalan i { opacity: .85; transform: scale(1); }
+    .jejak i:nth-child(1) { left: 20px; top: 2px; }
+    .jejak i:nth-child(2) { left: 32px; top: 16px; transition-delay: .12s; }
+    .jejak i:nth-child(3) { left: 21px; top: 30px; transition-delay: .24s; }
+    .jejak i:nth-child(4) { left: 33px; top: 44px; transition-delay: .36s; }
+    .jejak i:nth-child(5) { left: 22px; top: 58px; transition-delay: .48s; }
+
+    /* ---------- Stage 1: kutipan, peta interaktif, hitung mundur ---------- */
+    .gulung-kutipan {
+      position: relative; padding: 16px 18px; margin-bottom: 18px; text-align: center;
+      background: var(--perkamen-2); border-radius: 4px; border-left: 6px solid #a8743a; border-right: 6px solid #a8743a;
+    }
+    .gulung-kutipan blockquote { font: italic 500 14.5px/1.65 var(--sans); color: var(--tinta); }
+    .gulung-kutipan cite { display: block; margin-top: 8px; font: 700 10px/1 var(--mono); letter-spacing: .16em; color: var(--zamrud); font-style: normal; text-transform: uppercase; }
+    .kanvas-peta { border: 2px solid #c9a878; border-radius: 14px; background: linear-gradient(180deg, #f5e7c8, #efdcb5); padding: 8px 8px 0; }
+    .kanvas-peta .titik { cursor: pointer; }
+    .kanvas-peta .titik circle.lingkar { transition: stroke-width .2s; }
+    .kanvas-peta .titik:hover circle.lingkar, .kanvas-peta .titik:focus circle.lingkar, .kanvas-peta .titik.aktif circle.lingkar { stroke-width: 5; }
+    .kanvas-peta .titik:focus { outline: none; }
+    .kanvas-peta .titik.ditemukan .tanda { opacity: 1; }
+    .kanvas-peta .tanda { opacity: 0; transition: opacity .3s; }
+    .denyut-tujuan { transform-box: fill-box; transform-origin: center; animation: tujuan 1.8s ease-out infinite; }
+    @keyframes tujuan { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+    .info-peta { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 6px 10px; border-top: 1px dashed #c9a878; font-size: 12.5px; line-height: 1.5; }
+    .info-peta b { color: var(--tinta); }
+    .info-peta .hitung { font: 700 11px/1.4 var(--mono); color: var(--zamrud); flex-shrink: 0; }
+
+    .timer-judul { text-align: center; font: 700 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--merah); margin: 20px 0 10px; text-transform: uppercase; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .timer div { background: var(--hutan-2); color: var(--perkamen); border-radius: 12px; padding: 10px 4px 8px; text-align: center; border-bottom: 3px solid var(--emas); }
+    .timer b { display: block; font: 800 26px/1 var(--fantasi); color: var(--emas-terang); font-variant-numeric: tabular-nums; }
+    .timer span { font: 400 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+    .timer-tgl { text-align: center; margin-top: 10px; font: 700 12px/1.4 var(--sans); color: var(--tinta-2); }
+
+    /* ---------- Stage 2: karakter ---------- */
+    .karakter { display: grid; gap: 14px; }
+    .kartu-kar { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 14px; border-radius: 16px; background: #fff8ea; border: 1.5px solid var(--garis); }
+    .avatar { width: 92px; height: 92px; border-radius: 16px; border: 3px solid var(--emas); background: var(--perkamen-2); object-fit: cover; cursor: zoom-in; }
+    .kelas { font: 700 9.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--merah); }
+    .kartu-kar h3 { font: 800 17px/1.2 var(--fantasi); margin: 4px 0 5px; }
+    .kartu-kar p:not(.kelas) { font-size: 12.5px; line-height: 1.5; color: var(--tinta-2); }
+    .statistik { margin-top: 9px; display: grid; gap: 5px; }
+    .stat { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; font: 700 9.5px/1 var(--mono); text-transform: uppercase; color: var(--tinta-2); }
+    .stat b { display: block; height: 7px; border-radius: 4px; background: var(--perkamen-2); overflow: hidden; }
+    .stat b::after { content: ""; display: block; height: 100%; width: var(--n); background: linear-gradient(90deg, var(--zamrud), #49b58b); border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1) .3s; }
+    .stage.tercapai .stat b::after { transform: scaleX(1); }
+    .ig { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font: 700 10.5px/1 var(--mono); text-decoration: none; color: var(--langit); }
+    .ig:hover { text-decoration: underline; }
+
+    /* ---------- Stage 3: bab yang digeser ---------- */
+    .geser { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px 4px; overscroll-behavior-x: contain; }
+    .geser::-webkit-scrollbar { display: none; }
+    .bab { flex: 0 0 86%; scroll-snap-align: center; background: #fff8ea; border: 1.5px solid var(--garis); border-radius: 16px; overflow: hidden; }
+    .bab img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 3px solid var(--emas); cursor: zoom-in; }
+    .bab-isi { padding: 13px 14px 15px; }
+    .bab-no { font: 700 9.5px/1 var(--mono); letter-spacing: .14em; color: var(--merah); text-transform: uppercase; }
+    .bab h3 { font: 800 17px/1.25 var(--fantasi); margin: 6px 0 6px; }
+    .bab p:not(.bab-no) { font-size: 13px; line-height: 1.6; color: var(--tinta-2); }
+    .kendali { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
+    .kendali button { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--garis); background: #fff8ea; display: grid; place-items: center; cursor: pointer; }
+    .kendali button:disabled { opacity: .35; cursor: default; }
+    .kendali span { font: 700 11px/1 var(--mono); min-width: 62px; text-align: center; color: var(--tinta-2); }
+
+    /* ---------- Stage 4: quest lokasi ---------- */
+    .quest { position: relative; padding: 16px; border-radius: 16px; background: #fff8ea; border: 1.5px solid var(--garis); border-left: 5px solid var(--zamrud); }
+    .quest + .quest { margin-top: 12px; }
+    .quest.bos { border-left-color: var(--merah); }
+    .q-tag { font: 700 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--zamrud); }
+    .quest.bos .q-tag { color: var(--merah); }
+    .quest h3 { font: 800 21px/1.15 var(--fantasi); margin: 6px 0 8px; }
+    .baris { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--tinta-2); margin-top: 4px; }
+    .baris .ikon { margin-top: 2px; color: var(--emas); }
+    .baris b { color: var(--tinta); }
+    .aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--garis); background: var(--perkamen); cursor: pointer;
+      font: 700 11px/1 var(--sans); text-decoration: none; color: var(--tinta);
+      transition: background-color .2s, border-color .2s, color .2s;
+    }
+    .btn:hover { border-color: var(--zamrud); color: var(--zamrud); }
+    .btn[hidden] { display: none; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-utama {
+      width: 100%; padding: 14px; border: 2px solid var(--emas-terang); color: #fff;
+      background: linear-gradient(180deg, #2e8a66, #1d5c44); font: 800 12.5px/1 var(--fantasi); letter-spacing: .05em;
+      box-shadow: 0 4px 0 #123b2c;
+    }
+    .btn-utama:hover { color: #fff; border-color: var(--emas-terang); }
+    .btn-utama:active { transform: translateY(2px); box-shadow: 0 2px 0 #123b2c; }
+    .info2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .info { padding: 14px; border-radius: 14px; background: var(--perkamen-2); }
+    .info h4 { font: 800 14px/1.25 var(--fantasi); margin: 6px 0 6px; }
+    .info p:not(.q-tag) { font-size: 12px; line-height: 1.5; color: var(--tinta-2); }
+    .palet { display: flex; gap: 6px; margin-top: 9px; }
+    .palet span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--garis); }
+    .info .btn { margin-top: 10px; }
+
+    /* ---------- Stage 5: relik (inventori) ---------- */
+    .inventori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .slot {
+      position: relative; padding: 5px; border-radius: 12px; cursor: zoom-in; border: 0; text-align: center;
+      background: var(--hutan-2); box-shadow: inset 0 0 0 2px var(--r, var(--emas));
+    }
+    .slot img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+    .slot span { display: block; padding: 6px 2px 3px; font: 700 9px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--perkamen); }
+    .slot:focus-visible { outline: 3px solid var(--emas-terang); outline-offset: 2px; }
+    .slot.langka { --r: var(--langit); } .slot.epik { --r: #9a5cc6; } .slot.legenda { --r: var(--emas-terang); }
+    .legenda-rar { display: flex; gap: 12px; justify-content: center; margin-top: 12px; font: 400 9.5px/1 var(--mono); color: var(--tinta-2); flex-wrap: wrap; }
+    .legenda-rar i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+    /* ---------- Stage 6: RSVP ---------- */
+    .isian { display: block; margin-bottom: 13px; }
+    .isian > span, .legenda { display: block; font: 700 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 7px; }
+    .isian input, .isian textarea { width: 100%; padding: 11px 12px; border: 1.5px solid var(--garis); border-radius: 10px; background: #fff; color: var(--tinta); font: 400 14px/1.4 var(--sans); }
+    .isian textarea { resize: vertical; min-height: 80px; }
+    .isian input:focus, .isian textarea:focus { outline: 2px solid var(--zamrud); outline-offset: -1px; }
+    fieldset { border: 0; }
+    .sesi { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--garis); }
+    .sesi > span { font: 800 14px/1.2 var(--fantasi); }
+    .sesi small { display: block; font: 400 10px/1.4 var(--mono); color: var(--tinta-2); }
+    .pilih { display: flex; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--garis); flex-shrink: 0; }
+    .pilih input { position: absolute; opacity: 0; pointer-events: none; }
+    .pilih label { padding: 8px 10px; cursor: pointer; font: 700 10px/1 var(--mono); text-transform: uppercase; }
+    .pilih input:checked + label { background: var(--zamrud); color: #fff; }
+    .pilih input:checked + label.tidak { background: var(--merah); }
+    .pilih input:focus-visible + label { outline: 2px solid var(--emas); outline-offset: -2px; }
+    .jumlah { display: flex; justify-content: space-between; align-items: center; padding: 11px 0 15px; border-top: 1px dashed var(--garis); }
+    .stepper { display: flex; align-items: center; border: 1.5px solid var(--garis); border-radius: 10px; overflow: hidden; }
+    .stepper button { width: 36px; height: 34px; border: 0; background: #fff; cursor: pointer; font-size: 17px; }
+    .stepper output { min-width: 36px; text-align: center; font: 700 15px/1 var(--mono); }
+    .pemberitahuan { display: flex; gap: 10px; padding: 11px 13px; margin-bottom: 14px; border: 1.5px dashed var(--emas); border-radius: 12px; font-size: 12.5px; line-height: 1.55; color: var(--tinta-2); }
+    .pemberitahuan[hidden] { display: none; }
+
+    .pass {
+      position: relative; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px;
+      border-radius: 16px; background: linear-gradient(135deg, var(--hutan-2), var(--hutan-3)); color: var(--perkamen);
+      border: 2px solid var(--emas); overflow: hidden;
+    }
+    .pass .qr { padding: 5px; background: #fff; border-radius: 8px; flex-shrink: 0; }
+    .pass small { font: 700 9.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--emas-terang); }
+    .pass b { display: block; font: 800 16px/1.25 var(--fantasi); margin: 6px 0 4px; overflow-wrap: anywhere; }
+    .pass span, .pass code { display: block; font: 400 10.5px/1.5 var(--mono); opacity: .8; }
+    .pass .cek { top: 12px; right: 10px; border-color: #7fe0b5; color: #7fe0b5; }
+    .pass.dicap .cek { animation: cap .35s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+
+    /* ---------- Stage 7: peti harta ---------- */
+    .peti-wrap { text-align: center; }
+    .peti { width: 150px; height: auto; margin: 4px auto 0; display: block; cursor: pointer; overflow: visible; }
+    .peti .tutup { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.34, 1.5, .64, 1); }
+    .peti .sinar { opacity: 0; transition: opacity .5s ease .15s; }
+    .peti-wrap.terbuka .peti .tutup { transform: translateY(-14px) rotate(-14deg); }
+    .peti-wrap.terbuka .peti .sinar { opacity: 1; }
+    .peti:focus-visible { outline: 3px solid var(--emas); outline-offset: 6px; border-radius: 12px; }
+    .koin { position: absolute; left: 50%; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2b0, var(--emas) 60%, #9a6a12); opacity: 0; pointer-events: none; }
+    .peti-wrap.terbuka .koin { animation: koin .9s cubic-bezier(.2, .8, .4, 1) forwards; }
+    @keyframes koin { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+    .btn-peti { margin-top: 10px; }
+    .harta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s ease; }
+    .harta > div { overflow: hidden; }
+    .peti-wrap.terbuka + .harta { grid-template-rows: 1fr; }
+    .harta-isi { display: grid; gap: 10px; padding-top: 16px; text-align: left; }
+    .rek { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 14px; color: var(--perkamen); background: linear-gradient(135deg, #1d5c44, #133e2e); border: 1.5px solid rgba(247, 202, 91, .45); }
+    .rek.coklat { background: linear-gradient(135deg, #4a3723, #2b2116); }
+    .rek small { font: 700 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--emas-terang); }
+    .rek .nomor { display: block; font: 700 18px/1.3 var(--mono); margin: 5px 0 2px; }
+    .rek span:not(.nomor) { font-size: 12px; opacity: .85; }
+    .rek .btn { background: rgba(255, 255, 255, .1); color: var(--perkamen); border-color: rgba(247, 202, 91, .5); }
+    .rek .qr { padding: 4px; background: #fff; border-radius: 6px; flex-shrink: 0; }
+    .alamat { padding: 13px 14px; border-radius: 14px; border: 1.5px dashed var(--garis); }
+    .alamat .atas { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .alamat p { font-size: 12.5px; line-height: 1.6; color: var(--tinta-2); margin-top: 6px; }
+    .tautan { border: 0; background: none; cursor: pointer; font: 700 10px/1 var(--mono); text-transform: uppercase; color: var(--zamrud); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Stage 8: papan guild ---------- */
+    .papan-guild { margin-top: 16px; padding: 14px 12px; border-radius: 14px; background: #6b4a2b; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 2px, transparent 2px 46px); max-height: 420px; overflow-y: auto; display: grid; gap: 12px; }
+    .catatan { position: relative; padding: 14px 13px 12px; background: #fbf1d6; border-radius: 3px; color: var(--tinta); box-shadow: 0 4px 8px rgba(0, 0, 0, .25); }
+    .catatan:nth-child(odd) { transform: rotate(-.8deg); } .catatan:nth-child(even) { transform: rotate(.7deg); }
+    .catatan::before { content: ""; position: absolute; top: -5px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a7a, var(--merah)); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+    .catatan p { font-size: 13px; line-height: 1.55; }
+    .catatan footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font: 700 11.5px/1.3 var(--sans); }
+    .catatan time { font: 400 9.5px/1.3 var(--mono); color: var(--tinta-2); }
+    .catatan.baru { animation: tempel .5s cubic-bezier(.3, 1.4, .5, 1); }
+    @keyframes tempel { from { opacity: 0; transform: translateY(-14px) rotate(-4deg) scale(1.05); } }
+
+    /* ---------- Stage 9: quest selesai ---------- */
+    .tamat { text-align: center; }
+    .tamat .stage-badan { padding: 26px 20px 28px; }
+    .tamat-judul { font: 800 28px/1.1 var(--fantasi); color: var(--zamrud); }
+    .tamat .teks { font-size: 14px; line-height: 1.7; color: var(--tinta-2); margin: 12px auto 0; max-width: 420px; }
+    .ttd { font: 800 26px/1.2 var(--fantasi); margin: 16px 0 2px; }
+    .kredit { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--garis); }
+    .kredit p { font-size: 12.5px; line-height: 1.7; color: var(--tinta-2); margin-top: 6px; }
+    .lanjut { margin-top: 20px; font: 700 10.5px/1 var(--mono); letter-spacing: .2em; color: var(--merah); animation: kedip 1.2s steps(2, start) infinite; }
+    @keyframes kedip { to { visibility: hidden; } }
+    .kaki { margin-top: 22px; text-align: center; font: 400 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(251, 244, 228, .5); }
+
+    /* ================= DOK KOMPAS ================= */
+    .dok {
+      position: fixed; z-index: 90; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+      width: min(calc(100% - 24px), 520px); transform: translateX(-50%) translateY(150%);
+      display: flex; gap: 2px; padding: 5px; overflow-x: auto; scrollbar-width: none;
+      background: rgba(11, 22, 20, .97); border: 2px solid var(--emas); border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1) .3s;
+    }
+    .dok::-webkit-scrollbar { display: none; }
+    body.dibuka .dok { transform: translateX(-50%); }
+    .dok a { flex-shrink: 0; padding: 8px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap; color: rgba(251, 244, 228, .75); font: 700 10.5px/1 var(--sans); }
+    .dok a.aktif { background: var(--emas); color: var(--hutan); }
+
+    /* ================= MODAL & TOAST ================= */
+    .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(5, 10, 9, .92); }
+    .modal[hidden] { display: none; }
+    .modal-isi { width: 100%; max-width: 440px; padding: 14px; border-radius: 18px; background: var(--perkamen); color: var(--tinta); border: 2px solid var(--emas); text-align: center; }
+    .modal-isi img { width: 100%; max-height: 58vh; object-fit: contain; border-radius: 12px; background: var(--perkamen-2); }
+    .modal-isi h4 { font: 800 16px/1.3 var(--fantasi); margin: 12px 0 4px; }
+    .modal-isi p { font-size: 12.5px; color: var(--tinta-2); }
+    .modal-kendali { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+
+    .toast {
+      position: fixed; left: 50%; top: 74px; z-index: 1100; transform: translateX(-50%);
+      max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 12px;
+      background: var(--zamrud); color: #fff; border: 2px solid var(--emas-terang);
+      font: 700 12px/1.4 var(--sans); text-align: center; box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+      animation: toast .3s ease;
+    }
+    .toast[hidden] { display: none; }
+    @keyframes toast { from { opacity: 0; transform: translate(-50%, -10px); } }
+
+    @media (max-width: 400px) {
+      .kartu-kar { grid-template-columns: 74px 1fr; gap: 12px; }
+      .avatar { width: 74px; height: 74px; }
+      .info2 { grid-template-columns: 1fr; }
+      .stage-kepala h2 { font-size: 21px; }
+    }
+    @media (min-width: 520px) { .bab { flex-basis: 72%; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+      html { scroll-behavior: auto; }
+      .kunang { display: none; }
+    }
+  </style>
+</head>
+<body class="terkunci">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+    <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></symbol>
+    <symbol id="i-salin" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></symbol>
+    <symbol id="i-bagi" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></symbol>
+    <symbol id="i-not" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></symbol>
+    <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+    <symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+    <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" /></symbol>
+    <symbol id="i-pena" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3" /></symbol>
+    <symbol id="i-kunci" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" /></symbol>
+    <symbol id="i-siaran" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="1.5" /><path d="M16 10l5-3v10l-5-3" /></symbol>
+    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <!-- ikon titik peta -->
+    <symbol id="p-buku" viewBox="0 0 24 24"><path d="M4 6c3-1.5 5.5-1.5 8 0v13c-2.5-1.5-5-1.5-8 0zM20 6c-3-1.5-5.5-1.5-8 0v13c2.5-1.5 5-1.5 8 0z" /></symbol>
+    <symbol id="p-kopi" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3" /></symbol>
+    <symbol id="p-cincin" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6" /><path d="M9 5l3-2.5L15 5l-3 3.5z" /></symbol>
+    <symbol id="p-kastil" viewBox="0 0 24 24"><path d="M4 21V9h3v2h2V9h6v2h2V9h3v12zM10 21v-4a2 2 0 0 1 4 0v4M12 9V3l4 1.5L12 6" /></symbol>
+    <!-- bidak tamu -->
+    <symbol id="bidak" viewBox="0 0 16 20"><ellipse cx="8" cy="18" rx="6" ry="2" fill="rgba(0,0,0,.3)" /><path d="M3 17c0-3 2-4 2-6a3 3 0 1 1 6 0c0 2 2 3 2 6z" fill="#f7ca5b" stroke="#7a5410" stroke-width="1" /><circle cx="8" cy="5" r="3.2" fill="#f7ca5b" stroke="#7a5410" stroke-width="1" /></symbol>
+    <!-- dekorasi peta -->
+    <symbol id="peta-dekor" viewBox="0 0 340 220">
+      <path d="M18 70 C 40 60, 52 82, 74 74 S 110 54, 128 64" fill="none" stroke="#7fb0c8" stroke-width="5" stroke-linecap="round" opacity=".7" />
+      <path d="M128 64 C 150 76, 160 58, 178 50" fill="none" stroke="#7fb0c8" stroke-width="4" stroke-linecap="round" opacity=".6" />
+      <g fill="#a98a5a" opacity=".55"><path d="M196 196 l14 -24 l14 24z" /><path d="M214 196 l11 -18 l11 18z" /><path d="M64 120 l12 -20 l12 20z" /><path d="M78 120 l9 -15 l9 15z" /></g>
+      <g fill="#5f8f6b" opacity=".6"><circle cx="100" cy="196" r="7" /><circle cx="112" cy="200" r="6" /><circle cx="270" cy="190" r="7" /><circle cx="282" cy="194" r="6" /><circle cx="24" cy="120" r="6" /><circle cx="210" cy="30" r="6" /><circle cx="222" cy="34" r="5" /></g>
+      <g transform="translate(300 182)"><circle r="20" fill="none" stroke="#8c6a3c" stroke-width="1.2" stroke-dasharray="3 3" /><path d="M0 -15 L4 0 L0 15 L-4 0z" fill="#b83b3b" /><path d="M0 15 L4 0 L-4 0z" fill="#8c6a3c" /><text y="-22" text-anchor="middle" font-size="9" font-family="monospace" font-weight="700" fill="#5e492a">U</text></g>
+    </symbol>
+  </svg>
+
+  <div class="kunang" id="kunang" aria-hidden="true"></div>
+
+  <!-- ================= GERBANG ================= -->
+  <div class="gerbang" id="gerbang" role="dialog" aria-modal="true" aria-labelledby="judul-quest">
+    <p class="g-atas">Sebuah peta untuk</p>
+    <p class="g-tamu" id="tamu-sampul">Petualang Terundang</p>
+
+    <div class="gulungan">
+      <div class="tongkat t-atas" aria-hidden="true"></div>
+      <div class="kertas">
+        <div class="k-isi">
+          <p class="k-kicker">Main Quest · Ver 27.12.26</p>
+          <h1 class="k-judul" id="judul-quest">Quest: Happily Ever After</h1>
+          <p class="k-sub">Petualangan cinta <b>Nadya &amp; Arka</b> · Yogyakarta</p>
+          <svg class="peta" viewBox="0 0 340 220" aria-hidden="true">
+            <use href="#peta-dekor" />
+            <path class="jalur" d="M40 170 C 80 110, 120 190, 150 140 S 220 60, 250 100 S 290 150, 300 66" />
+            <path class="jalur-isi" id="jalur-gerbang" d="M40 170 C 80 110, 120 190, 150 140 S 220 60, 250 100 S 290 150, 300 66" />
+            <g><circle cx="40" cy="170" r="12" fill="#267356" stroke="#fbf4e4" stroke-width="2.5" /><use href="#p-buku" x="32" y="162" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /></g>
+            <g><circle cx="150" cy="140" r="12" fill="#3b7ea1" stroke="#fbf4e4" stroke-width="2.5" /><use href="#p-kopi" x="142" y="132" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /></g>
+            <g><circle cx="250" cy="100" r="12" fill="#d49b2a" stroke="#fbf4e4" stroke-width="2.5" /><use href="#p-cincin" x="242" y="92" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /></g>
+            <g><circle cx="300" cy="66" r="15" fill="#b83b3b" stroke="#f7ca5b" stroke-width="3" /><use href="#p-kastil" x="290" y="56" width="20" height="20" stroke="#fff" fill="none" stroke-width="1.8" /></g>
+            <use href="#bidak" class="bidak" id="bidak-gerbang" x="-8" y="-19" width="16" height="20" transform="translate(40 170)" />
+          </svg>
+        </div>
+      </div>
+      <div class="tongkat t-bawah" aria-hidden="true"></div>
+      <div class="pita" aria-hidden="true"></div>
+      <button class="segel" id="segel" type="button" aria-label="Buka segel dan gulungan peta">N&amp;A
+        <span class="belahan kiri" aria-hidden="true"></span><span class="belahan kanan" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button class="btn-mulai" id="btn-mulai" type="button">Mulai Petualangan ▸</button>
+    <p class="g-petunjuk">Ketuk segel untuk membuka peta · nyalakan suara</p>
+  </div>
+
+  <!-- ================= HUD ================= -->
+  <header class="hud">
+    <div class="hud-baris">
+      <span class="hud-stage" id="hud-stage">Stage 1/9 · Prolog</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="hud-xp" id="hud-xp">XP 0/100</span>
+        <button class="tbl" id="btn-musik" type="button" aria-pressed="false"><svg class="ikon"><use href="#i-not" /></svg><span id="label-musik">BGM</span></button>
+      </div>
+    </div>
+    <div class="mini" id="mini" aria-hidden="true"><div class="mini-isi" id="mini-isi"></div><svg class="mini-bidak" id="mini-bidak"><use href="#bidak" /></svg></div>
+  </header>
+
+  <main class="dunia" id="dunia">
+
+    <!-- STAGE 1 -->
+    <section class="stage muncul" id="st-prolog" data-nama="Prolog">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 01 · Peta Dunia</p><h2>Peta Petualangan Cinta</h2></div>
+        <span class="lencana">Lvl 99 Couple</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <figure class="gulung-kutipan">
+          <blockquote>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu merasa tenteram kepadanya.”</blockquote>
+          <cite>QS. Ar-Rum : 21</cite>
+        </figure>
+        <p class="pengantar">Ketuk tiap titik di peta untuk menelusuri jejak perjalanan <b>Nadya</b> &amp; <b>Arka</b>.</p>
+        <div class="kanvas-peta">
+          <svg class="peta" viewBox="0 0 340 220" role="group" aria-label="Peta perjalanan, empat titik">
+            <use href="#peta-dekor" />
+            <path class="jalur" d="M40 170 C 80 110, 120 190, 150 140 S 220 60, 250 100 S 290 150, 300 66" />
+            <g class="titik" tabindex="0" role="button" data-titik="0" aria-label="2021, Hutan Ilmu"><circle class="lingkar" cx="40" cy="170" r="13" fill="#267356" stroke="#fbf4e4" stroke-width="3" /><use href="#p-buku" x="32" y="162" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /><text x="40" y="198" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#241c15">2021</text><circle class="tanda" cx="52" cy="158" r="5" fill="#f7ca5b" stroke="#7a5410" /></g>
+            <g class="titik" tabindex="0" role="button" data-titik="1" aria-label="2023, Kedai Kopi Senja"><circle class="lingkar" cx="150" cy="140" r="13" fill="#3b7ea1" stroke="#fbf4e4" stroke-width="3" /><use href="#p-kopi" x="142" y="132" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /><text x="150" y="168" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#241c15">2023</text><circle class="tanda" cx="162" cy="128" r="5" fill="#f7ca5b" stroke="#7a5410" /></g>
+            <g class="titik" tabindex="0" role="button" data-titik="2" aria-label="2025, Puncak Lamaran"><circle class="lingkar" cx="250" cy="100" r="13" fill="#d49b2a" stroke="#fbf4e4" stroke-width="3" /><use href="#p-cincin" x="242" y="92" width="16" height="16" stroke="#fff" fill="none" stroke-width="1.8" /><text x="250" y="128" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#241c15">2025</text><circle class="tanda" cx="262" cy="88" r="5" fill="#f7ca5b" stroke="#7a5410" /></g>
+            <g class="titik" tabindex="0" role="button" data-titik="3" aria-label="27 Desember 2026, Kastil Pelaminan"><circle class="denyut-tujuan" cx="300" cy="66" r="16" fill="#b83b3b" /><circle class="lingkar" cx="300" cy="66" r="16" fill="#b83b3b" stroke="#f7ca5b" stroke-width="3" /><use href="#p-kastil" x="290" y="56" width="20" height="20" stroke="#fff" fill="none" stroke-width="1.8" /><text x="300" y="98" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="#b83b3b">GOAL</text><circle class="tanda" cx="314" cy="52" r="5" fill="#f7ca5b" stroke="#7a5410" /></g>
+          </svg>
+          <div class="info-peta"><span id="info-peta">Ketuk ikon di peta untuk memeriksa titik koordinat.</span><span class="hitung" id="hitung-peta">0/4</span></div>
+        </div>
+        <p class="timer-judul">Menuju Final Stage</p>
+        <div class="timer" role="timer" aria-label="Hitung mundur menuju akad nikah">
+          <div><b id="cd-hari">00</b><span>Hari</span></div>
+          <div><b id="cd-jam">00</b><span>Jam</span></div>
+          <div><b id="cd-menit">00</b><span>Menit</span></div>
+          <div><b id="cd-detik">00</b><span>Detik</span></div>
+        </div>
+        <p class="timer-tgl">Minggu, 27 Desember 2026 · 08.00 WIB</p>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage muncul" id="st-karakter" data-nama="Karakter">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 02 · Party</p><h2>Dua Karakter Utama</h2></div>
+        <span class="lencana">Co-op</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="pengantar">Dengan memohon rahmat Tuhan Yang Maha Esa, dua petualang ini siap membentuk guild keluarga baru.</p>
+        <div class="karakter">
+          <article class="kartu-kar">
+            <img class="avatar" src="gambar/nadya.svg" alt="Potret Nadya" width="480" height="480" data-lb="gambar/nadya.svg" data-judul="Nadya Alisha Putri" data-ket="Strategist &amp; Healer" />
+            <div>
+              <p class="kelas">Strategist &amp; Healer · Mempelai Wanita</p>
+              <h3>Nadya Alisha Putri, S.Ars.</h3>
+              <p>Putri sulung dari Bapak Drs. Wahyu Santoso &amp; Ibu Endang Sulistyowati</p>
+              <div class="statistik">
+                <div class="stat">Kebijakan<b style="--n:96%"></b></div>
+                <div class="stat">Kopi susu<b style="--n:88%"></b></div>
+              </div>
+              <a class="ig" href="https://instagram.com/nadya.alisha" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-ig" /></svg>@nadya.alisha</a>
+            </div>
+          </article>
+          <article class="kartu-kar">
+            <img class="avatar" src="gambar/arka.svg" alt="Potret Arka" width="480" height="480" data-lb="gambar/arka.svg" data-judul="Arka Mahendra Putra" data-ket="Guardian &amp; Navigator" />
+            <div>
+              <p class="kelas">Guardian &amp; Navigator · Mempelai Pria</p>
+              <h3>Arka Mahendra Putra, S.Kom.</h3>
+              <p>Putra kedua dari Bapak Ir. Teguh Mahendra &amp; Ibu Rina Kusumawati</p>
+              <div class="statistik">
+                <div class="stat">Kesabaran<b style="--n:99%"></b></div>
+                <div class="stat">Navigasi<b style="--n:82%"></b></div>
+              </div>
+              <a class="ig" href="https://instagram.com/arkamahendra" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-ig" /></svg>@arkamahendra</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage muncul" id="st-kisah" data-nama="Kisah">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 03 · Quest Log</p><h2>Catatan Perjalanan</h2></div>
+        <span class="lencana">4 Bab</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="pengantar">Geser untuk membuka tiap bab petualangan kami.</p>
+        <div class="geser" id="geser-bab" tabindex="0" aria-label="Bab kisah, geser ke samping">
+          <article class="bab"><img src="gambar/kampus.svg" alt="Ilustrasi bab pertama" width="640" height="480" loading="lazy" data-lb="gambar/kampus.svg" data-judul="Bab I — Pertemuan di Persimpangan Kampus" data-ket="September 2021" />
+            <div class="bab-isi"><p class="bab-no">Bab I · September 2021</p><h3>Pertemuan di Persimpangan Kampus</h3><p>Tugas kelompok lintas jurusan memaksa kami satu tim. Dari diskusi revisi, obrolan merambat hingga larut malam tentang mimpi masa depan.</p></div></article>
+          <article class="bab"><img src="gambar/sampul.svg" alt="Ilustrasi bab kedua" width="480" height="480" loading="lazy" data-lb="gambar/sampul.svg" data-judul="Bab II — Ekspedisi Kopi &amp; Janji Setia" data-ket="Mei 2023" />
+            <div class="bab-isi"><p class="bab-no">Bab II · Mei 2023</p><h3>Ekspedisi Kopi &amp; Janji Setia</h3><p>Di tengah hujan sore Yogyakarta, kami sepakat menjadi rekan seperjalanan utama, dalam suka maupun duka.</p></div></article>
+          <article class="bab"><img src="gambar/keluarga.svg" alt="Ilustrasi bab ketiga" width="640" height="480" loading="lazy" data-lb="gambar/keluarga.svg" data-judul="Bab III — Pertemuan Dua Klan" data-ket="November 2025" />
+            <div class="bab-isi"><p class="bab-no">Bab III · November 2025</p><h3>Pertemuan Dua Klan</h3><p>Lamaran hangat yang menyatukan restu kedua orang tua dan keluarga besar sebagai bekal menuju gerbang pernikahan.</p></div></article>
+          <article class="bab"><img src="gambar/gerbang.svg" alt="Ilustrasi bab terakhir" width="640" height="480" loading="lazy" data-lb="gambar/gerbang.svg" data-judul="Final — Happily Ever After" data-ket="27 Desember 2026" />
+            <div class="bab-isi"><p class="bab-no">Final · 27 Desember 2026</p><h3>Happily Ever After Dimulai</h3><p>Babak baru berumah tangga resmi dibuka. Kehadiran dan doa Anda adalah anugerah terindah dalam petualangan kami.</p></div></article>
+        </div>
+        <div class="kendali">
+          <button type="button" id="bab-kiri" aria-label="Bab sebelumnya"><svg class="ikon"><use href="#i-kiri" /></svg></button>
+          <span id="bab-no" aria-live="polite">Bab 1 / 4</span>
+          <button type="button" id="bab-kanan" aria-label="Bab berikutnya"><svg class="ikon"><use href="#i-kanan" /></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage muncul" id="st-lokasi" data-nama="Lokasi">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 04 · Basecamp</p><h2>Titik Kumpul Perayaan</h2></div>
+        <span class="lencana">Yogyakarta</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <article class="quest">
+          <p class="q-tag">Main Quest I · Sacred Vow</p>
+          <h3>Akad Nikah</h3>
+          <p class="baris"><svg class="ikon"><use href="#i-kalender" /></svg><span><b>Minggu, 27 Desember 2026</b></span></p>
+          <p class="baris"><svg class="ikon"><use href="#i-jam" /></svg><span>08.00 – 10.00 WIB</span></p>
+          <p class="baris"><svg class="ikon"><use href="#i-pin" /></svg><span>Pendopo Agung Royal Ambarrukmo<br />Jl. Laksda Adisucipto No. 81, Yogyakarta</span></p>
+          <div class="aksi">
+            <a class="btn" href="https://maps.google.com/?q=Pendopo+Agung+Royal+Ambarrukmo+Yogyakarta" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-pin" /></svg>Buka Peta</a>
+            <button class="btn" type="button" data-kal="akad"><svg class="ikon"><use href="#i-kalender" /></svg>Simpan Tanggal</button>
+          </div>
+        </article>
+        <article class="quest bos">
+          <p class="q-tag">Main Quest II · Royal Feast</p>
+          <h3>Resepsi</h3>
+          <p class="baris"><svg class="ikon"><use href="#i-kalender" /></svg><span><b>Minggu, 27 Desember 2026</b></span></p>
+          <p class="baris"><svg class="ikon"><use href="#i-jam" /></svg><span>11.00 – 14.00 WIB</span></p>
+          <p class="baris"><svg class="ikon"><use href="#i-pin" /></svg><span>The Kasultanan Ballroom, Royal Ambarrukmo<br />Jl. Laksda Adisucipto No. 81, Yogyakarta</span></p>
+          <div class="aksi">
+            <a class="btn" href="https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-pin" /></svg>Buka Peta</a>
+            <button class="btn" type="button" data-kal="resepsi"><svg class="ikon"><use href="#i-kalender" /></svg>Simpan Tanggal</button>
+          </div>
+        </article>
+        <div class="info2">
+          <div class="info">
+            <p class="q-tag">Armor Set</p>
+            <h4>Earth Tone · Sage &amp; Cream</h4>
+            <p>Dress code untuk seluruh anggota party.</p>
+            <div class="palet" aria-label="Palet warna: sage, krem, cokelat muda, cokelat tua"><span style="background:#9cae8f"></span><span style="background:#efe2c6"></span><span style="background:#c19a6b"></span><span style="background:#6e5240"></span></div>
+          </div>
+          <div class="info">
+            <p class="q-tag">Siaran Langsung</p>
+            <h4>Ikut dari Jauh</h4>
+            <p>Akad disiarkan langsung pukul 08.00 WIB.</p>
+            <a class="btn" href="https://youtube.com/@nadyaarka" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-siaran" /></svg>Tonton</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5 -->
+    <section class="stage muncul" id="st-relik" data-nama="Relik">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 05 · Inventori</p><h2>Relik Kenangan</h2></div>
+        <span class="lencana">6 Item</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="pengantar">Item langka yang terkumpul sepanjang perjalanan. Ketuk untuk memeriksa.</p>
+        <div class="inventori">
+          <button class="slot legenda" type="button" data-lb="gambar/gerbang.svg" data-judul="Relik Legendaris — Gerbang Bunga" data-ket="Sesi foto pra-nikah, 2026"><img src="gambar/gerbang.svg" alt="" width="640" height="480" loading="lazy" /><span>Gerbang</span></button>
+          <button class="slot" type="button" data-lb="gambar/nadya.svg" data-judul="Relik — Potret Nadya" data-ket="Kartu karakter"><img src="gambar/nadya.svg" alt="" width="480" height="480" loading="lazy" /><span>Nadya</span></button>
+          <button class="slot" type="button" data-lb="gambar/arka.svg" data-judul="Relik — Potret Arka" data-ket="Kartu karakter"><img src="gambar/arka.svg" alt="" width="480" height="480" loading="lazy" /><span>Arka</span></button>
+          <button class="slot langka" type="button" data-lb="gambar/kampus.svg" data-judul="Relik Langka — Pesawat Kertas" data-ket="Kampus, 2021"><img src="gambar/kampus.svg" alt="" width="640" height="480" loading="lazy" /><span>Kampus</span></button>
+          <button class="slot epik" type="button" data-lb="gambar/sampul.svg" data-judul="Relik Epik — Senja Berdua" data-ket="Prawirotaman, 2023"><img src="gambar/sampul.svg" alt="" width="480" height="480" loading="lazy" /><span>Senja</span></button>
+          <button class="slot legenda" type="button" data-lb="gambar/keluarga.svg" data-judul="Relik Legendaris — Restu Klan" data-ket="Lamaran, November 2025"><img src="gambar/keluarga.svg" alt="" width="640" height="480" loading="lazy" /><span>Restu</span></button>
+        </div>
+        <p class="legenda-rar"><span><i style="background:var(--emas)"></i>Biasa</span><span><i style="background:var(--langit)"></i>Langka</span><span><i style="background:#9a5cc6"></i>Epik</span><span><i style="background:var(--emas-terang)"></i>Legendaris</span></p>
+      </div>
+    </section>
+
+    <!-- STAGE 6 -->
+    <section class="stage muncul" id="st-rsvp" data-nama="RSVP">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 06 · Rekrutmen</p><h2>Gabung Party</h2></div>
+        <span class="lencana">+10 XP</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="pengantar">Konfirmasi kehadiran Anda sebelum <b>20 Desember 2026</b>.</p>
+        <div class="pemberitahuan" id="pemberitahuan-umum" hidden>
+          <svg class="ikon"><use href="#i-kunci" /></svg>
+          <p>Anda sedang melihat undangan umum tanpa nama tamu. Gunakan tautan pribadi (<code>?to=Nama</code>) untuk bergabung dan menulis di papan guild.</p>
+        </div>
+        <form id="form-rsvp">
+          <label class="isian"><span>Nama Petualang</span><input id="rsvp-nama" type="text" required autocomplete="name" maxlength="80" /></label>
+          <fieldset>
+            <legend class="legenda">Kehadiran per quest</legend>
+            <div class="sesi"><span>Akad Nikah<small>08.00 WIB</small></span>
+              <div class="pilih"><input type="radio" name="akad" id="akad-y" value="Hadir" checked /><label for="akad-y">Hadir</label><input type="radio" name="akad" id="akad-t" value="Berhalangan" /><label class="tidak" for="akad-t">Absen</label></div>
+            </div>
+            <div class="sesi"><span>Resepsi<small>11.00 WIB</small></span>
+              <div class="pilih"><input type="radio" name="resepsi" id="res-y" value="Hadir" checked /><label for="res-y">Hadir</label><input type="radio" name="resepsi" id="res-t" value="Berhalangan" /><label class="tidak" for="res-t">Absen</label></div>
+            </div>
+          </fieldset>
+          <div class="jumlah">
+            <span class="legenda" style="margin:0">Anggota party</span>
+            <div class="stepper">
+              <button type="button" id="kurang" aria-label="Kurangi jumlah tamu">−</button>
+              <output id="rsvp-jumlah" aria-live="polite">2</output>
+              <button type="button" id="tambah" aria-label="Tambah jumlah tamu">+</button>
+            </div>
+          </div>
+          <button class="btn btn-utama" type="submit"><svg class="ikon"><use href="#i-kirim" /></svg>Gabung Party</button>
+        </form>
+        <article class="pass" id="pass" aria-live="polite">
+          <div class="qr"><svg width="74" height="74" viewBox="0 0 21 21" aria-label="QR check-in tamu">
+            <rect width="21" height="21" fill="#fff" />
+            <path fill="#0b1614" d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm10-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm7-14h1v2h-1V1zm2 0h1v1h-1V1zm-2 3h2v1h-2V4zm1 2h1v2h-1V6zM9 9h2v2H9V9zm3 0h2v1h-2V9zm3 0h2v2h-2V9zm3 0h2v1h-2V9zm-9 3h1v2H9v-2zm2 1h2v2h-2v-2zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zm-6 3h2v2h-2v-2zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm-5 3h1v1h-1v-1z" />
+          </svg></div>
+          <div>
+            <small>Party Pass</small>
+            <b id="pass-tamu">Petualang Terundang (2 orang)</b>
+            <span id="pass-sesi">Akad: Hadir · Resepsi: Hadir</span>
+            <code>ID: QA-2612-0001</code>
+          </div>
+          <span class="cek" aria-hidden="true">Joined!<small>+10 XP</small></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 7 -->
+    <section class="stage muncul" id="st-peti" data-nama="Peti">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 07 · Harta Karun</p><h2>Peti Tanda Kasih</h2></div>
+        <span class="lencana">Opsional</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="pengantar">Doa restu Anda adalah harta terbesar kami. Bila berkenan memberi tanda kasih, buka peti di bawah.</p>
+        <div class="peti-wrap" id="peti-wrap" style="position:relative">
+          <svg class="peti" id="peti" viewBox="0 0 150 120" role="button" tabindex="0" aria-label="Buka peti harta" aria-expanded="false">
+            <g class="sinar"><path d="M75 52 L20 0 L130 0z" fill="rgba(247,202,91,.35)" /><circle cx="75" cy="56" r="34" fill="rgba(247,202,91,.35)" /></g>
+            <rect x="18" y="56" width="114" height="58" rx="6" fill="#8a5a2b" stroke="#4a2d14" stroke-width="3" />
+            <rect x="18" y="76" width="114" height="8" fill="#d49b2a" />
+            <rect x="34" y="56" width="10" height="58" fill="#d49b2a" opacity=".85" /><rect x="106" y="56" width="10" height="58" fill="#d49b2a" opacity=".85" />
+            <g class="tutup">
+              <path d="M18 58 V40 Q75 4 132 40 V58z" fill="#a06a33" stroke="#4a2d14" stroke-width="3" />
+              <rect x="34" y="22" width="10" height="36" fill="#d49b2a" opacity=".85" /><rect x="106" y="22" width="10" height="36" fill="#d49b2a" opacity=".85" />
+            </g>
+            <rect x="65" y="62" width="20" height="22" rx="3" fill="#f7ca5b" stroke="#7a5410" stroke-width="2" />
+            <circle cx="75" cy="71" r="3" fill="#4a2d14" /><rect x="74" y="72" width="2" height="7" fill="#4a2d14" />
+          </svg>
+          <span class="koin" style="--x:-60px;--y:-50px"></span><span class="koin" style="--x:50px;--y:-62px;animation-delay:.05s"></span><span class="koin" style="--x:-28px;--y:-80px;animation-delay:.1s"></span><span class="koin" style="--x:70px;--y:-20px;animation-delay:.08s"></span><span class="koin" style="--x:-76px;--y:-12px;animation-delay:.12s"></span><span class="koin" style="--x:18px;--y:-90px;animation-delay:.03s"></span>
+          <button class="btn btn-peti" id="btn-peti" type="button">Buka Peti</button>
+        </div>
+        <div class="harta" id="harta"><div><div class="harta-isi">
+          <div class="rek">
+            <div><small>Bank BCA · Vault 01</small><span class="nomor">8610 4429 2026</span><span>a.n. Nadya Alisha Putri</span></div>
+            <button class="btn" type="button" data-salin="861044292026"><svg class="ikon"><use href="#i-salin" /></svg>Salin</button>
+          </div>
+          <div class="rek coklat">
+            <div><small>Bank Mandiri · Vault 02</small><span class="nomor">1370 0192 8845</span><span>a.n. Arka Mahendra Putra</span></div>
+            <button class="btn" type="button" data-salin="137001928845"><svg class="ikon"><use href="#i-salin" /></svg>Salin</button>
+          </div>
+          <div class="rek">
+            <div><small>QRIS Tanda Kasih</small><span class="nomor" style="font:800 16px/1.3 var(--fantasi)">Nadya &amp; Arka Wedding</span><span>NMID: ID102026122788</span></div>
+            <div class="qr"><svg width="60" height="60" viewBox="0 0 21 21" aria-label="QRIS Nadya dan Arka">
+              <rect width="21" height="21" fill="#fff" />
+              <path fill="#133e2e" d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm10-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm8-12h1v4h-1V3zm-2 5h4v1H9V8zm4 2h3v2h-3v-2zm-4 2h2v2H9v-2zm5 3h3v3h-3v-3zm-4 1h2v3h-2v-3zm7-2h2v2h-2v-2z" />
+            </svg></div>
+          </div>
+          <div class="alamat">
+            <div class="atas"><span class="legenda" style="margin:0">Alamat Kirim Kado</span><button class="tautan" type="button" data-salin="Jl. Kaliurang Km 7 No. 18, Sinduadi, Mlati, Sleman, Yogyakarta 55284">Salin alamat</button></div>
+            <p>Jl. Kaliurang Km 7 No. 18, Sinduadi, Mlati, Sleman, Yogyakarta 55284 <i>(a.n. Nadya Alisha Putri)</i></p>
+          </div>
+        </div></div></div>
+      </div>
+    </section>
+
+    <!-- STAGE 8 -->
+    <section class="stage muncul" id="st-guild" data-nama="Guild">
+      <div class="stage-kepala">
+        <div><p class="stage-no">Stage 08 · Guild Hall</p><h2>Papan Doa Guild</h2></div>
+        <span class="lencana">Ucapan</span>
+        <span class="cek" aria-hidden="true">Checkpoint<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <form id="form-ucapan">
+          <label class="isian"><span>Nama Petualang</span><input id="ucapan-nama" type="text" placeholder="Nama Anda" required maxlength="80" /></label>
+          <label class="isian"><span>Doa &amp; Pesan</span><textarea id="ucapan-pesan" rows="3" placeholder="Tuliskan doa terbaik untuk Nadya &amp; Arka…" required maxlength="400"></textarea></label>
+          <button class="btn btn-utama" type="submit"><svg class="ikon"><use href="#i-pena" /></svg>Tempel di Papan Guild</button>
+        </form>
+        <div class="papan-guild" id="papan-guild">
+          <article class="catatan"><p>Selamat menempuh petualangan baru, Nadya &amp; Arka! Sampai ketemu di Royal Ambarrukmo.</p><footer><b>Fajar &amp; Nisa</b><time>2 jam lalu</time></footer></article>
+          <article class="catatan"><p>GGWP bro Arka! Akhirnya sampai final stage. Semoga sakinah, mawaddah, warahmah.</p><footer><b>Dimas Arya Pratama</b><time>Kemarin</time></footer></article>
+          <article class="catatan"><p>Doa terbaik menyertai langkah kalian membangun keluarga yang penuh berkah.</p><footer><b>Ibu Ratih &amp; Keluarga</b><time>3 hari lalu</time></footer></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9 -->
+    <section class="stage tamat muncul" id="st-tamat" data-nama="Tamat">
+      <div class="stage-kepala" style="justify-content:center;text-align:center">
+        <div><p class="stage-no">Stage 09 · Kastil Pelaminan</p><h2>Quest Complete</h2></div>
+        <span class="cek" aria-hidden="true">Clear!<small>+10 XP</small></span>
+      </div>
+      <div class="stage-badan">
+        <p class="tamat-judul">Terima Kasih, Petualang!</p>
+        <p class="teks">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <p class="ttd">Nadya &amp; Arka</p>
+        <div class="kredit">
+          <p class="legenda" style="margin:0">Turut Mengundang</p>
+          <p>Kel. Besar Drs. Wahyu Santoso · Kel. Besar Ir. Teguh Mahendra · Rekan Arsitektur UII &amp; Informatika UGM</p>
+        </div>
+        <button class="btn" style="margin-top:18px" id="btn-bagi" type="button"><svg class="ikon"><use href="#i-bagi" /></svg>Bagikan Undangan</button>
+        <p class="lanjut">To be continued…</p>
+      </div>
+    </section>
+    <p class="kaki">Quest: Happily Ever After · Nadya &amp; Arka 2026</p>
+  </main>
+
+  <nav class="dok" id="dok" aria-label="Navigasi stage"></nav>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-judul">
+    <div class="modal-isi">
+      <img id="m-img" src="" alt="" />
+      <h4 id="m-judul"></h4>
+      <p id="m-ket"></p>
+      <div class="modal-kendali">
+        <button class="btn" type="button" id="m-kiri" aria-label="Sebelumnya"><svg class="ikon"><use href="#i-kiri" /></svg></button>
+        <button class="btn" type="button" id="m-tutup"><svg class="ikon"><use href="#i-tutup" /></svg>Tutup</button>
+        <button class="btn" type="button" id="m-kanan" aria-label="Berikutnya"><svg class="ikon"><use href="#i-kanan" /></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var gerakMinim = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var adaIO = 'IntersectionObserver' in window;
+    function dua(n) { return String(n).padStart(2, '0'); }
+
+    /* ---------- tamu & mode umum ---------- */
+    var params = new URLSearchParams(location.search);
+    var namaParam = (params.get('to') || params.get('kepada') || '').trim().slice(0, 80);
+    var modeUmum = params.get('mode') === 'umum';
+    var namaTamu = modeUmum ? 'Tamu Undangan' : (namaParam || 'Petualang Terundang');
+    $('tamu-sampul').textContent = namaTamu;
+    $('rsvp-nama').value = modeUmum ? '' : namaTamu;
+    $('ucapan-nama').value = (modeUmum || !namaParam) ? '' : namaParam;
+    $('pass-tamu').textContent = namaTamu + ' (2 orang)';
+    if (modeUmum) {
+      $('pemberitahuan-umum').hidden = false;
+      ['form-rsvp', 'form-ucapan'].forEach(function (id) {
+        var el = $(id).querySelectorAll('input, textarea, button');
+        for (var i = 0; i < el.length; i++) el[i].disabled = true;
+      });
+    }
+
+    /* ---------- toast ---------- */
+    var toastT = null;
+    function toast(teks) {
+      var t = $('toast'); t.textContent = teks; t.hidden = false;
+      t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+      clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600);
+    }
+
+    /* ---------- kunang-kunang ---------- */
+    if (!gerakMinim) {
+      var kn = $('kunang');
+      for (var i = 0; i < 14; i++) {
+        var s = document.createElement('span');
+        var sz = 3 + Math.random() * 5;
+        s.style.width = s.style.height = sz + 'px';
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.top = (Math.random() * 100) + '%';
+        s.style.animationDuration = (4 + Math.random() * 5) + 's';
+        s.style.animationDelay = (-Math.random() * 6) + 's';
+        kn.appendChild(s);
+      }
+    }
+
+    /* ---------- suara kecil ---------- */
+    var ctx = null;
+    function audio() {
+      if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function desis(durasi, frek, q, vol, tunda) {
+      var a = audio(); if (!a) return;
+      var t = a.currentTime + (tunda || 0);
+      var n = Math.floor(a.sampleRate * durasi), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      var src = a.createBufferSource(); src.buffer = buf;
+      var f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = frek; f.Q.value = q;
+      var g = a.createGain(); g.gain.value = vol;
+      src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
+    }
+    function nada(frek, tunda, vol, panjang, tipe) {
+      var a = audio(); if (!a) return;
+      var t = a.currentTime + (tunda || 0), o = a.createOscillator(), g = a.createGain();
+      o.type = tipe || 'square'; o.frequency.value = frek;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + panjang);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + panjang + 0.05);
+    }
+    function suaraRetak() { desis(0.07, 2200, 1.2, 0.9); desis(0.1, 700, 2, 0.6, 0.03); }
+    function suaraGulung() { desis(1.0, 900, 0.5, 0.22); desis(0.8, 2400, 0.6, 0.1, 0.15); }
+    function suaraKoin() { nada(988, 0, 0.06, 0.12); nada(1319, 0.08, 0.06, 0.35); }
+    function suaraLevel() { [523, 659, 784, 1047].forEach(function (f, i) { nada(f, i * 0.09, 0.06, 0.3); }); }
+    function getar(ms) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+
+    /* ---------- gerbang: segel retak, gulungan dibuka, jejak tergambar ---------- */
+    var gerbang = $('gerbang'), dibuka = false;
+    var jalur = $('jalur-gerbang'), panjang = jalur.getTotalLength(), bidak = $('bidak-gerbang');
+    jalur.style.strokeDasharray = panjang; jalur.style.strokeDashoffset = panjang;
+    function gambarJejak(durasi, selesai) {
+      var mulai = null;
+      function langkah(t) {
+        if (mulai === null) mulai = t;
+        var p = Math.min(1, (t - mulai) / durasi), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        jalur.style.strokeDashoffset = panjang * (1 - e);
+        var pt = jalur.getPointAtLength(panjang * e);
+        bidak.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+        if (p < 1) requestAnimationFrame(langkah); else selesai();
+      }
+      requestAnimationFrame(langkah);
+    }
+    function bukaGulungan() {
+      if (dibuka) return; dibuka = true;
+      var k = gerakMinim ? 0.05 : 1;
+      gerbang.classList.add('retak'); suaraRetak(); getar(18);
+      setTimeout(function () { gerbang.classList.add('buka'); suaraGulung(); }, 260 * k);
+      setTimeout(function () {
+        gambarJejak(2000 * k, function () { suaraKoin(); gerbang.classList.add('siap'); $('btn-mulai').focus(); });
+      }, 1300 * k);
+      mulaiMusik();
+    }
+    $('segel').addEventListener('click', bukaGulungan);
+    $('btn-mulai').addEventListener('click', function () {
+      gerbang.classList.add('selesai');
+      document.body.classList.remove('terkunci');
+      document.body.classList.add('dibuka');
+      window.scrollTo(0, 0);
+      setTimeout(function () { gerbang.hidden = true; amatiStage(); }, 800);
+    });
+
+    /* ---------- stage, XP, peta mini, dok ---------- */
+    var stage = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+    var jumlahStage = stage.length, tercapai = {}, xpBonus = 0, stageAktif = 0;
+    var mini = $('mini'), titikMini = [];
+    stage.forEach(function (s, i) {
+      var d = document.createElement('span');
+      d.className = 'mini-titik' + (i === jumlahStage - 1 ? ' akhir' : '');
+      d.style.left = 'calc(6px + (100% - 12px) * ' + (i / (jumlahStage - 1)) + ')';
+      mini.appendChild(d); titikMini.push(d);
+      /* jejak kaki di antara stage */
+      if (i > 0) {
+        var j = document.createElement('div'); j.className = 'jejak'; j.setAttribute('aria-hidden', 'true');
+        j.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+        s.parentNode.insertBefore(j, s);
+      }
+    });
+    function xp() { return Math.min(100, Object.keys(tercapai).length * 10 + xpBonus); }
+    function perbaruiHud() {
+      var nilai = xp();
+      $('hud-xp').textContent = 'XP ' + nilai + '/100';
+      $('hud-stage').textContent = 'Stage ' + (stageAktif + 1) + '/' + jumlahStage + ' · ' + stage[stageAktif].dataset.nama;
+      var persen = stageAktif / (jumlahStage - 1);
+      $('mini-bidak').style.left = 'calc(6px + (100% - 12px) * ' + persen + ')';
+      $('mini-isi').style.width = 'calc((100% - 12px) * ' + persen + ')';
+      titikMini.forEach(function (d, i) { d.classList.toggle('lewat', !!tercapai[i]); });
+    }
+    function capai(i) {
+      if (tercapai[i]) return;
+      var sebelum = xp();
+      tercapai[i] = true;
+      stage[i].classList.add('tercapai');
+      suaraKoin();
+      perbaruiHud();
+      if (sebelum < 100 && xp() >= 100) { setTimeout(function () { suaraLevel(); toast('LEVEL UP! 100 XP — sampai jumpa di Kastil Pelaminan'); }, 400); }
+    }
+    var dok = $('dok'), tautan = [];
+    stage.forEach(function (s, i) {
+      var a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.dataset.nama;
+      dok.appendChild(a); tautan.push(a);
+    });
+    function aktifkan(i) {
+      stageAktif = i;
+      tautan.forEach(function (a, n) { a.classList.toggle('aktif', n === i); });
+      var a = tautan[i];
+      dok.scrollTo({ left: a.offsetLeft - (dok.clientWidth - a.offsetWidth) / 2, behavior: gerakMinim ? 'auto' : 'smooth' });
+      perbaruiHud();
+    }
+    function amatiStage() {
+      if (!adaIO) { stage.forEach(function (s, i) { capai(i); }); return; }
+      var ioCek = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var i = stage.indexOf(e.target); capai(i); ioCek.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -35% 0px', threshold: 0.15 });
+      var ioAktif = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) aktifkan(stage.indexOf(e.target)); });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      var ioJejak = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('jalan'); ioJejak.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -20% 0px' });
+      stage.forEach(function (s) { ioCek.observe(s); ioAktif.observe(s); });
+      document.querySelectorAll('.jejak').forEach(function (j) { ioJejak.observe(j); });
+    }
+    aktifkan(0);
+
+    /* muncul saat discroll */
+    if (adaIO && !gerakMinim) {
+      document.documentElement.classList.add('js');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      document.querySelectorAll('.muncul').forEach(function (el) { io.observe(el); });
+    }
+
+    /* ---------- titik peta ---------- */
+    var TITIK = [
+      ['2021 · Hutan Ilmu', 'Tempat dua petualang pertama kali bertemu, di perpustakaan kampus yang tua.'],
+      ['2023 · Kedai Kopi Senja', 'Misi sampingan berbagi cerita yang berubah menjadi janji sehati.'],
+      ['2025 · Puncak Lamaran', 'Cincin disematkan di hadapan dua keluarga besar.'],
+      ['27 Des 2026 · Kastil Pelaminan', 'Tujuan akhir: akad dan resepsi di Royal Ambarrukmo, Yogyakarta.']
+    ];
+    var ditemukan = {};
+    function periksaTitik(g) {
+      var i = +g.dataset.titik;
+      document.querySelectorAll('.kanvas-peta .titik').forEach(function (x) { x.classList.toggle('aktif', x === g); });
+      g.classList.add('ditemukan');
+      var info = $('info-peta'); info.textContent = '';
+      var b = document.createElement('b'); b.textContent = TITIK[i][0] + ': ';
+      info.appendChild(b); info.appendChild(document.createTextNode(TITIK[i][1]));
+      if (!ditemukan[i]) {
+        ditemukan[i] = true; suaraKoin();
+        var n = Object.keys(ditemukan).length;
+        $('hitung-peta').textContent = n + '/4';
+        if (n === 4) toast('Semua titik peta ditemukan!');
+      }
+    }
+    document.querySelectorAll('.kanvas-peta .titik').forEach(function (g) {
+      g.addEventListener('click', function () { periksaTitik(g); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); periksaTitik(g); } });
+    });
+
+    /* ---------- hitung mundur ---------- */
+    var target = new Date('2026-12-27T08:00:00+07:00').getTime();
+    function hitung() {
+      var d = Math.max(0, target - Date.now());
+      $('cd-hari').textContent = dua(Math.floor(d / 864e5));
+      $('cd-jam').textContent = dua(Math.floor(d / 36e5) % 24);
+      $('cd-menit').textContent = dua(Math.floor(d / 6e4) % 60);
+      $('cd-detik').textContent = dua(Math.floor(d / 1e3) % 60);
+    }
+    hitung(); setInterval(hitung, 1000);
+
+    /* ---------- bab yang digeser ---------- */
+    var geser = $('geser-bab'), bab = geser.querySelectorAll('.bab'), babAktif = 0, rafBab = 0;
+    function perbaruiBab() {
+      var tengah = geser.scrollLeft + geser.clientWidth / 2, terdekat = 0, jarak = Infinity;
+      bab.forEach(function (b, i) { var j = Math.abs(b.offsetLeft + b.offsetWidth / 2 - tengah); if (j < jarak) { jarak = j; terdekat = i; } });
+      babAktif = terdekat;
+      $('bab-no').textContent = 'Bab ' + (terdekat + 1) + ' / ' + bab.length;
+      $('bab-kiri').disabled = terdekat === 0;
+      $('bab-kanan').disabled = terdekat === bab.length - 1;
+    }
+    geser.addEventListener('scroll', function () { if (!rafBab) rafBab = requestAnimationFrame(function () { rafBab = 0; perbaruiBab(); }); }, { passive: true });
+    function keBab(i) {
+      var b = bab[Math.max(0, Math.min(bab.length - 1, i))];
+      geser.scrollTo({ left: b.offsetLeft - (geser.clientWidth - b.offsetWidth) / 2, behavior: gerakMinim ? 'auto' : 'smooth' });
+    }
+    $('bab-kiri').addEventListener('click', function () { keBab(babAktif - 1); });
+    $('bab-kanan').addEventListener('click', function () { keBab(babAktif + 1); });
+    geser.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); keBab(babAktif + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); keBab(babAktif - 1); }
+    });
+    perbaruiBab();
+
+    /* ---------- lightbox per stage ---------- */
+    var modal = $('modal'), daftar = [], idx = 0, fokus = null;
+    function tampil() {
+      var el = daftar[idx];
+      $('m-img').src = el.dataset.lb; $('m-img').alt = el.dataset.judul;
+      $('m-judul').textContent = el.dataset.judul; $('m-ket').textContent = el.dataset.ket || '';
+      $('m-kiri').hidden = $('m-kanan').hidden = daftar.length < 2;
+    }
+    function bukaModal(el) {
+      daftar = Array.prototype.slice.call(el.closest('.stage').querySelectorAll('[data-lb]'));
+      idx = daftar.indexOf(el); fokus = el; tampil(); modal.hidden = false; $('m-tutup').focus();
+    }
+    function tutupModal() { modal.hidden = true; if (fokus) fokus.focus(); }
+    document.querySelectorAll('.dunia [data-lb]').forEach(function (el) {
+      el.addEventListener('click', function () { bukaModal(el); });
+      if (el.tagName === 'IMG') { el.tabIndex = 0; el.setAttribute('role', 'button'); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaModal(el); } }); }
+    });
+    $('m-tutup').addEventListener('click', tutupModal);
+    $('m-kiri').addEventListener('click', function () { idx = (idx - 1 + daftar.length) % daftar.length; tampil(); });
+    $('m-kanan').addEventListener('click', function () { idx = (idx + 1) % daftar.length; tampil(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) tutupModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') tutupModal();
+      if (e.key === 'ArrowRight') $('m-kanan').click();
+      if (e.key === 'ArrowLeft') $('m-kiri').click();
+    });
+
+    /* ---------- simpan tanggal ---------- */
+    var SESI = {
+      akad: { judul: 'Akad Nikah Nadya & Arka', mulai: '20261227T010000Z', selesai: '20261227T030000Z', tempat: 'Pendopo Agung Royal Ambarrukmo, Yogyakarta' },
+      resepsi: { judul: 'Resepsi Nadya & Arka', mulai: '20261227T040000Z', selesai: '20261227T070000Z', tempat: 'The Kasultanan Ballroom, Royal Ambarrukmo, Yogyakarta' }
+    };
+    document.querySelectorAll('[data-kal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.dataset.kal, s = SESI[k];
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nusainvite//Peta Petualangan//ID', 'BEGIN:VEVENT',
+          'UID:' + k + '-nadya-arka-quest@nusainvite', 'DTSTAMP:20261201T000000Z', 'SUMMARY:' + s.judul,
+          'DTSTART:' + s.mulai, 'DTEND:' + s.selesai, 'LOCATION:' + s.tempat, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        var a = document.createElement('a'); a.href = url; a.download = k + '-nadya-arka.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('Jadwal ' + k + ' disimpan ke kalender');
+      });
+    });
+
+    /* ---------- salin ---------- */
+    function salin(teks, pesan) {
+      function ok() { toast(pesan); }
+      function cadangan() {
+        var ta = document.createElement('textarea'); ta.value = teks; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) { toast('Gagal menyalin'); }
+        ta.remove();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(ok, cadangan); else cadangan();
+    }
+    document.querySelectorAll('[data-salin]').forEach(function (b) {
+      b.addEventListener('click', function () { salin(b.dataset.salin, /^\d+$/.test(b.dataset.salin) ? 'Nomor rekening disalin' : 'Alamat disalin'); });
+    });
+
+    /* ---------- peti harta ---------- */
+    var petiWrap = $('peti-wrap'), petiTerbuka = false;
+    function bukaPeti() {
+      petiTerbuka = !petiTerbuka;
+      petiWrap.classList.toggle('terbuka', petiTerbuka);
+      $('peti').setAttribute('aria-expanded', String(petiTerbuka));
+      $('btn-peti').textContent = petiTerbuka ? 'Tutup Peti' : 'Buka Peti';
+      if (petiTerbuka) { desis(0.25, 600, 1, 0.4); [784, 988, 1175, 1568].forEach(function (f, i) { nada(f, 0.15 + i * 0.07, 0.05, 0.4, 'triangle'); }); getar(15); }
+    }
+    $('peti').addEventListener('click', bukaPeti);
+    $('peti').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaPeti(); } });
+    $('btn-peti').addEventListener('click', bukaPeti);
+
+    /* ---------- RSVP: party pass ---------- */
+    var jumlah = 2, sudahRsvp = false;
+    function setJumlah(n) { jumlah = Math.min(5, Math.max(1, n)); $('rsvp-jumlah').textContent = jumlah; }
+    $('kurang').addEventListener('click', function () { setJumlah(jumlah - 1); });
+    $('tambah').addEventListener('click', function () { setJumlah(jumlah + 1); });
+    $('form-rsvp').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (modeUmum) return;
+      var f = e.target, nama = $('rsvp-nama').value.trim() || namaTamu;
+      $('pass-tamu').textContent = nama + ' (' + jumlah + ' orang)';
+      $('pass-sesi').textContent = 'Akad: ' + f.akad.value + ' · Resepsi: ' + f.resepsi.value;
+      var p = $('pass'); p.classList.remove('dicap'); void p.offsetWidth; p.classList.add('dicap');
+      if (!sudahRsvp) { sudahRsvp = true; xpBonus += 10; perbaruiHud(); }
+      suaraLevel(); getar([10, 40, 20]);
+      p.scrollIntoView({ behavior: gerakMinim ? 'auto' : 'smooth', block: 'center' });
+      toast('Selamat bergabung di party! Party Pass diperbarui');
+    });
+
+    /* ---------- papan guild ---------- */
+    $('form-ucapan').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (modeUmum) return;
+      var nama = $('ucapan-nama').value.trim() || 'Petualang', pesan = $('ucapan-pesan').value.trim();
+      if (!pesan) return;
+      var art = document.createElement('article'); art.className = 'catatan baru';
+      var p = document.createElement('p'); p.textContent = pesan;
+      var ft = document.createElement('footer');
+      var b = document.createElement('b'); b.textContent = nama;
+      var t = document.createElement('time'); t.textContent = 'Baru saja';
+      ft.appendChild(b); ft.appendChild(t); art.appendChild(p); art.appendChild(ft);
+      var papan = $('papan-guild'); papan.insertBefore(art, papan.firstChild); papan.scrollTop = 0;
+      $('ucapan-pesan').value = '';
+      suaraKoin();
+      toast('Doa Anda tertempel di papan guild');
+    });
+
+    /* ---------- bagikan ---------- */
+    $('btn-bagi').addEventListener('click', function () {
+      var data = { title: 'Quest: Happily Ever After — Nadya & Arka', text: 'Undangan pernikahan · 27 Desember 2026', url: location.href.split('?')[0] };
+      if (navigator.share) navigator.share(data).catch(function () {}); else salin(data.url, 'Tautan undangan disalin');
+    });
+
+    /* ---------- BGM: harpa fantasi gubahan sendiri (Web Audio) ---------- */
+    var master = null, musikMain = false, jadwal = null, waktuNot = 0, langkah = 0;
+    /* D – A – Bm – G, tiap birama 8 ketukan arpeggio + melodi */
+    var AKOR = [[50, 57, 62, 66], [45, 52, 57, 61], [47, 54, 59, 62], [43, 50, 55, 59]];
+    var MEL = [74, 0, 78, 0, 76, 74, 0, 0, 73, 0, 76, 0, 81, 0, 0, 0, 78, 0, 74, 0, 76, 78, 0, 0, 79, 0, 78, 76, 74, 0, 0, 0];
+    var KETUK = 60 / 92 / 2;
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function petik(m, t, vol, pjg) {
+      var a = ctx, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.value = hz(m);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(4200, t); f.frequency.exponentialRampToValueAtTime(900, t + pjg * 0.6);
+      o.connect(f); f.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + pjg);
+      o.start(t); o.stop(t + pjg + 0.05);
+    }
+    function jadwalkan() {
+      while (waktuNot < ctx.currentTime + 0.4) {
+        var bar = Math.floor(langkah / 8) % 4, sub = langkah % 8, ak = AKOR[bar];
+        petik(ak[[0, 1, 2, 3, 2, 1, 2, 3][sub]] + 12, waktuNot, 0.045, 1.4);
+        if (sub === 0) petik(ak[0], waktuNot, 0.07, 2.4);
+        var m = MEL[langkah % 32];
+        if (m && Math.floor(langkah / 32) % 2 === 1) petik(m, waktuNot, 0.075, 1.8);
+        waktuNot += KETUK; langkah++;
+      }
+    }
+    function mulaiMusik() {
+      var a = audio(); if (!a) return;
+      if (!master) {
+        master = a.createGain();
+        var tunda = a.createDelay(); tunda.delayTime.value = 0.3;
+        var umpan = a.createGain(); umpan.gain.value = 0.32;
+        var basah = a.createGain(); basah.gain.value = 0.3;
+        master.connect(a.destination); master.connect(tunda); tunda.connect(umpan); umpan.connect(tunda); tunda.connect(basah); basah.connect(a.destination);
+      }
+      master.gain.cancelScheduledValues(a.currentTime);
+      master.gain.setValueAtTime(0.0001, a.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.85, a.currentTime + 2);
+      waktuNot = a.currentTime + 0.15;
+      clearInterval(jadwal); jadwal = setInterval(jadwalkan, 100); jadwalkan();
+      musikMain = true; $('btn-musik').setAttribute('aria-pressed', 'true'); $('label-musik').textContent = 'Jeda';
+    }
+    function hentikanMusik() {
+      clearInterval(jadwal); jadwal = null;
+      if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2); }
+      musikMain = false; $('btn-musik').setAttribute('aria-pressed', 'false'); $('label-musik').textContent = 'BGM';
+    }
+    $('btn-musik').addEventListener('click', function () { musikMain ? hentikanMusik() : mulaiMusik(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && musikMain) hentikanMusik(); });
+  })();
+  </script>
+</body>
+</html>
