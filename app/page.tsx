@@ -45,6 +45,15 @@ const TEMPLATE: Kartu[] = [
     orientasi: 'Portrait',
     ciri: ['Segel lilin', 'RSVP per sesi', 'Tipografi serif'],
   },
+  {
+    kode: 'galeri-seni',
+    nama: 'Galeri Seni',
+    deskripsi: 'Tiket pameran dicap, lalu lampu galeri menyala satu per satu. Tiap karya disorot lampunya sendiri saat dilewati.',
+    gambar: '/preview/galeri-seni.png',
+    demo: '/galeri-seni',
+    orientasi: 'Portrait',
+    ciri: ['Lampu galeri', 'Dinding geser', 'Mode malam'],
+  },
 ];
 
 export default function Katalog() {
