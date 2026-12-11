@@ -37,6 +37,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Scroll vertikal', 'Hitung mundur', 'Galeri lightbox'],
   },
   {
+    kode: 'poster-tur',
+    nama: 'Poster Tur',
+    deskripsi: 'Poster gig bergaya risograph dengan foto duotone. Gelang festival dipasang untuk masuk, acara ditulis seperti setlist tangan.',
+    gambar: '/preview/poster-tur.png',
+    demo: '/poster-tur',
+    orientasi: 'Portrait',
+    ciri: ['Foto duotone', 'Gelang festival', 'Setlist tulisan tangan'],
+  },
+  {
     kode: 'surat-cinta',
     nama: 'Surat Cinta',
     deskripsi: 'Amplop dengan segel lilin yang dibuka menjadi lembaran surat. Krem, burgundy, dan emas.',

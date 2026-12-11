@@ -24,6 +24,7 @@ export default function configFase(phase: string): NextConfig {
       return [
         { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
         { source: '/tiket-konser', destination: '/tiket-konser/index.html', permanent: false },
+        { source: '/poster-tur', destination: '/poster-tur/index.html', permanent: false },
         { source: '/surat-cinta', destination: '/surat-cinta/index.html', permanent: false },
         { source: '/galeri-seni', destination: '/galeri-seni/index.html', permanent: false },
         { source: '/peta-petualangan', destination: '/peta-petualangan/index.html', permanent: false },
