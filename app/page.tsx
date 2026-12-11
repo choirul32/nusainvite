@@ -63,6 +63,15 @@ const TEMPLATE: Kartu[] = [
     orientasi: 'Portrait',
     ciri: ['Gulungan peta', 'Checkpoint & XP', 'Peti harta'],
   },
+  {
+    kode: 'diorama-kertas',
+    nama: 'Diorama Kertas',
+    deskripsi: 'Lima diorama kertas berlapis yang dimasuki satu per satu lewat gerbang lengkung. Lapisannya bergeser mengikuti kemiringan HP.',
+    gambar: '/preview/diorama-kertas.png',
+    demo: '/diorama-kertas',
+    orientasi: 'Portrait',
+    ciri: ['Lorong 3D', 'Paralaks giroskop', 'Amplop digital'],
+  },
 ];
 
 export default function Katalog() {
