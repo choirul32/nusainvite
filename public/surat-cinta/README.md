@@ -10,7 +10,7 @@ disimpan di folder sebelahnya. **Tidak butuh Node, build, atau server** — cuku
 | Berkas | Fungsi |
 | --- | --- |
 | `index.html` | Halaman utama, tempat mengubah semua teks undangan. |
-| `font/` | Font lokal (Cormorant Garamond, PT Sans, Spline Sans Mono, Material Symbols). |
+| `font/` | Font lokal (Pinyon Script, Cormorant Garamond, PT Sans, Spline Sans Mono). Ikon berupa SVG inline. |
 | `gambar/` | Ilustrasi pengganti: potret mempelai, 6 foto galeri, sampul video. |
 
 ## Cara pakai
@@ -50,16 +50,19 @@ Cari teks contoh lalu ganti langsung di `index.html`:
 - **Personaliasi tamu**: buka `index.html?to=Nama%20Tamu`. Nama tampil di sampul dan
   otomatis mengisi form RSVP serta ucapan.
 - **Mode umum**: `index.html?mode=umum` mengunci kedua form dan menampilkan penjelasan.
-  Tombol "Mode Tamu" di header bisa membuka/mengunci form saat dilihat.
+  Tombol "Mode Tamu" di pojok kanan atas bisa membuka/mengunci form saat dilihat.
 
 ## Catatan
 
 - **RSVP & ucapan** hanya tersimpan di memori — tanpa backend, jadi hilang saat halaman
   dimuat ulang.
-- **Musik** disintesis lewat Web Audio (tanpa MP3) dan baru berbunyi setelah tombol
-  musik ditekan.
+- **Musik** kotak musik disintesis lewat Web Audio (tanpa MP3), mulai otomatis saat
+  amplop dibuka, dan berhenti saat tab ditinggalkan. Tombol segel di pojok kanan bawah
+  untuk jeda/putar.
+- **Membuka amplop**: segel retak, tutup terbuka, surat naik lalu membesar (± 2 detik,
+  dipersingkat bila perangkat meminta gerak minimal).
 - **Font & ikon** disimpan lokal; tidak ada CDN atau Google Fonts, jadi aman terhadap CSP
   situs dan tetap jalan offline.
-- **Lisensi font**: Cormorant Garamond, PT Sans, Spline Sans Mono (SIL OFL);
-  Material Symbols (Apache 2.0).
+- **Lisensi font**: Pinyon Script, Cormorant Garamond, PT Sans,
+  Spline Sans Mono (semua SIL OFL).
 - Versi situs dibuka di `/surat-cinta` (dialihkan ke `/surat-cinta/index.html`).

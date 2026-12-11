@@ -1,990 +1,1177 @@
-<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surat Cinta — Undangan Pernikahan Nadira &amp; Baskara</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2a1014" />
+  <title>Sepucuk Surat Cinta — Nadira &amp; Baskara</title>
+  <meta name="description" content="Undangan pernikahan Nadira Larasati &amp; Baskara Pratama, Sabtu 14 Februari 2027, Yogyakarta." />
   <style>
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
+    @font-face { font-family: 'Pinyon'; font-weight: 400; font-display: swap; src: url(font/pinyon-script-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant'; font-weight: 500; font-display: swap; src: url(font/cormorant-500.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant'; font-weight: 600; font-display: swap; src: url(font/cormorant-600.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant'; font-weight: 700; font-display: swap; src: url(font/cormorant-700.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 400; font-display: swap; src: url(font/cormorant-400-italic.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 600; font-display: swap; src: url(font/cormorant-600-italic.woff2) format('woff2'); }
+    @font-face { font-family: 'PT Sans'; font-weight: 400; font-display: swap; src: url(font/pt-sans-400.woff2) format('woff2'); }
+    @font-face { font-family: 'PT Sans'; font-weight: 700; font-display: swap; src: url(font/pt-sans-700.woff2) format('woff2'); }
+    @font-face { font-family: 'Spline Mono'; font-weight: 400; font-display: swap; src: url(font/spline-mono-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Spline Mono'; font-weight: 500; font-display: swap; src: url(font/spline-mono-500.woff2) format('woff2'); }
+
+    :root {
+      --meja: #2a1014;
+      --meja-2: #3d151c;
+      --kertas: #f7efe1;
+      --kertas-2: #efe3cd;
+      --kertas-3: #e6d5b8;
+      --putih: #fffaf1;
+      --tinta: #3b2420;
+      --tinta-2: #6c5446;
+      --burgundy: #6e1424;
+      --lilin: #8e1d2e;
+      --lilin-gelap: #560c18;
+      --emas: #8a6a32;
+      --emas-terang: #c9a45e;
+      --sage: #6f7f63;
+      --mawar: #c98b8b;
+      --garis: rgba(59, 36, 32, 0.16);
+      --f-tangan: 'Pinyon', 'Brush Script MT', cursive;
+      --f-surat: 'Cormorant', Georgia, serif;
+      --f-ui: 'PT Sans', system-ui, sans-serif;
+      --f-ketik: 'Spline Mono', ui-monospace, monospace;
+      --serat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0%, var(--meja-2), var(--meja) 70%) fixed, var(--meja);
+      color: var(--tinta);
+      font-family: var(--f-surat);
+      font-size: 19px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body.terkunci { overflow: hidden; height: 100vh; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    a { color: inherit; }
+    .ikon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ============ SAMPUL ============ */
+    #sampul {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 26px; padding: 28px 18px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(201, 164, 94, 0.16), transparent 60%),
+        var(--serat),
+        radial-gradient(ellipse at 50% 30%, #4a1922, var(--meja) 75%);
       overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+      transition: opacity 0.9s ease, visibility 0.9s;
     }
-    .envelope-flap {
-      clip-path: polygon(0 0, 100% 0, 50% 62%);
-      transform-origin: top center;
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease-out;
+    #sampul.selesai { opacity: 0; visibility: hidden; pointer-events: none; }
+    .ranting { position: absolute; width: 230px; color: var(--emas-terang); opacity: 0.34; pointer-events: none; }
+    .ranting.kiri { left: -34px; bottom: -10px; transform: rotate(28deg); }
+    .ranting.kanan { right: -40px; top: -16px; transform: rotate(208deg); }
+    .kelopak {
+      position: absolute; top: -30px; width: 14px; height: 11px;
+      background: radial-gradient(circle at 30% 30%, #e7a7a7, #a3404f 80%);
+      border-radius: 70% 0 70% 0; opacity: 0.8; pointer-events: none;
+      animation: jatuh linear infinite;
     }
-    .envelope-open .envelope-flap {
-      transform: rotateX(160deg);
-      opacity: 0.35;
+    @keyframes jatuh {
+      0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+      50% { transform: translate3d(40px, 50vh, 0) rotate(200deg); }
+      100% { transform: translate3d(-20px, 110vh, 0) rotate(420deg); }
     }
-    .wax-seal-btn {
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out;
+    .sampul-atas { text-align: center; color: var(--emas-terang); position: relative; z-index: 2; transition: opacity .5s; }
+    .sampul-atas small { font: 700 11px/1 var(--f-ui); letter-spacing: 0.32em; text-transform: uppercase; }
+    .sampul-atas p { font: 400 italic 20px/1.3 var(--f-surat); color: #e9d9bd; margin-top: 8px; }
+
+    .amplop {
+      --w: min(84vw, 350px);
+      position: relative; width: var(--w); aspect-ratio: 1.5;
+      perspective: 1100px; z-index: 2;
+      transition: transform 1s cubic-bezier(.6,0,.3,1), opacity .8s;
+      animation: melayang 5s ease-in-out infinite;
     }
-    .envelope-open .wax-seal-btn {
-      transform: scale(0.92);
+    @keyframes melayang { 50% { transform: translateY(-6px) rotate(-0.6deg); } }
+    .amplop-belakang {
+      position: absolute; inset: 0; border-radius: 6px;
+      background: linear-gradient(160deg, #d9c39c, #c9ad80);
+      box-shadow: 0 30px 50px rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.35);
     }
-    .paper-crease {
-      background-image: linear-gradient(to right, transparent, #DDC0BF, transparent);
-      height: 1px;
+    .surat-dalam {
+      position: absolute; left: 5%; right: 5%; top: 5%; height: 90%; z-index: 1;
+      background: var(--serat), var(--putih); border-radius: 3px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 10%; text-align: center; gap: 2px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      transition: transform 0.9s cubic-bezier(.3,.7,.3,1);
+    }
+    .surat-dalam small { font: 700 8px/1 var(--f-ui); letter-spacing: .3em; color: var(--emas); text-transform: uppercase; }
+    .surat-dalam b { font: 400 30px/1.25 var(--f-tangan); color: var(--burgundy); }
+    .surat-dalam span { font: 500 11px/1 var(--f-ketik); color: var(--tinta-2); letter-spacing: .12em; }
+    .amplop-depan { position: absolute; inset: 0; z-index: 2; pointer-events: none; filter: drop-shadow(0 -1px 1px rgba(80,50,20,.18)); }
+    .tutup {
+      position: absolute; left: 0; right: 0; top: 0; height: 60%; z-index: 3;
+      transform-origin: 50% 0; transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(.5,0,.3,1);
+    }
+    .tutup i { position: absolute; inset: 0; backface-visibility: hidden; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 6px 6px 0 0; }
+    .tutup .luar { background: linear-gradient(180deg, #e9d7b5, #dcc398); }
+    .tutup .luar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(90,60,25,.15)); }
+    .tutup .dalam { background: linear-gradient(0deg, #d6bd92, #c8ab7c); transform: rotateX(180deg); }
+    .segel {
+      position: absolute; left: 50%; top: 60%; z-index: 4;
+      width: 78px; height: 78px; margin: -39px 0 0 -39px;
+      border-radius: 50%;
+      transition: opacity .3s;
+    }
+    .segel::before {
+      content: ''; position: absolute; inset: -10px; border-radius: 50%;
+      border: 1.5px solid rgba(233, 199, 140, .7);
+      animation: denyut 2.2s ease-out infinite;
+    }
+    @keyframes denyut { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+    .segel .belah { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.4,0,.6,1), opacity .7s; }
+    .segel .belah.a { clip-path: polygon(0 0, 53% 0, 46% 28%, 55% 52%, 45% 76%, 52% 100%, 0 100%); }
+    .segel .belah.b { clip-path: polygon(53% 0, 100% 0, 100% 100%, 52% 100%, 45% 76%, 55% 52%, 46% 28%); }
+    .segel svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(40,0,8,.5)); }
+    .segel:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 6px; }
+
+    /* tahap membuka */
+    #sampul.retak .segel::before { animation: none; opacity: 0; }
+    #sampul.retak .belah.a { transform: translate(-26px, 34px) rotate(-38deg); opacity: 0; }
+    #sampul.retak .belah.b { transform: translate(26px, 40px) rotate(34deg); opacity: 0; }
+    #sampul.retak .amplop { animation: none; }
+    #sampul.buka .tutup { transform: rotateX(180deg); }
+    #sampul.naik .tutup { z-index: 0; }
+    #sampul.naik .surat-dalam { transform: translateY(-58%); }
+    #sampul.naik .sampul-atas, #sampul.naik .sampul-bawah { opacity: 0; }
+    .amplop-belakang, .amplop-depan, .tutup { transition: opacity .45s; }
+    #sampul.selesai .amplop-belakang, #sampul.selesai .amplop-depan, #sampul.selesai .tutup { opacity: 0; }
+    #sampul.selesai .surat-dalam { z-index: 5; transform: translateY(-20%) scale(2.6); opacity: 0; transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .7s .25s; }
+
+    .sampul-bawah { text-align: center; color: #efe1c6; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 2; transition: opacity .5s; width: min(86vw, 360px); }
+    .sampul-bawah .kepada { font: 400 italic 16px/1.3 var(--f-surat); color: #d8c3a0; }
+    .sampul-bawah .nama-tamu { font: 400 34px/1.25 var(--f-tangan); color: #fbf0dc; text-wrap: balance; }
+    .lencana { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; border: 1px solid rgba(201,164,94,.55); color: var(--emas-terang); font: 700 11px/1.4 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; }
+    .tombol-buka {
+      margin-top: 8px; display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 30px; border-radius: 99px;
+      background: linear-gradient(180deg, #f3e3c3, #dcc08e); color: var(--lilin-gelap);
+      font: 700 15px/1 var(--f-ui); letter-spacing: .06em;
+      box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+      transition: transform .2s;
+    }
+    .tombol-buka:active { transform: scale(.97); }
+    .tombol-buka:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 4px; }
+    .petunjuk { font: 400 13px/1.4 var(--f-ui); color: #bfa785; }
+
+    /* ============ KERTAS SURAT ============ */
+    .lembar {
+      position: relative; width: 100%; max-width: 500px; margin: 0 auto;
+      background: var(--serat), linear-gradient(180deg, var(--kertas), #f3e8d6 60%, var(--kertas));
+      box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 30px 80px rgba(0,0,0,.55), inset 0 0 80px rgba(150,105,55,.14);
+      overflow: hidden;
+    }
+    @media (min-width: 540px) { .lembar { margin: 36px auto 80px; border-radius: 3px; } }
+    .bagian { position: relative; padding: 56px 24px; }
+    .bagian + .bagian::before {
+      content: ''; position: absolute; top: 0; left: 50%; width: 190px; height: 22px; transform: translate(-50%, -50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 22'%3E%3Cg fill='none' stroke='%238a6a32' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M4 11h56c10 0 14-7 22-7 6 0 8 4 8 7s-2 7-8 7c-8 0-12-7-22-7M186 11h-56c-10 0-14-7-22-7-6 0-8 4-8 7s2 7 8 7c8 0 12-7 22-7'/%3E%3C/g%3E%3Cpath d='M95 6l5 5-5 5-5-5z' fill='%236e1424'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .label { display: block; font: 700 11px/1.4 var(--f-ui); letter-spacing: .28em; text-transform: uppercase; color: var(--emas); text-align: center; }
+    .judul { font: 400 44px/1.15 var(--f-tangan); color: var(--burgundy); text-align: center; margin-top: 6px; text-wrap: balance; }
+    .pengantar { text-align: center; color: var(--tinta-2); margin: 12px auto 0; max-width: 34ch; text-wrap: pretty; }
+
+    /* kop surat */
+    .kop { padding-top: 64px; text-align: center; }
+    .kop .tanggal { text-align: right; font: 400 italic 17px/1.3 var(--f-surat); color: var(--tinta-2); margin-bottom: 18px; }
+    .monogram { width: 132px; margin: 0 auto; position: relative; color: var(--emas); }
+    .monogram b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 34px/1 var(--f-tangan); color: var(--burgundy); padding-top: 4px; }
+    .kop .walimah { margin-top: 14px; }
+    .kop .pasangan { font: 400 52px/1.1 var(--f-tangan); color: var(--burgundy); margin-top: 4px; }
+    .kop .pasangan em { font-style: normal; font-size: 36px; color: var(--emas); }
+    .sapaan { text-align: left; margin-top: 34px; }
+    .sapaan .kepada { font: 400 italic 19px/1.4 var(--f-surat); color: var(--tinta-2); }
+    .sapaan .nama { font: 400 40px/1.2 var(--f-tangan); color: var(--tinta); margin: 4px 0 14px; text-wrap: balance; }
+    .sapaan p { text-wrap: pretty; }
+    .sapaan p + p { margin-top: 12px; }
+    .salam { font-style: italic; color: var(--tinta-2); }
+
+    /* kutipan */
+    .kutipan { text-align: center; }
+    .kutipan blockquote { position: relative; font: 400 italic 21px/1.6 var(--f-surat); color: var(--tinta); padding: 18px 6px 0; text-wrap: pretty; }
+    .kutipan blockquote::before { content: '\201C'; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 600 84px/1 var(--f-surat); color: rgba(110,20,36,.18); }
+    .kutipan cite { display: block; margin-top: 14px; font: 500 12px/1 var(--f-ketik); letter-spacing: .2em; color: var(--emas); font-style: normal; text-transform: uppercase; }
+
+    /* prangko hitung mundur */
+    .deret-prangko { position: relative; display: flex; justify-content: center; gap: 10px; margin-top: 26px; }
+    .prangko {
+      --c: var(--burgundy);
+      width: 74px; padding: 5px; background: var(--putih);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3px at center, #0000 96%, #000) -5px -5px / 10px 10px;
+              mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3px at center, #0000 96%, #000) -5px -5px / 10px 10px;
+      filter: drop-shadow(0 2px 3px rgba(60,30,10,.25));
+    }
+    .prangko:nth-child(1) { --c: var(--burgundy); transform: rotate(-3deg); }
+    .prangko:nth-child(2) { --c: var(--sage); transform: rotate(2deg) translateY(4px); }
+    .prangko:nth-child(3) { --c: var(--emas); transform: rotate(-1.5deg); }
+    .prangko:nth-child(4) { --c: #9a5a5e; transform: rotate(3deg) translateY(3px); }
+    .prangko-isi { background: var(--c); color: #fbf1df; text-align: center; padding: 10px 2px 8px; border: 1px solid rgba(255,255,255,.35); outline: 1px solid rgba(255,255,255,.18); outline-offset: -5px; }
+    .prangko-isi b { display: block; font: 600 32px/1 var(--f-surat); font-variant-numeric: tabular-nums; }
+    .prangko-isi small { display: block; margin-top: 5px; font: 700 9px/1 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+    .cap-pos { position: absolute; width: 96px; height: 96px; color: rgba(59, 36, 32, .5); pointer-events: none; }
+    .deret-prangko .cap-pos { left: 50%; top: -22px; margin-left: -118px; transform: rotate(-14deg); }
+    .ket-tanggal { text-align: center; margin-top: 22px; font: 500 13px/1.4 var(--f-ketik); letter-spacing: .12em; color: var(--tinta-2); }
+
+    /* polaroid mempelai */
+    .mempelai { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 30px; }
+    .polaroid {
+      position: relative; width: min(74%, 270px); background: var(--putih); padding: 12px 12px 14px;
+      box-shadow: 0 10px 24px rgba(60,30,10,.22), 0 1px 2px rgba(60,30,10,.2);
+    }
+    .polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(233, 220, 190, .75); box-shadow: 0 1px 2px rgba(0,0,0,.08); transform: rotate(-3deg); }
+    .polaroid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #f3dcd6; }
+    .polaroid figcaption { font: 400 30px/1.2 var(--f-tangan); color: var(--burgundy); text-align: center; margin-top: 8px; }
+    .polaroid.kiri { transform: rotate(-3deg); }
+    .polaroid.kanan { transform: rotate(2.5deg); }
+    .profil { text-align: center; margin: 14px 0 8px; }
+    .profil small { font: 700 10px/1 var(--f-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--emas); }
+    .profil h3 { font: 600 25px/1.2 var(--f-surat); color: var(--tinta); margin-top: 6px; }
+    .profil p { color: var(--tinta-2); font-size: 17px; margin-top: 4px; text-wrap: balance; }
+    .ig { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 700 13px/1 var(--f-ui); color: var(--burgundy); text-decoration: none; border-bottom: 1px dashed currentColor; padding-bottom: 3px; }
+    .dan { font: 400 64px/1 var(--f-tangan); color: var(--emas); margin: 4px 0 10px; }
+
+    /* kartu pos acara */
+    .kartupos {
+      position: relative; background: var(--serat), var(--putih); margin-top: 28px; padding: 22px 20px 20px;
+      box-shadow: 0 12px 26px rgba(60,30,10,.18), 0 1px 2px rgba(60,30,10,.2);
+      border: 1px solid rgba(138,106,50,.25);
+    }
+    .kartupos::after { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(138,106,50,.2); pointer-events: none; }
+    .kartupos:nth-of-type(odd) { transform: rotate(-1deg); }
+    .kartupos:nth-of-type(even) { transform: rotate(.8deg); }
+    .kartupos-atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .kartupos-atas small { font: 700 10px/1 var(--f-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--emas); }
+    .kartupos-atas h3 { font: 400 40px/1.1 var(--f-tangan); color: var(--burgundy); margin-top: 6px; }
+    .prangko.kecil { width: 58px; flex: none; transform: rotate(4deg); }
+    .prangko.kecil .prangko-isi { padding: 8px 2px; }
+    .prangko.kecil svg { width: 30px; height: 30px; margin: 0 auto; color: #fbf1df; }
+    .kartupos .cap-pos { right: 34px; top: 34px; width: 80px; height: 80px; transform: rotate(18deg); color: rgba(110,20,36,.45); }
+    .baris-alamat { margin-top: 16px; display: grid; gap: 10px; }
+    .baris-alamat div { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; border-bottom: 1px dotted rgba(59,36,32,.3); padding-bottom: 7px; }
+    .baris-alamat .ikon { color: var(--emas); margin-top: 4px; }
+    .baris-alamat b { font: 600 19px/1.3 var(--f-surat); display: block; }
+    .baris-alamat span { font-size: 16px; color: var(--tinta-2); line-height: 1.4; display: block; }
+    .baris-alamat .jam { font: 500 14px/1.5 var(--f-ketik); color: var(--tinta-2); letter-spacing: .04em; }
+    .aksi { display: flex; gap: 10px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 99px; font: 700 14px/1 var(--f-ui); letter-spacing: .03em; text-decoration: none;
+      transition: transform .15s, background .2s, color .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+    .btn-utama { background: var(--burgundy); color: #fbf0dc; box-shadow: 0 4px 12px rgba(110,20,36,.25); }
+    .btn-utama:hover { background: var(--lilin-gelap); }
+    .btn-garis { border: 1px solid rgba(110,20,36,.45); color: var(--burgundy); background: rgba(255,250,241,.6); }
+    .btn-garis:hover { background: var(--putih); }
+    .btn-lebar { flex: 1; }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+    .telegram {
+      margin-top: 30px; padding: 16px 18px; background: #ece0c4; font-family: var(--f-ketik); font-size: 13px; line-height: 1.6; color: #43302a;
+      box-shadow: 0 6px 14px rgba(60,30,10,.14); transform: rotate(-.6deg);
+      border-top: 6px solid var(--burgundy);
+    }
+    .telegram b { display: flex; justify-content: space-between; font-weight: 500; letter-spacing: .22em; font-size: 11px; color: var(--burgundy); margin-bottom: 8px; }
+    .telegram p { text-transform: uppercase; letter-spacing: .04em; }
+    .telegram a { display: inline-flex; margin-top: 10px; align-items: center; gap: 6px; font-weight: 500; color: var(--burgundy); }
+
+    /* dress code */
+    .kain-deret { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+    .kain { text-align: center; font: 700 11px/1.3 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+    .kain i {
+      display: block; width: 68px; height: 68px; margin: 0 auto 8px; border-radius: 3px;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 2px, transparent 2px 5px), var(--k);
+      box-shadow: 0 5px 10px rgba(60,30,10,.2);
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+              mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+    }
+    .kain:nth-child(1) i { transform: rotate(-4deg); }
+    .kain:nth-child(3) i { transform: rotate(4deg); }
+    .catatan-ketik {
+      position: relative; margin-top: 34px; padding: 24px 20px 18px; background: var(--putih);
+      font: 400 13.5px/1.7 var(--f-ketik); color: #43302a;
+      box-shadow: 0 8px 18px rgba(60,30,10,.15); transform: rotate(.8deg);
+      background-image: repeating-linear-gradient(transparent 0 22px, rgba(110,20,36,.08) 22px 23px);
+    }
+    .catatan-ketik h3 { font: 600 italic 22px/1.2 var(--f-surat); color: var(--burgundy); margin-bottom: 8px; }
+    .catatan-ketik li { list-style: none; padding-left: 18px; position: relative; }
+    .catatan-ketik li::before { content: '—'; position: absolute; left: 0; color: var(--emas); }
+    .penjepit { position: absolute; top: -18px; right: 26px; width: 22px; height: 54px; color: #8d8a85; }
+
+    /* kisah */
+    .kisah { position: relative; margin-top: 30px; padding-left: 26px; }
+    .kisah::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; border-left: 1.5px dashed rgba(110,20,36,.45); }
+    .surat-kecil { position: relative; background: var(--putih); padding: 16px 18px; box-shadow: 0 6px 14px rgba(60,30,10,.14); }
+    .surat-kecil + .surat-kecil { margin-top: 22px; }
+    .surat-kecil:nth-child(odd) { transform: rotate(-.8deg); }
+    .surat-kecil:nth-child(even) { transform: rotate(.7deg); }
+    .surat-kecil::before { content: '\2665'; position: absolute; left: -26px; top: 16px; width: 18px; height: 18px; display: grid; place-items: center; font-size: 12px; color: var(--putih); background: var(--lilin); border-radius: 50%; box-shadow: 0 0 0 3px var(--kertas); }
+    .surat-kecil time { display: inline-block; font: 500 11px/1 var(--f-ketik); letter-spacing: .16em; text-transform: uppercase; color: var(--burgundy); border: 1px solid rgba(110,20,36,.4); padding: 4px 7px; transform: rotate(-2deg); }
+    .surat-kecil h3 { font: 600 italic 23px/1.2 var(--f-surat); margin: 10px 0 4px; }
+    .surat-kecil p { font-size: 17px; color: var(--tinta-2); text-wrap: pretty; }
+
+    /* galeri */
+    .album { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 30px; }
+    .foto { position: relative; background: var(--putih); padding: 8px 8px 6px; box-shadow: 0 8px 16px rgba(60,30,10,.2); text-align: center; transition: transform .25s; }
+    .foto:hover { transform: rotate(0) scale(1.03) !important; z-index: 2; }
+    .foto:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+    .foto img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .foto span { display: block; font: 400 21px/1.3 var(--f-tangan); color: var(--tinta); padding-top: 4px; }
+    .foto::after { content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(233,220,190,.75); }
+    .foto:nth-child(1) { transform: rotate(-2.5deg); }
+    .foto:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+    .foto:nth-child(3) { transform: rotate(1.5deg); }
+    .foto:nth-child(4) { transform: rotate(-2deg) translateY(8px); }
+    .foto:nth-child(5) { transform: rotate(-1deg); }
+    .foto:nth-child(6) { transform: rotate(2.5deg) translateY(6px); }
+    .film { position: relative; margin-top: 36px; background: #241316; padding: 14px 14px 12px; box-shadow: 0 12px 26px rgba(40,10,10,.35); }
+    .film::before, .film::after { content: ''; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, transparent 0 8px, #f4e7cf 8px 16px); opacity: .5; }
+    .film::before { top: 3px; } .film::after { bottom: 3px; }
+    .film-layar { position: relative; }
+    .film-layar img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: sepia(.25); }
+    .film-layar a { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; }
+    .film-ket { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; color: #e9dcc4; margin-top: 10px; font-size: 16px; }
+    .film-ket a { font: 700 12px/1 var(--f-ui); color: var(--emas-terang); }
+
+    /* RSVP */
+    .pemberitahuan { display: flex; gap: 10px; margin-top: 22px; padding: 14px 16px; border: 1px dashed rgba(110,20,36,.4); font: 400 14px/1.5 var(--f-ui); color: var(--tinta-2); background: rgba(255,250,241,.6); }
+    .pemberitahuan .ikon { color: var(--burgundy); margin-top: 2px; }
+    .pemberitahuan code { font-family: var(--f-ketik); font-size: 12px; color: var(--burgundy); }
+    .kartu-balas {
+      position: relative; margin-top: 26px; background: var(--putih); padding: 26px 22px 22px;
+      box-shadow: 0 12px 28px rgba(60,30,10,.2); border: 1px solid rgba(138,106,50,.3);
+    }
+    .kartu-balas::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(138,106,50,.22); pointer-events: none; }
+    .kartu-balas .rsvp { text-align: center; font: 600 13px/1 var(--f-ketik); letter-spacing: .5em; color: var(--burgundy); margin-bottom: 18px; }
+    .isian { display: block; margin-bottom: 20px; }
+    .isian > span, .legenda { display: block; font: 700 11px/1 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--emas); margin-bottom: 6px; }
+    .isian input, .isian textarea {
+      width: 100%; border: 0; border-bottom: 1.5px solid rgba(59,36,32,.35); background: transparent; padding: 6px 2px;
+      font: 400 28px/1.3 var(--f-tangan); color: var(--tinta); outline: none; border-radius: 0;
+    }
+    .isian input:focus, .isian textarea:focus { border-color: var(--burgundy); }
+    .sesi { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dotted rgba(59,36,32,.3); }
+    .sesi > span { font: 600 18px/1.3 var(--f-surat); }
+    .sesi > span small { display: block; font: 500 12px/1.3 var(--f-ketik); color: var(--tinta-2); }
+    .pilih { display: flex; gap: 6px; }
+    .pilih input { position: absolute; opacity: 0; pointer-events: none; }
+    .pilih label { padding: 7px 11px; border: 1px solid rgba(59,36,32,.3); border-radius: 99px; font: 700 12px/1 var(--f-ui); color: var(--tinta-2); cursor: pointer; transition: all .2s; }
+    .pilih input:checked + label { background: var(--burgundy); border-color: var(--burgundy); color: #fbf0dc; }
+    .pilih input:focus-visible + label { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+    .jumlah { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 22px; }
+    .stepper { display: flex; align-items: center; gap: 4px; }
+    .stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(110,20,36,.4); color: var(--burgundy); font: 700 18px/1 var(--f-ui); }
+    .stepper output { min-width: 44px; text-align: center; font: 600 28px/1 var(--f-surat); }
+    .cap-terbalas {
+      position: absolute; right: 14px; top: 46px; padding: 6px 12px; border: 3px double var(--lilin); color: var(--lilin);
+      font: 600 17px/1 var(--f-ketik); letter-spacing: .2em; border-radius: 4px; transform: rotate(-12deg) scale(2.4); opacity: 0;
+      pointer-events: none; mix-blend-mode: multiply;
+    }
+    .kartu-balas.terkirim .cap-terbalas { animation: cap .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+    @keyframes cap { to { transform: rotate(-12deg) scale(1); opacity: .85; } }
+    .sobekan {
+      position: relative; display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 16px 18px;
+      background: var(--kertas-2); border: 1px solid rgba(138,106,50,.3); box-shadow: 0 6px 14px rgba(60,30,10,.12);
+    }
+    .sobekan::before { content: ''; position: absolute; left: 108px; top: 8px; bottom: 8px; border-left: 2px dashed rgba(59,36,32,.25); }
+    .sobekan .qr { width: 78px; flex: none; background: #fff; padding: 4px; }
+    .sobekan .qr svg { width: 70px; height: 70px; }
+    .sobekan div:last-child { padding-left: 14px; }
+    .sobekan small { font: 700 10px/1 var(--f-ui); letter-spacing: .22em; text-transform: uppercase; color: var(--emas); }
+    .sobekan b { display: block; font: 600 18px/1.25 var(--f-surat); margin: 5px 0 2px; }
+    .sobekan span { display: block; font: 400 13px/1.5 var(--f-ui); color: var(--tinta-2); }
+    .sobekan code { font: 500 12px/1.5 var(--f-ketik); color: var(--burgundy); }
+    .sobekan.kilat { animation: kilat .9s; }
+    @keyframes kilat { 30% { background: #f6dfa8; } }
+
+    /* amplop digital */
+    .amplop-kecil {
+      position: relative; margin-top: 22px; padding: 30px 18px 16px; background: linear-gradient(170deg, #efe1c4, #e5d2ad);
+      box-shadow: 0 8px 18px rgba(60,30,10,.16); overflow: hidden;
+    }
+    .amplop-kecil::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(180deg, #d9c094, #e1cba2); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .amplop-kecil .isi { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .amplop-kecil small { font: 700 10px/1 var(--f-ui); letter-spacing: .24em; text-transform: uppercase; color: var(--emas); }
+    .amplop-kecil .nomor { display: block; font: 500 19px/1.3 var(--f-ketik); color: var(--tinta); margin: 6px 0 2px; letter-spacing: .04em; }
+    .amplop-kecil span { font-size: 16px; color: var(--tinta-2); }
+    .btn-salin { padding: 9px 14px; font-size: 13px; flex: none; }
+    .qris { display: flex; gap: 16px; align-items: center; }
+    .qris .qr { background: #fff; padding: 5px; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    .qris svg { width: 72px; height: 72px; }
+    .label-paket {
+      position: relative; margin-top: 26px; padding: 18px 18px 16px 44px; background: #f2e6cd;
+      border: 1px solid rgba(138,106,50,.35); box-shadow: 0 6px 14px rgba(60,30,10,.12);
+      clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%);
+    }
+    .label-paket::before { content: ''; position: absolute; left: 18px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--kertas); box-shadow: inset 0 0 0 2px rgba(138,106,50,.5); }
+    .label-paket .atas { display: flex; justify-content: space-between; align-items: center; }
+    .label-paket p { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+    .tautan-kecil { font: 700 12px/1 var(--f-ui); color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ucapan */
+    .blok-catatan {
+      margin-top: 24px; padding: 22px 20px 18px; background: var(--putih); box-shadow: 0 10px 22px rgba(60,30,10,.16);
+      border-top: 22px solid #e8d8b6; position: relative;
+    }
+    .blok-catatan::before { content: ''; position: absolute; top: -15px; left: 20px; right: 20px; height: 8px; background: radial-gradient(circle, var(--tinta-2) 2.5px, transparent 3px) 0 0 / 18px 8px; opacity: .45; }
+    .blok-catatan textarea { resize: vertical; min-height: 104px; font-size: 24px; line-height: 34px; border: 0; background: repeating-linear-gradient(transparent 0 33px, rgba(59,36,32,.25) 33px 34px); }
+    .daftar-ucapan { margin-top: 28px; display: grid; gap: 18px; }
+    .memo { position: relative; padding: 16px 18px 14px; background: #fbf3df; box-shadow: 0 6px 12px rgba(60,30,10,.13); }
+    .memo:nth-child(3n+1) { transform: rotate(-1deg); background: #fbf3df; }
+    .memo:nth-child(3n+2) { transform: rotate(.9deg); background: #f6e8e4; }
+    .memo:nth-child(3n) { transform: rotate(-.4deg); background: #eef0e4; }
+    .memo::before { content: ''; position: absolute; top: -8px; left: 22px; width: 46px; height: 16px; background: rgba(233,220,190,.8); transform: rotate(-4deg); }
+    .memo p { font: 400 italic 18px/1.5 var(--f-surat); color: var(--tinta); text-wrap: pretty; }
+    .memo footer { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 8px; }
+    .memo b { font: 400 24px/1.2 var(--f-tangan); color: var(--burgundy); }
+    .memo time { font: 400 11px/1 var(--f-ketik); color: var(--tinta-2); flex: none; }
+    .memo.baru { animation: tempel .5s cubic-bezier(.3,1.4,.5,1); }
+    @keyframes tempel { from { transform: translateY(-20px) rotate(-6deg) scale(1.05); opacity: 0; } }
+
+    /* penutup */
+    .penutup { text-align: center; padding-bottom: 40px; }
+    .penutup p { text-wrap: pretty; max-width: 36ch; margin: 0 auto; }
+    .penutup .salam { margin-top: 14px; }
+    .penutup .ttd-ket { margin-top: 30px; }
+    .penutup .kaki { margin-top: 30px; max-width: none; }
+    .ttd-ket { margin-top: 30px; font-style: italic; color: var(--tinta-2); }
+    .ttd { font: 400 56px/1.2 var(--f-tangan); color: var(--burgundy); margin-top: 4px; clip-path: inset(0 100% 0 0); transition: clip-path 2.4s cubic-bezier(.6,.1,.4,1); }
+    .tampak .ttd, .ttd.tampak { clip-path: inset(0 -10% 0 0); }
+    .segel-penutup { width: 74px; margin: 18px auto 0; transform: rotate(-8deg); filter: drop-shadow(0 4px 4px rgba(40,0,8,.35)); }
+    .turut { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--garis); }
+    .turut p { font-size: 17px; color: var(--tinta-2); }
+    .kaki { margin-top: 34px; font: 400 11px/1.5 var(--f-ketik); letter-spacing: .14em; color: var(--tinta-2); text-transform: uppercase; }
+
+    /* tombol melayang */
+    .alat {
+      position: fixed; top: 12px; right: 12px; z-index: 40; display: flex; gap: 8px;
+      opacity: 0; transform: translateY(-10px); transition: opacity .6s .4s, transform .6s .4s; pointer-events: none;
+    }
+    body.terbuka .alat { opacity: 1; transform: none; pointer-events: auto; }
+    .alat button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; background: rgba(42,16,20,.82); color: #f3e3c3; font: 700 12px/1 var(--f-ui); letter-spacing: .04em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+    .alat button.bulat { width: 36px; padding: 0; justify-content: center; }
+    .musik {
+      position: fixed; right: 16px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%;
+      opacity: 0; transform: scale(.6); transition: opacity .5s .6s, transform .5s .6s; pointer-events: none;
+    }
+    body.terbuka .musik { opacity: 1; transform: none; pointer-events: auto; }
+    .musik svg.segel-btn { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .musik.main svg.segel-btn { animation: putar 9s linear infinite; }
+    @keyframes putar { to { transform: rotate(360deg); } }
+    .musik .ikon { position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; color: #f6e2bf; }
+    .musik:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 3px; }
+
+    /* modal */
+    .modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(26,8,11,.86); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: muncul-modal .25s; }
+    @keyframes muncul-modal { from { opacity: 0; } }
+    .modal-foto { background: var(--putih); padding: 12px 12px 8px; max-width: 460px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.6); transform: rotate(-1deg); }
+    .modal-foto img { width: 100%; max-height: 64vh; object-fit: contain; background: #f5ebe0; }
+    .modal-foto p { text-align: center; font: 400 26px/1.3 var(--f-tangan); color: var(--burgundy); padding: 8px 4px 2px; }
+    .modal-tutup { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,250,241,.12); color: #f3e3c3; display: grid; place-items: center; }
+    .modal-tutup .ikon { width: 22px; height: 22px; }
+    .modal-kartu { background: var(--serat), var(--putih); padding: 26px 22px 22px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .modal-kartu h3 { font: 400 38px/1.15 var(--f-tangan); color: var(--burgundy); }
+    .modal-kartu p { color: var(--tinta-2); margin: 8px 0 18px; font-size: 17px; }
+    .modal-kartu .tombol-tumpuk { display: grid; gap: 10px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 90px; z-index: 80; transform: translateX(-50%) rotate(-1deg);
+      background: var(--putih); color: var(--tinta); padding: 10px 18px; font: 700 13px/1.3 var(--f-ui);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35); border-left: 4px solid var(--lilin); max-width: calc(100vw - 40px);
+      animation: toast .3s cubic-bezier(.3,1.4,.5,1);
+    }
+    @keyframes toast { from { transform: translateX(-50%) translateY(20px); opacity: 0; } }
+
+    /* muncul saat discroll */
+    .js .muncul { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1); }
+    .js .muncul.tampak { opacity: 1; transform: none; }
+    .js .muncul.polaroid.kiri.tampak { transform: rotate(-3deg); }
+    .js .muncul.polaroid.kanan.tampak { transform: rotate(2.5deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .kelopak { display: none; }
+      .js .muncul { opacity: 1; transform: none; }
     }
   </style>
-<style>
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(font/cormorant-500.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(font/cormorant-600.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(font/cormorant-700.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(font/cormorant-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(font/cormorant-600-italic.woff2) format('woff2')}
-@font-face{font-family:'PT Sans';font-style:normal;font-weight:400;font-display:swap;src:url(font/pt-sans-400.woff2) format('woff2')}
-@font-face{font-family:'PT Sans';font-style:normal;font-weight:700;font-display:swap;src:url(font/pt-sans-700.woff2) format('woff2')}
-@font-face{font-family:'Spline Sans Mono';font-style:normal;font-weight:400;font-display:swap;src:url(font/spline-mono-400.woff2) format('woff2')}
-@font-face{font-family:'Spline Sans Mono';font-style:normal;font-weight:500;font-display:swap;src:url(font/spline-mono-500.woff2) format('woff2')}
-@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url(font/material-symbols.woff2) format('woff2')}
-.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'rlig';font-feature-settings:'rlig';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Spline Sans Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}input:where(:not([type])),input:where([type=date]),input:where([type=datetime-local]),input:where([type=email]),input:where([type=month]),input:where([type=number]),input:where([type=password]),input:where([type=search]),input:where([type=tel]),input:where([type=text]),input:where([type=time]),input:where([type=url]),input:where([type=week]),select,select:where([multiple]),textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}input:where(:not([type])):focus,input:where([type=date]):focus,input:where([type=datetime-local]):focus,input:where([type=email]):focus,input:where([type=month]):focus,input:where([type=number]):focus,input:where([type=password]):focus,input:where([type=search]):focus,input:where([type=tel]):focus,input:where([type=text]):focus,input:where([type=time]):focus,input:where([type=url]):focus,input:where([type=week]):focus,select:focus,select:where([multiple]):focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}select:where([multiple]),select:where([size]:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}input:where([type=checkbox]),input:where([type=radio]){-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}input:where([type=checkbox]){border-radius:0}input:where([type=radio]){border-radius:100%}input:where([type=checkbox]):focus,input:where([type=radio]):focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}input:where([type=checkbox]):checked,input:where([type=radio]):checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}input:where([type=checkbox]):checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {input:where([type=checkbox]):checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=radio]):checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {input:where([type=radio]):checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=checkbox]):checked:focus,input:where([type=checkbox]):checked:hover,input:where([type=radio]):checked:focus,input:where([type=radio]):checked:hover{border-color:transparent;background-color:currentColor}input:where([type=checkbox]):indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {input:where([type=checkbox]):indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=checkbox]):indeterminate:focus,input:where([type=checkbox]):indeterminate:hover{border-color:transparent;background-color:currentColor}input:where([type=file]){background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}input:where([type=file]):focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3{left:.75rem}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-gutter-xs{margin-top:4px;margin-bottom:4px}.-mt-10{margin-top:-2.5rem}.ml-gutter-sm{margin-left:8px}.mt-0\.5{margin-top:.125rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-square{aspect-ratio:1/1}.aspect-video{aspect-ratio:16/9}.h-12{height:3rem}.h-20{height:5rem}.h-28{height:7rem}.h-6{height:1.5rem}.h-8{height:2rem}.max-h-\[574px\]{max-height:574px}.max-h-\[65vh\]{max-height:65vh}.min-h-\[884px\]{min-height:884px}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-20{width:5rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-md{max-width:28rem}.max-w-prose{max-width:65ch}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-gutter-lg{gap:24px}.gap-gutter-md{gap:16px}.gap-gutter-sm{gap:8px}.gap-gutter-xs{gap:4px}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.rounded-full{border-radius:9999px}.rounded-md{border-radius:12px}.rounded-sm{border-radius:4px}.rounded-xs{border-radius:2px}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-light-outline-variant{--tw-border-opacity:1;border-color:rgb(221 192 191/var(--tw-border-opacity,1))}.border-light-surface-container-lowest{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-light-inverse-surface{--tw-bg-opacity:1;background-color:rgb(55 47 39/var(--tw-bg-opacity,1))}.bg-light-inverse-surface\/40{background-color:rgba(55,47,39,.4)}.bg-light-inverse-surface\/80{background-color:rgba(55,47,39,.8)}.bg-light-inverse-surface\/90{background-color:rgba(55,47,39,.9)}.bg-light-primary{--tw-bg-opacity:1;background-color:rgb(91 2 17/var(--tw-bg-opacity,1))}.bg-light-secondary{--tw-bg-opacity:1;background-color:rgb(119 89 47/var(--tw-bg-opacity,1))}.bg-light-secondary-container{--tw-bg-opacity:1;background-color:rgb(253 211 158/var(--tw-bg-opacity,1))}.bg-light-surface{--tw-bg-opacity:1;background-color:rgb(255 248 244/var(--tw-bg-opacity,1))}.bg-light-surface-container{--tw-bg-opacity:1;background-color:rgb(249 236 223/var(--tw-bg-opacity,1))}.bg-light-surface-container-low{--tw-bg-opacity:1;background-color:rgb(255 241 229/var(--tw-bg-opacity,1))}.bg-light-surface-container-lowest{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-light-surface-variant{--tw-bg-opacity:1;background-color:rgb(250 219 218/var(--tw-bg-opacity,1))}.bg-wax-seal{--tw-bg-opacity:1;background-color:rgb(122 28 36/var(--tw-bg-opacity,1))}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-gutter-lg{padding:24px}.p-gutter-md{padding:16px}.p-gutter-sm{padding:8px}.p-gutter-xs{padding:4px}.px-gutter-lg{padding-left:24px;padding-right:24px}.px-gutter-md{padding-left:16px;padding-right:16px}.px-gutter-sm{padding-left:8px;padding-right:8px}.px-page-margin{padding-left:20px;padding-right:20px}.py-gutter-lg{padding-top:24px;padding-bottom:24px}.py-gutter-sm{padding-top:8px;padding-bottom:8px}.py-gutter-xl{padding-top:32px;padding-bottom:32px}.py-gutter-xs{padding-top:4px;padding-bottom:4px}.py-section{padding-top:40px;padding-bottom:40px}.pb-24{padding-bottom:6rem}.pb-gutter-xl{padding-bottom:32px}.pb-gutter-xs{padding-bottom:4px}.pl-10{padding-left:2.5rem}.pl-gutter-md{padding-left:16px}.pr-gutter-md{padding-right:16px}.pt-gutter-md{padding-top:16px}.pt-gutter-sm{padding-top:8px}.pt-gutter-xs{padding-top:4px}.text-left{text-align:left}.text-center{text-align:center}.font-body{font-family:PT Sans,sans-serif}.font-display,.font-headline{font-family:Cormorant Garamond,sans-serif}.font-label{font-family:PT Sans,sans-serif}.font-mono{font-family:Spline Sans Mono,monospace}.font-title{font-family:Cormorant Garamond,sans-serif}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-body-md{font-size:14px;line-height:21px;letter-spacing:0;font-weight:400}.text-body-sm{font-size:12px;line-height:18px;letter-spacing:.1px;font-weight:400}.text-display-lg-mobile{font-size:32px;line-height:38px;letter-spacing:-.25px;font-weight:600}.text-headline-lg-mobile{font-size:28px;line-height:34px;letter-spacing:0;font-weight:600}.text-headline-md{font-size:24px;line-height:30px;letter-spacing:0;font-weight:600}.text-label-lg{font-size:14px;line-height:20px;letter-spacing:.2px;font-weight:700}.text-label-sm{font-size:12px;line-height:16px;letter-spacing:.5px;font-weight:700}.text-mono-md{font-size:14px;line-height:20px;letter-spacing:.2px;font-weight:500}.text-mono-sm{font-size:12px;line-height:16px;letter-spacing:.2px;font-weight:400}.text-title-lg{font-size:20px;line-height:26px;letter-spacing:0;font-weight:600}.text-title-md{font-size:16px;line-height:22px;letter-spacing:0;font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.not-italic{font-style:normal}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.text-light-inverse-on-surface{--tw-text-opacity:1;color:rgb(252 238 226/var(--tw-text-opacity,1))}.text-light-on-primary{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-secondary-container{--tw-text-opacity:1;color:rgb(68 44 5/var(--tw-text-opacity,1))}.text-light-on-surface{--tw-text-opacity:1;color:rgb(33 26 19/var(--tw-text-opacity,1))}.text-light-on-surface-variant{--tw-text-opacity:1;color:rgb(86 66 65/var(--tw-text-opacity,1))}.text-light-primary{--tw-text-opacity:1;color:rgb(91 2 17/var(--tw-text-opacity,1))}.text-light-secondary{--tw-text-opacity:1;color:rgb(119 89 47/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.opacity-90{opacity:.9}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-state-change,.transition-transform{transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.ease-state-change{transition-timing-function:ease-out}.hover\:bg-light-primary-container:hover{--tw-bg-opacity:1;background-color:rgb(122 28 36/var(--tw-bg-opacity,1))}.hover\:bg-light-surface-container:hover{--tw-bg-opacity:1;background-color:rgb(249 236 223/var(--tw-bg-opacity,1))}.hover\:bg-light-surface-container-high:hover{--tw-bg-opacity:1;background-color:rgb(244 230 218/var(--tw-bg-opacity,1))}.hover\:text-light-primary:hover{--tw-text-opacity:1;color:rgb(91 2 17/var(--tw-text-opacity,1))}.focus\:border-light-primary:focus{--tw-border-opacity:1;border-color:rgb(91 2 17/var(--tw-border-opacity,1))}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-light-primary:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(91 2 17/var(--tw-ring-opacity,1))}.focus-visible\:outline:focus-visible{outline-style:solid}.focus-visible\:outline-2:focus-visible{outline-width:2px}.focus-visible\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\:outline-light-primary:focus-visible{outline-color:#5b0211}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
-</style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<body class="terkunci">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="daun" d="M0 0C5-6 13-6 18 0C13 6 5 6 0 0Z" />
+      <radialGradient id="g-lilin" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#b8343f" /><stop offset=".55" stop-color="#8e1d2e" /><stop offset="1" stop-color="#4e0914" />
+      </radialGradient>
+      <path id="jalur-cap" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1 -68 0" />
+    </defs>
+    <symbol id="cabang" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M57 108C30 100 13 78 13 56c0-17 7-30 18-40" /></g>
+      <g fill="currentColor">
+        <use href="#daun" transform="rotate(-160 60 60) translate(60 14) rotate(-28)" />
+        <use href="#daun" transform="rotate(-138 60 60) translate(60 14) rotate(26)" />
+        <use href="#daun" transform="rotate(-118 60 60) translate(60 14) rotate(-28)" />
+        <use href="#daun" transform="rotate(-96 60 60) translate(60 14) rotate(26)" />
+        <use href="#daun" transform="rotate(-76 60 60) translate(60 14) rotate(-28)" />
+        <use href="#daun" transform="rotate(-55 60 60) translate(60 14) rotate(26)" />
+        <use href="#daun" transform="rotate(-36 60 60) translate(60 14) rotate(-20) scale(.8)" />
+      </g>
+    </symbol>
+    <symbol id="karangan" viewBox="0 0 120 120">
+      <use href="#cabang" width="120" height="120" />
+      <use href="#cabang" width="120" height="120" transform="matrix(-1 0 0 1 120 0)" />
+      <circle cx="60" cy="108" r="2.5" fill="currentColor" />
+    </symbol>
+    <symbol id="segel" viewBox="0 0 100 100">
+      <path fill="url(#g-lilin)" d="M50 3c6 0 9 3 14 4s9-1 13 3 2 8 5 12 7 6 7 11-3 8-2 13 4 9 2 14-7 6-9 10-1 9-6 12-9 0-13 3-6 7-11 7-8-4-13-4-9 3-13 0-3-8-6-11-9-4-11-9 2-8 1-13-6-8-5-13 5-7 7-11 0-9 4-12 8-1 13-4 9-6 14-6z" />
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#5a0b17" stroke-width="2" opacity=".55" />
+      <circle cx="50" cy="50" r="27" fill="none" stroke="#d8707a" stroke-width="1" opacity=".35" />
+      <text x="50" y="57" text-anchor="middle" font-family="Pinyon, cursive" font-size="25" fill="#5a0b17" opacity=".75">N&amp;B</text>
+      <text x="49.4" y="56.2" text-anchor="middle" font-family="Pinyon, cursive" font-size="25" fill="#e48b93" opacity=".45">N&amp;B</text>
+      <ellipse cx="34" cy="27" rx="11" ry="5" fill="#fff" opacity=".16" transform="rotate(-30 34 27)" />
+    </symbol>
+    <symbol id="cap" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="2.2" /><circle cx="50" cy="50" r="26" stroke-width="1.4" /></g>
+      <text font-family="Spline Mono, monospace" font-size="9.6" font-weight="500" letter-spacing="1.6" fill="currentColor"><textPath href="#jalur-cap">YOGYAKARTA • 14.02.2027 • </textPath></text>
+      <text x="50" y="47" text-anchor="middle" font-family="Spline Mono, monospace" font-size="9" fill="currentColor">14 FEB</text>
+      <text x="50" y="59" text-anchor="middle" font-family="Spline Mono, monospace" font-size="9" fill="currentColor">2027</text>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></symbol>
+    <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
+    <symbol id="i-peta" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14" /></symbol>
+    <symbol id="i-salin" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" /></symbol>
+    <symbol id="i-bagi" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4" /></symbol>
+    <symbol id="i-not" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></symbol>
+    <symbol id="i-jeda" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></symbol>
+    <symbol id="i-putar" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor" /></symbol>
+    <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4 17-6.5z" /></symbol>
+    <symbol id="i-kunci" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></symbol>
+    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-hati" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" /></symbol>
+    <symbol id="i-pendopo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 13 16 5l13 8M6 12h20l-3 4H9z" /><path d="M10 16v10M22 16v10M16 16v10M5 26h22" /></g></symbol>
+    <symbol id="i-cincin" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="19" r="7" /><circle cx="20" cy="19" r="7" /><path d="m14 6 2-3 2 3-2 3z" /></g></symbol>
+  </svg>
 
-  <!-- Main Portrait Mobile Container -->
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface border-x border-light-outline-variant relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- ============ SAMPUL AMPLOP ============ -->
+  <div id="sampul" role="dialog" aria-label="Sampul undangan">
+    <svg class="ranting kiri" viewBox="0 0 120 120" aria-hidden="true"><use href="#cabang" /></svg>
+    <svg class="ranting kanan" viewBox="0 0 120 120" aria-hidden="true"><use href="#cabang" /></svg>
+    <div id="hujan-kelopak" aria-hidden="true"></div>
 
-    <!-- Top Utility Bar: Guest Mode Switch & Share (P2) -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-low border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">&#xe158;</span>
-        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Surat Undangan</span>
+    <div class="sampul-atas">
+      <small>Undangan Pernikahan</small>
+      <p>Sepucuk surat untukmu</p>
+    </div>
+
+    <div class="amplop" id="amplop">
+      <div class="amplop-belakang"></div>
+      <div class="surat-dalam" aria-hidden="true">
+        <small>Walimatul Ursy</small>
+        <b>Nadira &amp; Baskara</b>
+        <span>14 · 02 · 2027</span>
       </div>
-      <div class="flex items-center gap-gutter-xs">
-        <button id="toggle-guest-mode" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">&#xe7fd;</span>
-          <span id="guest-mode-label" class="font-label text-label-sm" data-design-text-token="label-sm">Mode Tamu</span>
-        </button>
-        <button id="btn-share-top" type="button" aria-label="Bagikan undangan" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">&#xe80d;</span>
-        </button>
+      <svg class="amplop-depan" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L72 54 L0 100Z" fill="#e3cfa9" />
+        <path d="M150 0 L78 54 L150 100Z" fill="#e0cba3" />
+        <path d="M0 100 L75 47 L150 100Z" fill="#ead9b8" />
+      </svg>
+      <div class="tutup" aria-hidden="true"><i class="luar"></i><i class="dalam"></i></div>
+      <button class="segel" id="btn-segel" type="button" aria-label="Ketuk segel lilin untuk membuka surat">
+        <span class="belah a"><svg viewBox="0 0 100 100"><use href="#segel" /></svg></span>
+        <span class="belah b"><svg viewBox="0 0 100 100"><use href="#segel" /></svg></span>
+      </button>
+    </div>
+
+    <div class="sampul-bawah">
+      <span class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+      <span class="nama-tamu" id="nama-tamu-sampul">Ibu Kartini &amp; Keluarga</span>
+      <span class="lencana" id="lencana-meja">Meja Melati · VIP</span>
+      <button class="tombol-buka" id="btn-buka" type="button">Buka Surat</button>
+      <span class="petunjuk">Ketuk segel lilin atau tombol di atas</span>
+    </div>
+  </div>
+
+  <!-- tombol melayang -->
+  <div class="alat">
+    <button id="toggle-mode" type="button" aria-pressed="false"><svg class="ikon"><use href="#i-kunci" /></svg><span id="label-mode">Mode Tamu</span></button>
+    <button id="btn-bagi-atas" class="bulat" type="button" aria-label="Bagikan undangan"><svg class="ikon"><use href="#i-bagi" /></svg></button>
+  </div>
+  <button class="musik" id="btn-musik" type="button" aria-label="Putar atau jeda musik">
+    <svg class="segel-btn" viewBox="0 0 100 100" aria-hidden="true"><use href="#segel" /></svg>
+    <svg class="ikon" id="ikon-musik" aria-hidden="true"><use href="#i-not" /></svg>
+  </button>
+
+  <!-- ============ SURAT ============ -->
+  <main class="lembar" id="surat">
+
+    <section class="bagian kop">
+      <p class="tanggal muncul">Yogyakarta, 14 Februari 2027</p>
+      <div class="monogram muncul">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#karangan" /></svg>
+        <b>N&amp;B</b>
       </div>
-    </header>
+      <span class="label walimah muncul">Walimatul Ursy</span>
+      <h1 class="pasangan muncul">Nadira <em>&amp;</em> Baskara</h1>
 
-    <!-- SAMPUL: Amplop & Segel Lilin (P0) -->
-    <section id="cover-envelope" class="px-page-margin py-gutter-xl bg-light-surface-container-low border-b border-light-outline-variant">
-      <div id="envelope-card" class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+      <div class="sapaan muncul">
+        <p class="kepada">Kepada yang terkasih,</p>
+        <p class="nama" id="nama-tamu-surat">Ibu Kartini &amp; Keluarga</p>
+        <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <p>Dengan surat ini kami ingin berbagi kabar bahagia. Setelah bertahun-tahun bertukar kartu pos dan cerita, kami akhirnya akan menyatukan dua nama dalam satu ikatan suci. Kehadiran dan doa Anda akan menjadi tinta terindah dalam lembaran baru kami.</p>
+      </div>
+    </section>
 
-        <!-- Folded Envelope Flap -->
-        <div class="envelope-flap w-full h-28 bg-light-surface-container border-b border-light-outline-variant relative z-10 flex items-start justify-center pt-gutter-md">
-          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Undangan Pernikahan</span>
+    <section class="bagian kutipan" id="bagian-kutipan">
+      <blockquote class="muncul">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.<cite>QS. Ar-Rum : 21</cite></blockquote>
+    </section>
+
+    <section class="bagian">
+      <span class="label muncul">Menuju Hari Bahagia</span>
+      <h2 class="judul muncul">Hitung Mundur</h2>
+      <div class="deret-prangko muncul" role="timer" aria-label="Hitung mundur menuju akad nikah">
+        <div class="prangko"><div class="prangko-isi"><b id="cd-hari">00</b><small>Hari</small></div></div>
+        <div class="prangko"><div class="prangko-isi"><b id="cd-jam">00</b><small>Jam</small></div></div>
+        <div class="prangko"><div class="prangko-isi"><b id="cd-menit">00</b><small>Menit</small></div></div>
+        <div class="prangko"><div class="prangko-isi"><b id="cd-detik">00</b><small>Detik</small></div></div>
+        <svg class="cap-pos" viewBox="0 0 100 100" aria-hidden="true"><use href="#cap" /></svg>
+      </div>
+      <p class="ket-tanggal muncul">Akad Nikah · Sabtu, 14.02.2027 · 08.00 WIB</p>
+    </section>
+
+    <section class="bagian">
+      <span class="label muncul">Bismillahirrahmanirrahim</span>
+      <h2 class="judul muncul">Mempelai</h2>
+      <p class="pengantar muncul">Dengan memohon rahmat dan ridho Allah SWT, kami mengabarkan ikatan suci putra-putri kami:</p>
+      <div class="mempelai">
+        <figure class="polaroid kiri muncul">
+          <img src="gambar/mempelai-1.svg" alt="Potret Nadira Larasati" loading="lazy" />
+          <figcaption>Nadira</figcaption>
+        </figure>
+        <div class="profil muncul">
+          <small>Mempelai Wanita</small>
+          <h3>Nadira Larasati, S.Ars</h3>
+          <p>Putri pertama dari Bapak Hendra Wijaya &amp; Ibu Ratna Dewi</p>
+          <a class="ig" href="https://instagram.com/nadiralarasati" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-ig" /></svg>nadiralarasati</a>
         </div>
-
-        <!-- Wax Seal Medallion -->
-        <div class="relative z-20 -mt-10 flex justify-center">
-          <button id="btn-wax-seal" type="button" aria-label="Ketuk segel lilin untuk membuka surat" class="wax-seal-btn w-20 h-20 rounded-full bg-wax-seal text-light-on-primary border-4 border-light-surface-container-lowest flex flex-col items-center justify-center shadow-md cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-            <span class="font-display text-title-lg leading-none" data-design-text-token="title-lg">N &amp; B</span>
-            <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">14.02</span>
-          </button>
-        </div>
-
-        <!-- Envelope Front Body -->
-        <div class="px-gutter-lg pt-gutter-md pb-gutter-xl text-center flex flex-col items-center gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <p class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Walimatul Ursy</p>
-            <h1 class="font-display text-display-lg-mobile text-light-primary text-balance" data-design-text-token="display-lg-mobile">
-              Nadira &amp; Baskara
-            </h1>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Sabtu, 14 Februari 2027 • Yogyakarta
-            </p>
-          </div>
-
-          <!-- Guest Recipient Box (?to= & Table/Category P2) -->
-          <div class="w-full bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col items-center gap-gutter-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kepada Yth. Bapak/Ibu/Saudara/i:</span>
-            <p id="guest-name-display" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
-              Ibu Kartini &amp; Keluarga
-            </p>
-            <div id="guest-table-badge-wrap" class="pt-gutter-xs">
-              <!-- COMPONENT: badge-status -->
-              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                <span class="font-label text-label-sm" data-design-text-token="label-sm">Meja Melati • VIP</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Open Letter CTA -->
-          <div class="flex flex-col items-center gap-gutter-sm w-full">
-            <!-- COMPONENT: button-with-icon -->
-            <button id="btn-open-letter" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] px-gutter-lg py-gutter-sm rounded-full transition-transform duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe151;</span>
-              <span class="font-label text-label-lg" data-design-text-token="label-lg">Buka Surat</span>
-            </button>
-            <span id="envelope-status-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-              Ketuk segel lilin atau tombol untuk menguraikan surat
-            </span>
-          </div>
+        <div class="dan muncul" aria-hidden="true">&amp;</div>
+        <figure class="polaroid kanan muncul">
+          <img src="gambar/mempelai-2.svg" alt="Potret Baskara Pratama" loading="lazy" />
+          <figcaption>Baskara</figcaption>
+        </figure>
+        <div class="profil muncul">
+          <small>Mempelai Pria</small>
+          <h3>Baskara Pratama, M.Kom</h3>
+          <p>Putra kedua dari Bapak Suryo Pranoto &amp; Ibu Sri Wahyuni</p>
+          <a class="ig" href="https://instagram.com/baskarapratama" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-ig" /></svg>baskarapratama</a>
         </div>
       </div>
     </section>
 
-    <!-- UNFOLDED LETTER BODY -->
-    <main id="letter-content" class="flex flex-col">
+    <section class="bagian">
+      <span class="label muncul">Rangkaian Acara</span>
+      <h2 class="judul muncul">Waktu &amp; Tempat</h2>
 
-      <!-- KUTIPAN / AYAT (P1) -->
-      <section id="section-quote" class="px-page-margin py-section bg-light-surface border-b border-light-outline-variant text-center flex flex-col items-center gap-gutter-md">
-        <span class="material-symbols-outlined text-[24px] text-light-secondary" aria-hidden="true">&#xe244;</span>
-        <blockquote class="font-headline text-title-lg italic text-light-on-surface text-pretty max-w-prose" data-design-text-token="title-lg">
-          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
-        </blockquote>
-        <cite class="not-italic font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">
-          QS. Ar-Rum : 21
-        </cite>
-      </section>
-
-      <!-- HITUNG MUNDUR KE SESI TERDEKAT (P1) -->
-      <section class="px-page-margin py-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant flex flex-col items-center gap-gutter-md">
-        <div class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Menuju Hari Bahagia</span>
-          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hitung Mundur Akad Nikah</h2>
+      <article class="kartupos muncul">
+        <div class="kartupos-atas">
+          <div><small>Sesi Pertama</small><h3>Akad Nikah</h3></div>
+          <div class="prangko kecil"><div class="prangko-isi"><svg viewBox="0 0 32 32"><use href="#i-cincin" /></svg></div></div>
         </div>
-        <div class="grid grid-cols-4 gap-gutter-sm w-full">
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm text-center flex flex-col">
-            <span id="cd-days" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">66</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hari</span>
-          </div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm text-center flex flex-col">
-            <span id="cd-hours" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">04</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Jam</span>
-          </div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm text-center flex flex-col">
-            <span id="cd-mins" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">28</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Menit</span>
-          </div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm text-center flex flex-col">
-            <span id="cd-secs" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">15</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Detik</span>
-          </div>
+        <svg class="cap-pos" viewBox="0 0 100 100" aria-hidden="true"><use href="#cap" /></svg>
+        <div class="baris-alamat">
+          <div><svg class="ikon"><use href="#i-kalender" /></svg><p><b>Sabtu, 14 Februari 2027</b><span class="jam">08.00 – 10.00 WIB</span></p></div>
+          <div><svg class="ikon"><use href="#i-pin" /></svg><p><b>Pendopo Agung Taman Sari</b><span>Jl. Kaliurang Km 7, Sleman, Yogyakarta</span></p></div>
         </div>
-      </section>
-
-      <!-- PROFIL MEMPELAI (P0) -->
-      <section class="px-page-margin py-section bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Bismillahirrahmanirrahim</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
-            Mempelai Berbahagia
-          </h2>
-          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-            Dengan memohon rahmat dan ridho Allah SWT, kami mengabarkan ikatan suci putra-putri kami:
-          </p>
-        </header>
-
-        <div class="flex flex-col gap-gutter-md">
-          <!-- Bride Card -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-            <img src="gambar/mempelai-1.svg" alt="Potret Nadira Larasati" class="w-full aspect-[3/4] object-cover rounded-sm">
-            <div class="flex flex-col gap-gutter-xs text-center">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Mempelai Wanita</span>
-              <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Nadira Larasati, S.Ars</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Putri pertama dari Bapak Hendra Wijaya &amp; Ibu Ratna Dewi
-              </p>
-              <a href="https://instagram.com/nadiralarasati" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs text-light-primary font-label text-label-lg pt-gutter-xs">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">&#xe0e6;</span>
-                <span data-design-text-token="label-lg">nadiralarasati</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Ampersand Divider -->
-          <div class="flex items-center justify-center gap-gutter-md py-gutter-xs">
-            <div class="flex-1 paper-crease"></div>
-            <span class="font-display text-headline-lg-mobile italic text-light-secondary" data-design-text-token="headline-lg-mobile">&amp;</span>
-            <div class="flex-1 paper-crease"></div>
-          </div>
-
-          <!-- Groom Card -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-            <img src="gambar/mempelai-2.svg" alt="Potret Baskara Pratama" class="w-full aspect-[3/4] object-cover rounded-sm">
-            <div class="flex flex-col gap-gutter-xs text-center">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Mempelai Pria</span>
-              <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Baskara Pratama, M.Kom</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Putra kedua dari Bapak Suryo Pranoto &amp; Ibu Sri Wahyuni
-              </p>
-              <a href="https://instagram.com/baskarapratama" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs text-light-primary font-label text-label-lg pt-gutter-xs">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">&#xe0e6;</span>
-                <span data-design-text-token="label-lg">baskarapratama</span>
-              </a>
-            </div>
-          </article>
+        <div class="aksi">
+          <a class="btn btn-utama btn-lebar" href="https://maps.google.com/?q=Pendopo+Agung+Yogyakarta" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-peta" /></svg>Petunjuk Arah</a>
+          <button class="btn btn-garis" type="button" data-kalender="Akad Nikah Nadira &amp; Baskara|20270214T010000Z/20270214T030000Z|Pendopo Agung Taman Sari, Jl. Kaliurang Km 7, Sleman, Yogyakarta"><svg class="ikon"><use href="#i-kalender" /></svg>Simpan</button>
         </div>
-      </section>
+      </article>
 
-      <!-- ACARA: Sesi, Tanggal + Jam, Zona Waktu, Lokasi, Google Maps, Kalender (P0 + P2) -->
-      <section class="px-page-margin py-section bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Rangkaian Acara</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Waktu &amp; Tempat
-          </h2>
-        </header>
-
-        <div class="flex flex-col gap-gutter-md">
-          <!-- Session 1: Akad Nikah -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Sesi Pertama</span>
-              <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Akad Nikah</h3>
-            </header>
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">&#xe935;</span>
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sabtu, 14 Februari 2027</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08.00 – 10.00 WIB</span>
-                </div>
-              </div>
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">&#xe0c8;</span>
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pendopo Agung Taman Sari</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jl. Kaliurang Km 7, Sleman, Yogyakarta</span>
-                </div>
-              </div>
-            </div>
-            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-sm">
-              <a href="https://maps.google.com/?q=Pendopo+Agung+Yogyakarta" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe55b;</span>
-                <span data-design-text-token="label-lg">Google Maps</span>
-              </a>
-              <button type="button" onclick="openCalendarModal(&#39;Akad Nikah Nadira &amp; Baskara&#39;, &#39;20270214T010000Z/20270214T030000Z&#39;, &#39;Pendopo Agung Taman Sari, Yogyakarta&#39;)" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe878;</span>
-                <span data-design-text-token="label-lg">.ics</span>
-              </button>
-            </footer>
-          </article>
-
-          <!-- Session 2: Resepsi -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Sesi Kedua</span>
-              <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Resepsi Pernikahan</h3>
-            </header>
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">&#xe935;</span>
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sabtu, 14 Februari 2027</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11.00 – 14.00 WIB</span>
-                </div>
-              </div>
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">&#xe0c8;</span>
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Balai Kencana Heritage</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jl. Kaliurang Km 7, Sleman, Yogyakarta</span>
-                </div>
-              </div>
-            </div>
-            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-sm">
-              <a href="https://maps.google.com/?q=Balai+Kencana+Yogyakarta" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe55b;</span>
-                <span data-design-text-token="label-lg">Google Maps</span>
-              </a>
-              <button type="button" onclick="openCalendarModal(&#39;Resepsi Nadira &amp; Baskara&#39;, &#39;20270214T040000Z/20270214T070000Z&#39;, &#39;Balai Kencana Heritage, Yogyakarta&#39;)" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe878;</span>
-                <span data-design-text-token="label-lg">.ics</span>
-              </button>
-            </footer>
-          </article>
-
-          <!-- LIVE STREAMING (P1) -->
-          <article class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">&#xe639;</span>
-                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Siaran Langsung</span>
-              </div>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                Ikuti prosesi Akad Nikah secara daring melalui YouTube Live pukul 08.00 WIB.
-              </p>
-            </div>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-high px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-              <span data-design-text-token="label-lg">Tonton</span>
-            </a>
-          </article>
+      <article class="kartupos muncul">
+        <div class="kartupos-atas">
+          <div><small>Sesi Kedua</small><h3>Resepsi</h3></div>
+          <div class="prangko kecil"><div class="prangko-isi"><svg viewBox="0 0 32 32"><use href="#i-pendopo" /></svg></div></div>
         </div>
-      </section>
+        <svg class="cap-pos" viewBox="0 0 100 100" aria-hidden="true"><use href="#cap" /></svg>
+        <div class="baris-alamat">
+          <div><svg class="ikon"><use href="#i-kalender" /></svg><p><b>Sabtu, 14 Februari 2027</b><span class="jam">11.00 – 14.00 WIB</span></p></div>
+          <div><svg class="ikon"><use href="#i-pin" /></svg><p><b>Balai Kencana Heritage</b><span>Jl. Kaliurang Km 7, Sleman, Yogyakarta</span></p></div>
+        </div>
+        <div class="aksi">
+          <a class="btn btn-utama btn-lebar" href="https://maps.google.com/?q=Balai+Kencana+Yogyakarta" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-peta" /></svg>Petunjuk Arah</a>
+          <button class="btn btn-garis" type="button" data-kalender="Resepsi Nadira &amp; Baskara|20270214T040000Z/20270214T070000Z|Balai Kencana Heritage, Jl. Kaliurang Km 7, Sleman, Yogyakarta"><svg class="ikon"><use href="#i-kalender" /></svg>Simpan</button>
+        </div>
+      </article>
 
-      <!-- DRESS CODE & PROTOKOL / INFO PARKIR (P1) -->
-      <section class="px-page-margin py-section bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-md">
-        <div class="grid grid-cols-1 gap-gutter-md">
-          <!-- Dress Code -->
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">&#xf19e;</span>
-              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dress Code</h3>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Kebaya, Batik Formal, atau busana bernuansa gading, krem, dan burgundy.
-            </p>
-            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
-              <span class="w-6 h-6 rounded-full bg-light-surface-container-lowest border border-light-outline-variant" title="Ivory"></span>
-              <span class="w-6 h-6 rounded-full bg-light-secondary border border-light-outline-variant" title="Warm Gold"></span>
-              <span class="w-6 h-6 rounded-full bg-light-primary border border-light-outline-variant" title="Burgundy"></span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ivory • Antique Gold • Burgundy</span>
-            </div>
+      <div class="telegram muncul">
+        <b><span>TELEGRAM</span><span>SIARAN LANGSUNG</span></b>
+        <p>Ikuti prosesi akad nikah secara daring melalui YouTube Live pukul 08.00 WIB. Titik.</p>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-putar" /></svg>Tonton siaran</a>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <span class="label muncul">Busana &amp; Tata Tertib</span>
+      <h2 class="judul muncul">Dress Code</h2>
+      <p class="pengantar muncul">Kebaya, batik formal, atau busana bernuansa gading, krem, dan burgundy.</p>
+      <div class="kain-deret muncul">
+        <div class="kain" style="--k:#ebe0c8"><i></i>Ivory</div>
+        <div class="kain" style="--k:#a88a4e"><i></i>Antique Gold</div>
+        <div class="kain" style="--k:#6e1424"><i></i>Burgundy</div>
+      </div>
+      <div class="catatan-ketik muncul">
+        <svg class="penjepit" viewBox="0 0 22 54" aria-hidden="true"><path d="M7 14V40a4 4 0 0 0 8 0V8a6 6 0 0 0-12 0v34a8 8 0 0 0 16 0V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <h3>Protokol &amp; Info Parkir</h3>
+        <ul>
+          <li>Parkir tamu VIP &amp; layanan valet tersedia di Gerbang Utara Pendopo.</li>
+          <li>Area parkir reguler tersedia di halaman timur Balai Kencana.</li>
+          <li>Mohon hadir 15 menit sebelum sesi dan siapkan QR check-in.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <span class="label muncul">Lembaran Kenangan</span>
+      <h2 class="judul muncul">Kisah Kami</h2>
+      <div class="kisah">
+        <article class="surat-kecil muncul"><time>Oktober 2022</time><h3>Surat Pertama di Perpustakaan</h3><p>Pertemuan tak terduga di sudut arsip arsitektur kampus yang berujung pada catatan kecil di balik buku pinjaman.</p></article>
+        <article class="surat-kecil muncul"><time>Mei 2024</time><h3>Jarak &amp; Korespondensi</h3><p>Dua tahun menjalani jarak Jakarta–Yogyakarta, menjaga kabar lewat kartu pos setiap akhir bulan.</p></article>
+        <article class="surat-kecil muncul"><time>Agustus 2026</time><h3>Khidmah Lamaran</h3><p>Dua keluarga bertemu dalam hangatnya ruang tengah, mengikat niat baik menuju hari yang dinanti.</p></article>
+        <article class="surat-kecil muncul"><time>Februari 2027</time><h3>Satu Lembaran Baru</h3><p>Surat undangan ini kami segel dan kirimkan, memohon doa restu untuk melangkah bersama selamanya.</p></article>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <span class="label muncul">Potret &amp; Film</span>
+      <h2 class="judul muncul">Galeri Kenangan</h2>
+      <div class="album muncul">
+        <button class="foto" type="button" data-foto="gambar/galeri-1.svg" data-ket="Langkah pertama di beranda tua Yogyakarta"><img src="gambar/galeri-1.svg" alt="Beranda tua" loading="lazy" /><span>Beranda tua, pagi itu</span></button>
+        <button class="foto" type="button" data-foto="gambar/galeri-2.svg" data-ket="Surat tulisan tangan dan segel lilin"><img src="gambar/galeri-2.svg" alt="Surat bersegel" loading="lazy" /><span>Segel untukmu</span></button>
+        <button class="foto" type="button" data-foto="gambar/galeri-3.svg" data-ket="Tawa hangat di konservatori botani"><img src="gambar/galeri-3.svg" alt="Konservatori botani" loading="lazy" /><span>Tawa sore hari</span></button>
+        <button class="foto" type="button" data-foto="gambar/galeri-4.svg" data-ket="Senja tenang di tepi telaga"><img src="gambar/galeri-4.svg" alt="Senja di telaga" loading="lazy" /><span>Senja di telaga</span></button>
+        <button class="foto" type="button" data-foto="gambar/galeri-5.svg" data-ket="Rangkaian mawar putih &amp; burgundy"><img src="gambar/galeri-5.svg" alt="Rangkaian mawar" loading="lazy" /><span>Genggam janji</span></button>
+        <button class="foto" type="button" data-foto="gambar/galeri-6.svg" data-ket="Menanti hari di teras batu"><img src="gambar/galeri-6.svg" alt="Teras batu" loading="lazy" /><span>Teras batu</span></button>
+      </div>
+      <div class="film muncul">
+        <div class="film-layar">
+          <img src="gambar/video.svg" alt="Sampul film pre-wedding" loading="lazy" />
+          <a class="btn btn-utama" href="https://youtube.com" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-putar" /></svg>Putar Film</a>
+        </div>
+        <div class="film-ket"><span>Kisah Dalam Bingkai · 03:18</span><a href="https://drive.google.com" target="_blank" rel="noopener noreferrer">Google Drive</a></div>
+      </div>
+    </section>
+
+    <section class="bagian" id="bagian-rsvp">
+      <span class="label muncul">Konfirmasi Kehadiran</span>
+      <h2 class="judul muncul">Balas Surat</h2>
+      <p class="pengantar muncul">Mohon kirimkan balasan sebelum <b>31 Januari 2027</b>.</p>
+      <div class="pemberitahuan" id="pemberitahuan-umum" hidden>
+        <svg class="ikon"><use href="#i-kunci" /></svg>
+        <p>Anda sedang melihat undangan umum tanpa nama tamu. Gunakan tautan pribadi (<code>?to=Nama</code>) untuk membalas surat &amp; mengirim ucapan.</p>
+      </div>
+      <form class="kartu-balas muncul" id="form-rsvp">
+        <p class="rsvp">R.S.V.P.</p>
+        <label class="isian"><span>Nama Tamu</span><input id="rsvp-nama" type="text" required autocomplete="name" /></label>
+        <fieldset style="border:0">
+          <legend class="legenda">Kehadiran per sesi</legend>
+          <div class="sesi"><span>Akad Nikah<small>08.00 WIB</small></span>
+            <div class="pilih"><input type="radio" name="akad" id="akad-y" value="Hadir" checked /><label for="akad-y">Hadir</label><input type="radio" name="akad" id="akad-t" value="Tidak Hadir" /><label for="akad-t">Berhalangan</label></div>
           </div>
-
-          <!-- Protokol & Info Parkir -->
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">&#xe54f;</span>
-              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Protokol &amp; Info Parkir</h3>
-            </div>
-            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
-              <li data-design-text-token="body-md">• Parkir tamu VIP &amp; layanan valet tersedia di Gerbang Utara Pendopo.</li>
-              <li data-design-text-token="body-md">• Area parkir reguler tersedia di halaman timur Balai Kencana.</li>
-              <li data-design-text-token="body-md">• Mohon hadir 15 menit sebelum sesi dan siapkan QR Check-in.</li>
-            </ul>
+          <div class="sesi"><span>Resepsi<small>11.00 WIB</small></span>
+            <div class="pilih"><input type="radio" name="resepsi" id="res-y" value="Hadir" checked /><label for="res-y">Hadir</label><input type="radio" name="resepsi" id="res-t" value="Tidak Hadir" /><label for="res-t">Berhalangan</label></div>
+          </div>
+        </fieldset>
+        <div class="jumlah">
+          <span class="legenda" style="margin:0">Jumlah tamu</span>
+          <div class="stepper">
+            <button type="button" id="kurang" aria-label="Kurangi jumlah tamu">−</button>
+            <output id="rsvp-jumlah" aria-live="polite">2</output>
+            <button type="button" id="tambah" aria-label="Tambah jumlah tamu">+</button>
           </div>
         </div>
-      </section>
-
-      <!-- KISAH: Maks. 4 Momen (P1) -->
-      <section class="px-page-margin py-section bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Lembaran Kenangan</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Kisah Kami
-          </h2>
-        </header>
-
-        <ol class="flex flex-col gap-gutter-md border-l border-light-outline-variant pl-gutter-md ml-gutter-sm">
-          <li class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Oktober 2022</span>
-            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Surat Pertama di Perpustakaan</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Pertemuan tak terduga di sudut arsip arsitektur kampus yang berujung pada catatan kecil di balik buku pinjaman.
-            </p>
-          </li>
-          <li class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Mei 2024</span>
-            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Jarak &amp; Korespondensi</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Dua tahun menjalani jarak Jakarta–Yogyakarta, menjaga kabar lewat kartu pos setiap akhir bulan.
-            </p>
-          </li>
-          <li class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Agustus 2026</span>
-            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Khidmah Lamaran</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Dua keluarga bertemu dalam hangatnya ruang tengah, mengikat niat baik menuju hari yang dinanti.
-            </p>
-          </li>
-          <li class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Februari 2027</span>
-            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Satu Lembaran Baru</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Surat undangan ini kami segel dan kirimkan, memohon doa restu untuk melangkah bersama selamanya.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- GALERI (Maks. 6 Foto + Keterangan + Lightbox P1 + P2) & VIDEO (P1) -->
-      <section class="px-page-margin py-section bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Potret &amp; Film</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Galeri Kenangan
-          </h2>
-        </header>
-
-        <!-- 6-Photo Editorial Grid -->
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-1.svg&#39;, &#39;Langkah pertama di beranda tua Yogyakarta&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-1.svg" alt="Langkah pertama di beranda tua" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Beranda tua, pagi itu</span>
-          </button>
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-2.svg&#39;, &#39;Surat tulisan tangan dan segel lilin&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-2.svg" alt="Surat tulisan tangan dan segel lilin" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Segel untukmu</span>
-          </button>
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-3.svg&#39;, &#39;Tawa hangat di konservatori botani&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-3.svg" alt="Tawa hangat di konservatori botani" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tawa sore hari</span>
-          </button>
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-4.svg&#39;, &#39;Senja tenang di tepi telaga&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-4.svg" alt="Senja tenang di tepi telaga" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Senja di telaga</span>
-          </button>
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-5.svg&#39;, &#39;Rangkaian mawar putih &amp; burgundy&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-5.svg" alt="Rangkaian mawar putih dan burgundy" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Genggam janji</span>
-          </button>
-          <button type="button" onclick="openLightbox(&#39;gambar/galeri-6.svg&#39;, &#39;Menanti hari di teras batu&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
-            <img src="gambar/galeri-6.svg" alt="Menanti hari di teras batu" class="w-full aspect-square object-cover rounded-xs">
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Teras batu</span>
-          </button>
-        </div>
-
-        <!-- Video Pre-Wedding (YouTube / Drive) -->
-        <article class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-          <div class="relative rounded-sm overflow-hidden">
-            <img src="gambar/video.svg" alt="Sampul Video Pre-Wedding Nadira &amp; Baskara" class="w-full aspect-video object-cover">
-            <div class="absolute inset-0 bg-light-inverse-surface/40 flex items-center justify-center">
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Putar Video Pre-Wedding di YouTube" class="inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">&#xe037;</span>
-                <span data-design-text-token="label-lg">Putar Film (YouTube)</span>
-              </a>
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kisah Dalam Bingkai (03:18)</span>
-            <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-primary underline" data-design-text-token="label-sm">
-              Buka Google Drive
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <!-- RSVP = "BALAS SURAT" (P0 + QR Check-in + Mode Tanpa Tamu Lock P2) -->
-      <section id="section-rsvp" class="px-page-margin py-section bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Konfirmasi Kehadiran</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Balas Surat (RSVP)
-          </h2>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-            Mohon kirimkan balasan sebelum <strong class="text-light-on-surface">31 Januari 2027</strong>.
-          </p>
-        </header>
-
-        <!-- Public / No-Guest Lock Notice (Shown in Mode Tanpa Tamu) -->
-        <div id="public-mode-notice" class="hidden bg-light-surface-variant border border-light-outline-variant rounded-sm p-gutter-md flex items-start gap-gutter-sm">
-          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">&#xe897;</span>
-          <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
-            Anda sedang melihat undangan umum tanpa nama tamu. Gunakan tautan pribadi (<code>?to=Nama</code>) untuk membalas surat &amp; mengisi ucapan.
-          </p>
-        </div>
-
-        <form id="rsvp-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nama Tamu</span>
-            <input id="rsvp-name" type="text" value="Ibu Kartini &amp; Keluarga" required class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
-
-          <!-- Per-session attendance -->
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kehadiran Per Sesi</span>
-            <div class="grid grid-cols-1 gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm">
-                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Akad Nikah (08.00 WIB)</span>
-                <select id="rsvp-akad" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
-                  <option value="Hadir">Hadir</option>
-                  <option value="Tidak Hadir">Tidak Hadir</option>
-                </select>
-              </div>
-              <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm">
-                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Resepsi (11.00 WIB)</span>
-                <select id="rsvp-resepsi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
-                  <option value="Hadir">Hadir</option>
-                  <option value="Tidak Hadir">Tidak Hadir</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Jumlah Orang -->
-          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Jumlah Tamu Hadir</span>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">&#xe7ef;</span>
-              <input id="rsvp-guests" type="number" min="1" max="4" value="2" inputmode="numeric" class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-          </label>
-
-          <!-- COMPONENT: button-primary -->
-          <button id="btn-submit-rsvp" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-gutter-sm rounded-full transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe163;</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kirim Balasan Surat</span>
-          </button>
-        </form>
-
-        <!-- QR Check-in Pass (P0) -->
-        <article id="qr-checkin-card" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md">
-          <div class="shrink-0 p-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-sm">
-            <!-- Deterministic Clean QR SVG -->
-            <svg width="84" height="84" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QR Check-in Tamu">
+        <button class="btn btn-utama" style="width:100%" type="submit"><svg class="ikon"><use href="#i-kirim" /></svg>Kirim Balasan</button>
+        <span class="cap-terbalas" aria-hidden="true">TERBALAS</span>
+      </form>
+      <article class="sobekan muncul" id="kartu-checkin">
+        <div class="qr"><svg width="84" height="84" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QR Check-in Tamu">
               <rect width="21" height="21" fill="#FFFFFF"></rect>
               <path fill="#211A13" d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm10-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm7-14h1v2h-1V1zm2 0h1v1h-1V1zm-2 3h2v1h-2V4zm1 2h1v2h-1V6zM9 9h2v2H9V9zm3 0h2v1h-2V9zm3 0h2v2h-2V9zm3 0h2v1h-2V9zm-9 3h1v2H9v-2zm2 1h2v2h-2v-2zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zm-6 3h2v2h-2v-2zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm-5 3h1v1h-1v-1z"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">QR Check-In Tamu</span>
-            <p id="qr-guest-summary" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ibu Kartini &amp; Keluarga (2 Orang)</p>
-            <p id="qr-session-summary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Akad: Hadir • Resepsi: Hadir</p>
-            <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ID: NB-2027-0412</span>
-          </div>
-        </article>
-      </section>
+            </svg></div>
+        <div>
+          <small>Kartu Check-in</small>
+          <b id="qr-tamu">Ibu Kartini &amp; Keluarga (2 orang)</b>
+          <span id="qr-sesi">Akad: Hadir · Resepsi: Hadir</span>
+          <code>ID: NB-2027-0412</code>
+        </div>
+      </article>
+    </section>
 
-      <!-- AMPLOP DIGITAL / TANDA KASIH (P1) -->
-      <section class="px-page-margin py-section bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Tanda Kasih</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Amplop Digital
-          </h2>
-          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-            Doa restu Anda merupakan karunia terindah. Apabila berkenan memberi tanda kasih, dapat melalui:
-          </p>
-        </header>
-
-        <div class="flex flex-col gap-gutter-md">
-          <!-- Rekening 1 -->
-          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Bank Mandiri</span>
-              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">1370 0192 8471 0</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">a.n. Nadira Larasati</span>
-            </div>
-            <button type="button" onclick="copyText(&#39;1370019284710&#39;, this)" class="shrink-0 inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">&#xe14d;</span>
-              <span data-design-text-token="label-lg">Salin</span>
-            </button>
-          </article>
-
-          <!-- Rekening 2 -->
-          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Bank BCA</span>
-              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">8610 4429 18</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">a.n. Baskara Pratama</span>
-            </div>
-            <button type="button" onclick="copyText(&#39;8610442918&#39;, this)" class="shrink-0 inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">&#xe14d;</span>
-              <span data-design-text-token="label-lg">Salin</span>
-            </button>
-          </article>
-
-          <!-- QRIS & Alamat Kado -->
-          <div class="grid grid-cols-1 gap-gutter-md">
-            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
-              <div class="shrink-0 p-gutter-xs border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">
-                <svg width="72" height="72" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QRIS Nadira &amp; Baskara">
+    <section class="bagian">
+      <span class="label muncul">Tanda Kasih</span>
+      <h2 class="judul muncul">Amplop Digital</h2>
+      <p class="pengantar muncul">Doa restu Anda merupakan karunia terindah. Apabila berkenan memberi tanda kasih, dapat melalui:</p>
+      <div class="amplop-kecil muncul">
+        <div class="isi">
+          <div><small>Bank Mandiri</small><span class="nomor">1370 0192 8471 0</span><span>a.n. Nadira Larasati</span></div>
+          <button class="btn btn-garis btn-salin" type="button" data-salin="1370019284710"><svg class="ikon"><use href="#i-salin" /></svg>Salin</button>
+        </div>
+      </div>
+      <div class="amplop-kecil muncul">
+        <div class="isi">
+          <div><small>Bank BCA</small><span class="nomor">8610 4429 18</span><span>a.n. Baskara Pratama</span></div>
+          <button class="btn btn-garis btn-salin" type="button" data-salin="8610442918"><svg class="ikon"><use href="#i-salin" /></svg>Salin</button>
+        </div>
+      </div>
+      <div class="amplop-kecil muncul">
+        <div class="qris">
+          <div class="qr"><svg width="72" height="72" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QRIS Nadira &amp; Baskara">
                   <rect width="21" height="21" fill="#FFFFFF"></rect>
                   <path fill="#5B0211" d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm10-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm8-12h1v4h-1V3zm-2 5h4v1H9V8zm4 2h3v2h-3v-2zm-4 2h2v2H9v-2zm5 3h3v3h-3v-3zm-4 1h2v3h-2v-3zm7-2h2v2h-2v-2z"></path>
-                </svg>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">QRIS Tanda Kasih</span>
-                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nadira &amp; Baskara Wedding</p>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">NMID: ID102027041288</span>
-              </div>
-            </article>
-
-            <article class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Alamat Kirim Kado</span>
-                <button type="button" onclick="copyText(&#39;Jl. Palagan Tentara Pelajar No. 48, Sleman, Yogyakarta 55581&#39;, this)" class="font-label text-label-sm text-light-primary underline" data-design-text-token="label-sm">
-                  Salin Alamat
-                </button>
-              </div>
-              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
-                Jl. Palagan Tentara Pelajar No. 48, Sariharjo, Ngaglik, Sleman, Yogyakarta 55581 (a.n. Nadira Larasati)
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- UCAPAN & DOA (P0) -->
-      <section class="px-page-margin py-section bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-lg">
-        <header class="text-center flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Buku Tamu</span>
-          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
-            Ucapan &amp; Doa
-          </h2>
-        </header>
-
-        <form id="wishes-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nama Pengirim</span>
-            <input id="wish-name" type="text" placeholder="Nama Anda" required class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Doa &amp; Harapan</span>
-            <textarea id="wish-message" rows="3" placeholder="Tuliskan doa terbaik untuk kedua mempelai..." required class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
-          </label>
-          <button id="btn-submit-wish" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe745;</span>
-            <span data-design-text-token="label-lg">Kirim Doa &amp; Ucapan</span>
-          </button>
-        </form>
-
-        <!-- Daftar Ucapan -->
-        <div id="wishes-list" class="flex flex-col gap-gutter-sm">
-          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Raka &amp; Dinda</span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">2 jam lalu</span>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Selamat menempuh hidup baru Nadira &amp; Baskara! Semoga menjadi keluarga sakinah, mawaddah, warahmah.
-            </p>
-          </article>
-          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ibu Kartini</span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Kemarin</span>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Turut berbahagia untuk ananda berdua. InsyaAllah kami sekeluarga hadir saat Akad &amp; Resepsi.
-            </p>
-          </article>
-          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Studio Arsitektur 18</span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3 hari lalu</span>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Bahagia selalu ya Nadira &amp; Baskara, semoga lancar sampai hari H!
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- TURUT MENGUNDANG (P1) -->
-      <section class="px-page-margin py-gutter-xl bg-light-surface border-b border-light-outline-variant text-center flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Turut Mengundang</span>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-          Kel. Besar H. Ahmad Subekti • Kel. Besar Prof. Dr. Gunawan • Rekan Sejawat Studio Arsitektur UGM
-        </p>
-      </section>
-
-      <!-- PENUTUP + KREDIT / FOOTER (P0 + Share P2) -->
-      <footer class="px-page-margin py-section bg-light-surface-container-low text-center flex flex-col items-center gap-gutter-md pb-24">
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-        </p>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Salam hangat penuh cinta,</span>
-          <p class="font-display text-headline-lg-mobile text-light-primary" data-design-text-token="headline-lg-mobile">Nadira &amp; Baskara</p>
-        </div>
-        <button id="btn-share-footer" type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe80d;</span>
-          <span data-design-text-token="label-lg">Bagikan Undangan</span>
-        </button>
-        <div class="w-full paper-crease my-gutter-xs"></div>
-        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-          Surat Cinta Digital • Nadira &amp; Baskara 2027
-        </p>
-      </footer>
-
-    </main>
-
-    <!-- Floating Music Control (P0) -->
-    <button id="btn-music-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Putar atau jeda musik latar" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg border-2 border-light-surface-container-lowest hover:bg-light-primary-container transition-transform duration-state-change">
-      <span id="music-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">&#xe405;</span>
-    </button>
-
-    <!-- Gallery Lightbox Modal (P2) -->
-    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/90 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri">
-      <div class="w-full max-w-sm bg-light-surface-container-lowest rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between">
-          <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Galeri Kenangan</span>
-          <button type="button" onclick="closeLightbox()" aria-label="Tutup galeri" class="w-8 h-8 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe5cd;</span>
-          </button>
-        </div>
-        <img id="lightbox-img" src alt class="w-full max-h-[574px] object-contain rounded-sm" data-stitch-vh="max-h-[574px]===max-h-[65vh]">
-        <p id="lightbox-caption" class="font-body text-body-md text-light-on-surface text-center pb-gutter-xs" data-design-text-token="body-md"></p>
-      </div>
-    </div>
-
-    <!-- Calendar (.ics) Detail Modal (P2) -->
-    <div id="calendar-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-label="Simpan ke kalender">
-      <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h3 id="cal-title" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Simpan Jadwal</h3>
-          <button type="button" onclick="closeCalendarModal()" aria-label="Tutup dialog kalender" class="w-8 h-8 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe5cd;</span>
-          </button>
-        </div>
-        <p id="cal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
-        <div class="flex flex-col gap-gutter-sm">
-          <a id="cal-gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe614;</span>
-            <span data-design-text-token="label-lg">Buka Google Calendar</span>
-          </a>
-          <button type="button" onclick="copyIcsText()" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant text-light-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">&#xe14d;</span>
-            <span data-design-text-token="label-lg">Salin Data .ICS</span>
-          </button>
+                </svg></div>
+          <div><small>QRIS Tanda Kasih</small><span class="nomor" style="font:600 19px/1.3 var(--f-surat)">Nadira &amp; Baskara Wedding</span><span style="font:400 12px var(--f-ketik)">NMID: ID102027041288</span></div>
         </div>
       </div>
-    </div>
+      <div class="label-paket muncul">
+        <div class="atas"><span class="label" style="text-align:left">Alamat Kirim Kado</span><button class="tautan-kecil" type="button" data-salin="Jl. Palagan Tentara Pelajar No. 48, Sariharjo, Ngaglik, Sleman, Yogyakarta 55581">Salin alamat</button></div>
+        <p>Jl. Palagan Tentara Pelajar No. 48, Sariharjo, Ngaglik, Sleman, Yogyakarta 55581 <i>(a.n. Nadira Larasati)</i></p>
+      </div>
+    </section>
 
-    <!-- Toast Feedback -->
-    <div id="toast-banner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm rounded-full shadow-md font-label text-label-sm">
-      Tersalin
-    </div>
+    <section class="bagian">
+      <span class="label muncul">Buku Tamu</span>
+      <h2 class="judul muncul">Ucapan &amp; Doa</h2>
+      <form class="blok-catatan muncul" id="form-ucapan">
+        <label class="isian"><span>Nama Pengirim</span><input id="ucapan-nama" type="text" placeholder="Nama Anda" required /></label>
+        <label class="isian"><span>Doa &amp; Harapan</span><textarea id="ucapan-pesan" rows="3" placeholder="Tuliskan doa terbaik…" required></textarea></label>
+        <button class="btn btn-utama" style="width:100%" type="submit"><svg class="ikon"><use href="#i-hati" /></svg>Kirim Doa &amp; Ucapan</button>
+      </form>
+      <div class="daftar-ucapan" id="daftar-ucapan">
+        <article class="memo"><p>Selamat menempuh hidup baru Nadira &amp; Baskara! Semoga menjadi keluarga sakinah, mawaddah, warahmah.</p><footer><b>Raka &amp; Dinda</b><time>2 jam lalu</time></footer></article>
+        <article class="memo"><p>Turut berbahagia untuk ananda berdua. InsyaAllah kami sekeluarga hadir saat akad &amp; resepsi.</p><footer><b>Ibu Kartini</b><time>Kemarin</time></footer></article>
+        <article class="memo"><p>Bahagia selalu ya Nadira &amp; Baskara, semoga lancar sampai hari H!</p><footer><b>Studio Arsitektur 18</b><time>3 hari lalu</time></footer></article>
+      </div>
+    </section>
 
+    <section class="bagian penutup">
+      <p class="muncul">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <p class="salam muncul">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+      <p class="ttd-ket muncul">Salam hangat penuh cinta,</p>
+      <p class="ttd muncul">Nadira &amp; Baskara</p>
+      <svg class="segel-penutup muncul" viewBox="0 0 100 100" aria-hidden="true"><use href="#segel" /></svg>
+      <div class="turut muncul">
+        <span class="label">Turut Mengundang</span>
+        <p>Kel. Besar H. Ahmad Subekti · Kel. Besar Prof. Dr. Gunawan · Rekan Sejawat Studio Arsitektur UGM</p>
+      </div>
+      <button class="btn btn-garis muncul" style="margin-top:26px" id="btn-bagi-bawah" type="button"><svg class="ikon"><use href="#i-bagi" /></svg>Bagikan Undangan</button>
+      <p class="kaki">Surat Cinta Digital · Nadira &amp; Baskara 2027</p>
+    </section>
+  </main>
+
+  <div class="modal" id="modal-foto" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button class="modal-tutup" type="button" data-tutup aria-label="Tutup"><svg class="ikon"><use href="#i-tutup" /></svg></button>
+    <figure class="modal-foto"><img id="foto-besar" src="" alt="" /><p id="foto-ket"></p></figure>
   </div>
 
+  <div class="modal" id="modal-kalender" hidden role="dialog" aria-modal="true" aria-labelledby="kal-judul">
+    <div class="modal-kartu">
+      <h3 id="kal-judul">Simpan Tanggal</h3>
+      <p id="kal-ket"></p>
+      <div class="tombol-tumpuk">
+        <a class="btn btn-utama" id="kal-google" href="#" target="_blank" rel="noopener noreferrer"><svg class="ikon"><use href="#i-kalender" /></svg>Google Calendar</a>
+        <button class="btn btn-garis" id="kal-ics" type="button">Unduh .ics (iPhone / Outlook)</button>
+        <button class="btn" type="button" data-tutup style="color:var(--tinta-2)">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
   <script>
-    (function () {
-      // 1. Parse ?to= URL parameter & Guest Mode (P0 + P2)
-      var params = new URLSearchParams(window.location.search);
-      var toParam = params.get('to');
-      var isPublicMode = params.get('mode') === 'umum';
-      var currentGuestName = toParam ? toParam.trim() : (isPublicMode ? 'Tamu Undangan' : 'Ibu Kartini & Keluarga');
+  (function () {
+    'use strict';
+    document.documentElement.classList.add('js');
+    var $ = function (id) { return document.getElementById(id); };
+    var gerakMinim = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      var guestNameDisplay = document.getElementById('guest-name-display');
-      var guestBadgeWrap = document.getElementById('guest-table-badge-wrap');
-      var rsvpNameInput = document.getElementById('rsvp-name');
-      var wishNameInput = document.getElementById('wish-name');
-      var publicNotice = document.getElementById('public-mode-notice');
-      var rsvpForm = document.getElementById('rsvp-form');
-      var wishesForm = document.getElementById('wishes-form');
-      var guestModeLabel = document.getElementById('guest-mode-label');
+    /* ---------- tamu & mode umum ---------- */
+    var params = new URLSearchParams(location.search);
+    var namaParam = (params.get('to') || '').trim().slice(0, 80);
+    var modeUmum = params.get('mode') === 'umum';
+    var namaTamu = namaParam || 'Ibu Kartini & Keluarga';
 
-      function applyGuestMode(publicLocked) {
-        isPublicMode = publicLocked;
-        if (publicLocked) {
-          guestNameDisplay.textContent = 'Tamu Undangan';
-          guestBadgeWrap.classList.add('hidden');
-          publicNotice.classList.remove('hidden');
-          guestModeLabel.textContent = 'Mode Umum';
-          rsvpNameInput.value = 'Tamu Undangan';
-          setFormLocked(rsvpForm, true);
-          setFormLocked(wishesForm, true);
-        } else {
-          guestNameDisplay.textContent = currentGuestName;
-          guestBadgeWrap.classList.remove('hidden');
-          publicNotice.classList.add('hidden');
-          guestModeLabel.textContent = 'Mode Tamu';
-          rsvpNameInput.value = currentGuestName;
-          wishNameInput.value = currentGuestName;
-          setFormLocked(rsvpForm, false);
-          setFormLocked(wishesForm, false);
-        }
+    function kunciForm(form, kunci) {
+      var el = form.querySelectorAll('input, textarea, button');
+      for (var i = 0; i < el.length; i++) el[i].disabled = kunci;
+    }
+    function terapkanMode(umum) {
+      modeUmum = umum;
+      var nama = umum ? 'Tamu Undangan' : namaTamu;
+      $('nama-tamu-sampul').textContent = nama;
+      $('nama-tamu-surat').textContent = nama;
+      $('rsvp-nama').value = nama;
+      $('ucapan-nama').value = umum ? '' : namaTamu;
+      $('lencana-meja').hidden = umum;
+      $('pemberitahuan-umum').hidden = !umum;
+      $('label-mode').textContent = umum ? 'Mode Umum' : 'Mode Tamu';
+      $('toggle-mode').setAttribute('aria-pressed', String(umum));
+      kunciForm($('form-rsvp'), umum);
+      kunciForm($('form-ucapan'), umum);
+    }
+    terapkanMode(modeUmum);
+    $('toggle-mode').addEventListener('click', function () {
+      terapkanMode(!modeUmum);
+      toast(modeUmum ? 'Mode umum: form dikunci' : 'Mode tamu pribadi aktif');
+    });
+
+    /* ---------- suara kecil (kertas & segel) ---------- */
+    var ctx = null;
+    function audio() {
+      if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function desis(durasi, frek, q, vol, tunda) {
+      var a = audio(); if (!a) return;
+      var t = a.currentTime + (tunda || 0);
+      var n = Math.floor(a.sampleRate * durasi), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      var src = a.createBufferSource(); src.buffer = buf;
+      var f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = frek; f.Q.value = q;
+      var g = a.createGain(); g.gain.setValueAtTime(vol, t);
+      src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
+    }
+    function suaraRetak() { desis(0.06, 2400, 1.2, 0.9); desis(0.09, 900, 2, 0.6, 0.03); }
+    function suaraKertas() { for (var i = 0; i < 5; i++) desis(0.12 + Math.random() * 0.1, 2600 + Math.random() * 2600, 0.7, 0.16, i * 0.07); }
+    function getar(ms) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+
+    /* ---------- kelopak jatuh di sampul ---------- */
+    if (!gerakMinim) {
+      var hujan = $('hujan-kelopak');
+      for (var k = 0; k < 14; k++) {
+        var p = document.createElement('span');
+        p.className = 'kelopak';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.animationDuration = (9 + Math.random() * 9) + 's';
+        p.style.animationDelay = (-Math.random() * 16) + 's';
+        var s = 0.6 + Math.random() * 0.8;
+        p.style.width = (14 * s) + 'px'; p.style.height = (11 * s) + 'px';
+        hujan.appendChild(p);
       }
+    }
 
-      function setFormLocked(formEl, locked) {
-        var fields = formEl.querySelectorAll('input, select, textarea, button');
-        for (var i = 0; i < fields.length; i++) {
-          fields[i].disabled = locked;
-          if (locked) {
-            fields[i].classList.add('opacity-60', 'cursor-not-allowed');
-          } else {
-            fields[i].classList.remove('opacity-60', 'cursor-not-allowed');
-          }
-        }
+    /* ---------- membuka amplop ---------- */
+    var sampul = $('sampul'), terbuka = false;
+    function bukaSurat() {
+      if (terbuka) return; terbuka = true;
+      var k = gerakMinim ? 0.05 : 1;
+      window.scrollTo(0, 0);
+      sampul.classList.add('retak'); suaraRetak(); getar(18);
+      setTimeout(function () { sampul.classList.add('buka'); suaraKertas(); }, 420 * k);
+      setTimeout(function () { sampul.classList.add('naik'); desis(0.5, 1800, 0.6, 0.12); }, 1150 * k);
+      setTimeout(function () {
+        sampul.classList.add('selesai');
+        document.body.classList.remove('terkunci');
+        document.body.classList.add('terbuka');
+        mulaiMusik();
+      }, 2150 * k);
+      setTimeout(function () { sampul.hidden = true; }, 3100 * k);
+    }
+    $('btn-segel').addEventListener('click', bukaSurat);
+    $('btn-buka').addEventListener('click', bukaSurat);
+
+    /* ---------- muncul saat discroll ---------- */
+    var targets = document.querySelectorAll('.muncul');
+    if ('IntersectionObserver' in window && !gerakMinim) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      targets.forEach(function (t) { io.observe(t); });
+    } else {
+      targets.forEach(function (t) { t.classList.add('tampak'); });
+    }
+
+    /* ---------- hitung mundur ---------- */
+    var target = new Date('2027-02-14T08:00:00+07:00').getTime();
+    function dua(n) { return String(n).padStart(2, '0'); }
+    function hitung() {
+      var d = Math.max(0, target - Date.now());
+      $('cd-hari').textContent = dua(Math.floor(d / 864e5));
+      $('cd-jam').textContent = dua(Math.floor(d / 36e5) % 24);
+      $('cd-menit').textContent = dua(Math.floor(d / 6e4) % 60);
+      $('cd-detik').textContent = dua(Math.floor(d / 1e3) % 60);
+    }
+    hitung(); setInterval(hitung, 1000);
+
+    /* ---------- RSVP ---------- */
+    var jumlah = 2;
+    function setJumlah(n) { jumlah = Math.min(4, Math.max(1, n)); $('rsvp-jumlah').textContent = jumlah; }
+    $('kurang').addEventListener('click', function () { setJumlah(jumlah - 1); });
+    $('tambah').addEventListener('click', function () { setJumlah(jumlah + 1); });
+    $('form-rsvp').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (modeUmum) return;
+      var f = e.target;
+      var nama = $('rsvp-nama').value.trim() || namaTamu;
+      $('qr-tamu').textContent = nama + ' (' + jumlah + ' orang)';
+      $('qr-sesi').textContent = 'Akad: ' + f.akad.value + ' · Resepsi: ' + f.resepsi.value;
+      f.classList.remove('terkirim'); void f.offsetWidth; f.classList.add('terkirim');
+      desis(0.08, 500, 1.5, 0.7, 0.3); getar([10, 40, 20]);
+      var kartu = $('kartu-checkin'); kartu.classList.remove('kilat'); void kartu.offsetWidth; kartu.classList.add('kilat');
+      toast('Balasan terkirim. Kartu check-in diperbarui');
+    });
+
+    /* ---------- ucapan ---------- */
+    $('form-ucapan').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (modeUmum) return;
+      var nama = $('ucapan-nama').value.trim() || 'Tamu';
+      var pesan = $('ucapan-pesan').value.trim();
+      if (!pesan) return;
+      var memo = document.createElement('article'); memo.className = 'memo baru';
+      var p = document.createElement('p'); p.textContent = pesan;
+      var ft = document.createElement('footer');
+      var b = document.createElement('b'); b.textContent = nama;
+      var t = document.createElement('time'); t.textContent = 'Baru saja';
+      ft.appendChild(b); ft.appendChild(t); memo.appendChild(p); memo.appendChild(ft);
+      var daftar = $('daftar-ucapan'); daftar.insertBefore(memo, daftar.firstChild);
+      $('ucapan-pesan').value = '';
+      toast('Doa & ucapan terkirim. Terima kasih!');
+    });
+
+    /* ---------- musik kotak musik ---------- */
+    var master = null, musikMain = false, jadwal = null, waktuNot = 0, langkah = 0;
+    var MEL = [76,79,81,79, 76,72,74,76, 77,76,74,72, 74,71,74,79, 76,79,84,83, 79,76,71,76, 77,81,79,77, 74,76,72,0];
+    var AKOR = [[48,55,64],[45,52,60],[41,48,57],[43,50,59],[48,55,64],[40,47,55],[41,48,57],[43,50,59]];
+    var KETUK = 60 / 76;
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function denting(m, t, vol, panjang) {
+      var a = ctx, o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = hz(m);
+      o2.type = 'sine'; o2.frequency.value = hz(m) * 4.01;
+      var g2 = a.createGain(); g2.gain.value = 0.12;
+      o2.connect(g2); g2.connect(g); o.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + panjang);
+      o.start(t); o2.start(t); o.stop(t + panjang + 0.05); o2.stop(t + panjang + 0.05);
+    }
+    function jadwalkan() {
+      while (waktuNot < ctx.currentTime + 0.4) {
+        var bar = Math.floor(langkah / 8) % 8, sub = langkah % 8;
+        var ak = AKOR[bar];
+        denting(ak[[0, 1, 2, 1, 0, 1, 2, 1][sub]] + 12, waktuNot, 0.05, 1.6);
+        if (sub % 2 === 0) { var m = MEL[bar * 4 + sub / 2]; if (m) denting(m, waktuNot, 0.11, 2.4); }
+        if (sub === 0) denting(ak[0], waktuNot, 0.06, 2.8);
+        waktuNot += KETUK / 2; langkah++;
       }
+    }
+    function mulaiMusik() {
+      var a = audio(); if (!a) return;
+      if (!master) {
+        master = a.createGain();
+        var tunda = a.createDelay(); tunda.delayTime.value = 0.28;
+        var umpan = a.createGain(); umpan.gain.value = 0.28;
+        var basah = a.createGain(); basah.gain.value = 0.3;
+        master.connect(a.destination); master.connect(tunda); tunda.connect(umpan); umpan.connect(tunda); tunda.connect(basah); basah.connect(a.destination);
+      }
+      master.gain.cancelScheduledValues(a.currentTime);
+      master.gain.setValueAtTime(0.0001, a.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.9, a.currentTime + 1.5);
+      waktuNot = a.currentTime + 0.1;
+      jadwal = setInterval(jadwalkan, 100); jadwalkan();
+      musikMain = true; $('btn-musik').classList.add('main');
+      $('ikon-musik').innerHTML = '<use href="#i-jeda" />';
+    }
+    function hentikanMusik() {
+      clearInterval(jadwal); jadwal = null;
+      if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15); }
+      musikMain = false; $('btn-musik').classList.remove('main');
+      $('ikon-musik').innerHTML = '<use href="#i-not" />';
+    }
+    $('btn-musik').addEventListener('click', function () { musikMain ? hentikanMusik() : mulaiMusik(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && musikMain) hentikanMusik(); });
 
-      applyGuestMode(isPublicMode);
+    /* ---------- bagikan, salin, toast ---------- */
+    var toastTimer;
+    function toast(pesan) {
+      var t = $('toast'); t.textContent = pesan; t.hidden = false;
+      t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+    }
+    function salin(teks, pesan) {
+      if (navigator.clipboard) navigator.clipboard.writeText(teks).catch(function () {});
+      toast(pesan || 'Disalin ke papan klip');
+    }
+    function bagikan() {
+      var data = { title: 'Undangan Pernikahan Nadira & Baskara', text: 'Dengan hormat, kami mengundang Anda ke pernikahan Nadira & Baskara.', url: location.href };
+      if (navigator.share) navigator.share(data).catch(function () {});
+      else salin(location.href, 'Tautan undangan disalin');
+    }
+    $('btn-bagi-atas').addEventListener('click', bagikan);
+    $('btn-bagi-bawah').addEventListener('click', bagikan);
+    document.querySelectorAll('[data-salin]').forEach(function (b) {
+      b.addEventListener('click', function () { salin(b.getAttribute('data-salin')); });
+    });
 
-      document.getElementById('toggle-guest-mode').addEventListener('click', function () {
-        applyGuestMode(!isPublicMode);
-        showToast(isPublicMode ? 'Mode Tanpa Tamu: Form dikunci' : 'Mode Tamu Pribadi aktif');
+    /* ---------- modal: foto & kalender ---------- */
+    var modalAktif = null, pemicu = null;
+    function bukaModal(m) { pemicu = document.activeElement; modalAktif = m; m.hidden = false; var f = m.querySelector('button, a'); if (f) f.focus(); }
+    function tutupModal() { if (!modalAktif) return; modalAktif.hidden = true; modalAktif = null; if (pemicu) pemicu.focus(); }
+    document.querySelectorAll('.modal').forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-tutup]')) tutupModal(); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupModal(); });
+
+    document.querySelectorAll('[data-foto]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $('foto-besar').src = b.getAttribute('data-foto');
+        $('foto-besar').alt = b.getAttribute('data-ket');
+        $('foto-ket').textContent = b.getAttribute('data-ket');
+        bukaModal($('modal-foto'));
       });
+    });
 
-      // 2. Envelope Open & Wax Seal Animation
-      var envelopeCard = document.getElementById('envelope-card');
-      var envelopeHint = document.getElementById('envelope-status-hint');
-      function openLetter() {
-        envelopeCard.classList.add('envelope-open');
-        envelopeHint.textContent = 'Surat telah terbuka — silakan gulir ke bawah';
-        var quoteSection = document.getElementById('section-quote');
-        if (quoteSection) {
-          quoteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-      document.getElementById('btn-wax-seal').addEventListener('click', openLetter);
-      document.getElementById('btn-open-letter').addEventListener('click', openLetter);
-
-      // 3. Countdown Timer to 14 Feb 2027 08:00 WIB (P1)
-      var targetDate = new Date('2027-02-14T08:00:00+07:00').getTime();
-      function updateCountdown() {
-        var now = Date.now();
-        var diff = Math.max(0, targetDate - now);
-        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        var mins = Math.floor((diff / (1000 * 60)) % 60);
-        var secs = Math.floor((diff / 1000) % 60);
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-      }
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // 4. RSVP Submission & QR Check-in Update (P0)
-      rsvpForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (isPublicMode) return;
-        var name = rsvpNameInput.value.trim() || currentGuestName;
-        var akad = document.getElementById('rsvp-akad').value;
-        var resepsi = document.getElementById('rsvp-resepsi').value;
-        var count = document.getElementById('rsvp-guests').value || '1';
-        document.getElementById('qr-guest-summary').textContent = name + ' (' + count + ' Orang)';
-        document.getElementById('qr-session-summary').textContent = 'Akad: ' + akad + ' • Resepsi: ' + resepsi;
-        showToast('Balasan surat & QR Check-in diperbarui');
+    var icsAktif = '', icsNama = 'undangan.ics';
+    document.querySelectorAll('[data-kalender]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.getAttribute('data-kalender').split('|'), judul = d[0], waktu = d[1], lokasi = d[2], bagi = waktu.split('/');
+        $('kal-judul').textContent = judul.split(' Nadira')[0];
+        $('kal-ket').textContent = 'Sabtu, 14 Februari 2027 · ' + lokasi;
+        $('kal-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(judul) + '&dates=' + encodeURIComponent(waktu) + '&location=' + encodeURIComponent(lokasi);
+        icsAktif = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Surat Cinta//ID', 'BEGIN:VEVENT', 'UID:' + bagi[0] + '@surat-cinta', 'DTSTAMP:' + bagi[0], 'SUMMARY:' + judul, 'DTSTART:' + bagi[0], 'DTEND:' + bagi[1], 'LOCATION:' + lokasi.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        icsNama = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.ics';
+        bukaModal($('modal-kalender'));
       });
-
-      // 5. Wishes & Prayers Submission (P0)
-      wishesForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (isPublicMode) return;
-        var sender = wishNameInput.value.trim() || 'Tamu';
-        var msg = document.getElementById('wish-message').value.trim();
-        if (!msg) return;
-        var list = document.getElementById('wishes-list');
-        var item = document.createElement('article');
-        item.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs';
-        item.innerHTML =
-          '<div class="flex items-center justify-between gap-gutter-sm">' +
-          '<span class="font-title text-title-md text-light-on-surface"></span>' +
-          '<span class="font-mono text-mono-sm text-light-on-surface-variant">Baru saja</span>' +
-          '</div>' +
-          '<p class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>';
-        item.querySelector('span.font-title').textContent = sender;
-        item.querySelector('p').textContent = msg;
-        list.insertBefore(item, list.firstChild);
-        document.getElementById('wish-message').value = '';
-        showToast('Doa & ucapan berhasil dikirim');
-      });
-
-      // 6. Ambient Music Toggle via Web Audio API (P0)
-      var audioCtx = null;
-      var musicPlaying = false;
-      var musicInterval = null;
-      var notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
-      var noteIdx = 0;
-      var musicBtn = document.getElementById('btn-music-toggle');
-      var musicIcon = document.getElementById('music-icon');
-
-      function playSoftNote() {
-        if (!audioCtx) return;
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[noteIdx % notes.length];
-        noteIdx++;
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.4);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1.5);
-      }
-
-      musicBtn.addEventListener('click', function () {
-        musicPlaying = !musicPlaying;
-        if (musicPlaying) {
-          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass && !audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-          playSoftNote();
-          musicInterval = setInterval(playSoftNote, 1600);
-          musicIcon.textContent = '\ue034';
-          showToast('Musik latar diputar');
-        } else {
-          if (musicInterval) clearInterval(musicInterval);
-          musicIcon.textContent = '\ue405';
-          showToast('Musik latar dijeda');
-        }
-      });
-
-      // 7. Share Buttons (P2)
-      function shareInvitation() {
-        var url = window.location.href;
-        if (navigator.share) {
-          navigator.share({
-            title: 'Undangan Pernikahan Nadira & Baskara',
-            text: 'Dengan hormat, kami mengundang Anda ke pernikahan Nadira & Baskara.',
-            url: url
-          }).catch(function () {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).catch(function () {});
-          showToast('Tautan undangan disalin');
-        } else {
-          showToast('Tautan undangan siap dibagikan');
-        }
-      }
-      document.getElementById('btn-share-top').addEventListener('click', shareInvitation);
-      document.getElementById('btn-share-footer').addEventListener('click', shareInvitation);
-
-      // 8. Global Helpers (Copy, Lightbox, Calendar)
-      window.showToast = function (msg) {
-        var toast = document.getElementById('toast-banner');
-        toast.textContent = msg;
-        toast.classList.remove('hidden');
-        setTimeout(function () {
-          toast.classList.add('hidden');
-        }, 2200);
-      };
-
-      window.copyText = function (text, btn) {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-        showToast('Berhasil disalin ke papan klip');
-      };
-
-      window.openLightbox = function (src, caption) {
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox-caption').textContent = caption;
-        document.getElementById('lightbox-modal').classList.remove('hidden');
-      };
-
-      window.closeLightbox = function () {
-        document.getElementById('lightbox-modal').classList.add('hidden');
-      };
-
-      var activeIcsPayload = '';
-      window.openCalendarModal = function (title, dates, location) {
-        document.getElementById('cal-title').textContent = title;
-        document.getElementById('cal-desc').textContent = location + ' • Sabtu, 14 Februari 2027';
-        document.getElementById('cal-gcal-link').href =
-          'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
-          encodeURIComponent(title) +
-          '&dates=' + encodeURIComponent(dates) +
-          '&location=' + encodeURIComponent(location);
-        var parts = dates.split('/');
-        activeIcsPayload =
-          'BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:' + title +
-          '\nDTSTART:' + parts[0] + '\nDTEND:' + parts[1] +
-          '\nLOCATION:' + location + '\nEND:VEVENT\nEND:VCALENDAR';
-        document.getElementById('calendar-modal').classList.remove('hidden');
-      };
-
-      window.closeCalendarModal = function () {
-        document.getElementById('calendar-modal').classList.add('hidden');
-      };
-
-      window.copyIcsText = function () {
-        if (navigator.clipboard && activeIcsPayload) {
-          navigator.clipboard.writeText(activeIcsPayload).catch(function () {});
-        }
-        showToast('Data kalender .ICS disalin');
-        closeCalendarModal();
-      };
-    })();
+    });
+    $('kal-ics').addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob([icsAktif], { type: 'text/calendar' }));
+      var a = document.createElement('a'); a.href = url; a.download = icsNama; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      tutupModal(); toast('File kalender diunduh');
+    });
+  })();
   </script>
-
-
-</body></html>
+</body>
+</html>
