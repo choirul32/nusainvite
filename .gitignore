@@ -8,3 +8,4 @@ node_modules/
 cadangan
 public/axe.min.js
 .vercel
+.cache/

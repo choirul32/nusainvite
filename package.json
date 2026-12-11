@@ -24,6 +24,9 @@
     "pulihkan": "node --env-file=.env.local scripts/pulihkan.ts",
     "uptime": "node --env-file=.env.local scripts/uptime.ts",
     "cek:kontras": "node scripts/cek-kontras.ts",
+    "video:sfx": "node scripts/video/make-sfx.mjs .cache/sfx.wav",
+    "video:frames": "node scripts/video/render-frames.mjs .cache/frames 900",
+    "video:encode": "node scripts/video/encode.mjs",
     "webhook": "node --env-file=.env.production scripts/pasang-webhook.ts",
     "admin:tambah": "node --env-file=.env.local scripts/tambah-admin.ts",
     "vercel-build": "node scripts/migrate.ts --jika-produksi && next build"
