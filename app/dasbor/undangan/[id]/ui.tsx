@@ -1,4 +1,3 @@
-import type { KonfigurasiAcara } from '@/lib/acara';
 
 /* Komponen kecil yang dipakai beberapa tab dashboard. Gaya mengikuti style guide nusainvite
    (tinta #14233B, amber #F2A93B, kertas #FAF9F5) dan dibuat inline supaya tidak menambah CSS global.
@@ -32,21 +31,5 @@ export function Judul({ children, sub }: { children: React.ReactNode; sub?: stri
       <h2 style={{ fontSize: 16, margin: 0 }}>{children}</h2>
       {sub ? <p style={{ fontSize: 12.5, color: '#8B98B0', margin: '4px 0 0' }}>{sub}</p> : null}
     </div>
-  );
-}
-
-export function Pesan({ ok, err }: { ok?: string; err?: string }) {
-  if (!ok && !err) return null;
-  return (
-    <p
-      role={err ? 'alert' : 'status'}
-      style={{
-        background: err ? '#FDECEC' : '#D5EBDD',
-        color: err ? '#8A1F1F' : '#1B7A4B',
-        padding: '9px 12px', borderRadius: 10, fontSize: 13.5, margin: '0 0 14px',
-      }}
-    >
-      {err || ok}
-    </p>
   );
 }

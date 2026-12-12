@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { useFormStatus } from 'react-dom';
 
 /* Komponen dashboard yang butuh interaksi di browser. Komponen tanpa interaksi
@@ -80,6 +80,13 @@ export function Toast() {
     sisa.delete('err');
     router.replace(sisa.size ? `${path}?${sisa}` : path, { scroll: false });
   }, [ok, err, q, router, path]);
+
+  /* Toast dari komponen klien (FormSimpan, salin link) tanpa lewat URL. */
+  useEffect(() => {
+    const dengar = (e: Event) => setPesan((e as CustomEvent<{ teks: string; gagal: boolean }>).detail);
+    window.addEventListener('ds-toast', dengar);
+    return () => window.removeEventListener('ds-toast', dengar);
+  }, []);
 
   useEffect(() => {
     if (!pesan) return;
@@ -182,6 +189,146 @@ export function FotoBukti({ src, alt }: { src: string; alt: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} />
       </dialog>
+    </>
+  );
+}
+
+export function tampilkanToast(teks: string, gagal = false) {
+  window.dispatchEvent(new CustomEvent('ds-toast', { detail: { teks, gagal } }));
+}
+
+/* ---------- Editor: simpan tanpa memuat ulang ---------- */
+
+/* Jumlah form yang punya perubahan belum disimpan. Satu pendengar klik di document
+   menahan navigasi lewat tautan (Link Next tidak memicu beforeunload). */
+let formKotor = 0;
+let pendengarTerpasang = false;
+function pasangPenjagaTautan() {
+  if (pendengarTerpasang) return;
+  pendengarTerpasang = true;
+  document.addEventListener('click', (e) => {
+    if (formKotor === 0 || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!window.confirm('Ada perubahan yang belum disimpan. Tinggalkan halaman ini?')) {
+      e.preventDefault();
+      e.stopPropagation();
+    } else {
+      formKotor = 0;
+    }
+  }, true);
+  window.addEventListener('beforeunload', (e) => {
+    if (formKotor > 0) e.preventDefault();
+  });
+}
+
+type AksiHasil = (f: FormData) => Promise<{ ok: boolean; pesan: string }>;
+
+/* Form editor: kirim lewat server action yang mengembalikan {ok, pesan}, tampilkan toast,
+   posisi layar tetap. Sengaja onSubmit + startTransition (bukan <form action>) supaya React
+   tidak mengosongkan isian otomatis, terutama saat simpan gagal.
+   `menempel`: tombol Simpan menempel di bawah layar dan aktif hanya saat ada perubahan. */
+export function FormSimpan({
+  action, children, label = 'Simpan', menempel = false, kosongkan = false, selaluAktif = false,
+  kelasTombol = 'ds-tombol-utama', className, konfirmasi,
+}: {
+  action: AksiHasil; children?: React.ReactNode; label?: string; menempel?: boolean;
+  kosongkan?: boolean; selaluAktif?: boolean; kelasTombol?: string; className?: string;
+  /** Pertanyaan konfirmasi sebelum kirim (untuk hapus yang tidak bisa diurungkan). */
+  konfirmasi?: string;
+}) {
+  const [kotor, setKotor] = useState(false);
+  const [proses, mulai] = useTransition();
+
+  useEffect(() => {
+    pasangPenjagaTautan();
+    if (!kotor) return;
+    formKotor++;
+    return () => { formKotor = Math.max(0, formKotor - 1); };
+  }, [kotor]);
+
+  function kirim(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (konfirmasi && !window.confirm(konfirmasi)) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    mulai(async () => {
+      try {
+        const h = await action(data);
+        tampilkanToast(h.pesan, !h.ok);
+        if (h.ok) {
+          setKotor(false);
+          if (kosongkan) form.reset();
+        }
+      } catch {
+        tampilkanToast('Gagal menyimpan. Periksa koneksi lalu coba lagi.', true);
+      }
+    });
+  }
+
+  const mati = proses || (!kotor && !selaluAktif);
+  const tombol = (
+    <button type="submit" className={`ds-tombol ${kelasTombol}`} disabled={mati} aria-busy={proses || undefined}>
+      {proses ? 'Menyimpan…' : label}
+    </button>
+  );
+
+  return (
+    <form onSubmit={kirim} onInput={() => setKotor(true)} onChange={() => setKotor(true)} className={className}>
+      {children}
+      {menempel ? (
+        <div className="ds-simpan">
+          <span>{proses ? 'Menyimpan…' : kotor ? 'Ada perubahan belum disimpan' : 'Semua tersimpan'}</span>
+          {tombol}
+        </div>
+      ) : (
+        <div className="ds-form-aksi">{tombol}</div>
+      )}
+    </form>
+  );
+}
+
+/* Salin tautan undangan dengan satu ketuk. */
+export function TombolSalin({ teks, label = 'Salin link', kelas = 'ds-tombol-utama' }: { teks: string; label?: string; kelas?: string }) {
+  return (
+    <button
+      type="button"
+      className={`ds-tombol ${kelas}`}
+      onClick={() => navigator.clipboard.writeText(teks).then(
+        () => tampilkanToast('Link tersalin'),
+        () => tampilkanToast('Gagal menyalin. Salin manual: ' + teks, true),
+      )}
+    >
+      {label}
+    </button>
+  );
+}
+
+/* Pratinjau draf. HP: tombol membuka layar penuh. Laptop (≥1200px): panel tetap di kanan.
+   `versi` berubah setiap draf tersimpan, jadi iframe dimuat ulang setelah Simpan. */
+export function Pratinjau({ src, versi }: { src: string; versi: string }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [buka, setBuka] = useState(false);
+  const url = `${src}?v=${encodeURIComponent(versi)}`;
+  return (
+    <>
+      <button type="button" className="ds-tombol ds-tombol-garis ds-pratinjau-buka" onClick={() => { setBuka(true); ref.current?.showModal(); }}>
+        Lihat pratinjau
+      </button>
+      <dialog ref={ref} className="ds-pratinjau-layar" aria-label="Pratinjau undangan" onClose={() => setBuka(false)}>
+        <div className="ds-pratinjau-kepala">
+          <strong>Pratinjau draf</strong>
+          <button type="button" className="ds-tombol ds-tombol-garis" onClick={() => ref.current?.close()}>Tutup</button>
+        </div>
+        {buka ? <iframe src={url} title="Pratinjau undangan (layar penuh)" /> : null}
+      </dialog>
+      <aside className="ds-pratinjau-panel" aria-label="Pratinjau undangan">
+        <div className="ds-pratinjau-kepala">
+          <strong>Pratinjau draf</strong>
+          <a href={src} target="_blank" rel="noopener">Buka ↗</a>
+        </div>
+        <iframe key={url} src={url} title="Pratinjau undangan" loading="lazy" />
+      </aside>
     </>
   );
 }

@@ -1,8 +1,8 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanRekening } from './aksi';
+import { FormSimpan } from '../../_ui/klien';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
-import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks } from './format';
 
@@ -25,8 +25,8 @@ export default function TabAmplop({
         <Judul sub="Tampil di bagian amplop digital. Nomor rekening bisa disalin tamu dengan satu ketuk.">
           Rekening bank
         </Judul>
-        <form action={simpanRekening.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+        <FormSimpan action={simpanRekening.bind(null, id)} menempel className="ds-form">
+          <div className="ds-grid3">
             <div>
               <label htmlFor="bank" style={label}>NAMA BANK / EWALLET</label>
               <input id="bank" name="bank" defaultValue={r?.bank || ''} maxLength={30} placeholder="BCA" style={input} />
@@ -47,10 +47,7 @@ export default function TabAmplop({
           <div style={{ fontSize: 12, color: '#8B98B0' }}>
             Kosongkan semua kolom lalu simpan untuk menghapus bagian amplop.
           </div>
-          <div>
-            <TombolProses gaya={tombol}>Simpan amplop</TombolProses>
-          </div>
-        </form>
+        </FormSimpan>
       </Kotak>
 
       <Kotak>

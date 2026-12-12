@@ -2,7 +2,7 @@
 
 Hasil grill 2026-12-12. Menggantikan rencana 5 Des 2026 (yang masih menganggap dashboard di Telegram; sekarang dashboard web `/dasbor`, masuk dengan email + sandi).
 
-Status: **T1 selesai (12 Des 2026, commit 57f7c52)**; T2 dan T3 belum.
+Status: **T1 selesai (12 Des 2026, commit 57f7c52)**, **T2 selesai (12 Des 2026, belum commit)**; T3 belum.
 
 ## Masalah yang diselesaikan
 
@@ -110,6 +110,15 @@ Tiap tahap diuji di lebar HP, lalu ditanyakan ke pemilik sebelum commit/deploy.
 - Foto bukti lewat `/dasbor/bukti/[kode]` (getFile Telegram, token tidak ke browser).
 - Acara dengan order batal tidak tampil di daftar Acara.
 
-## NEXT (T2)
+## Catatan T2
 
-Editor: kepala ringkas + aksi berikutnya, langkah bercentang, simpan menempel + toast tanpa reload, pratinjau, ACC wajib + "Terbitkan tanpa ACC".
+- Editor `/dasbor/undangan/[id]`: tanpa `?tab=` = ringkasan (kepala + aksi berikutnya, langkah bercentang, kartu Tamu/Petugas/Ucapan); `?tab=<layar>` = satu layar isian. Nama parameter tetap `tab` karena route unggah/kirim-pratinjau/tamu/petugas mengarah balik dengan `?tab=`.
+- Aksi berikutnya & "Terbitkan tanpa ACC": fungsi murni `aksiBerikut`/`bolehTanpaAcc` di `lib/acara-dasbor.ts` (dites). Terbit biasa kini WAJIB ACC (`olehAdmin: false`); tanpa ACC hanya lewat dialog.
+- Simpan: `FormSimpan` (`_ui/klien.tsx`) memanggil server action yang mengembalikan `{ok, pesan}` → toast, posisi tetap, tombol menempel aktif saat ada perubahan, peringatan saat keluar (beforeunload + klik tautan).
+- Nama panggilan pindah ke layar Mempelai; alamat (slug) pindah ke layar Alamat (menu ⋯); layar Acara tinggal batas RSVP + sesi.
+- Pratinjau admin: `/dasbor-pratinjau/[id]` (di luar kerangka dashboard, tanpa token klien supaya status tidak jadi "Menunggu ACC"). Satu-satunya rute yang boleh di-iframe, dan hanya oleh situs sendiri (`next.config.ts`). Musik draf lewat `/dasbor/undangan/[id]/musik`.
+- Belum: unggah foto/QRIS/musik masih memuat ulang halaman (FormUnggah); hapus sesi/musik memakai konfirmasi, belum toast Urungkan; arsip & ganti template belum ada di menu ⋯.
+
+## NEXT (T3)
+
+Tamu: WhatsApp per tamu (tanda terkirim), tempel massal dengan pratinjau, edit/hapus + Urungkan, cari/filter, template pesan WA + pengingat.

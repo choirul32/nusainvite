@@ -199,3 +199,51 @@ export async function buktiMasuk(db: Db): Promise<BuktiMasuk[]> {
     kode: r.kode, nama: r.nama || '', harga: Number(r.harga), templateNama: r.template_nama, dibuatPada: r.dibuat_pada,
   }));
 }
+
+/* ---------- Editor: satu tombol "aksi berikutnya" di kepala ---------- */
+
+/* Sama dengan StatusPersetujuan di lib/persetujuan.ts (tidak diimpor sebagai tipe supaya
+   modul ini tetap ringan dipakai tes). */
+type Persetujuan = 'belum' | 'menunggu' | 'revisi' | 'disetujui' | 'berubah';
+
+export type AksiBerikut =
+  | { jenis: 'arsip' }
+  | { jenis: 'lunas' }
+  | { jenis: 'lengkapi'; langkah: 'mempelai' | 'acara' }
+  | { jenis: 'salin' }
+  | { jenis: 'terbitkan'; ulang: boolean }
+  | { jenis: 'revisi'; jumlah: number }
+  | { jenis: 'tunggu_acc' }
+  | { jenis: 'kirim_pratinjau'; ulang: boolean };
+
+export type KeadaanEditor = {
+  arsip: boolean; lunas: boolean; namaLengkap: boolean; jumlahSesi: number;
+  persetujuan: Persetujuan; terbit: boolean; adaPerubahan: boolean; revisiTerbuka: number;
+};
+
+/* Urutan mengikuti syarat terbit (docs/ux/dashboard-admin.md): lunas → isi wajib → ACC → terbit. */
+export function aksiBerikut(k: KeadaanEditor): AksiBerikut {
+  if (k.arsip) return { jenis: 'arsip' };
+  if (!k.lunas) return { jenis: 'lunas' };
+  if (!k.namaLengkap) return { jenis: 'lengkapi', langkah: 'mempelai' };
+  if (k.jumlahSesi === 0) return { jenis: 'lengkapi', langkah: 'acara' };
+  if (k.terbit && !k.adaPerubahan) return { jenis: 'salin' };
+  if (k.persetujuan === 'disetujui') return { jenis: 'terbitkan', ulang: k.terbit };
+  if (k.persetujuan === 'revisi') return { jenis: 'revisi', jumlah: k.revisiTerbuka };
+  if (k.persetujuan === 'menunggu') return { jenis: 'tunggu_acc' };
+  return { jenis: 'kirim_pratinjau', ulang: k.persetujuan === 'berubah' };
+}
+
+/* "Terbitkan tanpa ACC" untuk darurat: semua syarat lain terpenuhi, hanya ACC yang kurang. */
+export function bolehTanpaAcc(k: KeadaanEditor): boolean {
+  return !k.arsip && k.lunas && k.namaLengkap && k.jumlahSesi > 0
+    && k.persetujuan !== 'disetujui' && (!k.terbit || k.adaPerubahan);
+}
+
+/* Sesi terdekat yang belum lewat (toleransi 12 jam, sama dengan daftar Acara);
+   bila semua sudah lewat, sesi terakhir. */
+export function sesiBerikutDari(mulai: string[], sekarang = new Date()): string | null {
+  const urut = [...mulai].sort((a, b) => Date.parse(a) - Date.parse(b));
+  const batas = sekarang.getTime() - 12 * 3600_000;
+  return urut.find((m) => Date.parse(m) >= batas) ?? urut.at(-1) ?? null;
+}

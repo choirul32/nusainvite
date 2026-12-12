@@ -25,3 +25,5 @@ export function waktuLengkap(iso: string): string {
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' });
 }
+/** Hasil aksi simpan editor: dibaca FormSimpan lalu ditampilkan sebagai toast. */
+export type Hasil = { ok: boolean; pesan: string };

@@ -2,8 +2,8 @@ import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanMusikAksi } from './aksi';
 import FormUnggah from '../../../_komponen/FormUnggah';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
-import TombolProses from '../../../_komponen/TombolProses';
-import { input, label, tombol, tombolSekunder, Kotak, Judul } from './ui';
+import { FormSimpan } from '../../_ui/klien';
+import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks } from './format';
 
 /* Tab "Musik": unggah MP3/M4A/OGG (maks 4 MB, lewat route handler) dan label yang tampil di pemutar. */
@@ -57,26 +57,17 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
       {ada ? (
         <Kotak>
           <Judul sub="Mengubah label saja tidak perlu mengunggah ulang berkas.">Label musik</Judul>
-          <form action={simpanMusikAksi.bind(null, id)} style={{ display: 'grid', gap: 10 }}>
+          <FormSimpan action={simpanMusikAksi.bind(null, id)} label="Simpan label" kelasTombol="ds-tombol-garis" className="ds-form">
             <input type="hidden" name="aksi" value="label" />
             <input type="hidden" name="musik_path" value={draft.musik_path || ''} />
             <div style={{ maxWidth: 320 }}>
               <label htmlFor="label_ada" style={label}>LABEL</label>
               <input id="label_ada" name="musik_label" defaultValue={teks(draft.musik_label)} maxLength={80} style={input} />
             </div>
-            <div>
-              <TombolProses gaya={tombolSekunder}>Simpan label</TombolProses>
-            </div>
-          </form>
-          <form action={simpanMusikAksi.bind(null, id)} style={{ marginTop: 10 }}>
+          </FormSimpan>
+          <FormSimpan action={simpanMusikAksi.bind(null, id)} label="Hapus musik latar" kelasTombol="ds-tombol-bahaya" selaluAktif konfirmasi="Hapus musik latar undangan ini?">
             <input type="hidden" name="aksi" value="hapus" />
-            <TombolProses
-              gaya={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, padding: 0 }}
-              teksProses="Menghapus…"
-            >
-              Hapus musik latar
-            </TombolProses>
-          </form>
+          </FormSimpan>
         </Kotak>
       ) : null}
     </>

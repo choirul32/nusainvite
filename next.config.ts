@@ -33,6 +33,17 @@ export default function configFase(phase: string): NextConfig {
     },
     // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
     async headers() {
+      const csp = (bingkai: string) => [
+        "default-src 'self'",
+        `script-src 'self' 'unsafe-inline'${evalDev} https://telegram.org`,
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        "connect-src 'self' https://api.telegram.org",
+        "font-src 'self' data:",
+        `frame-ancestors ${bingkai}`,
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; ');
       return [
         { source: '/u/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
         /* Halaman petugas berbasis link: jangan di-cache bersama antar petugas. */
@@ -46,17 +57,14 @@ export default function configFase(phase: string): NextConfig {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
-          { key: 'Content-Security-Policy', value: [
-            "default-src 'self'",
-            `script-src 'self' 'unsafe-inline'${evalDev} https://telegram.org`,
-            "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data: blob: https:",
-            "connect-src 'self' https://api.telegram.org",
-            "font-src 'self' data:",
-            "frame-ancestors 'none'",
-            "base-uri 'self'",
-            "form-action 'self'",
-          ].join('; ') },
+          { key: 'Content-Security-Policy', value: csp("'none'") },
+        ] },
+        /* Pratinjau draf admin dimuat di iframe editor dashboard (situs sendiri saja).
+           Harus SETELAH /:path*: kunci kepala yang sama, entri terakhir yang berlaku. */
+        { source: '/dasbor-pratinjau/:path*', headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp("'self'") },
+          { key: 'Cache-Control', value: 'private, no-store' },
         ] },
       ];
     },

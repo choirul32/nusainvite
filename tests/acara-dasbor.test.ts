@@ -105,3 +105,28 @@ test('tugas beranda urut: bukti → revisi → siap terbit → H≤7 → data ku
   assert.equal(d2.find((a) => a.projectId === siap)?.status, 'menunggu_acc');
   assert.equal(susunTugas([], d2, SEKARANG).some((x) => x.jenis === 'siap_terbit'), false);
 });
+
+test('aksiBerikut: urut lunas → isi → ACC → terbit → salin', async () => {
+  const { aksiBerikut, bolehTanpaAcc } = await import('../lib/acara-dasbor.ts');
+  const dasar = {
+    arsip: false, lunas: true, namaLengkap: true, jumlahSesi: 1,
+    persetujuan: 'belum' as const, terbit: false, adaPerubahan: false, revisiTerbuka: 0,
+  };
+  assert.deepEqual(aksiBerikut({ ...dasar, arsip: true }), { jenis: 'arsip' });
+  assert.deepEqual(aksiBerikut({ ...dasar, lunas: false }), { jenis: 'lunas' });
+  assert.deepEqual(aksiBerikut({ ...dasar, namaLengkap: false }), { jenis: 'lengkapi', langkah: 'mempelai' });
+  assert.deepEqual(aksiBerikut({ ...dasar, jumlahSesi: 0 }), { jenis: 'lengkapi', langkah: 'acara' });
+  assert.deepEqual(aksiBerikut(dasar), { jenis: 'kirim_pratinjau', ulang: false });
+  assert.deepEqual(aksiBerikut({ ...dasar, persetujuan: 'berubah' }), { jenis: 'kirim_pratinjau', ulang: true });
+  assert.deepEqual(aksiBerikut({ ...dasar, persetujuan: 'menunggu' }), { jenis: 'tunggu_acc' });
+  assert.deepEqual(aksiBerikut({ ...dasar, persetujuan: 'revisi', revisiTerbuka: 2 }), { jenis: 'revisi', jumlah: 2 });
+  assert.deepEqual(aksiBerikut({ ...dasar, persetujuan: 'disetujui' }), { jenis: 'terbitkan', ulang: false });
+  assert.deepEqual(aksiBerikut({ ...dasar, terbit: true, persetujuan: 'disetujui' }), { jenis: 'salin' });
+  assert.deepEqual(aksiBerikut({ ...dasar, terbit: true, adaPerubahan: true, persetujuan: 'disetujui' }), { jenis: 'terbitkan', ulang: true });
+
+  assert.equal(bolehTanpaAcc(dasar), true);
+  assert.equal(bolehTanpaAcc({ ...dasar, persetujuan: 'disetujui' }), false);
+  assert.equal(bolehTanpaAcc({ ...dasar, lunas: false }), false);
+  assert.equal(bolehTanpaAcc({ ...dasar, terbit: true }), false);
+  assert.equal(bolehTanpaAcc({ ...dasar, terbit: true, adaPerubahan: true }), true);
+});

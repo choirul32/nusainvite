@@ -1,11 +1,20 @@
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
-import { ambilUndanganAdmin, tandaiLunasUndangan, HARGA } from '@/lib/undangan-admin';
+import { ambilUndanganAdmin, HARGA } from '@/lib/undangan-admin';
 import { ambilAcara, adaPerubahanBelumTerbit } from '@/lib/acara';
 import { daftarUcapanAdmin } from '@/lib/ucapan';
 import { daftarRevisi } from '@/lib/revisi';
 import { kodeAktif as adaKodeKlien } from '@/lib/tautan-klien';
+import { hashDraft, statusPersetujuan } from '@/lib/persetujuan';
+import { daftarPetugasLink } from '@/lib/petugas-link';
+import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
+import {
+  aksiBerikut, bolehTanpaAcc, hMinus, sesiBerikutDari, labelH, langkahSelesai, statusAcara,
+  type AksiBerikut, type KeadaanEditor, type Langkah,
+} from '@/lib/acara-dasbor';
+import { ChipStatus, Chip, namaPasangan } from '../../_ui/komponen';
+import { FormSimpan, Konfirmasi, Pratinjau, TombolSalin } from '../../_ui/klien';
 import TabMempelai from './TabMempelai';
 import TabAcara from './TabAcara';
 import TabGaleri from './TabGaleri';
@@ -15,41 +24,59 @@ import TabTamu from './TabTamu';
 import TabPetugas from './TabPetugas';
 import TabUcapan from './TabUcapan';
 import TabPersetujuan from './TabPersetujuan';
-import { terbitkanUndangan } from './aksi';
-import { daftarPetugasLink } from '@/lib/petugas-link';
-import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
-import { Pesan } from './ui';
+import { simpanSlug, tandaiLunas, terbitkanUndangan } from './aksi';
+import { input, label, Kotak, Judul } from './ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Detail undangan — Dashboard' };
+export const metadata = { title: 'Editor acara — Dashboard' };
 
-const TABS = [
-  { kunci: 'mempelai', label: 'Mempelai & teks' },
-  { kunci: 'acara', label: 'Acara & sesi' },
-  { kunci: 'galeri', label: 'Galeri' },
-  { kunci: 'amplop', label: 'Amplop' },
-  { kunci: 'musik', label: 'Musik' },
-  { kunci: 'tamu', label: 'Tamu' },
-  { kunci: 'petugas', label: 'Petugas' },
-  { kunci: 'ucapan', label: 'Ucapan' },
-  { kunci: 'persetujuan', label: 'Persetujuan' },
-] as const;
+/* Editor satu acara (docs/ux/dashboard-admin.md, T2). Tanpa ?tab= tampil ringkasan:
+   kepala + aksi berikutnya, langkah "Isi undangan" bercentang, dan kartu "Kelola tamu".
+   ?tab=<layar> membuka satu layar isian. Nama parameter tetap `tab` karena route unggah,
+   kirim-pratinjau, tamu, dan petugas mengarahkan balik dengan ?tab=. */
+const LAYAR = {
+  mempelai: 'Mempelai',
+  acara: 'Acara & sesi',
+  galeri: 'Galeri',
+  amplop: 'Amplop',
+  musik: 'Musik',
+  persetujuan: 'Pratinjau & ACC',
+  terbit: 'Terbit',
+  alamat: 'Alamat undangan',
+  tamu: 'Tamu',
+  petugas: 'Petugas',
+  ucapan: 'Ucapan',
+} as const;
+type Layar = keyof typeof LAYAR;
+
+const LANGKAH_EDITOR: { kunci: Langkah; layar: Layar; wajib: boolean }[] = [
+  { kunci: 'mempelai', layar: 'mempelai', wajib: true },
+  { kunci: 'acara', layar: 'acara', wajib: true },
+  { kunci: 'galeri', layar: 'galeri', wajib: false },
+  { kunci: 'amplop', layar: 'amplop', wajib: false },
+  { kunci: 'musik', layar: 'musik', wajib: false },
+  { kunci: 'acc', layar: 'persetujuan', wajib: true },
+  { kunci: 'terbit', layar: 'terbit', wajib: true },
+];
 
 const rupiah = (n: number | null) => (n == null ? '—' : 'Rp' + n.toLocaleString('id-ID'));
+const tanggal = (iso: string) =>
+  new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
 
-const STATUS: Record<string, { label: string; warna: string; latar: string }> = {
-  menunggu_bayar: { label: 'Menunggu bayar', warna: '#8A5B14', latar: '#FCEBC9' },
-  menunggu_verifikasi: { label: 'Menunggu verifikasi', warna: '#8A5B14', latar: '#FCEBC9' },
-  lunas: { label: 'Lunas', warna: '#1B7A4B', latar: '#D5EBDD' },
-  batal: { label: 'Batal', warna: '#8A1F1F', latar: '#FDECEC' },
+const TEKS_ACC: Record<KeadaanEditor['persetujuan'], string> = {
+  belum: 'Pratinjau belum dikirim ke klien',
+  menunggu: 'Menunggu ACC klien',
+  revisi: 'Klien minta revisi',
+  disetujui: 'Disetujui klien',
+  berubah: 'Isi berubah sejak pratinjau, perlu ACC ulang',
 };
 
-export default async function DetailUndangan({
+export default async function EditorAcara({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ tab?: string; ok?: string; err?: string; kode?: string }>;
+  searchParams: Promise<{ tab?: string; kode?: string }>;
 }) {
   const s = await sesiAdminBaru();
   if (!s) return null;
@@ -58,209 +85,408 @@ export default async function DetailUndangan({
   const projectId = Number(id);
   if (!Number.isInteger(projectId) || projectId <= 0) notFound();
 
-  const u = await ambilUndanganAdmin(s.db, projectId);
-  if (!u) notFound();
-  const a = await ambilAcara(s.db, projectId);
-  if (!a) notFound();
+  const [u, a] = await Promise.all([ambilUndanganAdmin(s.db, projectId), ambilAcara(s.db, projectId)]);
+  if (!u || !a) notFound();
 
-  const tab = (TABS.find((t) => t.kunci === p.tab)?.kunci ?? 'mempelai') as (typeof TABS)[number]['kunci'];
-  const st = STATUS[u.orderStatus || ''] || { label: u.orderStatus || 'Belum ada order', warna: '#55617A', latar: '#F0F1F6' };
+  const layar: Layar | null = p.tab && p.tab in LAYAR ? (p.tab as Layar) : null;
   const draft = a.draft;
+  const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const linkPublik = u.slug ? `${dasarUrl}/${u.slug}` : null;
 
-  const [tamu, ucapan, revisi, pratinjauToken, kodeAktif] = await Promise.all([
-    tab === 'tamu'
-      ? s.db.query<{ id: string; nama: string; kategori: string; kuota: number; nomorMeja: string; token: string; dibukaPada: string | null }>(
-          `select id::text, nama, kategori, kuota, nomor_meja as "nomorMeja", token, dibuka_pada::text as "dibukaPada"
-             from guests where project_id = $1 and dihapus_pada is null order by nama limit 500`,
-          [projectId],
-        )
-      : Promise.resolve([]),
-    tab === 'ucapan' ? daftarUcapanAdmin(s.db, projectId) : Promise.resolve([]),
-    tab === 'persetujuan' ? daftarRevisi(s.db, projectId) : Promise.resolve([]),
-    tab === 'persetujuan' ? adaKodeKlien(s.db, projectId) : Promise.resolve(false),
-    tab === 'persetujuan'
-      ? s.db.query<{ t: string | null }>(`select pratinjau_token as t from projects where id = $1`, [projectId])
-          .then((r) => r[0]?.t ?? null)
-      : Promise.resolve(null),
+  const [persetujuan, hash, [hitung]] = await Promise.all([
+    statusPersetujuan(s.db, projectId),
+    hashDraft(s.db, projectId),
+    s.db.query<{ revisi: string; tamu: string; rsvp: string; ucapan: string; petugas: string }>(
+      `select (select count(*) from revisi where project_id = $1 and status = 'terbuka')::text as revisi,
+              (select count(*) from guests where project_id = $1 and dihapus_pada is null)::text as tamu,
+              (select count(distinct r.guest_id) from rsvp r join event_sessions es on es.id = r.session_id
+                where es.project_id = $1)::text as rsvp,
+              (select count(*) from ucapan where project_id = $1)::text as ucapan,
+              (select count(*) from petugas_link where project_id = $1 and dicabut_pada is null)::text as petugas`,
+      [projectId],
+    ),
   ]);
 
-  async function lunas() {
-    'use server';
-    const s = await sesiAdminBaru();
-    if (!s) redirect('/masuk');
-    await tandaiLunasUndangan(s.db, projectId, s.admin.id);
-    redirect(`/dasbor/undangan/${projectId}?tab=acara`);
+  const terbit = Boolean(u.publishedAt);
+  const adaPerubahan = adaPerubahanBelumTerbit(a);
+  const keadaan: KeadaanEditor = {
+    arsip: Boolean(u.diarsipPada),
+    lunas: u.orderStatus == null || u.orderStatus === 'lunas',
+    namaLengkap: Boolean(draft.nama1?.trim() && draft.nama2?.trim()),
+    jumlahSesi: a.sesi.length,
+    persetujuan,
+    terbit,
+    adaPerubahan,
+    revisiTerbuka: Number(hitung?.revisi || 0),
+  };
+  const aksi = aksiBerikut(keadaan);
+  const status = statusAcara({ arsip: keadaan.arsip, terbit, disetujui: persetujuan === 'disetujui', pratinjauDikirim: persetujuan !== 'belum' });
+  const tuntas = terbit && !adaPerubahan;
+  const selesai = langkahSelesai({ draft, jumlahSesi: a.sesi.length, disetujui: persetujuan === 'disetujui' || tuntas, terbit: tuntas });
+
+  const sesiBerikut = sesiBerikutDari(a.sesi.map((x) => x.mulai));
+  const h = sesiBerikut ? hMinus(sesiBerikut) : null;
+
+  const pratinjau = <Pratinjau src={`/dasbor-pratinjau/${projectId}`} versi={(hash || '').slice(0, 12)} />;
+
+  /* ---------- layar satu langkah ---------- */
+  if (layar) {
+    return (
+      <div className="ds-editor">
+        <Link href={`/dasbor/undangan/${projectId}`} className="ds-kembali">← {namaPasangan(draft as { nama1: string; nama2: string })}</Link>
+        <div className="ds-judul">
+          <h1>{LAYAR[layar]}</h1>
+          {pratinjau}
+        </div>
+        <LayarIsi
+          layar={layar}
+          projectId={projectId}
+          kodeBaru={typeof p.kode === 'string' ? p.kode : undefined}
+          dasarUrl={dasarUrl}
+          u={u}
+          a={a}
+          keadaan={keadaan}
+          linkPublik={linkPublik}
+        />
+      </div>
+    );
   }
 
-  const syarat: string[] = [];
-  if (!u.slug) syarat.push('slug publik belum ada');
-  if (u.orderStatus !== 'lunas') syarat.push('order belum lunas');
-  if (draft.nama1 === '' || draft.nama2 === '') syarat.push('nama kedua mempelai belum diisi');
-  if (a.sesi.length === 0) syarat.push('belum ada sesi acara');
-  /* Setujui klien tidak lagi memblokir: tombol terbit di dashboard berjalan sebagai
-     "admin menyetujui". Tetap ditampilkan sebagai catatan supaya admin sadar. */
-  const catatan: string[] = [];
-  if (!u.disetujui) catatan.push('klien belum menyetujui pratinjau — menerbitkan berarti admin menyetujui atas namanya');
-  /* Isian yang sudah disimpan tapi belum diterbitkan tidak terlihat oleh tamu.
-     Tanpa peringatan ini, pemilik mengira namanya "hilang" padahal masih di draft. */
-  const belumTerbit = adaPerubahanBelumTerbit(a);
-  if (belumTerbit) catatan.push('ada perubahan yang belum diterbitkan — tamu masih melihat versi terbit sebelumnya');
+  /* ---------- ringkasan ---------- */
+  const ketLangkah: Record<Langkah, string> = {
+    mempelai: keadaan.namaLengkap ? namaPasangan(draft as { nama1: string; nama2: string }) : 'Nama panggilan belum diisi',
+    acara: a.sesi.length ? `${a.sesi.length} sesi${sesiBerikut ? ` · ${tanggal(sesiBerikut)}` : ''}` : 'Belum ada sesi',
+    galeri: `${(draft.galeri ?? []).length} foto${draft.foto_sampul ? ' · ada sampul' : ''}`,
+    amplop: draft.rekening?.nomor ? `${draft.rekening.bank || 'Rekening'} ${draft.rekening.nomor}` : draft.qris_path ? 'QRIS' : 'Opsional · belum diisi',
+    musik: draft.musik_path ? String(draft.musik_label || 'Ada musik') : 'Opsional · tanpa musik',
+    acc: TEKS_ACC[persetujuan],
+    terbit: tuntas
+      ? `Terbit${u.expiresAt ? ` · aktif sampai ${tanggal(u.expiresAt)}` : ''}`
+      : terbit ? 'Ada perubahan yang belum terbit' : 'Belum terbit',
+  };
 
-  const dasarUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
-  const petugasLink = tab === 'petugas' ? await daftarPetugasLink(s.db, projectId) : [];
-  /* Pengingat tamu pindah dari /app: teks siap salin + penanda 3 hari. */
-  let pengingatTamu: { jumlah: number; teks: string; boleh: boolean; bolehPada: string | null } | null = null;
-  if (tab === 'tamu') {
-    const belum = await tamuBelumJawab(s.db, projectId, dasarUrl, 30);
-    const st = await statusPengingat(s.db, projectId);
-    const namaAcara = [u.nama1, u.nama2].filter(Boolean).join(' & ') || 'acara ini';
-    pengingatTamu = {
-      jumlah: belum.length,
-      teks: belum.length ? teksPengingat(namaAcara, belum) : '',
-      boleh: st.boleh,
-      bolehPada: st.bolehPada
-        ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(st.bolehPada))
-        : null,
-    };
+  return (
+    <div className="ds-editor">
+      <Link href="/dasbor/undangan" className="ds-kembali">← Semua acara</Link>
+      <div className="ds-ed-kepala">
+        <h1>{namaPasangan(draft as { nama1: string; nama2: string })}</h1>
+        <div className="ds-baris">
+          {h != null ? <Chip warna={h >= 0 && h <= 7 ? 'merah' : undefined}>{labelH(h)}</Chip> : null}
+          <ChipStatus status={status} />
+          {!keadaan.lunas ? <Chip warna="kuning">Belum lunas</Chip> : null}
+          <MenuLagi projectId={projectId} u={u} linkPublik={terbit ? linkPublik : null} />
+        </div>
+      </div>
+
+      <KartuAksi aksi={aksi} projectId={projectId} keadaan={keadaan} linkPublik={linkPublik} orderKode={u.orderKode} />
+      {pratinjau}
+
+      <h2 className="ds-bagian">Isi undangan</h2>
+      <ol className="ds-langkah">
+        {LANGKAH_EDITOR.map((l) => {
+          const cek = selesai.includes(l.kunci);
+          return (
+            <li key={l.kunci}>
+              <Link href={`/dasbor/undangan/${projectId}?tab=${l.layar}`} className={cek ? 'ds-langkah-selesai' : l.wajib ? 'ds-langkah-wajib' : ''}>
+                <span className="ds-langkah-tanda" aria-label={cek ? 'selesai' : l.wajib ? 'wajib, belum' : 'opsional'}>
+                  {cek ? '✓' : l.wajib ? '' : '–'}
+                </span>
+                <span>
+                  <strong>{LAYAR[l.layar]}</strong>
+                  <small>{ketLangkah[l.kunci]}</small>
+                </span>
+                <span aria-hidden="true">›</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+
+      <h2 className="ds-bagian">Kelola tamu</h2>
+      <div className="ds-angka">
+        <Link href={`/dasbor/undangan/${projectId}?tab=tamu`}>
+          <small>Tamu</small>
+          <b>{hitung?.tamu ?? 0}</b>
+          <small>{hitung?.rsvp ?? 0} sudah RSVP</small>
+        </Link>
+        <Link href={`/dasbor/undangan/${projectId}?tab=petugas`}>
+          <small>Petugas</small>
+          <b>{hitung?.petugas ?? 0}</b>
+          <small>link check-in</small>
+        </Link>
+        <Link href={`/dasbor/undangan/${projectId}?tab=ucapan`}>
+          <small>Ucapan</small>
+          <b>{hitung?.ucapan ?? 0}</b>
+          <small>dari tamu</small>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- kepala: satu aksi berikutnya ---------- */
+
+function KartuAksi({ aksi, projectId, keadaan, linkPublik, orderKode }: {
+  aksi: AksiBerikut; projectId: number; keadaan: KeadaanEditor; linkPublik: string | null; orderKode: string | null;
+}) {
+  const ke = (tab: string) => `/dasbor/undangan/${projectId}?tab=${tab}`;
+  let teks: string;
+  let tombol: React.ReactNode = null;
+
+  switch (aksi.jenis) {
+    case 'arsip':
+      teks = 'Undangan ini sudah diarsipkan; masa aktifnya berakhir.';
+      break;
+    case 'lunas':
+      teks = `Order ${orderKode || ''} belum lunas. Isi undangan boleh dikerjakan, tapi belum bisa terbit.`;
+      tombol = (
+        <Konfirmasi
+          action={tandaiLunas.bind(null, projectId)}
+          label="Tandai lunas"
+          judul="Tandai order lunas?"
+          teks="Pastikan pembayaran sudah masuk ke rekening."
+          labelYa="Ya, lunas"
+          kelas="ds-tombol-gelap"
+        />
+      );
+      break;
+    case 'lengkapi':
+      teks = aksi.langkah === 'mempelai' ? 'Nama panggilan kedua mempelai belum diisi.' : 'Belum ada sesi acara (akad, resepsi, …).';
+      tombol = (
+        <Link href={ke(aksi.langkah)} className="ds-tombol ds-tombol-utama">
+          {aksi.langkah === 'mempelai' ? 'Isi nama mempelai' : 'Tambah sesi'}
+        </Link>
+      );
+      break;
+    case 'kirim_pratinjau':
+      teks = aksi.ulang
+        ? 'Isi berubah sejak pratinjau terakhir. Kirim ulang supaya klien meng-ACC versi ini.'
+        : 'Isi wajib sudah lengkap. Kirim pratinjau ke klien untuk di-ACC.';
+      tombol = (
+        <form action={`/dasbor/undangan/${projectId}/kirim-pratinjau`} method="post">
+          <button type="submit" className="ds-tombol ds-tombol-utama">{aksi.ulang ? 'Kirim ulang pratinjau' : 'Kirim pratinjau ke klien'}</button>
+        </form>
+      );
+      break;
+    case 'revisi':
+      teks = `Klien minta ${aksi.jumlah || ''} revisi. Kerjakan, lalu kirim ulang pratinjau.`;
+      tombol = <Link href={ke('persetujuan')} className="ds-tombol ds-tombol-utama">Lihat revisi</Link>;
+      break;
+    case 'tunggu_acc':
+      teks = 'Pratinjau sudah dikirim. Menunggu ACC klien.';
+      tombol = <Link href={ke('persetujuan')} className="ds-tombol ds-tombol-garis">Pratinjau & ACC</Link>;
+      break;
+    case 'terbitkan':
+      teks = aksi.ulang ? 'Klien sudah ACC perubahan. Terbitkan supaya tamu melihat versi baru.' : 'Klien sudah ACC. Undangan siap terbit.';
+      tombol = (
+        <Konfirmasi
+          action={terbitkanUndangan.bind(null, projectId, false)}
+          label={aksi.ulang ? 'Terbitkan perubahan' : 'Terbitkan'}
+          judul={aksi.ulang ? 'Terbitkan perubahan?' : 'Terbitkan undangan?'}
+          teks="Tamu langsung melihat versi ini lewat link undangan."
+          labelYa="Terbitkan"
+          kelas="ds-tombol-hijau"
+        />
+      );
+      break;
+    case 'salin':
+      teks = 'Undangan sudah terbit dan tidak ada perubahan tertunda.';
+      tombol = linkPublik ? <TombolSalin teks={linkPublik} /> : null;
+      break;
   }
 
   return (
-    <>
-      <Link href="/dasbor/undangan" style={{ fontSize: 13, color: '#55617A', textDecoration: 'none' }}>← Semua undangan</Link>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', margin: '10px 0 4px' }}>
-        <h1 style={{ fontSize: 24, margin: 0 }}>
-          {draft.nama1 || '(nama 1)'} &amp; {draft.nama2 || '(nama 2)'}
-        </h1>
-        <span style={{ background: st.latar, color: st.warna, padding: '4px 10px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
-          {st.label}
-        </span>
-        {u.diarsipPada ? (
-          <span style={{ background: '#F0F1F6', color: '#55617A', padding: '4px 10px', borderRadius: 999, fontSize: 12 }}>Arsip</span>
+    <div className="ds-kartu ds-ed-aksi">
+      <p>{teks}</p>
+      <div className="ds-aksi">
+        {tombol}
+        {bolehTanpaAcc(keadaan) && aksi.jenis !== 'terbitkan' ? (
+          <Konfirmasi
+            action={terbitkanUndangan.bind(null, projectId, true)}
+            label="Terbitkan tanpa ACC"
+            judul="Terbitkan tanpa ACC klien?"
+            teks="Hanya untuk keadaan darurat. Admin dianggap menyetujui atas nama klien, dan tamu langsung melihat versi ini."
+            labelYa="Tetap terbitkan"
+            kelas="ds-tombol-garis"
+          />
         ) : null}
-        <span style={{ fontSize: 12, color: '#8B98B0' }}>
-          {u.templateKode} · <code>{u.orderKode || '—'}</code> {rupiah(u.orderHarga ?? HARGA)}
-        </span>
       </div>
+    </div>
+  );
+}
 
-      <p style={{ color: '#55617A', fontSize: 13, margin: '0 0 16px' }}>
-        Klien: {u.klienNama || '—'} · Link publik: <code style={{ color: u.slug ? '#2C5FA8' : '#8B98B0' }}>/{u.slug || 'belum ada'}</code>
-        {u.publishedAt ? (
-          <>
-            {' · '}
-            <a href={`/${u.slug}`} style={{ color: '#1B7A4B', textDecoration: 'none', fontSize: 12.5 }}>buka halaman tamu →</a>
-          </>
-        ) : null}
-      </p>
+/* Menu ⋯: info pesanan dan aksi jarang. */
+function MenuLagi({ projectId, u, linkPublik }: {
+  projectId: number; u: NonNullable<Awaited<ReturnType<typeof ambilUndanganAdmin>>>; linkPublik: string | null;
+}) {
+  return (
+    <details className="ds-lagi">
+      <summary aria-label="Menu lainnya">⋯</summary>
+      <div className="ds-profil-menu">
+        <p>
+          Klien: {u.klienNama || '—'}<br />
+          Order <code>{u.orderKode || '—'}</code> · {rupiah(u.orderHarga ?? HARGA)}<br />
+          Template: {u.templateKode}
+        </p>
+        {linkPublik ? <a href={linkPublik} target="_blank" rel="noopener">Buka halaman tamu ↗</a> : null}
+        <Link href={`/dasbor/undangan/${projectId}?tab=alamat`}>Ganti alamat (/{u.slug || '…'})</Link>
+        <Link href={`/dasbor/undangan/${projectId}?tab=persetujuan`}>Pratinjau & ACC</Link>
+        <Link href={`/dasbor/undangan/${projectId}?tab=terbit`}>Status terbit</Link>
+      </div>
+    </details>
+  );
+}
 
-      <Pesan ok={p.ok} err={p.err} />
+/* ---------- isi tiap layar ---------- */
 
-      {catatan.length > 0 ? (
-        <div style={{ background: '#FFF9E8', border: '1px solid #F0DCA6', borderRadius: 12, padding: '10px 14px', marginBottom: 16 }}>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: '#8A6109', lineHeight: 1.7 }}>
-            {catatan.map((x) => <li key={x}>{x}</li>)}
-          </ul>
-        </div>
-      ) : null}
+async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u, a, keadaan, linkPublik }: {
+  layar: Layar; projectId: number; kodeBaru?: string; dasarUrl: string;
+  u: NonNullable<Awaited<ReturnType<typeof ambilUndanganAdmin>>>;
+  a: NonNullable<Awaited<ReturnType<typeof ambilAcara>>>;
+  keadaan: KeadaanEditor; linkPublik: string | null;
+}) {
+  const s = (await sesiAdminBaru())!;
+  const draft = a.draft;
 
-      {syarat.length > 0 ? (
-        <div style={{ background: '#fff', border: '1px dashed #C9D0E0', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
-          <div style={{ fontSize: 12, letterSpacing: '.06em', color: '#55617A', marginBottom: 6 }}>SEBELUM BISA TERBIT</div>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: '#55617A', lineHeight: 1.8 }}>
-            {syarat.map((x) => <li key={x}>{x}</li>)}
-          </ul>
-          {u.orderStatus === 'menunggu_bayar' || u.orderStatus === 'menunggu_verifikasi' ? (
-            <form action={lunas} style={{ marginTop: 10 }}>
-              <button
-                type="submit"
-                style={{ background: '#14233B', color: '#fff', border: 0, borderRadius: 10, padding: '9px 14px', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
-              >
-                Tandai order lunas
-              </button>
-            </form>
-          ) : null}
-        </div>
-      ) : (
-        <div style={{ background: '#D5EBDD', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
-          <div style={{ color: '#1B7A4B', fontSize: 13.5, fontWeight: 600, marginBottom: 8 }}>
-            {u.publishedAt ? 'Undangan sudah terbit. Terbitkan ulang setelah mengubah isi.' : 'Semua syarat terbit terpenuhi.'}
-          </div>
-          <form action={terbitkanUndangan.bind(null, projectId)} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <button
-              type="submit"
-              style={{ background: '#1B7A4B', color: '#fff', border: 0, borderRadius: 10, padding: '11px 18px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
-            >
-              {u.publishedAt ? 'Terbitkan perubahan' : 'Terbitkan undangan'}
-            </button>
-            {belumTerbit ? (
-              <span style={{ fontSize: 12.5, color: '#8A5B14', fontWeight: 600 }}>
-                Ada isian baru yang belum tampil ke tamu.
-              </span>
-            ) : null}
-            {u.expiresAt ? (
-              <span style={{ fontSize: 12.5, color: '#55617A' }}>
-                Aktif sampai {new Date(u.expiresAt).toLocaleDateString('id-ID', { dateStyle: 'long' })}
-              </span>
-            ) : null}
-          </form>
-        </div>
-      )}
-
-      <nav aria-label="Bagian undangan" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', borderBottom: '1px solid #E4E0D6', marginBottom: 16 }}>
-        {TABS.map((t) => (
-          <Link
-            key={t.kunci}
-            href={`/dasbor/undangan/${projectId}?tab=${t.kunci}`}
-            aria-current={tab === t.kunci ? 'page' : undefined}
-            style={{
-              padding: '9px 13px', fontSize: 13.5, textDecoration: 'none', borderRadius: '10px 10px 0 0',
-              color: tab === t.kunci ? '#14233B' : '#55617A',
-              fontWeight: tab === t.kunci ? 700 : 400,
-              background: tab === t.kunci ? '#fff' : 'transparent',
-              borderBottom: tab === t.kunci ? '2px solid #F2A93B' : '2px solid transparent',
-            }}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
-
-      {tab === 'mempelai' ? (
+  switch (layar) {
+    case 'mempelai':
+      return (
         <TabMempelai
           id={projectId}
           draft={draft}
           galeriLama={draft.galeri ?? []}
           fotoTunggal={{ sampul: draft.foto_sampul || '', m1: draft.foto_mempelai1 || '', m2: draft.foto_mempelai2 || '' }}
         />
-      ) : null}
-      {tab === 'acara' ? <TabAcara id={projectId} draft={draft} sesi={a.sesi} slug={u.slug} /> : null}
-      {tab === 'galeri' ? (
-        <TabGaleri id={projectId} galeri={draft.galeri ?? []} keterangan={draft.galeri_keterangan ?? []} />
-      ) : null}
-      {tab === 'amplop' ? <TabAmplop id={projectId} draft={draft} qrisAda={Boolean(draft.qris_path)} /> : null}
-      {tab === 'musik' ? <TabMusik id={projectId} draft={draft} /> : null}
-      {tab === 'tamu' ? (
+      );
+    case 'acara':
+      return <TabAcara id={projectId} draft={draft} sesi={a.sesi} />;
+    case 'galeri':
+      return <TabGaleri id={projectId} galeri={draft.galeri ?? []} keterangan={draft.galeri_keterangan ?? []} />;
+    case 'amplop':
+      return <TabAmplop id={projectId} draft={draft} qrisAda={Boolean(draft.qris_path)} />;
+    case 'musik':
+      return <TabMusik id={projectId} draft={draft} />;
+
+    case 'persetujuan': {
+      const [revisi, kodeAktif, token] = await Promise.all([
+        daftarRevisi(s.db, projectId),
+        adaKodeKlien(s.db, projectId),
+        s.db.query<{ t: string | null }>(`select pratinjau_token as t from projects where id = $1`, [projectId]).then((r) => r[0]?.t ?? null),
+      ]);
+      return (
+        <>
+          <p className="ds-kosong" style={{ marginBottom: 14 }}>{TEKS_ACC[keadaan.persetujuan]}.</p>
+          <TabPersetujuan
+            id={projectId}
+            tautanPratinjau={token ? `${dasarUrl}/p/${token}` : null}
+            revisi={revisi}
+            kodeKlien={kodeBaru}
+            kodeAktif={Boolean(kodeAktif)}
+          />
+        </>
+      );
+    }
+
+    case 'terbit': {
+      const syarat: [string, boolean][] = [
+        ['Order lunas', keadaan.lunas],
+        ['Nama kedua mempelai', keadaan.namaLengkap],
+        ['Minimal satu sesi acara', keadaan.jumlahSesi > 0],
+        ['ACC klien atas versi ini', keadaan.persetujuan === 'disetujui'],
+      ];
+      const siap = syarat.every(([, v]) => v);
+      return (
+        <Kotak>
+          <ul className="ds-syarat">
+            {syarat.map(([t, v]) => <li key={t} className={v ? 'ds-syarat-ok' : ''}>{t}</li>)}
+          </ul>
+          {keadaan.terbit ? (
+            <p className="ds-ket">
+              Terbit{u.expiresAt ? `, aktif sampai ${tanggal(u.expiresAt)}` : ''}.
+              {keadaan.adaPerubahan ? ' Ada perubahan yang belum tampil ke tamu.' : ''}
+            </p>
+          ) : null}
+          <div className="ds-aksi">
+            {siap && (!keadaan.terbit || keadaan.adaPerubahan) ? (
+              <Konfirmasi
+                action={terbitkanUndangan.bind(null, projectId, false)}
+                label={keadaan.terbit ? 'Terbitkan perubahan' : 'Terbitkan'}
+                judul="Terbitkan undangan?"
+                teks="Tamu langsung melihat versi ini lewat link undangan."
+                labelYa="Terbitkan"
+                kelas="ds-tombol-hijau"
+              />
+            ) : null}
+            {bolehTanpaAcc(keadaan) ? (
+              <Konfirmasi
+                action={terbitkanUndangan.bind(null, projectId, true)}
+                label="Terbitkan tanpa ACC"
+                judul="Terbitkan tanpa ACC klien?"
+                teks="Hanya untuk keadaan darurat. Admin dianggap menyetujui atas nama klien, dan tamu langsung melihat versi ini."
+                labelYa="Tetap terbitkan"
+                kelas="ds-tombol-garis"
+              />
+            ) : null}
+            {keadaan.terbit && linkPublik ? <TombolSalin teks={linkPublik} kelas="ds-tombol-garis" /> : null}
+          </div>
+        </Kotak>
+      );
+    }
+
+    case 'alamat':
+      return (
+        <Kotak>
+          <Judul sub="Alamat yang dibagikan ke tamu. Boleh diganti kapan saja; alamat lama otomatis dialihkan.">Alamat publik</Judul>
+          <FormSimpan action={simpanSlug.bind(null, projectId)} className="ds-form">
+            <div style={{ maxWidth: 420 }}>
+              <label htmlFor="slug" style={label}>ALAMAT</label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ color: '#8B98B0' }}>/</span>
+                <input
+                  id="slug" name="slug" defaultValue={u.slug || ''} placeholder="rani-dimas" maxLength={40}
+                  required autoComplete="off" spellCheck={false}
+                  style={{ ...input, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+                />
+              </div>
+              <p className="ds-ket">Huruf kecil, angka, dan tanda hubung. 3–40 karakter.</p>
+            </div>
+          </FormSimpan>
+        </Kotak>
+      );
+
+    case 'tamu': {
+      const [tamu, belum, st] = await Promise.all([
+        s.db.query<{ id: string; nama: string; kategori: string; kuota: number; nomorMeja: string; token: string; dibukaPada: string | null }>(
+          `select id::text, nama, kategori, kuota, nomor_meja as "nomorMeja", token, dibuka_pada::text as "dibukaPada"
+             from guests where project_id = $1 and dihapus_pada is null order by nama limit 500`,
+          [projectId],
+        ),
+        tamuBelumJawab(s.db, projectId, dasarUrl, 30),
+        statusPengingat(s.db, projectId),
+      ]);
+      const namaAcara = [u.nama1, u.nama2].filter(Boolean).join(' & ') || 'acara ini';
+      return (
         <TabTamu
           id={projectId}
           tamu={tamu}
           dasarUrl={dasarUrl}
           slug={u.slug}
-          pengingat={pengingatTamu ?? undefined}
+          pengingat={{
+            jumlah: belum.length,
+            teks: belum.length ? teksPengingat(namaAcara, belum) : '',
+            boleh: st.boleh,
+            bolehPada: st.bolehPada
+              ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(st.bolehPada))
+              : null,
+          }}
         />
-      ) : null}
-      {tab === 'petugas' ? (
-        <TabPetugas id={projectId} petugas={petugasLink.map((p) => ({ ...p, dasarUrl, slug: u.slug }))} />
-      ) : null}
-      {tab === 'ucapan' ? <TabUcapan id={projectId} ucapan={ucapan} /> : null}
-      {tab === 'persetujuan' ? (
-        <TabPersetujuan
-          id={projectId}
-          tautanPratinjau={pratinjauToken ? `${dasarUrl}/p/${pratinjauToken}` : null}
-          revisi={revisi}
-          kodeKlien={typeof p.kode === 'string' ? p.kode : undefined}
-          kodeAktif={Boolean(kodeAktif)}
-        />
-      ) : null}
-    </>
-  );
+      );
+    }
+    case 'petugas': {
+      const petugas = await daftarPetugasLink(s.db, projectId);
+      return <TabPetugas id={projectId} petugas={petugas.map((x) => ({ ...x, dasarUrl, slug: u.slug }))} />;
+    }
+    case 'ucapan':
+      return <TabUcapan id={projectId} ucapan={await daftarUcapanAdmin(s.db, projectId)} />;
+  }
 }

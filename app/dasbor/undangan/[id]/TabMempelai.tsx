@@ -1,9 +1,9 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { MAKS_FOTO } from '@/lib/unggah';
-import { simpanMempelai } from './aksi';
+import { simpanMempelai, simpanDetailAcara } from './aksi';
+import { FormSimpan } from '../../_ui/klien';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
-import TombolProses from '../../../_komponen/TombolProses';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks, nilaiMempelai } from './format';
 
@@ -34,11 +34,27 @@ export default function TabMempelai({
   return (
     <>
       <Kotak>
+        <Judul sub="Tampil di sampul dan boarding pass. Wajib diisi sebelum terbit.">Nama panggilan</Judul>
+        <FormSimpan action={simpanDetailAcara.bind(null, id)} className="ds-form">
+          <div className="ds-grid2">
+            <div>
+              <label htmlFor="nama1" style={label}>MEMPELAI 1</label>
+              <input id="nama1" name="nama1" defaultValue={teks(draft.nama1)} required maxLength={60} placeholder="Rani" style={input} />
+            </div>
+            <div>
+              <label htmlFor="nama2" style={label}>MEMPELAI 2</label>
+              <input id="nama2" name="nama2" defaultValue={teks(draft.nama2)} required maxLength={60} placeholder="Dimas" style={input} />
+            </div>
+          </div>
+        </FormSimpan>
+      </Kotak>
+
+      <Kotak>
         <Judul sub="Nama lengkap tampil di profil & itinerary, bersama nama orang tua dan Instagram.">
           Pasangan
         </Judul>
-        <form action={simpanMempelai.bind(null, id)} style={{ display: 'grid', gap: 12 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <FormSimpan action={simpanMempelai.bind(null, id)} menempel className="ds-form">
+          <div className="ds-grid2">
             <div>
               <label htmlFor="m1_nama" style={label}>NAMA LENGKAP MEMPELAI 1</label>
               <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} placeholder="Rani Anggraini, S.Pd." style={input} />
@@ -70,7 +86,7 @@ export default function TabMempelai({
             <input id="tagline" name="tagline" defaultValue={teks(draft.tagline)} maxLength={60} placeholder="The Wedding of" style={input} />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="ds-grid2">
             <div>
               <label htmlFor="quote_teks" style={label}>KUTIPAN PEMBUKA</label>
               <textarea id="quote_teks" name="quote_teks" defaultValue={teks(draft.quote_teks)} rows={3} maxLength={300} style={input} />
@@ -85,7 +101,7 @@ export default function TabMempelai({
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="ds-grid2">
             <div>
               <label htmlFor="maps_url" style={label}>TAUTAN GOOGLE MAPS</label>
               <input id="maps_url" name="maps_url" defaultValue={teks(draft.maps_url)} placeholder="https://maps.app.goo.gl/…" style={input} />
@@ -96,7 +112,7 @@ export default function TabMempelai({
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="ds-grid2">
             <div>
               <label htmlFor="protokol" style={label}>PROTOKOL / CATATAN UNTUK TAMU</label>
               <textarea id="protokol" name="protokol" defaultValue={teks(draft.protokol)} rows={4} maxLength={400} style={input} />
@@ -156,10 +172,7 @@ export default function TabMempelai({
             ))}
           </fieldset>
 
-          <div>
-            <TombolProses gaya={tombol}>Simpan isi undangan</TombolProses>
-          </div>
-        </form>
+        </FormSimpan>
       </Kotak>
 
       <Kotak>
