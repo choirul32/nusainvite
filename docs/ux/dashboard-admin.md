@@ -2,7 +2,7 @@
 
 Hasil grill 2026-12-12. Menggantikan rencana 5 Des 2026 (yang masih menganggap dashboard di Telegram; sekarang dashboard web `/dasbor`, masuk dengan email + sandi).
 
-Status: **T1 selesai (12 Des 2026, belum di-commit)**; T2 dan T3 belum.
+Status: **T1 selesai (12 Des 2026, commit 57f7c52)**; T2 dan T3 belum.
 
 ## Masalah yang diselesaikan
 
