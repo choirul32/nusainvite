@@ -62,7 +62,7 @@ export function Toast() {
   const path = usePathname();
   const ok = q.get('ok');
   const err = q.get('err');
-  const [pesan, setPesan] = useState<{ teks: string; gagal: boolean } | null>(null);
+  const [pesan, setPesan] = useState<PesanToast | null>(null);
 
   /* Pesan baru dari URL diambil saat render (bukan di effect); `terakhir` mencegah
      pesan yang sama dipasang berulang sebelum URL-nya dibersihkan. */
@@ -83,14 +83,14 @@ export function Toast() {
 
   /* Toast dari komponen klien (FormSimpan, salin link) tanpa lewat URL. */
   useEffect(() => {
-    const dengar = (e: Event) => setPesan((e as CustomEvent<{ teks: string; gagal: boolean }>).detail);
+    const dengar = (e: Event) => setPesan((e as CustomEvent<PesanToast>).detail);
     window.addEventListener('ds-toast', dengar);
     return () => window.removeEventListener('ds-toast', dengar);
   }, []);
 
   useEffect(() => {
     if (!pesan) return;
-    const t = setTimeout(() => setPesan(null), pesan.gagal ? 7000 : 4000);
+    const t = setTimeout(() => setPesan(null), pesan.urungkan ? 5000 : pesan.gagal ? 7000 : 4000);
     return () => clearTimeout(t);
   }, [pesan]);
 
@@ -98,6 +98,15 @@ export function Toast() {
   return (
     <div className={`ds-toast${pesan.gagal ? ' ds-toast-gagal' : ''}`} role={pesan.gagal ? 'alert' : 'status'} onClick={() => setPesan(null)}>
       {pesan.teks}
+      {pesan.urungkan ? (
+        <button
+          type="button"
+          className="ds-toast-aksi"
+          onClick={(e) => { e.stopPropagation(); const u = pesan.urungkan; setPesan(null); u?.(); }}
+        >
+          Urungkan
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -193,8 +202,11 @@ export function FotoBukti({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function tampilkanToast(teks: string, gagal = false) {
-  window.dispatchEvent(new CustomEvent('ds-toast', { detail: { teks, gagal } }));
+type PesanToast = { teks: string; gagal: boolean; urungkan?: () => void };
+
+/** `urungkan`: toast tampil 5 detik dengan tombol Urungkan (hapus satu item). */
+export function tampilkanToast(teks: string, gagal = false, urungkan?: () => void) {
+  window.dispatchEvent(new CustomEvent('ds-toast', { detail: { teks, gagal, urungkan } }));
 }
 
 /* ---------- Editor: simpan tanpa memuat ulang ---------- */

@@ -2,7 +2,7 @@
 
 Hasil grill 2026-12-12. Menggantikan rencana 5 Des 2026 (yang masih menganggap dashboard di Telegram; sekarang dashboard web `/dasbor`, masuk dengan email + sandi).
 
-Status: **T1 selesai (12 Des 2026, commit 57f7c52)**, **T2 selesai (12 Des 2026, commit 7674de3)**; T3 belum.
+Status: **T1 selesai (12 Des 2026, commit 57f7c52)**, **T2 selesai (12 Des 2026, commit 7674de3)**, **T3 selesai (12 Des 2026, belum di-commit)**.
 
 ## Masalah yang diselesaikan
 
@@ -119,6 +119,16 @@ Tiap tahap diuji di lebar HP, lalu ditanyakan ke pemilik sebelum commit/deploy.
 - Pratinjau admin: `/dasbor-pratinjau/[id]` (di luar kerangka dashboard, tanpa token klien supaya status tidak jadi "Menunggu ACC"). Satu-satunya rute yang boleh di-iframe, dan hanya oleh situs sendiri (`next.config.ts`). Musik draf lewat `/dasbor/undangan/[id]/musik`.
 - Belum: unggah foto/QRIS/musik masih memuat ulang halaman (FormUnggah); hapus sesi/musik memakai konfirmasi, belum toast Urungkan; arsip & ganti template belum ada di menu ⋯.
 
-## NEXT (T3)
+## Catatan T3
 
-Tamu: WhatsApp per tamu (tanda terkirim), tempel massal dengan pratinjau, edit/hapus + Urungkan, cari/filter, template pesan WA + pengingat.
+- Migrasi `0021_tamu_wa.sql`: `guests.hp`, `wa_dikirim_pada`, `wa_diingatkan_pada`; `projects.pesan_wa`, `pesan_pengingat` (null = teks bawaan).
+- Logika murni: `lib/pesan-wa.ts` (template, `{nama} {link} {tanggal} {pasangan}`, nomor 08… → 62…, tautan wa.me) dan `lib/tempel-tamu.ts` (pengurai tempel `Nama | kuota | HP`, dipakai browser untuk pratinjau dan server untuk simpan). DB: `lib/tamu.ts` (`ubahTamu`, `hapusTamu`/`pulihkanTamu` = hapus lunak, `hapusSemuaTamu`, `tempelTamu`, `tandaiWa`, `daftarTamuAdmin`). Tes: `tests/tamu-wa.test.ts`.
+- Layar `?tab=tamu`: `TabTamu.tsx` (server) + `TamuKlien.tsx` (cari, saring, kartu tamu, tempel, hapus semua). Tombol WA: belum dikirim → undangan; sudah dikirim & belum RSVP → pengingat; sudah RSVP → kirim ulang. Tautan WA memakai link token tamu (`/{slug}/to/{token}`), bukan link nama (nama ganda bisa ambigu).
+- Toast kini bisa membawa tombol Urungkan (`tampilkanToast(teks, gagal, urungkan)`, 5 dtk).
+- Kotak "Pengingat tamu" lama (salin daftar + batas 3 hari) dan rute `pengingat/` dibuang dari dashboard; `lib/pengingat.ts` tetap dipakai bot.
+- Tempel massal: kuota bawaan 2, nama yang sudah ada dilewati, maks. 300 baris.
+
+## NEXT
+
+- Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
+- Sisa T2: unggah foto/musik tanpa muat ulang, hapus sesi/musik pakai Urungkan, arsip & ganti template di menu ⋯.

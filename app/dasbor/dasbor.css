@@ -896,3 +896,126 @@ a.ds-kartu:hover {
     box-shadow: 0 10px 30px rgba(20, 35, 59, 0.08);
   }
 }
+
+/* =========================================================
+   Tamu (T3)
+   ========================================================= */
+.ds-toast-aksi {
+  margin-left: 14px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ds-emas);
+  color: var(--ds-navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ds-saring button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #d8d3c6;
+  background: var(--ds-kartu);
+  color: var(--ds-redup);
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-saring button[aria-pressed='true'] {
+  background: var(--ds-navy);
+  border-color: var(--ds-navy);
+  color: #fff;
+}
+.ds-tamu {
+  display: grid;
+  gap: 10px;
+}
+.ds-tamu-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ds-tamu-kepala h3 {
+  font-size: 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ds-tamu .ds-aksi {
+  margin-top: 0;
+}
+.ds-tamu .ds-aksi > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ds-tombol-wa {
+  background: #1f8f4e;
+  color: #fff;
+  border: 0;
+}
+.ds-tombol-wa:hover {
+  background: #197a42;
+}
+.ds-tamu details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ds-tamu details > summary::-webkit-details-marker {
+  display: none;
+}
+.ds-tabel-tempel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ds-tabel-tempel th,
+.ds-tabel-tempel td {
+  text-align: left;
+  padding: 8px 6px;
+  border-top: 1px solid var(--ds-garis);
+}
+.ds-tabel-tempel tr.ds-lewat td {
+  color: var(--ds-redup);
+  text-decoration: line-through;
+}
+.ds-tabel-tempel tr.ds-lewat td:last-child {
+  text-decoration: none;
+  color: var(--ds-merah);
+}
+.ds-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #c9d0e0;
+  background: var(--ds-kartu);
+  color: var(--ds-navy);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.ds-textarea:focus {
+  outline: 2px solid var(--ds-emas);
+  outline-offset: 1px;
+}
+.ds-contoh-pesan {
+  white-space: pre-wrap;
+  background: #e7f6ec;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin: 0;
+}
+.ds-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-redup);
+  margin-bottom: 6px;
+}

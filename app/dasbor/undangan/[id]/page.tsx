@@ -8,7 +8,9 @@ import { daftarRevisi } from '@/lib/revisi';
 import { kodeAktif as adaKodeKlien } from '@/lib/tautan-klien';
 import { hashDraft, statusPersetujuan } from '@/lib/persetujuan';
 import { daftarPetugasLink } from '@/lib/petugas-link';
-import { tamuBelumJawab, statusPengingat, teksPengingat } from '@/lib/pengingat';
+import { daftarTamuAdmin } from '@/lib/tamu';
+import { tautanTamu } from '@/lib/tautan-tamu';
+import { PESAN_BAWAAN, PENGINGAT_BAWAAN, isiPesan, tautanWa } from '@/lib/pesan-wa';
 import {
   aksiBerikut, bolehTanpaAcc, hMinus, sesiBerikutDari, labelH, langkahSelesai, statusAcara,
   type AksiBerikut, type KeadaanEditor, type Langkah,
@@ -455,30 +457,32 @@ async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u, a, keadaan, l
       );
 
     case 'tamu': {
-      const [tamu, belum, st] = await Promise.all([
-        s.db.query<{ id: string; nama: string; kategori: string; kuota: number; nomorMeja: string; token: string; dibukaPada: string | null }>(
-          `select id::text, nama, kategori, kuota, nomor_meja as "nomorMeja", token, dibuka_pada::text as "dibukaPada"
-             from guests where project_id = $1 and dihapus_pada is null order by nama limit 500`,
-          [projectId],
-        ),
-        tamuBelumJawab(s.db, projectId, dasarUrl, 30),
-        statusPengingat(s.db, projectId),
+      const [tamu, [pesan]] = await Promise.all([
+        daftarTamuAdmin(s.db, projectId),
+        s.db.query<{ undang: string | null; ingat: string | null }>(
+          `select pesan_wa as undang, pesan_pengingat as ingat from projects where id = $1`, [projectId]),
       ]);
-      const namaAcara = [u.nama1, u.nama2].filter(Boolean).join(' & ') || 'acara ini';
+      const pasangan = [u.nama1, u.nama2].filter(Boolean).join(' & ');
+      const sesiAwal = [...a.sesi].sort((x, y) => x.mulai.localeCompare(y.mulai))[0];
+      const tanggal = sesiAwal ? tanggalPanjang(sesiAwal.mulai, sesiAwal.zona) : '';
+      const data = (nama: string, link: string) => ({ nama, link, tanggal, pasangan: pasangan || 'kami' });
+      const teksUndang = pesan?.undang ?? PESAN_BAWAAN;
+      const teksIngat = pesan?.ingat ?? PENGINGAT_BAWAAN;
       return (
         <TabTamu
           id={projectId}
-          tamu={tamu}
-          dasarUrl={dasarUrl}
-          slug={u.slug}
-          pengingat={{
-            jumlah: belum.length,
-            teks: belum.length ? teksPengingat(namaAcara, belum) : '',
-            boleh: st.boleh,
-            bolehPada: st.bolehPada
-              ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(st.bolehPada))
-              : null,
-          }}
+          namaAcara={pasangan}
+          pesan={{ undang: pesan?.undang ?? null, ingat: pesan?.ingat ?? null }}
+          contoh={data(tamu[0]?.nama ?? 'Budi Santoso', tautanTamu(dasarUrl, u.slug, tamu[0]?.token ?? 'contoh'))}
+          tamu={tamu.map(({ token, ...t }) => {
+            const link = tautanTamu(dasarUrl, u.slug, token);
+            return {
+              ...t,
+              link,
+              waUndang: tautanWa(t.hp, isiPesan(teksUndang, data(t.nama, link))),
+              waIngat: tautanWa(t.hp, isiPesan(teksIngat, data(t.nama, link))),
+            };
+          })}
         />
       );
     }
@@ -488,5 +492,15 @@ async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u, a, keadaan, l
     }
     case 'ucapan':
       return <TabUcapan id={projectId} ucapan={await daftarUcapanAdmin(s.db, projectId)} />;
+  }
+}
+
+/** "Sabtu, 20 Februari 2027" untuk penanda {tanggal} di pesan WhatsApp. */
+function tanggalPanjang(iso: string, zona: string): string {
+  try {
+    return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: zona || 'Asia/Jakarta' })
+      .format(new Date(String(iso).trim().replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00')));
+  } catch {
+    return '';
   }
 }

@@ -1,145 +1,75 @@
-import { setMeja } from './aksi';
-import TombolProses from '../../../_komponen/TombolProses';
-import { input, label, tombol, Kotak, Judul } from './ui';
-import TautanSalin from './TautanSalin';
-import { tautanNama, tautanTamu } from '@/lib/tautan-tamu';
+import { FormSimpan } from '../../_ui/klien';
+import { tambahTamuAksi, simpanPesanWa } from './aksi';
+import { Kotak, Judul } from './ui';
+import { DaftarTamu, IsianTamu, TempelTamu, HapusSemuaTamu, type TamuBaris } from './TamuKlien';
+import { PESAN_BAWAAN, PENGINGAT_BAWAAN, isiPesan, type DataPesan } from '@/lib/pesan-wa';
 
-type Tamu = {
-  id: string;
-  nama: string;
-  kategori: string;
-  kuota: number;
-  nomorMeja: string;
-  token: string;
-  dibukaPada: string | null;
-};
-
-/* Tab "Tamu": daftar tamu + nomor meja + tautan personal.
-   Tambah tamu lewat form di tab ini; impor CSV menyusul di fase 1.6 bersama penerbitan. */
-export default function TabTamu({ id, tamu, dasarUrl, slug, pengingat }: {
+/* Layar "Tamu" (T3): ringkasan, daftar tamu + WhatsApp per tamu, tambah satu/tempel massal,
+   template pesan WhatsApp per acara, dan hapus semua. Data & tautan WA dirakit di page.tsx. */
+export default function TabTamu({ id, tamu, namaAcara, pesan, contoh }: {
   id: number;
-  tamu: Tamu[];
-  dasarUrl: string;
-  slug: string | null;
-  pengingat?: { jumlah: number; teks: string; boleh: boolean; bolehPada: string | null };
+  tamu: TamuBaris[];
+  namaAcara: string;
+  pesan: { undang: string | null; ingat: string | null };
+  contoh: DataPesan;
 }) {
+  const jumlah = {
+    kirim: tamu.filter((t) => t.dikirim).length,
+    hadir: tamu.filter((t) => t.rsvp === 'hadir').length,
+    orang: tamu.reduce((n, t) => n + (t.rsvp === 'hadir' ? t.jumlahHadir : 0), 0),
+    belum: tamu.filter((t) => t.rsvp === null).length,
+  };
+
   return (
     <>
-      <Kotak>
-        <Judul sub="Tautan nama mudah diingat dan cukup untuk RSVP serta ucapan. Tautan token di bawahnya khusus QR/check-in.">
-          Daftar tamu ({tamu.length})
-        </Judul>
+      <div className="ds-kartu" style={{ marginBottom: 14 }}>
+        <p style={{ margin: 0 }}>
+          <b>{tamu.length}</b> tamu · <b>{jumlah.kirim}</b> sudah dikirimi · <b>{jumlah.hadir}</b> hadir ({jumlah.orang} orang) · <b>{jumlah.belum}</b> belum RSVP
+        </p>
+        <div className="ds-aksi">
+          <a className="ds-tombol ds-tombol-utama" href="#tambah-tamu">Tambah tamu</a>
+          {tamu.length ? <a className="ds-tombol ds-tombol-garis" href={`/dasbor/undangan/${id}/tamu`} download>Unduh CSV</a> : null}
+        </div>
+      </div>
 
-        {tamu.length === 0 ? (
-          <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada tamu di undangan ini.</p>
-        ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
-              <thead>
-                <tr style={{ background: '#F6F7FB', textAlign: 'left' }}>
-                  {['Nama', 'Kategori', 'Kuota', 'Meja', 'Tautan', 'Dibuka'].map((h) => (
-                    <th key={h} style={{ padding: '9px 10px', fontSize: 10.5, letterSpacing: '.07em', color: '#55617A' }}>
-                      {h.toUpperCase()}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {tamu.map((t) => (
-                  <tr key={t.id} style={{ borderTop: '1px solid #F0F1F6' }}>
-                    <td style={{ padding: '9px 10px', fontWeight: 600 }}>{t.nama}</td>
-                    <td style={{ padding: '9px 10px', color: '#55617A' }}>{t.kategori || '—'}</td>
-                    <td style={{ padding: '9px 10px', fontVariantNumeric: 'tabular-nums' }}>{t.kuota}</td>
-                    <td style={{ padding: '9px 10px' }}>
-                      <form action={setMeja.bind(null, id)} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                        <input type="hidden" name="tamuId" value={t.id} />
-                        <input
-                          name="nomorMeja"
-                          defaultValue={t.nomorMeja}
-                          maxLength={20}
-                          placeholder="Meja 7"
-                          aria-label={`Nomor meja ${t.nama}`}
-                          style={{ ...input, width: 110, padding: '6px 8px', fontSize: 13 }}
-                        />
-                        <TombolProses
-                          gaya={{ background: '#fff', border: '1px solid #C9D0E0', borderRadius: 8, padding: '5px 9px', fontSize: 12 }}
-                          teksProses="…"
-                        >
-                          OK
-                        </TombolProses>
-                      </form>
-                    </td>
-                    <td style={{ padding: '9px 10px' }}>
-                      {/* Tautan penuh, bukan potongan: admin harus bisa menyalinnya untuk dikirim
-                          ke tamu. Proyek lama tanpa slug tetap memakai /u/<token>. */}
-                      {slug ? (
-                        <>
-                          <TautanSalin nilai={tautanNama(dasarUrl, slug, t.nama)!} label={`Tautan nama ${t.nama}`} />
-                          <div style={{ fontSize: 10, color: '#8B98B0', margin: '5px 0 0' }}>QR / check-in</div>
-                          <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan token ${t.nama}`} />
-                        </>
-                      ) : (
-                        <TautanSalin nilai={tautanTamu(dasarUrl, slug, t.token)} label={`Tautan undangan ${t.nama}`} />
-                      )}
-                    </td>
-                    <td style={{ padding: '9px 10px', color: t.dibukaPada ? '#1B7A4B' : '#8B98B0', fontSize: 12 }}>
-                      {t.dibukaPada ? 'sudah' : 'belum'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <DaftarTamu id={id} tamu={tamu} />
+
+      <h2 className="ds-bagian" id="tambah-tamu" style={{ marginTop: 24 }}>Tambah tamu</h2>
+      <Kotak>
+        <Judul sub="Nomor WhatsApp dipakai untuk tombol kirim. Tanpa nomor, WhatsApp meminta Anda memilih kontak.">Satu tamu</Judul>
+        <FormSimpan action={tambahTamuAksi.bind(null, id)} label="Tambah tamu" kosongkan className="ds-form">
+          <IsianTamu />
+        </FormSimpan>
+      </Kotak>
+      <Kotak>
+        <Judul sub="Salin daftar dari catatan, WhatsApp, atau spreadsheet. Periksa pratinjau sebelum menyimpan.">Tempel banyak sekaligus</Judul>
+        <TempelTamu id={id} namaAda={tamu.map((t) => t.nama)} />
       </Kotak>
 
+      <h2 className="ds-bagian" style={{ marginTop: 24 }}>Pesan WhatsApp</h2>
       <Kotak>
-        <Judul sub="Kategori hanya untuk pengelompokan dan rekap. Semua tamu melihat semua sesi.">
-          Tambah tamu
+        <Judul sub="Penanda {nama}, {link}, {tanggal}, {pasangan} diganti otomatis untuk tiap tamu. {link} wajib ada. Kosongkan untuk memakai teks bawaan.">
+          Template pesan acara ini
         </Judul>
-        <form action={`/dasbor/undangan/${id}/tamu`} method="post" style={{ display: 'grid', gap: 10 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr 90px 1fr', gap: 10 }}>
-            <div>
-              <label htmlFor="nama" style={label}>NAMA TAMU</label>
-              <input id="nama" name="nama" required maxLength={120} placeholder="Budi Santoso" style={input} />
-            </div>
-            <div>
-              <label htmlFor="kategori" style={label}>KATEGORI</label>
-              <input id="kategori" name="kategori" maxLength={60} placeholder="Keluarga" style={input} />
-            </div>
-            <div>
-              <label htmlFor="kuota" style={label}>KUOTA</label>
-              <input id="kuota" name="kuota" type="number" min={1} max={20} defaultValue={2} style={input} />
-            </div>
-            <div>
-              <label htmlFor="nomorMeja" style={label}>NOMOR MEJA</label>
-              <input id="nomorMeja" name="nomorMeja" maxLength={20} placeholder="Meja 7" style={input} />
-            </div>
+        <FormSimpan action={simpanPesanWa.bind(null, id)} label="Simpan pesan" className="ds-form">
+          <div>
+            <label htmlFor="pesan_wa" className="ds-label">Pesan undangan</label>
+            <textarea id="pesan_wa" name="pesan_wa" className="ds-textarea" rows={9} maxLength={2000} defaultValue={pesan.undang ?? PESAN_BAWAAN} />
           </div>
           <div>
-            <button type="submit" style={tombol}>Tambah tamu</button>
+            <label htmlFor="pesan_pengingat" className="ds-label">Pesan pengingat RSVP (tamu yang sudah dikirimi tapi belum menjawab)</label>
+            <textarea id="pesan_pengingat" name="pesan_pengingat" className="ds-textarea" rows={7} maxLength={2000} defaultValue={pesan.ingat ?? PENGINGAT_BAWAAN} />
           </div>
-        </form>
+        </FormSimpan>
+        <p className="ds-label" style={{ marginTop: 16 }}>Contoh yang diterima {contoh.nama}:</p>
+        <p className="ds-contoh-pesan">{isiPesan(pesan.undang ?? PESAN_BAWAAN, contoh)}</p>
       </Kotak>
 
-      <Kotak>
-        <Judul sub="Salin pesan, kirim lewat WhatsApp ke tamu yang belum menjawab. Tiap tamu punya tautan sendiri.">
-          Pengingat tamu{pengingat ? ` (${pengingat.jumlah} belum menjawab)` : ''}
-        </Judul>
-        {!pengingat || pengingat.jumlah === 0 ? (
-          <p style={{ fontSize: 13, color: '#8B98B0' }}>Semua tamu sudah menjawab RSVP. Tidak ada yang perlu diingatkan.</p>
-        ) : (
-          <>
-            <textarea readOnly value={pengingat.teks} rows={6} style={{ ...input, fontFamily: 'ui-monospace, monospace', fontSize: 12 }} />
-            <form method="post" action={`/dasbor/undangan/${id}/pengingat`} style={{ marginTop: 8 }}>
-              <input type="hidden" name="jumlah" value={pengingat.jumlah} />
-              <button type="submit" disabled={!pengingat.boleh} style={{ ...tombol, background: '#fff', color: '#14233B', border: '1.5px solid #C9D0E0', padding: '8px 12px', fontSize: 13, cursor: pengingat.boleh ? 'pointer' : 'default', opacity: pengingat.boleh ? 1 : .55 }}>
-                {pengingat.boleh ? 'Tandai sudah diingatkan' : `Sudah diingatkan${pengingat.bolehPada ? ` · bisa lagi ${pengingat.bolehPada}` : ''}`}
-              </button>
-            </form>
-          </>
-        )}
-      </Kotak>
+      {tamu.length ? (
+        <div style={{ marginTop: 24 }}>
+          <HapusSemuaTamu id={id} namaAcara={namaAcara} jumlah={tamu.length} />
+        </div>
+      ) : null}
     </>
   );
 }

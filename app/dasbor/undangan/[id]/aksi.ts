@@ -5,10 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ambilAcara, simpanDraft, tambahSesi, ubahSesi, hapusSesi, simpanMusik, hapusMusik } from '@/lib/acara';
 import { terbitkanDanSapuMusik } from '@/lib/terbit';
-import { tandaiLunasUndangan } from '@/lib/undangan-admin';
+import { tandaiLunasUndangan, ambilUndanganAdmin } from '@/lib/undangan-admin';
 import { rakitIsi, simpanIsi, batasiIsi, KUNCI_TEKS } from '@/lib/isi';
 import { sembunyikanUcapan, hapusUcapan } from '@/lib/ucapan';
-import { ubahMejaTamu } from '@/lib/tamu';
+import { tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, tempelTamu, tandaiWa } from '@/lib/tamu';
+import { cekTemplate } from '@/lib/pesan-wa';
 import { ubahSlug } from '@/lib/slug';
 import type { Hasil } from './format';
 
@@ -126,11 +127,72 @@ export async function simpanMusikAksi(id: number, f: FormData): Promise<Hasil> {
   return h.ok ? berhasil(id, 'Label musik tersimpan') : gagal(h.alasan);
 }
 
-export async function setMeja(id: number, f: FormData) {
+/* ---------- Tamu (T3) ---------- */
+
+const dataTamu = (f: FormData) => ({
+  nama: String(f.get('nama') || ''),
+  kuota: Number(f.get('kuota') || 1),
+  hp: String(f.get('hp') || ''),
+  nomorMeja: String(f.get('nomorMeja') || ''),
+  kategori: String(f.get('kategori') || ''),
+});
+
+export async function tambahTamuAksi(id: number, f: FormData): Promise<Hasil> {
   const s = await siap();
-  const h = await ubahMejaTamu(s.db, id, String(f.get('tamuId') || ''), String(f.get('nomorMeja') || ''));
+  const h = await tambahTamu(s.db, id, dataTamu(f));
+  return h.ok ? berhasil(id, `${h.tamu.nama} ditambahkan`) : gagal(h.alasan);
+}
+
+export async function ubahTamuAksi(id: number, f: FormData): Promise<Hasil> {
+  const s = await siap();
+  const h = await ubahTamu(s.db, id, String(f.get('tamuId') || ''), dataTamu(f));
+  return h.ok ? berhasil(id, 'Data tamu tersimpan') : gagal(h.alasan);
+}
+
+/* Hapus satu tamu = hapus lunak; toast di browser menawarkan Urungkan (pulihkanTamuAksi). */
+export async function hapusTamuAksi(id: number, tamuId: string): Promise<Hasil> {
+  const s = await siap();
+  const nama = await hapusTamu(s.db, id, tamuId);
+  return nama ? berhasil(id, `${nama} dihapus`) : gagal('Tamu tidak ditemukan');
+}
+
+export async function pulihkanTamuAksi(id: number, tamuId: string): Promise<Hasil> {
+  const s = await siap();
+  return (await pulihkanTamu(s.db, id, tamuId)) ? berhasil(id, 'Tamu dikembalikan') : gagal('Tamu tidak bisa dikembalikan');
+}
+
+export async function tempelTamuAksi(id: number, f: FormData): Promise<Hasil> {
+  const s = await siap();
+  const h = await tempelTamu(s.db, id, String(f.get('daftar') || ''));
+  if (h.masuk === 0) return gagal('Tidak ada tamu baru yang bisa disimpan');
+  return berhasil(id, `${h.masuk} tamu ditambahkan${h.lewat ? `, ${h.lewat} baris dilewati` : ''}`);
+}
+
+/* Hapus semua tamu: browser meminta admin mengetik nama acara; server mencocokkan ulang. */
+export async function hapusSemuaTamuAksi(id: number, f: FormData): Promise<Hasil> {
+  const s = await siap();
+  const u = await ambilUndanganAdmin(s.db, id);
+  if (!u) return gagal('Undangan tidak ditemukan');
+  const harus = [u.nama1, u.nama2].filter(Boolean).join(' & ').trim().toLowerCase();
+  if (!harus || String(f.get('konfirmasi') || '').trim().toLowerCase() !== harus) return gagal('Nama acara tidak cocok');
+  const n = await hapusSemuaTamu(s.db, id);
+  return berhasil(id, `${n} tamu dihapus`);
+}
+
+export async function tandaiWaAksi(id: number, tamuId: string, jenis: 'undang' | 'ingat'): Promise<void> {
+  const s = await siap();
+  await tandaiWa(s.db, id, tamuId, jenis === 'ingat' ? 'ingat' : 'undang');
   segarkan(id);
-  balik(id, 'tamu', h.ok ? ok('Nomor meja diperbarui') : err(h.alasan));
+}
+
+export async function simpanPesanWa(id: number, f: FormData): Promise<Hasil> {
+  const s = await siap();
+  const undang = cekTemplate(String(f.get('pesan_wa') || ''));
+  if (!undang.ok) return gagal(undang.alasan);
+  const ingat = cekTemplate(String(f.get('pesan_pengingat') || ''));
+  if (!ingat.ok) return gagal(`Pengingat: ${ingat.alasan}`);
+  await s.db.query(`update projects set pesan_wa = $2, pesan_pengingat = $3 where id = $1`, [id, undang.nilai, ingat.nilai]);
+  return berhasil(id, 'Pesan WhatsApp tersimpan');
 }
 
 export async function ubahUcapan(id: number, f: FormData) {
