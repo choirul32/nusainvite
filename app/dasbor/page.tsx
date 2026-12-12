@@ -1,67 +1,156 @@
 import Link from 'next/link';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
-import { ringkasDasbor } from '@/lib/undangan-admin';
+import { buktiMasuk, daftarAcaraDasbor, susunTugas, labelH, type Tugas } from '@/lib/acara-dasbor';
+import { ALASAN_TOLAK, rupiah } from '@/lib/jualan';
+import { lunasiPesanan, tolakBuktiPesanan, terbitkanDariBeranda } from './pesanan/aksi';
+import { Konfirmasi, TolakBukti, FotoBukti } from './_ui/klien';
+import { Chip, ChipStatus, namaPasangan, tanggalPendek } from './_ui/komponen';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Ringkasan — Dashboard' };
+export const metadata = { title: 'Beranda — Dashboard' };
 
-const KARTU: { kunci: 'totalUndangan' | 'terbit' | 'belumLunas' | 'disetujui'; label: string; warna: string }[] = [
-  { kunci: 'totalUndangan', label: 'Undangan', warna: '#14233B' },
-  { kunci: 'terbit', label: 'Terbit', warna: '#1B7A4B' },
-  { kunci: 'belumLunas', label: 'Belum lunas', warna: '#B4533C' },
-  { kunci: 'disetujui', label: 'Disetujui klien', warna: '#2C5FA8' },
-];
-
-export default async function RingkasanDasbor() {
+/* Beranda: daftar "Perlu dikerjakan" urut paling mendesak, satu aksi per kartu.
+   Angka ringkasan dikecilkan di bawah. */
+export default async function Beranda() {
   const s = await sesiAdminBaru();
   if (!s) return null;
-  const r = await ringkasDasbor(s.db);
+  const sekarang = new Date();
+  const [bukti, acara] = await Promise.all([buktiMasuk(s.db), daftarAcaraDasbor(s.db, sekarang)]);
+  const tugas = susunTugas(bukti, acara, sekarang);
+  const aktif = acara.filter((a) => a.kelompok === 'aktif');
 
   return (
     <>
-      <h1 style={{ fontSize: 24, margin: '0 0 6px' }}>Halo, {s.admin.nama || s.admin.email}</h1>
-      <p style={{ color: '#55617A', fontSize: 14, margin: '0 0 22px' }}>
-        Semua isi undangan dikerjakan di sini. Klien hanya menerima link pratinjau untuk disetujui.
-      </p>
-
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
-        {KARTU.map((k) => (
-          <div key={k.kunci} style={{ background: '#fff', border: '1px solid #E4E0D6', borderRadius: 14, padding: '14px 16px' }}>
-            <div style={{ fontSize: 11, letterSpacing: '.08em', color: '#8B98B0' }}>{k.label.toUpperCase()}</div>
-            <div style={{ fontSize: 30, fontWeight: 800, color: k.warna, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
-              {r[k.kunci]}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {r.arsip > 0 ? (
-        <p style={{ color: '#55617A', fontSize: 13, marginTop: 14 }}>
-          {r.arsip} undangan sudah diarsipkan (masa aktif 12 bulan lewat). Datanya tetap tersimpan.
-        </p>
-      ) : null}
-
-      <div style={{ display: 'flex', gap: 10, marginTop: 24, flexWrap: 'wrap' }}>
-        <Link
-          href="/dasbor/undangan"
-          style={{ background: '#14233B', color: '#fff', textDecoration: 'none', padding: '11px 18px', borderRadius: 11, fontSize: 14, fontWeight: 600 }}
-        >
-          Lihat semua undangan
-        </Link>
-        <Link
-          href="/dasbor/undangan/baru"
-          style={{ background: '#F2A93B', color: '#14233B', textDecoration: 'none', padding: '11px 18px', borderRadius: 11, fontSize: 14, fontWeight: 700 }}
-        >
-          Buat undangan baru
-        </Link>
+      <div className="ds-judul">
+        <h1>Perlu dikerjakan</h1>
+        <Link href="/dasbor/undangan/baru" className="ds-tombol ds-tombol-garis">+ Acara</Link>
       </div>
 
-      {r.totalUndangan === 0 ? (
-        <p style={{ marginTop: 26, background: '#fff', border: '1px dashed #C9D0E0', borderRadius: 14, padding: 18, fontSize: 14, color: '#55617A', lineHeight: 1.6 }}>
-          Belum ada undangan. Buat satu, lengkapi isinya, minta klien menyetujui pratinjau, lalu terbitkan.
-          Halaman tamu baru tampil setelah order lunas dan undangan diterbitkan.
-        </p>
-      ) : null}
+      {tugas.length === 0 ? (
+        <p className="ds-kosong">Semua beres. Tidak ada bukti, revisi, atau acara yang perlu ditindak.</p>
+      ) : (
+        <div className="ds-daftar">
+          {tugas.map((t) => <KartuTugas key={kunci(t)} t={t} />)}
+        </div>
+      )}
+
+      <h2 className="ds-bagian">Ringkasan</h2>
+      <div className="ds-angka">
+        <div><small>Acara aktif</small><b>{aktif.length}</b></div>
+        <div><small>Terbit</small><b>{aktif.filter((a) => a.status === 'terbit').length}</b></div>
+        <div><small>Menunggu ACC</small><b>{aktif.filter((a) => a.status === 'menunggu_acc').length}</b></div>
+        <div><small>Belum lunas</small><b>{aktif.filter((a) => !a.lunas).length}</b></div>
+      </div>
     </>
   );
+}
+
+const kunci = (t: Tugas) => (t.jenis === 'bukti' ? `b-${t.bukti.kode}` : `${t.jenis}-${t.acara.projectId}`);
+
+function KartuTugas({ t }: { t: Tugas }) {
+  if (t.jenis === 'bukti') {
+    const b = t.bukti;
+    return (
+      <article className="ds-kartu ds-tugas ds-tugas-bukti">
+        <div className="ds-bukti">
+          <FotoBukti src={`/dasbor/bukti/${encodeURIComponent(b.kode)}`} alt={`Bukti bayar ${b.kode}`} />
+          <div style={{ minWidth: 0 }}>
+            <Chip warna="merah">Bukti bayar masuk</Chip>
+            <div className="ds-nominal" style={{ marginTop: 6 }}>{rupiah(b.harga)}</div>
+            <p className="ds-ket">{b.kode} · {b.nama || '(tanpa nama)'}</p>
+            <p className="ds-ket">{[b.templateNama, waktuLalu(b.dibuatPada)].filter(Boolean).join(' · ')}</p>
+          </div>
+        </div>
+        <div className="ds-aksi">
+          <TolakBukti action={tolakBuktiPesanan.bind(null, b.kode, 'beranda')} kode={b.kode} alasan={ALASAN_TOLAK} />
+          <Konfirmasi
+            action={lunasiPesanan.bind(null, b.kode, 'beranda')}
+            label="✓ Lunas"
+            kelas="ds-tombol-hijau"
+            judul={`Tandai ${b.kode} lunas?`}
+            teks={`Pastikan ${rupiah(b.harga)} sudah masuk ke rekening. Acara dibuat dan klien diminta mengirim data lewat bot.`}
+            labelYa="Ya, lunas"
+          />
+        </div>
+      </article>
+    );
+  }
+
+  const a = t.acara;
+  const editor = (tab?: string) => `/dasbor/undangan/${a.projectId}${tab ? `?tab=${tab}` : ''}`;
+  const tanggal = a.sesiBerikut || a.sesiPertama;
+  const kepala = (
+    <div className="ds-baris" style={{ justifyContent: 'space-between' }}>
+      <h3>{namaPasangan(a)}</h3>
+      <ChipStatus status={a.status} />
+    </div>
+  );
+  const ket = tanggal ? <p className="ds-ket">{tanggalPendek(tanggal)}</p> : null;
+
+  if (t.jenis === 'revisi') {
+    return (
+      <article className="ds-kartu ds-tugas ds-tugas-revisi">
+        <Chip warna="kuning">Revisi dari klien</Chip>
+        <div style={{ marginTop: 8 }}>{kepala}</div>
+        <p className="ds-ket">{a.revisiTerbuka} catatan revisi belum dikerjakan.</p>
+        <div className="ds-aksi">
+          <Link href={editor('persetujuan')} className="ds-tombol ds-tombol-utama">Kerjakan revisi</Link>
+        </div>
+      </article>
+    );
+  }
+
+  if (t.jenis === 'siap_terbit') {
+    return (
+      <article className="ds-kartu ds-tugas ds-tugas-siap_terbit">
+        <Chip warna="hijau">Siap terbit</Chip>
+        <div style={{ marginTop: 8 }}>{kepala}</div>
+        {ket}
+        <p className="ds-ket">Klien sudah menyetujui pratinjau.</p>
+        <div className="ds-aksi">
+          <Konfirmasi
+            action={terbitkanDariBeranda.bind(null, a.projectId)}
+            label="Terbitkan"
+            judul={`Terbitkan ${namaPasangan(a)}?`}
+            teks="Halaman undangan langsung bisa dibuka tamu lewat link."
+            labelYa="Ya, terbitkan"
+          />
+        </div>
+      </article>
+    );
+  }
+
+  if (t.jenis === 'segera') {
+    return (
+      <article className="ds-kartu ds-tugas ds-tugas-segera">
+        <Chip warna="biru">{labelH(t.h)}</Chip>
+        <div style={{ marginTop: 8 }}>{kepala}</div>
+        {ket}
+        <div className="ds-aksi">
+          <Link href={editor('tamu')} className="ds-tombol ds-tombol-garis">Cek tamu &amp; RSVP</Link>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="ds-kartu ds-tugas">
+      <Chip>Data belum lengkap</Chip>
+      <div style={{ marginTop: 8 }}>{kepala}</div>
+      <p className="ds-ket">Kurang: {t.kurang.join(', ')}.</p>
+      <div className="ds-aksi">
+        <Link href={editor(t.kurang[0] === 'nama mempelai' ? 'mempelai' : 'acara')} className="ds-tombol ds-tombol-garis">
+          Lengkapi
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+function waktuLalu(iso: string): string {
+  const menit = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000));
+  if (menit < 60) return `${menit} menit lalu`;
+  const jam = Math.round(menit / 60);
+  if (jam < 24) return `${jam} jam lalu`;
+  return `${Math.round(jam / 24)} hari lalu`;
 }

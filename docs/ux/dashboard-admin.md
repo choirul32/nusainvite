@@ -2,7 +2,7 @@
 
 Hasil grill 2026-12-12. Menggantikan rencana 5 Des 2026 (yang masih menganggap dashboard di Telegram; sekarang dashboard web `/dasbor`, masuk dengan email + sandi).
 
-Status: **belum dikerjakan**.
+Status: **T1 selesai (12 Des 2026, belum di-commit)**; T2 dan T3 belum.
 
 ## Masalah yang diselesaikan
 
@@ -101,3 +101,15 @@ Halaman check-in petugas (scan QR hari H, getar, offline) dirancang di grill ter
 3. **Tamu**: WhatsApp per tamu, tempel massal, edit/hapus, cari/filter, template pesan.
 
 Tiap tahap diuji di lebar HP, lalu ditanyakan ke pemilik sebelum commit/deploy.
+
+## Catatan T1
+
+- Gaya bersama di `app/dasbor/dasbor.css` (kelas `ds-`), komponen di `app/dasbor/_ui/` (`komponen.tsx` server, `klien.tsx` client: menu, toast, dialog).
+- Data beranda/daftar di `lib/acara-dasbor.ts` (tes: `tests/acara-dasbor.test.ts`). "Disetujui" = hash ACC cocok dengan draf sekarang, sama dengan `bolehTerbit`.
+- Pesan `?ok=`/`?err=` kini tampil sebagai toast di semua halaman /dasbor; editor masih punya `<Pesan>` lama (dibuang di T2).
+- Foto bukti lewat `/dasbor/bukti/[kode]` (getFile Telegram, token tidak ke browser).
+- Acara dengan order batal tidak tampil di daftar Acara.
+
+## NEXT (T2)
+
+Editor: kepala ringkas + aksi berikutnya, langkah bercentang, simpan menempel + toast tanpa reload, pratinjau, ACC wajib + "Terbitkan tanpa ACC".

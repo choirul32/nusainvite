@@ -1,104 +1,92 @@
 import Link from 'next/link';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
-import { daftarUndanganAdmin, HARGA } from '@/lib/undangan-admin';
+import { daftarAcaraDasbor, hMinus, labelH, type KelompokAcara } from '@/lib/acara-dasbor';
+import { Chip, ChipStatus, Progres, namaPasangan, tanggalPendek } from '../_ui/komponen';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Undangan — Dashboard' };
+export const metadata = { title: 'Acara — Dashboard' };
 
-const STATUS: Record<string, { label: string; warna: string; latar: string }> = {
-  menunggu_bayar: { label: 'Menunggu bayar', warna: '#8A5B14', latar: '#FCEBC9' },
-  menunggu_verifikasi: { label: 'Menunggu verifikasi', warna: '#8A5B14', latar: '#FCEBC9' },
-  lunas: { label: 'Lunas', warna: '#1B7A4B', latar: '#D5EBDD' },
-  batal: { label: 'Batal', warna: '#8A1F1F', latar: '#FDECEC' },
-};
+const KELOMPOK: { nilai: KelompokAcara; label: string }[] = [
+  { nilai: 'aktif', label: 'Aktif' },
+  { nilai: 'selesai', label: 'Selesai' },
+  { nilai: 'arsip', label: 'Arsip' },
+];
 
-const rupiah = (n: number | null) =>
-  n == null ? '—' : 'Rp' + n.toLocaleString('id-ID');
-
-export default async function DaftarUndangan({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+/* Daftar acara: kartu urut tanggal (terdekat di atas), cari + filter Aktif/Selesai/Arsip. */
+export default async function DaftarAcara({ searchParams }: { searchParams: Promise<{ q?: string; k?: string }> }) {
   const s = await sesiAdminBaru();
   if (!s) return null;
   const p = await searchParams;
+  const kelompok = KELOMPOK.some((k) => k.nilai === p.k) ? (p.k as KelompokAcara) : 'aktif';
   const cari = (p.q || '').trim().toLowerCase();
-  const semua = await daftarUndanganAdmin(s.db);
-  const daftar = cari
-    ? semua.filter((u) => `${u.nama1} ${u.nama2} ${u.klienNama} ${u.slug || ''}`.toLowerCase().includes(cari))
-    : semua;
+  const sekarang = new Date();
+
+  const semua = await daftarAcaraDasbor(s.db, sekarang);
+  const jumlah = Object.fromEntries(KELOMPOK.map((k) => [k.nilai, semua.filter((a) => a.kelompok === k.nilai).length]));
+  const daftar = semua.filter((a) =>
+    a.kelompok === kelompok &&
+    (!cari || `${a.nama1} ${a.nama2} ${a.klienNama} ${a.slug || ''} ${a.orderKode || ''}`.toLowerCase().includes(cari)));
+
+  const href = (k: KelompokAcara) => {
+    const q = new URLSearchParams();
+    if (k !== 'aktif') q.set('k', k);
+    if (p.q) q.set('q', p.q);
+    return q.size ? `/dasbor/undangan?${q}` : '/dasbor/undangan';
+  };
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
-        <h1 style={{ fontSize: 22, margin: 0 }}>Undangan</h1>
-        <span style={{ fontSize: 13, color: '#55617A' }}>{daftar.length} dari {semua.length}</span>
-        <Link
-          href="/dasbor/undangan/baru"
-          style={{ marginLeft: 'auto', background: '#F2A93B', color: '#14233B', textDecoration: 'none', padding: '10px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700 }}
-        >
-          + Buat undangan
-        </Link>
+      <div className="ds-judul">
+        <h1>Acara</h1>
+        <Link href="/dasbor/undangan/baru" className="ds-tombol ds-tombol-utama">+ Acara baru</Link>
       </div>
 
-      <form action="/dasbor/undangan" method="get" style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+      <form action="/dasbor/undangan" method="get" className="ds-cari" role="search">
+        {kelompok !== 'aktif' ? <input type="hidden" name="k" value={kelompok} /> : null}
         <input
+          className="ds-input"
+          type="search"
           name="q"
           defaultValue={p.q || ''}
-          placeholder="Cari nama mempelai, klien, atau slug"
-          style={{ flex: 1, padding: '10px 12px', borderRadius: 10, border: '1.5px solid #C9D0E0', background: '#fff', fontSize: 14 }}
+          placeholder="Cari nama, klien, kode order"
+          aria-label="Cari acara"
         />
-        <button type="submit" style={{ background: '#14233B', color: '#fff', border: 0, borderRadius: 10, padding: '10px 16px', fontSize: 14, cursor: 'pointer' }}>
-          Cari
-        </button>
+        <button type="submit" className="ds-tombol ds-tombol-gelap">Cari</button>
       </form>
 
+      <nav className="ds-saring" aria-label="Saring acara">
+        {KELOMPOK.map((k) => (
+          <Link key={k.nilai} href={href(k.nilai)} aria-current={k.nilai === kelompok ? 'true' : undefined}>
+            {k.label} ({jumlah[k.nilai]})
+          </Link>
+        ))}
+      </nav>
+
       {daftar.length === 0 ? (
-        <p style={{ background: '#fff', border: '1px dashed #C9D0E0', borderRadius: 14, padding: 18, color: '#55617A', fontSize: 14 }}>
-          {cari ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada undangan. Mulai dengan tombol di atas.'}
+        <p className="ds-kosong">
+          {cari ? 'Tidak ada acara yang cocok dengan pencarian.' : kelompok === 'aktif' ? 'Belum ada acara aktif.' : 'Kosong.'}
         </p>
       ) : (
-        <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #E4E0D6', borderRadius: 14 }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
-            <thead>
-              <tr style={{ background: '#F6F7FB', textAlign: 'left' }}>
-                {['Mempelai', 'Klien', 'Slug', 'Order', 'Status', 'Terbit'].map((h) => (
-                  <th key={h} style={{ padding: '11px 14px', fontSize: 11, letterSpacing: '.08em', color: '#55617A', fontWeight: 600 }}>
-                    {h.toUpperCase()}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {daftar.map((u) => {
-                const st = u.diarsipPada ? { label: 'Arsip', warna: '#55617A', latar: '#F0F1F6' } : STATUS[u.orderStatus || ''] || { label: u.orderStatus || '—', warna: '#55617A', latar: '#F0F1F6' };
-                return (
-                  <tr key={u.projectId} style={{ borderTop: '1px solid #F0F1F6' }}>
-                    <td style={{ padding: '12px 14px' }}>
-                      <Link href={`/dasbor/undangan/${u.projectId}`} style={{ color: '#14233B', fontWeight: 600, textDecoration: 'none' }}>
-                        {u.nama1 || '(belum diisi)'} &amp; {u.nama2 || '(belum diisi)'}
-                      </Link>
-                      <div style={{ fontSize: 12, color: '#8B98B0' }}>{u.templateKode}</div>
-                    </td>
-                    <td style={{ padding: '12px 14px', color: '#55617A' }}>{u.klienNama || '—'}</td>
-                    <td style={{ padding: '12px 14px' }}>
-                      <code style={{ fontSize: 12.5, color: '#2C5FA8' }}>/{u.slug || '—'}</code>
-                    </td>
-                    <td style={{ padding: '12px 14px', fontVariantNumeric: 'tabular-nums' }}>
-                      {u.orderKode ? <code style={{ fontSize: 12.5 }}>{u.orderKode}</code> : '—'}
-                      <div style={{ fontSize: 12, color: '#8B98B0' }}>{rupiah(u.orderHarga ?? HARGA)}</div>
-                    </td>
-                    <td style={{ padding: '12px 14px' }}>
-                      <span style={{ background: st.latar, color: st.warna, padding: '3px 9px', borderRadius: 999, fontSize: 12, fontWeight: 600 }}>
-                        {st.label}
-                      </span>
-                    </td>
-                    <td style={{ padding: '12px 14px', color: '#55617A', fontSize: 13 }}>
-                      {u.publishedAt ? new Date(u.publishedAt).toLocaleDateString('id-ID') : '—'}
-                      {u.disetujui ? <div style={{ fontSize: 12, color: '#1B7A4B' }}>disetujui</div> : null}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="ds-daftar">
+          {daftar.map((a) => {
+            const tanggal = a.sesiBerikut || a.sesiPertama;
+            const h = a.sesiBerikut ? hMinus(a.sesiBerikut, sekarang) : null;
+            return (
+              <Link key={a.projectId} href={`/dasbor/undangan/${a.projectId}`} className="ds-kartu">
+                <div className="ds-baris" style={{ justifyContent: 'space-between' }}>
+                  <h2>{namaPasangan(a)}</h2>
+                  <ChipStatus status={a.status} />
+                </div>
+                <div className="ds-baris" style={{ marginTop: 6 }}>
+                  <span className="ds-ket" style={{ margin: 0 }}>{tanggal ? tanggalPendek(tanggal) : 'Tanggal belum diisi'}</span>
+                  {h != null && h >= 0 && a.kelompok === 'aktif' ? <Chip warna={h <= 7 ? 'biru' : undefined}>{labelH(h)}</Chip> : null}
+                  {!a.lunas ? <Chip warna="merah">Belum lunas</Chip> : null}
+                  {a.revisiTerbuka > 0 ? <Chip warna="kuning">{a.revisiTerbuka} revisi</Chip> : null}
+                </div>
+                <Progres acara={a} />
+              </Link>
+            );
+          })}
         </div>
       )}
     </>

@@ -16,6 +16,7 @@ export type BarisPesanan = {
   bukti: boolean;
   dibuatPada: string;
   catatan: string | null;
+  terbit: boolean;
 };
 
 const STATUS_BAYAR = ['menunggu_verifikasi', 'menunggu_bayar', 'lunas', 'batal'];
@@ -30,11 +31,14 @@ export async function daftarPesanan(
     id: string; kode: string; nama: string | null; tg_id: string | null; harga: number | string;
     status: string; template_nama: string | null; template_kode: string | null;
     project_id: string | null; bukti: string | null; dibuat_pada: string; catatan: string | null;
+    terbit: boolean;
   }>(
     `select o.id::text, o.kode, o.nama, o.tg_id::text, o.harga, o.status,
             t.nama as template_nama, t.kode as template_kode,
-            o.project_id::text, o.bukti_file_id as bukti, o.dibuat_pada::text, o.catatan
+            o.project_id::text, o.bukti_file_id as bukti, o.dibuat_pada::text, o.catatan,
+            p.published_at is not null as terbit
        from orders o left join templates t on t.id = o.template_id
+       left join projects p on p.id = o.project_id
       where ($1::text is null or o.status = $1)
       order by (o.status = 'menunggu_verifikasi') desc, (o.status = 'menunggu_bayar') desc,
                o.dibuat_pada desc
@@ -54,6 +58,7 @@ export async function daftarPesanan(
     bukti: Boolean(r.bukti),
     dibuatPada: r.dibuat_pada,
     catatan: r.catatan,
+    terbit: Boolean(r.terbit),
   }));
 }
 
