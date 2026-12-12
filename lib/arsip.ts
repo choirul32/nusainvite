@@ -41,3 +41,18 @@ export async function arsipkanAcaraBasi(
   ).catch(() => undefined);
   return { jumlah: ids.length, ids };
 }
+
+/* Arsip manual dari menu ⋯ editor. Arsip menyembunyikan undangan dari tamu (data tetap);
+   mengeluarkan dari arsip membuatnya tampil lagi selama masa aktif belum lewat. */
+export async function aturArsip(db: Db, projectId: number, arsip: boolean): Promise<boolean> {
+  const r = await db.query<{ id: string }>(
+    `update projects set diarsip_pada = ${arsip ? 'coalesce(diarsip_pada, now())' : 'null'} where id = $1 returning id::text`,
+    [projectId],
+  );
+  if (r.length === 0) return false;
+  await db.query(
+    `insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, $2, 'projects', $1::text, '{"manual":true}'::jsonb)`,
+    [projectId, arsip ? 'acara.arsip' : 'acara.buka_arsip'],
+  );
+  return true;
+}

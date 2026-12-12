@@ -3,7 +3,8 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
-import { ambilAcara, simpanDraft, tambahSesi, ubahSesi, hapusSesi, simpanMusik, hapusMusik } from '@/lib/acara';
+import { ambilAcara, simpanDraft, tambahSesi, ubahSesi, hapusSesi, simpanMusik, hapusMusik, gantiTemplate } from '@/lib/acara';
+import { aturArsip } from '@/lib/arsip';
 import { terbitkanDanSapuMusik } from '@/lib/terbit';
 import { tandaiLunasUndangan, ambilUndanganAdmin } from '@/lib/undangan-admin';
 import { rakitIsi, simpanIsi, batasiIsi, KUNCI_TEKS } from '@/lib/isi';
@@ -11,6 +12,7 @@ import { sembunyikanUcapan, hapusUcapan } from '@/lib/ucapan';
 import { tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, tempelTamu, tandaiWa } from '@/lib/tamu';
 import { cekTemplate } from '@/lib/pesan-wa';
 import { ubahSlug } from '@/lib/slug';
+import { pathMusikSah } from '@/lib/unggah';
 import type { Hasil } from './format';
 
 /* Aksi tulis editor undangan. Aksi simpan MENGEMBALIKAN Hasil (bukan redirect) supaya
@@ -64,11 +66,14 @@ export async function simpanAcaraSesi(id: number, f: FormData): Promise<Hasil> {
     const h = await ubahSesi(s.db, id, { id: String(f.get('sesiId') || ''), ...isi });
     return h.ok ? berhasil(id, 'Sesi tersimpan') : gagal(h.alasan);
   }
-  if (aksi === 'hapus') {
-    const h = await hapusSesi(s.db, id, String(f.get('sesiId') || ''));
-    return h.ok ? berhasil(id, 'Sesi dihapus') : gagal(h.alasan);
-  }
   return gagal('Aksi sesi tidak dikenal');
+}
+
+/* Dipanggil browser setelah toast "Urungkan" lewat (hapus sesi permanen, ikut RSVP-nya). */
+export async function hapusSesiAksi(id: number, sesiId: string): Promise<Hasil> {
+  const s = await siap();
+  const h = await hapusSesi(s.db, id, sesiId);
+  return h.ok ? berhasil(id, 'Sesi dihapus') : gagal(h.alasan);
 }
 
 /* Nama panggilan (layar Mempelai) dan batas RSVP (layar Acara) ada di dua form berbeda
@@ -114,12 +119,23 @@ export async function simpanRekening(id: number, f: FormData): Promise<Hasil> {
   return berhasil(id, 'Amplop tersimpan');
 }
 
+/* Hapus musik hanya melepasnya dari draf; berkasnya tetap di storage supaya Urungkan
+   (pulihkanMusikAksi) bisa memasangnya lagi. */
+export async function hapusMusikAksi(id: number): Promise<Hasil> {
+  const s = await siap();
+  const h = await hapusMusik(s.db, id);
+  return h.ok ? berhasil(id, 'Musik dihapus') : gagal(h.alasan);
+}
+
+export async function pulihkanMusikAksi(id: number, path: string, labelMusik: string): Promise<Hasil> {
+  const s = await siap();
+  if (!pathMusikSah(path) || !path.startsWith(`${id}/`)) return gagal('Musik tidak bisa dikembalikan');
+  const h = await simpanMusik(s.db, id, { path, label: labelMusik });
+  return h.ok ? berhasil(id, 'Musik dikembalikan') : gagal(h.alasan);
+}
+
 export async function simpanMusikAksi(id: number, f: FormData): Promise<Hasil> {
   const s = await siap();
-  if (String(f.get('aksi') || '') === 'hapus') {
-    const h = await hapusMusik(s.db, id);
-    return h.ok ? berhasil(id, 'Musik dihapus') : gagal(h.alasan);
-  }
   /* Unggah musik lewat route handler; di sini hanya label untuk musik yang sudah ada. */
   const path = String(f.get('musik_path') || '');
   if (!path) return gagal('Unggah berkas musik lewat tombol unggah');
@@ -221,4 +237,22 @@ export async function terbitkanUndangan(id: number, tanpaAcc: boolean) {
   segarkan(id);
   revalidatePath('/dasbor/undangan');
   balik(id, null, h.ok ? ok('Undangan diterbitkan') : err(h.alasan));
+}
+
+/* Ganti template (menu ⋯): hanya draft; berlaku untuk tamu setelah ACC + terbit ulang. */
+export async function gantiTemplateAksi(id: number, f: FormData): Promise<Hasil> {
+  const s = await siap();
+  const h = await gantiTemplate(s.db, id, String(f.get('kode') || ''));
+  if (!h.ok) return gagal(h.alasan);
+  revalidatePath('/dasbor/undangan');
+  return berhasil(id, 'Template diganti. Kirim pratinjau ke klien, lalu terbitkan ulang.');
+}
+
+export async function arsipkanAksi(id: number, arsip: boolean) {
+  const s = await siap();
+  const jadi = await aturArsip(s.db, id, arsip);
+  segarkan(id);
+  revalidatePath('/dasbor/undangan');
+  revalidatePath('/dasbor');
+  balik(id, null, jadi ? ok(arsip ? 'Undangan diarsipkan' : 'Undangan dikeluarkan dari arsip') : err('Undangan tidak ditemukan'));
 }

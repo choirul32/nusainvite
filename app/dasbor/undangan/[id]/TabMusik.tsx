@@ -1,8 +1,8 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
-import { simpanMusikAksi } from './aksi';
+import { simpanMusikAksi, hapusMusikAksi, pulihkanMusikAksi } from './aksi';
 import FormUnggah from '../../../_komponen/FormUnggah';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
-import { FormSimpan } from '../../_ui/klien';
+import { FormSimpan, HapusUrungkan } from '../../_ui/klien';
 import { input, label, tombol, Kotak, Judul } from './ui';
 import { teks } from './format';
 
@@ -65,9 +65,12 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
               <input id="label_ada" name="musik_label" defaultValue={teks(draft.musik_label)} maxLength={80} style={input} />
             </div>
           </FormSimpan>
-          <FormSimpan action={simpanMusikAksi.bind(null, id)} label="Hapus musik latar" kelasTombol="ds-tombol-bahaya" selaluAktif konfirmasi="Hapus musik latar undangan ini?">
-            <input type="hidden" name="aksi" value="hapus" />
-          </FormSimpan>
+          <HapusUrungkan
+            label="Hapus musik latar"
+            teks="Musik dihapus"
+            hapus={hapusMusikAksi.bind(null, id)}
+            pulihkan={pulihkanMusikAksi.bind(null, id, draft.musik_path || '', teks(draft.musik_label))}
+          />
         </Kotak>
       ) : null}
     </>

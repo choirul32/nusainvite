@@ -1,6 +1,6 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
-import { simpanDetailAcara, simpanAcaraSesi } from './aksi';
-import { FormSimpan } from '../../_ui/klien';
+import { simpanDetailAcara, simpanAcaraSesi, hapusSesiAksi } from './aksi';
+import { FormSimpan, HapusUrungkan } from '../../_ui/klien';
 import { input, label, Kotak, Judul } from './ui';
 import { nilaiWaktuWib } from './format';
 
@@ -42,7 +42,13 @@ export default function TabAcara({
 
         <div style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
           {sesi.map((s) => (
-            <div key={s.id} style={{ border: '1px solid #F0F1F6', borderRadius: 12, padding: 12 }}>
+            <HapusUrungkan
+              key={s.id}
+              gaya={{ border: '1px solid #F0F1F6', borderRadius: 12, padding: 12 }}
+              label={`Hapus sesi ${s.nama}`}
+              teks={`Sesi ${s.nama} dihapus`}
+              hapus={hapusSesiAksi.bind(null, id, s.id)}
+            >
               <FormSimpan action={simpanAcaraSesi.bind(null, id)} label="Simpan sesi" kelasTombol="ds-tombol-garis" className="ds-form">
                 <input type="hidden" name="aksi" value="ubah" />
                 <input type="hidden" name="sesiId" value={s.id} />
@@ -59,17 +65,7 @@ export default function TabAcara({
                   <input name="lokasi" defaultValue={s.lokasi} maxLength={120} aria-label="Lokasi sesi" style={input} />
                 </div>
               </FormSimpan>
-              <FormSimpan
-                action={simpanAcaraSesi.bind(null, id)}
-                label={`Hapus sesi ${s.nama}`}
-                kelasTombol="ds-tombol-bahaya"
-                selaluAktif
-                konfirmasi={`Hapus sesi ${s.nama}? RSVP dan check-in sesi ini ikut terhapus.`}
-              >
-                <input type="hidden" name="aksi" value="hapus" />
-                <input type="hidden" name="sesiId" value={s.id} />
-              </FormSimpan>
-            </div>
+            </HapusUrungkan>
           ))}
         </div>
 

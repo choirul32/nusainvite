@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setujuiDraft } from './setuju-helper.ts';
-import { ambilAcara, simpanDraft, ubahTema, terbitkan, tambahSesi, hapusSesi } from '../lib/acara.ts';
+import { ambilAcara, simpanDraft, ubahTema, terbitkan, tambahSesi, hapusSesi, gantiTemplate } from '../lib/acara.ts';
+import { aturArsip } from '../lib/arsip.ts';
 import { checkinScope } from '../lib/checkin-scope.ts';
 
 import { siapkanDb } from './bantu.ts';
@@ -100,4 +101,30 @@ test('ubahTema hanya menulis draft dan baru berlaku setelah diterbitkan', async 
   assert.equal((p.terbit as { tema?: string }).tema, undefined, 'published_config tidak disentuh');
   assert.equal((await ubahTema(db, 1, 'ungu' as never)).ok, false);
   assert.equal((await ubahTema(db, 999, 'biru')).ok, false);
+});
+
+test('ganti template hanya mengubah draft; template_kode ikut saat terbit', async () => {
+  await siapkan();
+  await db.query(`insert into templates (kode, nama, harga, aktif) values ('boarding-pass','Boarding Pass',49000,true), ('bunga','Bunga',49000,true), ('mati','Mati',49000,false) on conflict (kode) do update set aktif = excluded.aktif`);
+  await db.query(`update projects set template_kode = 'boarding-pass' where id = 1`);
+  assert.equal((await gantiTemplate(db, 1, 'mati')).ok, false);
+  assert.equal((await gantiTemplate(db, 1, 'tidak-ada')).ok, false);
+  assert.deepEqual(await gantiTemplate(db, 1, 'bunga'), { ok: true });
+  const [sebelum] = await db.query<{ template_kode: string }>(`select template_kode from projects where id = 1`);
+  assert.equal(sebelum.template_kode, 'boarding-pass');
+  await setujuiDraft(db, 1);
+  assert.deepEqual(await terbitkan(db, 1), { ok: true });
+  const [sesudah] = await db.query<{ template_kode: string }>(`select template_kode from projects where id = 1`);
+  assert.equal(sesudah.template_kode, 'bunga');
+});
+
+test('arsip manual menahan terbit dan bisa dibuka lagi', async () => {
+  await siapkan();
+  assert.equal(await aturArsip(db, 1, true), true);
+  await setujuiDraft(db, 1);
+  assert.equal((await terbitkan(db, 1)).ok, false);
+  assert.equal(await aturArsip(db, 1, false), true);
+  const [p] = await db.query<{ diarsip_pada: string | null }>(`select diarsip_pada::text from projects where id = 1`);
+  assert.equal(p.diarsip_pada, null);
+  assert.equal(await aturArsip(db, 999, true), false);
 });

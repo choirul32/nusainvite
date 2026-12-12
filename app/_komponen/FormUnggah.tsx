@@ -1,11 +1,14 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { tampilkanToast } from '../dasbor/_ui/klien';
 
 /* Form unggah berkas dengan umpan balik "Mengunggah… n%".
    Form dikirim lewat XMLHttpRequest supaya progres unggah bisa dibaca. Route unggah
-   membalas redirect 303 ke dashboard dengan pesan ok/err, jadi setelah selesai kita
-   ikuti URL akhirnya (responseURL) agar pesan status tetap tampil. */
+   membalas redirect 303 ke dashboard dengan ?ok=/?err=. Halaman tidak dimuat ulang:
+   pesannya dibaca dari URL akhir (responseURL) dan tampil sebagai toast, lalu data
+   disegarkan lewat router.refresh() supaya posisi layar tetap. */
 export default function FormUnggah({
   aksi,
   children,
@@ -28,6 +31,9 @@ export default function FormUnggah({
   catatan?: React.ReactNode;
 }) {
   const acuan = useRef<HTMLFormElement>(null);
+  const router = useRouter();
+  /* Dinaikkan setelah unggah berhasil: isi form (pemilih berkas + pratinjaunya) dipasang ulang kosong. */
+  const [putaran, setPutaran] = useState(0);
   const [sedang, setSedang] = useState(false);
   const [persen, setPersen] = useState(0);
   const [menyimpan, setMenyimpan] = useState(false);
@@ -59,12 +65,22 @@ export default function FormUnggah({
        Tanpa fase ini, tombol terlihat menggantung di 99% tanpa penjelasan. */
     xhr.upload.onload = () => setMenyimpan(true);
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 400 && xhr.responseURL) {
-        window.location.assign(xhr.responseURL);
-        return;
-      }
       setSedang(false);
       setMenyimpan(false);
+      if (xhr.status >= 200 && xhr.status < 400 && xhr.responseURL) {
+        const q = new URL(xhr.responseURL).searchParams;
+        const salah = q.get('err');
+        if (salah) {
+          /* Gagal: berkas pilihan dibiarkan supaya bisa langsung dicoba lagi. */
+          setGalat(salah);
+          tampilkanToast(salah, true);
+          return;
+        }
+        tampilkanToast(q.get('ok') || 'Tersimpan');
+        setPutaran((n) => n + 1);
+        router.refresh();
+        return;
+      }
       setGalat(`Gagal mengunggah (kode ${xhr.status}). Coba lagi.`);
     };
     xhr.onerror = () => {
@@ -83,7 +99,7 @@ export default function FormUnggah({
 
   return (
     <form ref={acuan} action={aksi} method="post" encType="multipart/form-data" style={gaya} onSubmit={kirim}>
-      {children}
+      <Fragment key={putaran}>{children}</Fragment>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <button
           type="submit"

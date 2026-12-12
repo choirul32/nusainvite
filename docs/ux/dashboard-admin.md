@@ -128,7 +128,15 @@ Tiap tahap diuji di lebar HP, lalu ditanyakan ke pemilik sebelum commit/deploy.
 - Kotak "Pengingat tamu" lama (salin daftar + batas 3 hari) dan rute `pengingat/` dibuang dari dashboard; `lib/pengingat.ts` tetap dipakai bot.
 - Tempel massal: kuota bawaan 2, nama yang sudah ada dilewati, maks. 300 baris.
 
+## Catatan sisa T2 (12 Des 2026)
+
+- Unggah tanpa muat ulang: `FormUnggah` membaca `?ok=`/`?err=` dari URL akhir redirect, menampilkan toast, memasang ulang isi form (pemilih berkas kosong), lalu `router.refresh()`. Gagal = berkas tetap terpilih.
+- `HapusUrungkan` (`_ui/klien.tsx`): dengan `pulihkan` → hapus langsung + Urungkan memulihkan (musik: berkas tetap di storage, `pulihkanMusikAksi` memasangnya lagi). Tanpa `pulihkan` → item disembunyikan, server baru menghapus saat toast hilang tanpa Urungkan (sesi: hapus permanen ikut RSVP). Toast menjalankan `lalu` saat habis waktu, diketuk, diganti toast lain, unmount, atau `pagehide` (upaya terbaik; bila tab mati mendadak, sesi tidak terhapus).
+- Menu ⋯: "Ganti template" (`?tab=template`, `gantiTemplate` → hanya `draft.tema`, butuh ACC ulang; `terbitkan` kini menyalin `draft.tema` ke `projects.template_kode` bila template aktif) dan "Arsipkan / Keluarkan dari arsip" (`aturArsip` di `lib/arsip.ts`, dialog konfirmasi). Tes di `tests/acara.test.ts`.
+- Belum dicek di browser: server dev lain sedang jalan di port 3100 (Next menolak server kedua di folder yang sama).
+
 ## NEXT
 
+- Cek di browser: unggah foto/musik (toast, tanpa muat ulang), hapus sesi + Urungkan, hapus musik + Urungkan, ganti template, arsip.
 - Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
-- Sisa T2: unggah foto/musik tanpa muat ulang, hapus sesi/musik pakai Urungkan, arsip & ganti template di menu ⋯.
+- Berkas musik yang dihapus (tanpa diurungkan) tetap tersisa di storage; perlu sapuan berkala.

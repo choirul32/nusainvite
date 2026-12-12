@@ -115,9 +115,11 @@ export async function terbitkan(
     if (!opsi.olehAdmin) return { ok: false, alasan: 'klien belum menyetujui versi draft ini — kirim pratinjau dulu' };
   }
 
+  /* Template ikut terbit: ganti template hanya mengubah draft.tema (lihat gantiTemplate). */
   await db.query(
     `update projects
         set published_config = draft_config,
+            template_kode = coalesce((select t.kode from templates t where t.kode = draft_config->>'tema' and t.aktif), template_kode),
             published_at = coalesce(published_at, now()),
             expires_at = coalesce(expires_at, now() + interval '12 months')
       where id = $1`,
@@ -187,6 +189,22 @@ export async function ubahTema(db: Db, projectId: number, tema: 'boarding' | 'bi
     [projectId, JSON.stringify(draft)]);
   await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.tema', 'projects', $1::text, $2::text::jsonb)`,
     [projectId, JSON.stringify({ tema })]);
+  return { ok: true };
+}
+
+/* Ganti template dari dashboard. Hanya draft (tema): tamu melihat template baru setelah
+   terbit ulang, dan draft yang berubah otomatis meminta ACC klien lagi. */
+export async function gantiTemplate(db: Db, projectId: number, kode: string): Promise<HasilSimpan> {
+  const [t] = await db.query<{ kode: string }>(`select kode from templates where kode = $1 and aktif`, [kode]);
+  if (!t) return { ok: false, alasan: 'template tidak dikenal' };
+  const [p] = await db.query<{ id: string }>(
+    `update projects set draft_config = coalesce(draft_config, '{}'::jsonb) || jsonb_build_object('tema', $2::text)
+      where id = $1 returning id::text`,
+    [projectId, t.kode],
+  );
+  if (!p) return { ok: false, alasan: 'acara tidak ditemukan' };
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id, detail) values ($1::bigint, 'acara.template', 'projects', $1::text, $2::text::jsonb)`,
+    [projectId, JSON.stringify({ kode: t.kode })]);
   return { ok: true };
 }
 

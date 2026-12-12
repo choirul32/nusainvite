@@ -26,7 +26,9 @@ import TabTamu from './TabTamu';
 import TabPetugas from './TabPetugas';
 import TabUcapan from './TabUcapan';
 import TabPersetujuan from './TabPersetujuan';
-import { simpanSlug, tandaiLunas, terbitkanUndangan } from './aksi';
+import { simpanSlug, tandaiLunas, terbitkanUndangan, gantiTemplateAksi, arsipkanAksi } from './aksi';
+import { daftarTerdaftar } from '@/app/u/_template/index';
+import '@/app/u/_template/daftar';
 import { input, label, Kotak, Judul } from './ui';
 
 export const dynamic = 'force-dynamic';
@@ -45,6 +47,7 @@ const LAYAR = {
   persetujuan: 'Pratinjau & ACC',
   terbit: 'Terbit',
   alamat: 'Alamat undangan',
+  template: 'Template',
   tamu: 'Tamu',
   petugas: 'Petugas',
   ucapan: 'Ucapan',
@@ -333,7 +336,27 @@ function MenuLagi({ projectId, u, linkPublik }: {
         {linkPublik ? <a href={linkPublik} target="_blank" rel="noopener">Buka halaman tamu ↗</a> : null}
         <Link href={`/dasbor/undangan/${projectId}?tab=alamat`}>Ganti alamat (/{u.slug || '…'})</Link>
         <Link href={`/dasbor/undangan/${projectId}?tab=persetujuan`}>Pratinjau & ACC</Link>
+        <Link href={`/dasbor/undangan/${projectId}?tab=template`}>Ganti template</Link>
         <Link href={`/dasbor/undangan/${projectId}?tab=terbit`}>Status terbit</Link>
+        {u.diarsipPada ? (
+          <Konfirmasi
+            action={arsipkanAksi.bind(null, projectId, false)}
+            label="Keluarkan dari arsip"
+            judul="Keluarkan dari arsip?"
+            teks="Undangan tampil lagi untuk tamu bila sudah terbit dan masa aktifnya belum lewat."
+            labelYa="Keluarkan"
+            kelas="ds-tombol-garis"
+          />
+        ) : (
+          <Konfirmasi
+            action={arsipkanAksi.bind(null, projectId, true)}
+            label="Arsipkan"
+            judul="Arsipkan undangan ini?"
+            teks="Tamu tidak bisa membuka undangan lagi. Data tetap tersimpan dan bisa dikeluarkan dari arsip kapan saja."
+            labelYa="Arsipkan"
+            kelas="ds-tombol-bahaya"
+          />
+        )}
       </div>
     </details>
   );
@@ -455,6 +478,32 @@ async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u, a, keadaan, l
           </FormSimpan>
         </Kotak>
       );
+
+    case 'template': {
+      const aktif = await s.db.query<{ kode: string; nama: string }>(`select kode, nama from templates where aktif order by id`);
+      const terpakai = a.draft.tema === 'biru' ? 'boarding-pass' : a.draft.tema || u.templateKode;
+      const ada = new Set(daftarTerdaftar().map((t) => t.kode));
+      const pilihan = aktif.filter((t) => ada.has(t.kode));
+      return (
+        <Kotak>
+          <Judul sub={`Tamu masih melihat template ${u.templateKode} sampai undangan diterbitkan ulang. Template baru mengubah draf, jadi klien perlu ACC lagi.`}>
+            Template undangan
+          </Judul>
+          <FormSimpan action={gantiTemplateAksi.bind(null, projectId)} label="Pakai template ini" className="ds-form">
+            <div className="ds-pilihan" role="radiogroup" aria-label="Template">
+              {pilihan.map((t) => (
+                <label key={t.kode}>
+                  <input type="radio" name="kode" value={t.kode} defaultChecked={t.kode === terpakai} required />
+                  {t.nama}
+                  {t.kode === terpakai ? <span className="ds-ket"> · dipakai draf</span> : null}
+                  <Link href={`/dasbor/template?kode=${t.kode}`} target="_blank" className="ds-ket" style={{ marginLeft: 'auto' }}>Lihat ↗</Link>
+                </label>
+              ))}
+            </div>
+          </FormSimpan>
+        </Kotak>
+      );
+    }
 
     case 'tamu': {
       const [tamu, [pesan]] = await Promise.all([
