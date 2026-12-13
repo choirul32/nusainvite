@@ -10,16 +10,16 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
-  title: { default: 'Nusainvite — Undangan Boarding Pass', template: '%s · Nusainvite' },
-  description: 'Undangan pernikahan berkonsep boarding pass, dikelola lewat Telegram.',
+  title: { default: 'Nusainvite — Undangan Pernikahan Digital', template: '%s · Nusainvite' },
+  description: 'Undangan pernikahan digital yang dikelola lewat Telegram: tamu RSVP, check-in dengan QR, dan desain bisa dipilih sesuai acara.',
   applicationName: 'Nusainvite',
   openGraph: {
-    title: 'Nusainvite — Undangan Boarding Pass',
-    description: 'Undangan pernikahan berkonsep boarding pass, dikelola lewat Telegram.',
+    title: 'Nusainvite — Undangan Pernikahan Digital',
+    description: 'Undangan pernikahan digital yang dikelola lewat Telegram: tamu RSVP, check-in dengan QR, dan desain bisa dipilih sesuai acara.',
     type: 'website',
     locale: 'id_ID',
     siteName: 'Nusainvite',
-    images: [{ url: '/og', width: 1200, height: 630, alt: 'Nusainvite — undangan boarding pass' }],
+    images: [{ url: '/og', width: 1200, height: 630, alt: 'Nusainvite — undangan pernikahan digital' }],
   },
   twitter: { card: 'summary_large_image', images: ['/og'] },
   robots: { index: false, follow: false },

@@ -10,7 +10,32 @@ import { templateUntuk } from '@/app/u/_template/index';
 import '@/app/u/_template/daftar';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Pratinjau undangan', robots: { index: false, follow: false } };
+
+/* Pratinjau klien juga dibagikan lewat WhatsApp, jadi metanya harus lengkap.
+   openGraph tidak diwarisi dari layout — images wajib ditulis ulang. */
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const { token } = await params;
+  const dasar: Metadata = { title: 'Pratinjau undangan', robots: { index: false, follow: false } };
+  if (!dbSiap()) return dasar;
+  const a = await acaraDariTokenPratinjau(await getDb(), token).catch(() => null);
+  if (!a) return dasar;
+  const konf = a.draft ?? a.terbit;
+  const nama = [konf?.nama1, konf?.nama2].filter(Boolean).join(' & ');
+  const gambar = `/og${nama ? `?${new URLSearchParams({ nama, label: 'Pratinjau' })}` : ''}`;
+  return {
+    ...dasar,
+    description: `Pratinjau undangan ${nama}. Mohon periksa lalu setujui atau minta revisi.`,
+    openGraph: {
+      title: `Pratinjau undangan ${nama}`,
+      description: 'Mohon periksa undangan Anda, lalu setujui atau minta revisi.',
+      type: 'website',
+      locale: 'id_ID',
+      siteName: 'Nusainvite',
+      images: [{ url: gambar, width: 1200, height: 630, alt: `Pratinjau undangan ${nama}` }],
+    },
+    twitter: { card: 'summary_large_image', images: [gambar] },
+  };
+}
 
 type Params = {
   params: Promise<{ token: string }>;

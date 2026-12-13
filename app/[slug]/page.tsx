@@ -45,10 +45,33 @@ export async function generateMetadata({ params, searchParams }: Params): Promis
   const h = await muat(slug, { to });
   if (!h) return { title: 'Undangan tidak ditemukan', robots: { index: false, follow: false } };
   const nama = [h.props.acara.nama1, h.props.acara.nama2].filter(Boolean).join(' & ');
+  const tanggal = h.props.sesi?.[0]?.waktuTeks || '';
+  /* openGraph di Next TIDAK diwarisi sebagian: begitu segmen ini mendefinisikan
+     openGraph, images/description dari layout ikut hilang. Karena itu semuanya
+     ditulis ulang di sini — kalau tidak, pratinjau tautan tamu jadi kosong. */
+  const og = new URLSearchParams();
+  if (nama) og.set('nama', nama);
+  if (tanggal) og.set('tanggal', tanggal);
+  const label = templateUntuk(h.templateKode)?.nama;
+  if (label) og.set('label', label);
+  const gambar = `/og${og.toString() ? `?${og}` : ''}`;
+  const deskripsi = h.props.tamu
+    ? `Undangan untuk ${h.props.tamu.nama}${tanggal ? ` · ${tanggal}` : ''}.`
+    : `Undangan pernikahan ${nama || ''}${tanggal ? ` · ${tanggal}` : ''}. Kami menantikan kehadiran Anda.`;
   return {
     title: nama ? `${nama} — Undangan` : 'Undangan Pernikahan',
-    description: h.props.tamu ? `Undangan untuk ${h.props.tamu.nama}.` : 'Kami menantikan kehadiran Anda di hari bahagia kami.',
-    openGraph: { title: nama || 'Undangan Pernikahan', type: 'website' },
+    description: deskripsi,
+    alternates: { canonical: `/${slug}` },
+    openGraph: {
+      title: nama || 'Undangan Pernikahan',
+      description: deskripsi,
+      type: 'website',
+      locale: 'id_ID',
+      siteName: 'Nusainvite',
+      url: `/${slug}`,
+      images: [{ url: gambar, width: 1200, height: 630, alt: nama ? `Undangan ${nama}` : 'Undangan pernikahan' }],
+    },
+    twitter: { card: 'summary_large_image', images: [gambar] },
     robots: { index: true, follow: true },
   };
 }
