@@ -3,6 +3,8 @@ import { getDb, dbSiap } from '@/lib/db';
 import { ambilPublik } from '@/lib/undangan-publik';
 import { alirkanBerkas } from '@/lib/storage';
 import { pathFotoSah } from '@/lib/unggah';
+import { templateUntuk } from '@/app/u/_template/index';
+import '@/app/u/_template/daftar';
 
 /* Kartu pratinjau undangan: foto sampul asli milik klien + nama, tanggal, label template.
    Foto diambil langsung dari storage lewat alirkanBerkas (bukan fetch HTTP ke domain
@@ -44,7 +46,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const nama = [h.props.acara.nama1, h.props.acara.nama2].filter(Boolean).join(' & ') || 'Undangan Pernikahan';
   const tanggal = h.props.sesi?.[0]?.waktuTeks || '';
   const { uri: foto } = await siapkanFoto(h.props.acara.fotoSampul || null);
-  const label = (h.templateKode || '').replace(/-/g, ' ').toUpperCase();
+  const label = (templateUntuk(h.templateKode)?.nama || h.templateKode || '').toUpperCase();
   const domain = asal.replace(/^https?:\/\//, '');
 
   const kartu = (
@@ -56,7 +58,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           alt=""
           width={1200}
           height={630}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 22%' }}
         />
       ) : null}
       {foto ? (
@@ -64,7 +66,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, rgba(10,16,28,0.08) 0%, rgba(10,16,28,0.32) 42%, rgba(10,16,28,0.88) 100%)',
+            background: 'linear-gradient(180deg, rgba(10,16,28,0.10) 0%, rgba(10,16,28,0.30) 40%, rgba(10,16,28,0.90) 100%)',
           }}
         />
       ) : null}
