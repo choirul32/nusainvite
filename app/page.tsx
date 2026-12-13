@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Katalog template — Nusainvite',
-  description: 'Pilih desain undangan pernikahan digital: boarding pass, tiket konser, dan surat cinta. Setiap kartu bisa langsung dipreview.',
+  description: 'Katalog undangan pernikahan digital Nusainvite: pilih desain, lihat contohnya langsung, lalu pesan lewat Telegram.',
 };
 
 type Kartu = {

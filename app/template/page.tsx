@@ -6,7 +6,7 @@ import { rupiah } from '@/lib/jualan';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Paket & contoh undangan — Nusainvite',
-  description: 'Tiga paket undangan pernikahan digital: boarding pass, biru klasik, dan bunga. Lihat contohnya sebelum memesan.',
+  description: 'Paket undangan pernikahan digital Nusainvite: harga, isi paket, dan contoh desain yang bisa dibuka langsung.',
 };
 
 /* Katalog publik (rencana v3 fase 3.6): calon klien bisa melihat paket dan membuka
