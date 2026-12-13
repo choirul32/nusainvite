@@ -50,18 +50,15 @@ export async function generateMetadata({ params, searchParams }: Params): Promis
   /* openGraph di Next TIDAK diwarisi sebagian: begitu segmen ini mendefinisikan
      openGraph, images/description dari layout ikut hilang. Karena itu semuanya
      ditulis ulang di sini — kalau tidak, pratinjau tautan tamu jadi kosong. */
-  const og = new URLSearchParams();
-  if (nama) og.set('nama', nama);
-  if (tanggal) og.set('tanggal', tanggal);
-  const label = templateUntuk(h.templateKode)?.nama;
-  if (label) og.set('label', label);
   /* URL absolut mengikuti domain yang dipakai pengunjung (nusainvite.web.id atau
      domain Vercel), bukan APP_URL yang bisa ketinggalan saat domain berganti. */
   const hd = await headers();
   const host = hd.get('x-forwarded-host') || hd.get('host') || 'www.nusainvite.web.id';
   const proto = hd.get('x-forwarded-proto') || 'https';
   const asal = `${proto}://${host}`;
-  const gambar = `${asal}/og${og.toString() ? `?${og}` : ''}`;
+  /* Pratinjau memakai tangkapan layar undangan aslinya (desain + foto klien).
+     Rute itu punya fallback ke kartu teks /og bila layanan screenshot gagal. */
+  const gambar = `${asal}/og/undangan/${slug}`;
   const deskripsi = h.props.tamu
     ? `Undangan untuk ${h.props.tamu.nama}${tanggal ? ` · ${tanggal}` : ''}.`
     : `Undangan pernikahan ${nama || ''}${tanggal ? ` · ${tanggal}` : ''}. Kami menantikan kehadiran Anda.`;
