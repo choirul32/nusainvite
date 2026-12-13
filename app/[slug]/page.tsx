@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
@@ -54,21 +55,27 @@ export async function generateMetadata({ params, searchParams }: Params): Promis
   if (tanggal) og.set('tanggal', tanggal);
   const label = templateUntuk(h.templateKode)?.nama;
   if (label) og.set('label', label);
-  const gambar = `/og${og.toString() ? `?${og}` : ''}`;
+  /* URL absolut mengikuti domain yang dipakai pengunjung (nusainvite.web.id atau
+     domain Vercel), bukan APP_URL yang bisa ketinggalan saat domain berganti. */
+  const hd = await headers();
+  const host = hd.get('x-forwarded-host') || hd.get('host') || 'www.nusainvite.web.id';
+  const proto = hd.get('x-forwarded-proto') || 'https';
+  const asal = `${proto}://${host}`;
+  const gambar = `${asal}/og${og.toString() ? `?${og}` : ''}`;
   const deskripsi = h.props.tamu
     ? `Undangan untuk ${h.props.tamu.nama}${tanggal ? ` · ${tanggal}` : ''}.`
     : `Undangan pernikahan ${nama || ''}${tanggal ? ` · ${tanggal}` : ''}. Kami menantikan kehadiran Anda.`;
   return {
     title: nama ? `${nama} — Undangan` : 'Undangan Pernikahan',
     description: deskripsi,
-    alternates: { canonical: `/${slug}` },
+    alternates: { canonical: `${asal}/${slug}` },
     openGraph: {
       title: nama || 'Undangan Pernikahan',
       description: deskripsi,
       type: 'website',
       locale: 'id_ID',
       siteName: 'Nusainvite',
-      url: `/${slug}`,
+      url: `${asal}/${slug}`,
       images: [{ url: gambar, width: 1200, height: 630, alt: nama ? `Undangan ${nama}` : 'Undangan pernikahan' }],
     },
     twitter: { card: 'summary_large_image', images: [gambar] },
