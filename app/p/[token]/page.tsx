@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDb, dbSiap } from '@/lib/db';
@@ -21,7 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   if (!a) return dasar;
   const konf = a.draft ?? a.terbit;
   const nama = [konf?.nama1, konf?.nama2].filter(Boolean).join(' & ');
-  const gambar = `/og${nama ? `?${new URLSearchParams({ nama, label: 'Pratinjau' })}` : ''}`;
+  const hd = await headers();
+  const host = hd.get('x-forwarded-host') || hd.get('host') || 'www.nusainvite.web.id';
+  const asal = `${hd.get('x-forwarded-proto') || 'https'}://${host}`;
+  const gambar = `${asal}/og${nama ? `?${new URLSearchParams({ nama, label: 'Pratinjau' })}` : ''}`;
   return {
     ...dasar,
     description: `Pratinjau undangan ${nama}. Mohon periksa lalu setujui atau minta revisi.`,
