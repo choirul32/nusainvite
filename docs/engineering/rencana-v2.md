@@ -25,7 +25,7 @@ dan tes hijau — tidak ada tahap yang meninggalkan kode setengah jadi.
 | 3.3 | Notifikasi admin ke Telegram | ⬜ belum |
 | 3.4 | Petugas lewat link akses per acara + scan QR | ⬜ belum |
 | 3.5 | Arsip otomatis 12 bulan | ⬜ belum |
-| 3.6 | Katalog publik + demo | ⬜ belum |
+| 3.6 | Katalog publik + demo | ✅ selesai — katalog statis di `app/page.tsx` + `/template` + `/demo/<kode>` (data contoh, bukan seed DB); `tests/katalog-template.test.ts` |
 | 3.7 | `/app` jadi read-only | ⬜ belum |
 
 Catatan pelaksanaan:

@@ -23,6 +23,29 @@ Cara render ulang: `scripts/video/README.md` bagian "Video per template".
 
 CTA sengaja tanpa harga & tanpa "link di bio" supaya bisa dipakai di semua sosmed. Audio: musik & efek suara asli template (Boarding Pass: `biru-senja.mp3`) + VO edge-tts `id-ID-GadisNeural`. Hashtag sama dengan Video 1.
 
+## Rencana 14 hari organik (grill 12 Des 2026)
+
+**Strategi**
+- Organik dulu untuk mencari order. Iklan (Video 2) dan B2B (Video 3) **ditunda**; Video 2 dibuat setelah hook terbaik diketahui, Video 3 setelah ada klien pertama sebagai bukti.
+- Akun TikTok **bisnis baru** Nusainvite. Link bio mengarah ke **landing + demo**.
+- **1 video/hari × 14 hari**: hari 1–4 memakai 4 video yang sudah ada di `release/promo/`, hari 5–14 memakai 10 video baru. Jam posting yang disarankan 19.00–21.00 WIB.
+- Ukuran dari **TikTok Analytics saja**: klik link bio, views, rata-rata durasi tonton, DM/komentar yang bertanya. Kunjungan demo tidak terukur karena landing belum punya analitik (sudah diputuskan, bukan kelalaian).
+
+**Produksi 10 video baru**
+- Semua dirender lewat script, tidak ada rekaman manual.
+- Visual: rekaman layar di dalam **bingkai HP + tanda tap animasi** (gaya tangan asli dilepas).
+- Video perbandingan: **mockup undangan generik buatan sendiri**, tanpa screenshot kompetitor.
+- Video di balik layar: **mockup chat Telegram** dirender HTML, harus sesuai alur bot asli.
+- Audio: VO edge-tts `id-ID-GadisNeural` + musik template. Sound trending opsional, ditambahkan sendiri saat upload.
+- Durasi **15–20 detik**. Harga Rp49.000 di end card dan caption (render ulang kalau harga berubah).
+- Pembagian: **3 pamer fitur · 3 POV tamu · 2 perbandingan · 2 di balik layar**.
+- Nama pasangan sama dengan data demo template yang sudah ada.
+
+**NEXT**
+1. [ ] Tambah VO edge-tts ke Video 1 (`tiktok-organik-30s.mp4`) supaya 4 video siap diposting.
+2. [ ] Tulis naskah 10 video + jadwal 14 hari + caption per video di dokumen ini, untuk direview.
+3. [ ] Bangun mockup bingkai HP + chat Telegram + undangan generik di `scripts/video/`, lalu render 2–3 video per batch.
+
 ## Format semua video
 
 - Resolusi: 1080 × 1920 (9:16)
