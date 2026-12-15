@@ -23,7 +23,7 @@ export function slugSah(slug: string): boolean {
    supaya tidak menutupi halaman aplikasi. */
 export const TERPAKAI = new Set([
   'app', 'api', 'masuk', 'dasbor', 'p', 'u', 'c', 's', 'status', 'privasi', 'syarat',
-  'og', 'ikon', 'template', 'admin', 'www', 'preview', 'pratinjau', 'petugas', 'tamu',
+  'og', 'ikon', 'template', 'admin', 'www', 'preview', 'pratinjau', 'petugas', 'tamu', 'demo',
   '_next', 'favicon.ico', 'robots.txt', 'sitemap.xml',
 ]);
 

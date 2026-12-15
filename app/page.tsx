@@ -15,8 +15,9 @@ type Kartu = {
   ciri: string[];
 };
 
-/* Katalog statis: hanya template yang punya demo mandiri di public/.
-   Template baru cukup ditambah di sini setelah halamannya tersedia. */
+/* Katalog statis: template yang punya demo mandiri di public/, atau template React yang
+   didemokan lewat /demo/<kode> (data contoh). Template baru ditambah di sini setelah
+   halamannya tersedia. */
 const TEMPLATE: Kartu[] = [
   {
     kode: 'biru-senja',
@@ -81,6 +82,15 @@ const TEMPLATE: Kartu[] = [
     orientasi: 'Portrait',
     ciri: ['Lorong 3D', 'Paralaks giroskop', 'Amplop digital'],
   },
+  {
+    kode: 'jawa',
+    nama: 'Jawa Klasik',
+    deskripsi: 'Nuansa keraton: foto sampul di dalam gunungan, joglo dan pegunungan, foto mempelai berbingkai lengkung. Marun, krem, dan emas.',
+    gambar: '/preview/jawa.png',
+    demo: '/demo/jawa',
+    orientasi: 'Geser',
+    ciri: ['Gunungan wayang', 'Pola kawung', 'Ringan dibuka'],
+  },
 ];
 
 export default function Katalog() {
@@ -142,7 +152,7 @@ export default function Katalog() {
           <div className="kt-eyebrow">NUSAINVITE · KATALOG</div>
           <h1>Pilih desain undanganmu.</h1>
           <p>
-            Tiga template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
+            Template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
             tautan tamu, RSVP per sesi, dan QR check-in yang sama.
           </p>
         </div>
