@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { buatUndangan, HARGA } from '@/lib/undangan-admin';
 import { daftarTemplate } from '@/lib/pesanan';
+import { PilihTemplate } from '../../_ui/klien';
 import TombolProses from '../../../_komponen/TombolProses';
 
 export const dynamic = 'force-dynamic';
@@ -56,29 +57,25 @@ export default async function BuatUndangan({ searchParams }: {
       <form action={simpan} style={{ display: 'grid', gap: 14, maxWidth: 520, background: '#fff', border: '1px solid #E4E0D6', borderRadius: 14, padding: 18 }}>
         <div>
           <label htmlFor="klienNama" style={labelKecil}>NAMA KLIEN / PEMESAN</label>
-          <input id="klienNama" name="klienNama" required maxLength={80} placeholder="Rani" style={input} />
+          <input id="klienNama" name="klienNama" autoComplete="off" required maxLength={80} placeholder="Rani" style={input} />
         </div>
         <div>
           <label htmlFor="klienWa" style={labelKecil}>NOMOR WHATSAPP KLIEN (OPSIONAL)</label>
-          <input id="klienWa" name="klienWa" maxLength={20} placeholder="08123456789" style={input} />
+          <input id="klienWa" name="klienWa" type="tel" inputMode="tel" autoComplete="off" maxLength={20} placeholder="08123456789" style={input} />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           <div>
             <label htmlFor="nama1" style={labelKecil}>NAMA MEMPELAI 1</label>
-            <input id="nama1" name="nama1" required maxLength={60} placeholder="Rani" style={input} />
+            <input id="nama1" name="nama1" autoComplete="off" required maxLength={60} placeholder="Rani" style={input} />
           </div>
           <div>
             <label htmlFor="nama2" style={labelKecil}>NAMA MEMPELAI 2</label>
-            <input id="nama2" name="nama2" required maxLength={60} placeholder="Dimas" style={input} />
+            <input id="nama2" name="nama2" autoComplete="off" required maxLength={60} placeholder="Dimas" style={input} />
           </div>
         </div>
         <div>
           <label htmlFor="templateKode" style={labelKecil}>TEMPLATE</label>
-          <select id="templateKode" name="templateKode" style={input} defaultValue="boarding-pass">
-            {templates.map((t) => (
-              <option key={t.kode} value={t.kode}>{t.nama} — {t.deskripsi || ''}</option>
-            ))}
-          </select>
+          <PilihTemplate templates={templates} awal="boarding-pass" gaya={input} />
         </div>
         <TombolProses
           gaya={{

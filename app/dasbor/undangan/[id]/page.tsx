@@ -16,7 +16,7 @@ import {
   type AksiBerikut, type KeadaanEditor, type Langkah,
 } from '@/lib/acara-dasbor';
 import { ChipStatus, Chip, namaPasangan } from '../../_ui/komponen';
-import { FormSimpan, Konfirmasi, Pratinjau, TombolSalin } from '../../_ui/klien';
+import { FormNatif, FormSimpan, Konfirmasi, TombolNatif, Pratinjau, TombolSalin } from '../../_ui/klien';
 import TabMempelai from './TabMempelai';
 import TabAcara from './TabAcara';
 import TabGaleri from './TabGaleri';
@@ -268,9 +268,9 @@ function KartuAksi({ aksi, projectId, keadaan, linkPublik, orderKode }: {
         ? 'Isi berubah sejak pratinjau terakhir. Kirim ulang supaya klien meng-ACC versi ini.'
         : 'Isi wajib sudah lengkap. Kirim pratinjau ke klien untuk di-ACC.';
       tombol = (
-        <form action={`/dasbor/undangan/${projectId}/kirim-pratinjau`} method="post">
-          <button type="submit" className="ds-tombol ds-tombol-utama">{aksi.ulang ? 'Kirim ulang pratinjau' : 'Kirim pratinjau ke klien'}</button>
-        </form>
+        <FormNatif action={`/dasbor/undangan/${projectId}/kirim-pratinjau`}>
+          <TombolNatif>{aksi.ulang ? 'Kirim ulang pratinjau' : 'Kirim pratinjau ke klien'}</TombolNatif>
+        </FormNatif>
       );
       break;
     case 'revisi':

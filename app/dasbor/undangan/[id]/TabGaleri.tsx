@@ -1,7 +1,7 @@
 import { MAKS_FOTO } from '@/lib/unggah';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
-import { tombol, tombolSekunder, Kotak, Judul, input, label } from './ui';
+import { tombol, tombolSekunder, Kotak, Judul, input, label, labelHapus, kotakCentang } from './ui';
 
 /* Tab "Galeri": tambah satu foto per simpan, hapus yang dicentang, keterangan per foto.
    Berkas lewat route handler unggah (bukan server action) karena batas 1 MB.
@@ -46,7 +46,7 @@ export default function TabGaleri({
           }
         >
           <input type="hidden" name="tab" value="galeri" />
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(240px, 1fr) minmax(200px, 1fr)', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
             <PemilihBerkas
               nama="foto_baru"
               label="BERKAS FOTO"
@@ -81,7 +81,7 @@ export default function TabGaleri({
             }
           >
             <input type="hidden" name="tab" value="galeri" />
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(190px, 100%), 1fr))', gap: 12 }}>
               {galeri.map((src, i) => (
                 <figure key={`${src}-${i}`} style={{ margin: 0, display: 'grid', gap: 6 }}>
                   {/* Kunci cache memakai src: setelah foto diganti, berkas baru punya path
@@ -101,8 +101,8 @@ export default function TabGaleri({
                     aria-label={`Keterangan foto ${i + 1}`}
                     style={input}
                   />
-                  <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, alignItems: 'center' }}>
-                    <input type="checkbox" name="hapus_foto" value={i} /> hapus foto ini
+                  <label style={labelHapus}>
+                    <input type="checkbox" name="hapus_foto" value={i} style={kotakCentang} /> Hapus foto ini (terjadi saat Simpan)
                   </label>
                 </figure>
               ))}

@@ -1,6 +1,7 @@
 import type { Revisi } from '@/lib/revisi';
 import { selesaikanRevisi } from '@/lib/revisi';
-import { tombol, Kotak, Judul } from './ui';
+import { FormNatif, TombolNatif, TombolKirim } from '../../_ui/klien';
+import { Kotak, Judul } from './ui';
 import { waktuLengkap } from './format';
 
 const LABEL: Record<string, string> = {
@@ -76,11 +77,11 @@ export default function TabPersetujuan({
             </p>
           )}
 
-          <form action={`/dasbor/undangan/${id}/kode-klien`} method="post">
-            <button type="submit" style={{ background: '#2C5FA8', color: '#fff', border: 0, borderRadius: 10, padding: '10px 15px', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>
+          <FormNatif action={`/dasbor/undangan/${id}/kode-klien`}>
+            <TombolNatif kelas="ds-tombol-gelap">
               {kodeKlien || kodeAktif ? 'Buat kode baru' : 'Buat kode undangan klien'}
-            </button>
-          </form>
+            </TombolNatif>
+          </FormNatif>
         </div>
 
         {tautanPratinjau ? (
@@ -101,24 +102,19 @@ export default function TabPersetujuan({
           </p>
         )}
 
-        <form
-          action={`/api/pratinjau`}
-          method="post"
+        <FormNatif
+          action="/api/pratinjau"
           style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 12, flexWrap: 'wrap' }}
         >
           {/* PUT tidak bisa dari form HTML; tombol ini memakai POST ke route terpisah. */}
           <input type="hidden" name="projectId" value={id} />
-          <button
-            type="submit"
-            formAction={`/dasbor/undangan/${id}/kirim-pratinjau`}
-            style={tombol}
-          >
+          <TombolNatif formAction={`/dasbor/undangan/${id}/kirim-pratinjau`}>
             {tautanPratinjau ? 'Kirim ulang pratinjau ke klien' : 'Kirim pratinjau ke klien'}
-          </button>
+          </TombolNatif>
           <span style={{ fontSize: 12.5, color: '#8B98B0' }}>
             Dikirim lewat bot Telegram; butuh ID Telegram klien.
           </span>
-        </form>
+        </FormNatif>
 
         {galatKirim ? (
           <p role="alert" style={{ background: '#FDECEC', color: '#8A1F1F', padding: '9px 12px', borderRadius: 10, fontSize: 13, marginTop: 10 }}>
@@ -158,12 +154,7 @@ export default function TabPersetujuan({
                 {r.status === 'terbuka' ? (
                   <form action={selesai}>
                     <input type="hidden" name="revisiId" value={r.id} />
-                    <button
-                      type="submit"
-                      style={{ background: '#fff', border: '1.5px solid #C9D0E0', borderRadius: 9, padding: '7px 12px', fontSize: 12.5, cursor: 'pointer' }}
-                    >
-                      Tandai selesai
-                    </button>
+                    <TombolKirim kelas="ds-tombol-garis">Tandai selesai</TombolKirim>
                   </form>
                 ) : null}
               </div>

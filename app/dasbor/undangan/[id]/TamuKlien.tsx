@@ -152,11 +152,11 @@ export function IsianTamu({ awal }: { awal?: Partial<TamuBaris> }) {
       <div className="ds-grid2">
         <div>
           <label htmlFor={`nama-${p}`} className="ds-label">Nama tamu</label>
-          <input id={`nama-${p}`} name="nama" required maxLength={120} defaultValue={awal?.nama} placeholder="Budi Santoso" className="ds-input" />
+          <input id={`nama-${p}`} name="nama" autoComplete="off" required maxLength={120} defaultValue={awal?.nama} placeholder="Budi Santoso" className="ds-input" />
         </div>
         <div>
           <label htmlFor={`hp-${p}`} className="ds-label">Nomor WhatsApp (opsional)</label>
-          <input id={`hp-${p}`} name="hp" type="tel" inputMode="tel" maxLength={20} defaultValue={awal?.hp ? hpTampil(awal.hp).replace(/\s/g, '') : ''} placeholder="0812…" className="ds-input" />
+          <input id={`hp-${p}`} name="hp" type="tel" inputMode="tel" autoComplete="off" maxLength={20} defaultValue={awal?.hp ? hpTampil(awal.hp).replace(/\s/g, '') : ''} placeholder="0812…" className="ds-input" />
         </div>
       </div>
       <div className="ds-grid3">

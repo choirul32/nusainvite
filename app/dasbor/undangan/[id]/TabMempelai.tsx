@@ -4,7 +4,7 @@ import { simpanMempelai, simpanDetailAcara } from './aksi';
 import { FormSimpan } from '../../_ui/klien';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
-import { input, label, tombol, Kotak, Judul } from './ui';
+import { input, label, tombol, Kotak, Judul, labelHapus, kotakCentang } from './ui';
 import { teks, nilaiMempelai } from './format';
 
 const gayaPratinjau: React.CSSProperties = {
@@ -39,11 +39,11 @@ export default function TabMempelai({
           <div className="ds-grid2">
             <div>
               <label htmlFor="nama1" style={label}>MEMPELAI 1</label>
-              <input id="nama1" name="nama1" defaultValue={teks(draft.nama1)} required maxLength={60} placeholder="Rani" style={input} />
+              <input id="nama1" name="nama1" autoComplete="off" defaultValue={teks(draft.nama1)} required maxLength={60} placeholder="Rani" style={input} />
             </div>
             <div>
               <label htmlFor="nama2" style={label}>MEMPELAI 2</label>
-              <input id="nama2" name="nama2" defaultValue={teks(draft.nama2)} required maxLength={60} placeholder="Dimas" style={input} />
+              <input id="nama2" name="nama2" autoComplete="off" defaultValue={teks(draft.nama2)} required maxLength={60} placeholder="Dimas" style={input} />
             </div>
           </div>
         </FormSimpan>
@@ -57,27 +57,27 @@ export default function TabMempelai({
           <div className="ds-grid2">
             <div>
               <label htmlFor="m1_nama" style={label}>NAMA LENGKAP MEMPELAI 1</label>
-              <input id="m1_nama" name="m1_nama" defaultValue={m1.nama} maxLength={80} placeholder="Rani Anggraini, S.Pd." style={input} />
+              <input id="m1_nama" name="m1_nama" autoComplete="off" defaultValue={m1.nama} maxLength={80} placeholder="Rani Anggraini, S.Pd." style={input} />
             </div>
             <div>
               <label htmlFor="m2_nama" style={label}>NAMA LENGKAP MEMPELAI 2</label>
-              <input id="m2_nama" name="m2_nama" defaultValue={m2.nama} maxLength={80} placeholder="Dimas Pratama, S.Kom." style={input} />
+              <input id="m2_nama" name="m2_nama" autoComplete="off" defaultValue={m2.nama} maxLength={80} placeholder="Dimas Pratama, S.Kom." style={input} />
             </div>
             <div>
               <label htmlFor="m1_ortu" style={label}>ORANG TUA MEMPELAI 1</label>
-              <input id="m1_ortu" name="m1_ortu" defaultValue={m1.ortu} maxLength={120} style={input} />
+              <input id="m1_ortu" name="m1_ortu" autoComplete="off" defaultValue={m1.ortu} maxLength={120} style={input} />
             </div>
             <div>
               <label htmlFor="m2_ortu" style={label}>ORANG TUA MEMPELAI 2</label>
-              <input id="m2_ortu" name="m2_ortu" defaultValue={m2.ortu} maxLength={120} style={input} />
+              <input id="m2_ortu" name="m2_ortu" autoComplete="off" defaultValue={m2.ortu} maxLength={120} style={input} />
             </div>
             <div>
               <label htmlFor="m1_ig" style={label}>INSTAGRAM MEMPELAI 1</label>
-              <input id="m1_ig" name="m1_ig" defaultValue={m1.ig} maxLength={40} placeholder="@nama" style={input} />
+              <input id="m1_ig" name="m1_ig" autoCapitalize="none" autoComplete="off" spellCheck={false} defaultValue={m1.ig} maxLength={40} placeholder="@nama" style={input} />
             </div>
             <div>
               <label htmlFor="m2_ig" style={label}>INSTAGRAM MEMPELAI 2</label>
-              <input id="m2_ig" name="m2_ig" defaultValue={m2.ig} maxLength={40} placeholder="@nama" style={input} />
+              <input id="m2_ig" name="m2_ig" autoCapitalize="none" autoComplete="off" spellCheck={false} defaultValue={m2.ig} maxLength={40} placeholder="@nama" style={input} />
             </div>
           </div>
 
@@ -104,11 +104,11 @@ export default function TabMempelai({
           <div className="ds-grid2">
             <div>
               <label htmlFor="maps_url" style={label}>TAUTAN GOOGLE MAPS</label>
-              <input id="maps_url" name="maps_url" defaultValue={teks(draft.maps_url)} placeholder="https://maps.app.goo.gl/…" style={input} />
+              <input id="maps_url" name="maps_url" type="url" inputMode="url" autoComplete="off" spellCheck={false} defaultValue={teks(draft.maps_url)} placeholder="https://maps.app.goo.gl/…" style={input} />
             </div>
             <div>
               <label htmlFor="live_url" style={label}>TAUTAN SIARAN LANGSUNG</label>
-              <input id="live_url" name="live_url" defaultValue={teks(draft.live_url)} placeholder="https://youtube.com/…" style={input} />
+              <input id="live_url" name="live_url" type="url" inputMode="url" autoComplete="off" spellCheck={false} defaultValue={teks(draft.live_url)} placeholder="https://youtube.com/…" style={input} />
             </div>
           </div>
 
@@ -191,7 +191,7 @@ export default function TabMempelai({
           }
         >
           <input type="hidden" name="tab" value="mempelai" />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(190px, 100%), 1fr))', gap: 12 }}>
             <div>
               {fotoTunggal.sampul ? (
                 <img
@@ -202,8 +202,8 @@ export default function TabMempelai({
               ) : null}
               <PemilihBerkas nama="foto_sampul" label="Foto sampul (layar pembuka)" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.sampul ? (
-                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
-                  <input type="checkbox" name="hapus_sampul" value="1" /> hapus foto sampul
+                <label style={labelHapus}>
+                  <input type="checkbox" name="hapus_sampul" value="1" style={kotakCentang} /> Hapus foto sampul (terjadi saat Simpan)
                 </label>
               ) : null}
             </div>
@@ -217,8 +217,8 @@ export default function TabMempelai({
               ) : null}
               <PemilihBerkas nama="foto_m1" label="Foto mempelai 1" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.m1 ? (
-                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
-                  <input type="checkbox" name="hapus_m1" value="1" /> hapus foto
+                <label style={labelHapus}>
+                  <input type="checkbox" name="hapus_m1" value="1" style={kotakCentang} /> Hapus foto (terjadi saat Simpan)
                 </label>
               ) : null}
             </div>
@@ -232,8 +232,8 @@ export default function TabMempelai({
               ) : null}
               <PemilihBerkas nama="foto_m2" label="Foto mempelai 2" jenis="gambar" maksByte={3_500_000} />
               {fotoTunggal.m2 ? (
-                <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6, marginTop: 6 }}>
-                  <input type="checkbox" name="hapus_m2" value="1" /> hapus foto
+                <label style={labelHapus}>
+                  <input type="checkbox" name="hapus_m2" value="1" style={kotakCentang} /> Hapus foto (terjadi saat Simpan)
                 </label>
               ) : null}
             </div>

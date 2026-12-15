@@ -3,7 +3,7 @@ import { simpanRekening } from './aksi';
 import { FormSimpan } from '../../_ui/klien';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import FormUnggah from '../../../_komponen/FormUnggah';
-import { input, label, tombol, Kotak, Judul } from './ui';
+import { input, label, tombol, Kotak, Judul, labelHapus, kotakCentang } from './ui';
 import { teks } from './format';
 
 /* Tab "Amplop digital": rekening bank dan satu gambar QRIS.
@@ -33,7 +33,7 @@ export default function TabAmplop({
             </div>
             <div>
               <label htmlFor="nomor" style={label}>NOMOR REKENING</label>
-              <input id="nomor" name="nomor" defaultValue={r?.nomor || ''} maxLength={30} placeholder="1234567890" style={input} />
+              <input id="nomor" name="nomor" inputMode="numeric" autoComplete="off" spellCheck={false} defaultValue={r?.nomor || ''} maxLength={30} placeholder="1234567890" style={input} />
             </div>
             <div>
               <label htmlFor="atas_nama" style={label}>ATAS NAMA</label>
@@ -61,8 +61,8 @@ export default function TabAmplop({
           <input type="hidden" name="tab" value="amplop" />
           <PemilihBerkas nama="foto_qris" label="Gambar QRIS" jenis="gambar" maksSisi={1200} maksByte={3_500_000} />
           {qrisAda ? (
-            <label style={{ fontSize: 12, color: '#8A1F1F', display: 'flex', gap: 6 }}>
-              <input type="checkbox" name="hapus_qris" value="1" /> hapus gambar QRIS
+            <label style={labelHapus}>
+              <input type="checkbox" name="hapus_qris" value="1" style={kotakCentang} /> Hapus gambar QRIS (terjadi saat Simpan)
             </label>
           ) : null}
         </FormUnggah>

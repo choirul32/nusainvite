@@ -4,6 +4,46 @@ Dokumen ini berisi hal-hal yang **tidak bisa** diverifikasi otomatis dari repo: 
 akun, atau orang. Kerjakan berurutan; centang di `checklist.md` setelah lulus.
 Tanggal pengujian dan nama penguji dicatat di kolom catatan.
 
+## 0. Order uji ujung ke ujung di produksi (hasil grill 16 Des 2026)
+
+Syarat siap order pertama: satu order berjalan penuh **tanpa membuka database atau kode**.
+Jalur order: **manual** dari dashboard (bukan bot). Pratinjau ke klien: salin tautan, kirim **WA**.
+Pembagian: **C** = Claude di browser (dashboard, `/p/<token>`, halaman tamu);
+**P** = pemilik di HP (Telegram, kamera QR, WA).
+
+Persiapan
+- [ ] P0/P1 UI dashboard diperbaiki (konfirmasi cabut petugas & hapus ucapan, anti kirim dobel, grid 360px, atribut input HP)
+- [ ] `npm run backup` (sebelum order) → berkas ada di `cadangan/`
+- [ ] Push ke `main`, Vercel selesai, `/api/health?db=1` → `ok`, `hilang: []`
+
+Alur (acara bernama `UJI — <nama>`)
+- [ ] C: masuk `/masuk`, buat undangan di `/dasbor/undangan/baru`, tandai lunas
+- [ ] C: isi Mempelai, Acara & sesi, Galeri (unggah foto), Amplop + QRIS, Musik
+- [ ] C: hapus sesi → Urungkan; hapus musik → Urungkan (toast, tanpa muat ulang)
+- [ ] C: ganti template lewat menu ⋯ (butuh ACC ulang)
+- [ ] C: Kirim pratinjau → salin tautan `/p/<token>`; P kirim lewat WA ke HP sendiri
+- [ ] P: buka `/p/<token>` di HP, minta revisi 1 bagian → notifikasi masuk Telegram admin
+- [ ] C: selesaikan revisi, kirim pratinjau ulang (tautan lama mati)
+- [ ] P: setujui → notifikasi "setuju" masuk Telegram admin
+- [ ] C: Terbitkan, salin link `/{slug}`
+- [ ] C: tambah 3 tamu (nomor WA pemilik/keluarga), kirim link per tamu lewat WA
+- [ ] P: tamu A RSVP hadir + tulis ucapan; tamu B RSVP tidak hadir; tamu C diam
+- [ ] C: rekap Hadir/Tidak/Belum = 1/1/1; ucapan tampil; sembunyikan + tampilkan ucapan
+- [ ] C: buat link petugas; P buka `/s/<token>` di HP kedua, scan QR tamu A → tercatat hadir
+- [ ] C: scan ulang QR tamu A ditolak/ditandai sudah check-in; cabut link petugas (dengan konfirmasi)
+- [ ] Layar Tamu dan dashboard dicek di HP sungguhan (lebar ±360px, tanpa geser horizontal)
+
+Penutup
+- [ ] Arsipkan acara uji dari menu ⋯; tidak muncul di daftar Aktif
+- [ ] `npm run backup` (sesudah order)
+- [ ] Bug yang ditemukan dicatat di bawah, diperbaiki, lalu dicentang ulang
+
+Catatan hasil: (tanggal, penguji, temuan)
+
+Keputusan pendukung: cadangan manual per order (foto/musik di storage tidak ikut pg_dump;
+uji pemulihan sekali di staging, lihat §6); lupa sandi → `npm run admin:tambah` dari laptop;
+uji beban 200 tamu (§2) ditunda sampai setelah order uji.
+
 ## 1. Scan QR di HP nyata (A23.05)
 
 Alat: 1 Android (Chrome) + 1 iPhone (Safari), akun Telegram pemilik dan petugas.

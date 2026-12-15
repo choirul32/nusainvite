@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FormNatif, TombolNatif } from '../dasbor/_ui/klien';
 
 export const metadata = { title: 'Masuk — Nusainvite' };
 export const dynamic = 'force-dynamic';
@@ -35,16 +36,16 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
           </p>
         ) : null}
 
-        <form action="/api/auth/masuk" method="post" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <FormNatif action="/api/auth/masuk" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <label htmlFor="email" style={label}>EMAIL</label>
           <input id="email" name="email" type="email" required autoComplete="username" placeholder="nama@nusainvite.web.id" style={input} />
           <label htmlFor="sandi" style={label}>KATA SANDI</label>
           <input id="sandi" name="sandi" type="password" required autoComplete="current-password" placeholder="••••••••••" style={input} />
-          <button type="submit" style={tombol}>Masuk</button>
-        </form>
+          <TombolNatif kelas="" gaya={tombol} teksProses="Memproses…">Masuk</TombolNatif>
+        </FormNatif>
 
         <p style={{ fontSize: 12, color: '#55617A', marginTop: 14, lineHeight: 1.5 }}>
-          Lupa kata sandi? Minta admin lain membuat ulang lewat <code>npm run admin:tambah</code>.
+          Lupa sandi? Atur ulang dari laptop pengelola: <code>npm run admin:tambah</code>.
         </p>
         <p style={{ marginTop: 6 }}>
           <Link href="/" style={{ fontSize: 12.5, color: '#2C5FA8' }}>← Kembali ke halaman utama</Link>

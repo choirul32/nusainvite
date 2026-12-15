@@ -1,6 +1,7 @@
 import type { Ucapan } from '@/lib/ucapan';
 import { ubahUcapan } from './aksi';
-import { tombolSekunder, Kotak, Judul } from './ui';
+import { Konfirmasi, TombolKirim } from '../../_ui/klien';
+import { Kotak, Judul } from './ui';
 import { waktuLengkap } from './format';
 
 /* Tab "Ucapan": semua ucapan tamu, termasuk yang disembunyikan. Ucapan langsung tampil
@@ -39,24 +40,23 @@ export default function TabUcapan({ id, ucapan }: { id: number; ucapan: Ucapan[]
                 ) : null}
               </div>
               <p style={{ fontSize: 13.5, margin: '6px 0 10px', whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{u.pesan}</p>
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <form action={ubahUcapan.bind(null, id)}>
                   <input type="hidden" name="ucapanId" value={u.id} />
                   <input type="hidden" name="aksi" value={u.hidden ? 'tampilkan' : 'sembunyikan'} />
-                  <button type="submit" style={tombolSekunder}>
-                    {u.hidden ? 'Tampilkan' : 'Sembunyikan'}
-                  </button>
+                  <TombolKirim kelas="ds-tombol-garis">{u.hidden ? 'Tampilkan' : 'Sembunyikan'}</TombolKirim>
                 </form>
-                <form action={ubahUcapan.bind(null, id)}>
+                <Konfirmasi
+                  action={ubahUcapan.bind(null, id)}
+                  label="Hapus permanen"
+                  judul="Hapus ucapan ini?"
+                  teks={`Ucapan dari ${u.nama} dihapus permanen dan tidak bisa dikembalikan.`}
+                  labelYa="Hapus"
+                  kelas="ds-tombol-bahaya"
+                >
                   <input type="hidden" name="ucapanId" value={u.id} />
                   <input type="hidden" name="aksi" value="hapus" />
-                  <button
-                    type="submit"
-                    style={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12.5, cursor: 'pointer', padding: 0 }}
-                  >
-                    Hapus permanen
-                  </button>
-                </form>
+                </Konfirmasi>
               </div>
             </div>
           ))}
