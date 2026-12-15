@@ -22,14 +22,14 @@ dan tes hijau — tidak ada tahap yang meninggalkan kode setengah jadi.
 | 2.5 | Kirim ucapan dari halaman tamu (`/api/ucapan`) + perbaikan layar ucapan kosong | ✅ selesai — 9 tes |
 | 3.1 | Persetujuan klien tanpa akun: `/p/<token>` semua template, setuju/revisi per bagian, tab Persetujuan | ✅ selesai — 13 tes |
 | 3.2 | Tautan klien web→bot: kode sekali pakai, `/mulai KODE`, tombol di tab Persetujuan | ✅ selesai — 12 tes |
-| 3.3 | Notifikasi admin ke Telegram | ⬜ belum |
-| 3.4 | Petugas lewat link akses per acara + scan QR | ⬜ belum |
-| 3.5 | Arsip otomatis 12 bulan | ⬜ belum |
+| 3.3 | Notifikasi admin ke Telegram | ✅ selesai — bot → semua admin (`tgAdmin`, 2c24140); jalur web `/p/<token>` setuju/revisi → `beriTahuAdmin` lewat `after()` (16 Des). RSVP **sengaja tidak** ke admin (sudah ke pemilik; admin banyak acara = spam). 7 tes `notifikasi-admin.test.ts` |
+| 3.4 | Petugas lewat link akses per acara + scan QR | ✅ selesai — `lib/petugas-link.ts`, `/s/<token>`, `/api/petugas/*` (df27984); `tests/petugas-link.test.ts` |
+| 3.5 | Arsip otomatis 12 bulan | ✅ selesai — `lib/arsip.ts` + cron bulanan `/api/cron/arsip` (2c24140); `tests/arsip.test.ts` |
 | 3.6 | Katalog publik + demo | ✅ selesai — katalog statis di `app/page.tsx` + `/template` + `/demo/<kode>` (data contoh, bukan seed DB); `tests/katalog-template.test.ts` |
-| 3.7 | `/app` jadi read-only | ⬜ belum |
+| 3.7 | `/app` jadi read-only | ✅ dilampaui — Mini App `/app` dihapus total (e032586) |
 
 Catatan pelaksanaan:
-- Tes suite sekarang **381** (dari 228), typecheck bersih, lint 0 error, `next build` lulus.
+- Tes suite sekarang **439** (16 Des 2026; sebelumnya 381, awalnya 228), typecheck bersih, lint 0 error, `next build` lulus.
 - **Fitur klien di bot ternyata sudah ada** (`/rekap`, `/link`, `/pratinjau`, `/hubungi`,
   `/pengingat`, `/notif`, `/status`). Yang benar-benar kurang bukan perintahnya, melainkan
   **cara klien terhubung ke undangan**: admin membuat undangan di web, sedangkan fitur klien

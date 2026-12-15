@@ -1,8 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { getDb, dbSiap } from '@/lib/db';
 import { setujuiLewatToken, mintaRevisiLewatToken } from '@/lib/persetujuan';
 import { BAGIAN, type Bagian } from '@/lib/revisi';
 import { catatLog } from '@/lib/log';
+import { beriTahuAdmin, teksPersetujuanWeb } from '@/lib/notifikasi';
 import { pembatas, kunciIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -38,6 +39,10 @@ export async function POST(req: Request) {
   if (aksi === 'setuju') {
     const h = await setujuiLewatToken(db, { token, hashAwal: hash16 });
     catatLog(h.ok ? 'info' : 'warn', 'pratinjau.setuju', { ok: h.ok });
+    if (h.ok && h.projectId) {
+      const pid = h.projectId;
+      after(async () => { await beriTahuAdmin(db, await teksPersetujuanWeb(db, pid, { jenis: 'setuju' })); });
+    }
     return h.ok ? balik('setuju=ok') : balik('err=' + encodeURIComponent(h.alasan));
   }
 
@@ -52,6 +57,10 @@ export async function POST(req: Request) {
 
     const h = await mintaRevisiLewatToken(db, { token, bagian });
     catatLog(h.ok ? 'info' : 'warn', 'pratinjau.revisi', { ok: h.ok, jumlah: bagian.length });
+    if (h.ok && h.projectId) {
+      const pid = h.projectId;
+      after(async () => { await beriTahuAdmin(db, await teksPersetujuanWeb(db, pid, { jenis: 'revisi', bagian })); });
+    }
     return h.ok
       ? balik('revisi=ok&n=' + encodeURIComponent(String(h.jumlah ?? bagian.length)))
       : balik('err=' + encodeURIComponent(h.alasan));

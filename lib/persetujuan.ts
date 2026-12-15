@@ -7,7 +7,7 @@ import { kirimPesan } from './telegram-api.ts';
    hash dihitung dari draft + sesi, jadi perubahan apa pun membatalkan persetujuan. */
 
 export type StatusPersetujuan = 'belum' | 'menunggu' | 'revisi' | 'disetujui' | 'berubah';
-export type HasilPersetujuan = { ok: true } | { ok: false; alasan: string };
+export type HasilPersetujuan = { ok: true; projectId?: number } | { ok: false; alasan: string };
 
 /* JSON dengan kunci diurutkan rekursif, supaya hash tidak bergantung urutan kunci jsonb. */
 function stabil(v: unknown): unknown {
@@ -150,7 +150,8 @@ export async function setujuiLewatToken(
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(a.token || '')) return { ok: false, alasan: 'Tautan pratinjau tidak sah.' };
   const [p] = await db.query<{ id: string }>(`select id::text from projects where ${SARING_TOKEN}`, [a.token]);
   if (!p) return { ok: false, alasan: 'Tautan pratinjau tidak ditemukan atau sudah kedaluwarsa. Minta admin mengirim ulang.' };
-  return setujuiInti(db, { projectId: Number(p.id), hashAwal: a.hashAwal, oleh: 'pratinjau-token', auditAktor: 0 });
+  const h = await setujuiInti(db, { projectId: Number(p.id), hashAwal: a.hashAwal, oleh: 'pratinjau-token', auditAktor: 0 });
+  return h.ok ? { ok: true, projectId: Number(p.id) } : h;
 }
 
 /* Revisi mencabut persetujuan lama: terbit berikutnya butuh pratinjau dan setuju ulang. */
@@ -187,7 +188,7 @@ export async function mintaRevisiLewatToken(
     if (!h.ok) return { ok: false, alasan: h.alasan };
   }
   await mintaRevisiInti(db, Number(p.id), 0);
-  return { ok: true, jumlah: masuk.length };
+  return { ok: true, projectId: Number(p.id), jumlah: masuk.length };
 }
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
