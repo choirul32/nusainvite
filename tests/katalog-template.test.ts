@@ -10,7 +10,7 @@ import { daftarTemplate } from '../lib/pesanan.ts';
 import { siapkanDb } from './bantu.ts';
 const { pg, db } = await siapkanDb();
 
-test('katalog berisi dua template yang komponennya ada', async () => {
+test('katalog berisi template yang komponennya ada', async () => {
   const ts = await daftarTemplate(db);
   const kode = ts.map((t) => t.kode);
   assert.ok(kode.includes('boarding-pass'));
@@ -30,9 +30,9 @@ test('harga template baru sama dengan HARGA tunggal', async () => {
   for (const t of ts) assert.equal(Number(t.harga), 49000, `${t.kode} harga ${t.harga}`);
 });
 
-test('urutan katalog: boarding-pass dulu, lalu bunga', async () => {
+test('urutan katalog: boarding-pass, bunga, lalu jawa', async () => {
   const kode = (await daftarTemplate(db)).map((t) => t.kode);
-  assert.deepEqual(kode, ['boarding-pass', 'bunga']);
+  assert.deepEqual(kode, ['boarding-pass', 'bunga', 'jawa']);
 });
 
 test('migrasi 0013 idempoten (dijalankan ulang tidak menggandakan)', async () => {

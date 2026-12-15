@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Empat template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `tiket-konser` (masih
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser` (masih
 demo mandiri). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
 ## 1. Ide template
@@ -20,6 +20,22 @@ demo mandiri). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 | `bioskop` | Poster film: now showing, film strip | Galeri = film strip, RSVP = "pesan tiket" | Sedang |
 | `herbarium` | Bunga kering di kertas specimen | Foto galeri = kartu specimen, pita | Rendah |
 | `deco` | Art Deco: emas, geometri, simetris | Bingkai emas, ornamen kipas | Rendah |
+| `jawa` ✅ | Jawa klasik/keraton: marun, krem, emas; gunungan, joglo, kawung | Foto sampul di dalam gunungan, foto mempelai bingkai lengkung | Sedang |
+
+### `jawa` — sudah dibuat (2026-12-15)
+
+Komponen produksi: `app/u/_template/jawa.tsx` + `jawa.css`, katalog lewat migrasi
+`0022_template_jawa.sql`. Referensi pasar: tema "The Royal Javanese" di Satu Cerita
+(eventdigital.id) — dipakai 915 undangan / 20 rb tamu, bukti tema adat laku. Yang kita ambil:
+palet marun-krem-emas, gunungan/wayang, bingkai lengkung, kartu acara berbingkai emas.
+Yang sengaja dihindari dari referensi itu: video latar + 6 font Google (loader lambat),
+halaman ±15 layar scroll, kisah 10 momen, teks 10 px kontras rendah.
+
+NEXT:
+- [ ] Jalankan migrasi 0022 di Supabase (`npm run migrate`) supaya `jawa` muncul di bot & `/template`.
+- [ ] Isi `demo_url`/foto katalog untuk `jawa` (perintah admin bot).
+- [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
+- [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
 
 ### Tiga rekomendasi
 

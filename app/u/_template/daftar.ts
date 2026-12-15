@@ -8,5 +8,6 @@
 
 import './boarding-pass.tsx';
 import './bunga.tsx';
+import './jawa.tsx';
 
 export {};
