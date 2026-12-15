@@ -64,12 +64,18 @@ Catatan pelaksanaan:
 - **Tautan pratinjau tetap dibuat walau bot belum dikonfigurasi**, supaya admin bisa
   mengirimnya manual lewat WhatsApp.
 
-### Batasan yang masih ada
+### Pengaman tautan pratinjau (dicek ulang 16 Des 2026)
 
-- Persetujuan token **tidak punya kedaluwarsa**: tautan lama tetap berlaku. Bila klien
-  membocorkannya, siapa pun bisa menyetujui. Perlu keputusan: masa berlaku token atau
-  rotasi saat revisi.
-- Tidak ada pembatasan laju pada `/api/pratinjau`; percobaan hash berulang masih mungkin.
+- **Umur 14 hari** (`UMUR_PRATINJAU_HARI`, migrasi `0017`): halaman, foto, musik, setuju, dan
+  revisi semuanya lewat `acaraDariTokenPratinjau`/`SARING_TOKEN`, jadi tautan kedaluwarsa
+  ditolak di semua pintu.
+- **Rotasi saat kirim ulang** (`putarTokenPratinjau` di `kirim-pratinjau`): tautan lama
+  (bocor atau habis umur) langsung mati.
+- **Pembatas laju** `pembatas.pratinjau` 10/menit per IP + 8 huruf awal token. Token 32+
+  karakter acak sehingga menebak tidak realistis; pembatas ini lapisan tambahan.
+- Sisa yang disadari: pembatas laju tersimpan di memori per instance (`lib/rate-limit.ts`).
+  Ganti ke Upstash bila Vercel berjalan multi-instance dan ada tanda penyalahgunaan.
+- Tes: `tests/persetujuan-token.test.ts` (kedaluwarsa 14 hari, putar token).
 - `PUT` dihapus dari `/api/pratinjau`; pengiriman pratinjau dipindah ke
   `/dasbor/undangan/[id]/kirim-pratinjau` yang memakai `sesiAdminBaru`.
 - **Tahap 2 selesai.** Tamu bisa membuka undangan, memilih template, RSVP, dan menulis ucapan.
