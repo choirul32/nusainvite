@@ -1,8 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useMotionValue, useReducedMotion, useSpring, type Variants } from 'motion/react';
-import { useRouter } from 'next/navigation';
+import { useReducedMotion, type Variants } from 'motion/react';
 import { Confetti, PesawatTerbang } from './tema-biru/animasi';
 import { IkonPesawatIsi } from './tema-biru/ikon';
 import PintuMasuk from './tema-biru/pintu-masuk';
@@ -13,6 +12,10 @@ import { LayarProfil, LayarKisah } from './tema-biru/layar-kisah';
 import LayarLokasi, { LayarAmplop } from './tema-biru/layar-lokasi';
 import LayarRsvp from './tema-biru/layar-rsvp';
 import LayarUcapan from './tema-biru/layar-ucapan';
+import { useGeser } from './tema-biru/pakai-geser';
+import { useRsvp } from './tema-biru/pakai-rsvp';
+import { useMiring } from './tema-biru/pakai-miring';
+import { useLayarPenuh } from './tema-biru/pakai-layar-penuh';
 import { adaProfil, namaSampul } from './tema-biru/teks';
 import type { Props, Konteks, IsiHalaman, AsalFoto } from './tema-biru/tipe';
 
@@ -30,25 +33,12 @@ export default function TemaBiru(props: Props) {
     : `${dasarAset}/foto/${slot}`);
 
   const kurangi = Boolean(useReducedMotion());
-  const router = useRouter();
-  const trek = useRef<HTMLDivElement>(null);
-  const [halamanAktif, setHalamanAktif] = useState(0);
+  const { trek, halamanAktif, setHalamanAktif, geser, menarik, lebar, totalRef, keHalaman, mulaiGeser, gerakGeser, lepasGeser } = useGeser(kurangi);
+  const { kirim, hasilRsvp, kirimRsvp, pesta, tersalin, salinRekening, toast } = useRsvp(statusRsvp, pratinjau);
+  const { miringX, miringY, miringTiket, lepasMiring } = useMiring(kurangi);
+  const { mendatar, potret, pesanMode, penuhDitolak, mintaPenuh, keluarMendatar } = useLayarPenuh();
   const [mulai, setMulai] = useState(false);
   const [terbang, setTerbang] = useState(false);
-  const [geser, setGeser] = useState(0);
-  const [menarik, setMenarik] = useState(false);
-  const totalRef = useRef(1);
-  const lebarRef = useRef(1);
-  const [lebar, setLebar] = useState(1);
-  const mulaiSentuh = useRef<{ x: number; y: number } | null>(null);
-  const arah = useRef<'x' | 'y' | null>(null);
-  const [kirim, setKirim] = useState(false);
-  const [hasilRsvp, setHasilRsvp] = useState<{ ok: boolean; teks: string } | null>(
-    statusRsvp ? { ok: statusRsvp === 'ok', teks: statusRsvp === 'ok' ? 'RSVP tersimpan. Terima kasih!' : decodeURIComponent(statusRsvp) } : null,
-  );
-  const [pesta, setPesta] = useState(0);
-  const [tersalin, setTersalin] = useState(false);
-  const [toast, setToast] = useState('');
   const [foto, setFoto] = useState<number | null>(null);
   const [asalFoto, setAsalFoto] = useState<AsalFoto | null>(null);
 
@@ -57,23 +47,6 @@ export default function TemaBiru(props: Props) {
     setAsalFoto(asal ?? null);
     setFoto(i);
   }, []);
-
-  /* Tilt tiket mengikuti kursor (hanya mouse; sentuhan dipakai untuk geser). */
-  const miringX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const miringY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const miringTiket = useCallback((e: React.PointerEvent<HTMLElement>) => {
-    if (kurangi || e.pointerType !== 'mouse') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    miringY.set(((e.clientX - r.left) / r.width - 0.5) * 6);
-    miringX.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
-    /* Kilau mengikuti kursor di atas tiket (CSS memakai dua variabel ini). */
-    e.currentTarget.style.setProperty('--tb-sheen-x', `${((e.clientX - r.left) / r.width) * 100}%`);
-    e.currentTarget.style.setProperty('--tb-sheen-y', `${((e.clientY - r.top) / r.height) * 100}%`);
-  }, [kurangi, miringX, miringY]);
-  const lepasMiring = useCallback(() => {
-    miringX.set(0);
-    miringY.set(0);
-  }, [miringX, miringY]);
 
   /* Lightbox: Esc menutup, panah kiri/kanan berpindah foto. */
   const jumlahFoto = acara.galeri.length;
@@ -87,42 +60,6 @@ export default function TemaBiru(props: Props) {
     window.addEventListener('keydown', tombol);
     return () => window.removeEventListener('keydown', tombol);
   }, [foto, jumlahFoto]);
-
-  const kirimRsvp = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (kirim) return;
-    if (pratinjau) {
-      setHasilRsvp({ ok: true, teks: 'Pratinjau: konfirmasi tidak dikirim.' });
-      return;
-    }
-    setKirim(true);
-    try {
-      const r = await fetch('/api/rsvp', { method: 'POST', body: new FormData(e.currentTarget), headers: { 'x-rsvp-json': '1' } });
-      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; galat?: string };
-      if (j.ok) {
-        setHasilRsvp({ ok: true, teks: 'RSVP tersimpan. Terima kasih!' });
-        setPesta((n) => n + 1);
-        navigator.vibrate?.(25);
-        router.refresh();
-      } else {
-        setHasilRsvp({ ok: false, teks: j.galat || 'Gagal menyimpan. Coba lagi.' });
-      }
-    } catch {
-      setHasilRsvp({ ok: false, teks: 'Koneksi bermasalah. Coba lagi.' });
-    } finally {
-      setKirim(false);
-    }
-  }, [kirim, router, pratinjau]);
-
-  const salinRekening = useCallback(async (teks: string) => {
-    try {
-      await navigator.clipboard.writeText(teks);
-      setTersalin(true);
-      setTimeout(() => setTersalin(false), 2000);
-    } catch {
-      setToast('Tidak bisa menyalin otomatis — tekan lama nomornya.');
-    }
-  }, []);
 
   /* Lagu instrumental bawaan Biru Senja; unggahan host di dashboard menimpanya. */
   const musikSumber = musikUrl || '/musik/biru-senja.mp3';
@@ -148,81 +85,6 @@ export default function TemaBiru(props: Props) {
   }, [mulaiMusik]);
   const selesaikanTerbang = useCallback(() => setTerbang(false), []);
 
-  /* Mode mendatar: layar penuh + kunci orientasi, hanya dari sentuhan pengguna. */
-  const [mendatar, setMendatar] = useState(false);
-  const [potret, setPotret] = useState(true);
-  const [pesanMode, setPesanMode] = useState('');
-  /* Dua langkah pintu masuk: minta layar penuh dulu, baru tombol buka.
-     `penuhDitolak` baru bernilai true setelah peramban menolak/tidak mendukung
-     layar penuh — saat itu tombol buka langsung ditampilkan. */
-  const [penuhDitolak, setPenuhDitolak] = useState(false);
-
-  useEffect(() => {
-    if (!pesanMode) return;
-    const t = setTimeout(() => setPesanMode(''), 7000);
-    return () => clearTimeout(t);
-  }, [pesanMode]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(''), 4500);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  useEffect(() => {
-    const sinkron = () => setPotret(window.innerHeight >= window.innerWidth);
-    sinkron();
-    window.addEventListener('resize', sinkron);
-    window.addEventListener('orientationchange', sinkron);
-    return () => {
-      window.removeEventListener('resize', sinkron);
-      window.removeEventListener('orientationchange', sinkron);
-    };
-  }, []);
-
-  /* Minta layar penuh + kunci orientasi. TIDAK membuka undangan — itu tugas
-     tombol terpisah, supaya menekan "Layar penuh" tidak melempar tamu ke halaman 1. */
-  const mintaPenuh = useCallback(async () => {
-    const el = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
-    /* Peramban tanpa API layar penuh (mis. iOS Safari): langsung tampilkan tombol buka. */
-    if (!el.requestFullscreen) {
-      setPenuhDitolak(true);
-      return;
-    }
-    try {
-      if (!document.fullscreenElement) await el.requestFullscreen();
-      const o = window.screen?.orientation as (ScreenOrientation & { lock?: (n: string) => Promise<void> }) | undefined;
-      if (o?.lock) await o.lock('landscape');
-      setPesanMode('');
-    } catch {
-      /* Ditolak: jangan kunci tamu di pintu masuk — tombol buka tetap tampil. */
-      if (!document.fullscreenElement) setPenuhDitolak(true);
-      else if (window.innerHeight >= window.innerWidth) {
-        /* Layar penuh berhasil, tetapi kunci orientasi ditolak (mis. peramban desktop).
-           Beri jalan keluar: putar manual atau lanjut tegak. */
-        setPenuhDitolak(true);
-        setPesanMode('Putar HP-mu mendatar, atau lanjut tegak saja.');
-      }
-    }
-  }, []);
-
-  const keluarMendatar = useCallback(async () => {
-    try {
-      const o = window.screen?.orientation as (ScreenOrientation & { unlock?: () => void }) | undefined;
-      o?.unlock?.();
-      if (document.fullscreenElement) await document.exitFullscreen();
-    } catch {
-      /* diabaikan: keluar layar penuh tidak selalu diizinkan */
-    }
-    setMendatar(false);
-  }, []);
-
-  useEffect(() => {
-    const sinkron = () => setMendatar(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', sinkron);
-    return () => document.removeEventListener('fullscreenchange', sinkron);
-  }, []);
-
   const muncul: Variants = kurangi
     ? { tampil: { opacity: 1, y: 0 } }
     : { sembunyi: { opacity: 0.3, y: 14 }, tampil: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0, 0, 1] } } };
@@ -239,90 +101,6 @@ export default function TemaBiru(props: Props) {
     if (n.includes('resepsi')) return 'RSP';
     return (label || '—').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || '—';
   };
-
-  const keHalaman = useCallback((i: number) => {
-    const target = Math.max(0, Math.min(i, totalRef.current - 1));
-    setHalamanAktif(target);
-    setGeser(0);
-  }, []);
-
-  /* Ukur lebar halaman; dipakai untuk ambang geser dan bar progres. */
-  useEffect(() => {
-    const el = trek.current;
-    if (!el) return;
-    const ukur = () => {
-      lebarRef.current = el.clientWidth || 1;
-      setLebar(el.clientWidth || 1);
-    };
-    ukur();
-    const ro = new ResizeObserver(ukur);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  /* Halaman undangan tidak boleh membuat dokumen ikut tergulir. */
-  useEffect(() => {
-    const asal = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = asal;
-    };
-  }, []);
-
-  /* Geser dengan jari: kunci arah dulu supaya gulir tegak di dalam halaman tetap enak. */
-  const mulaiGeser = useCallback((e: React.PointerEvent) => {
-    if (kurangi) return;
-    if ((e.target as HTMLElement).closest('button, a, input, select, textarea, label')) return;
-    mulaiSentuh.current = { x: e.clientX, y: e.clientY };
-    arah.current = null;
-  }, [kurangi]);
-
-  const gerakGeser = useCallback((e: React.PointerEvent) => {
-    const m = mulaiSentuh.current;
-    if (!m) return;
-    const dx = e.clientX - m.x;
-    const dy = e.clientY - m.y;
-    if (!arah.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-      arah.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-      if (arah.current === 'x') {
-        setMenarik(true);
-        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-      }
-    }
-    if (arah.current !== 'x') return;
-    const total = totalRef.current;
-    const diAwal = halamanAktif === 0 && dx > 0;
-    const diAkhir = halamanAktif === total - 1 && dx < 0;
-    setGeser(diAwal || diAkhir ? dx * 0.28 : dx);
-  }, [halamanAktif]);
-
-  const lepasGeser = useCallback((e: React.PointerEvent) => {
-    const m = mulaiSentuh.current;
-    const dx = m ? e.clientX - m.x : 0;
-    const w = lebarRef.current || 1;
-    const horizontal = arah.current === 'x';
-    mulaiSentuh.current = null;
-    arah.current = null;
-    setMenarik(false);
-    setGeser(0);
-    if (!horizontal) return;
-    let target = halamanAktif;
-    if (dx < -w * 0.18) target += 1;
-    else if (dx > w * 0.18) target -= 1;
-    keHalaman(target);
-  }, [halamanAktif, keHalaman]);
-
-  useEffect(() => {
-    const el = trek.current;
-    if (!el) return;
-    const tombol = (e: KeyboardEvent) => {
-      if (document.querySelector('.tb-lightbox')) return;
-      if (e.key === 'ArrowRight') setHalamanAktif((i) => Math.min(i + 1, totalRef.current - 1));
-      if (e.key === 'ArrowLeft') setHalamanAktif((i) => Math.max(i - 1, 0));
-    };
-    el.addEventListener('keydown', tombol);
-    return () => el.removeEventListener('keydown', tombol);
-  }, []);
 
   /* Profil & itinerary harus tetap tampil selama nama pasangan ada — sebelumnya hanya
      mengecek kutipan/profil detail, sehingga undangan yang baru diisi nama kehilangan
@@ -344,7 +122,7 @@ export default function TemaBiru(props: Props) {
     setMulai(true);
     const target = statusUcapan && adaUcapan ? indeksRsvp + 1 : statusRsvp ? indeksRsvp : -1;
     if (target >= 0) setHalamanAktif(target);
-  }, [statusUcapan, statusRsvp, adaUcapan, indeksRsvp]);
+  }, [statusUcapan, statusRsvp, adaUcapan, indeksRsvp, setHalamanAktif]);
 
   const v: Konteks = {
     acara, guest, sesi, rsvp, waktu, batasTeks, token, slug, nama, ucapan, aksiUcapan, statusUcapan, pratinjau, sesi1, sesi2, kodeSesi,
@@ -366,7 +144,7 @@ export default function TemaBiru(props: Props) {
   const totalHalaman = halaman.length;
   useEffect(() => {
     totalRef.current = totalHalaman;
-  }, [totalHalaman]);
+  }, [totalHalaman, totalRef]);
 
   /* 0 di halaman pertama, 1 di halaman terakhir; dipakai langit senja progresif. */
   const kemajuan = totalHalaman > 1

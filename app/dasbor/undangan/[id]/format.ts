@@ -27,3 +27,17 @@ export function waktuLengkap(iso: string): string {
 }
 /** Hasil aksi simpan editor: dibaca FormSimpan lalu ditampilkan sebagai toast. */
 export type Hasil = { ok: boolean; pesan: string };
+
+export const rupiah = (n: number | null) => (n == null ? '—' : 'Rp' + n.toLocaleString('id-ID'));
+export const tanggal = (iso: string) =>
+  new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+
+/** "Sabtu, 20 Februari 2027" untuk penanda {tanggal} di pesan WhatsApp. */
+export function tanggalPanjang(iso: string, zona: string): string {
+  try {
+    return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: zona || 'Asia/Jakarta' })
+      .format(new Date(String(iso).trim().replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00')));
+  } catch {
+    return '';
+  }
+}

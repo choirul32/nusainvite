@@ -58,5 +58,5 @@ itu fitur Supabase berbayar.
   dependensi yang ada.
 
 **Bersih-bersih hasil grill token (16 Des 2026), aturan di `docs/rules/tokens.md`.**
-Langkah 1 selesai (db63339), langkah 2 selesai. NEXT, satu commit per langkah, sesi baru:
-- Langkah 3: pecah `app/dasbor/undangan/[id]/page.tsx`, `app/dasbor/_ui/klien.tsx`, `app/u/_template/tema-biru.tsx`, `jawa.tsx` (per bagian), lalu hapus dari `PENGECUALIAN` di `scripts/cek-ukuran.ts`.
+Langkah 1-3 selesai (db63339, 2e4b3d1, langkah 3: 4 berkas besar dipecah, `PENGECUALIAN` tinggal `checklist.md`).
+Sisa peringatan > 250 baris (bukan gagal) dipecah saat berkasnya disentuh, bukan massal.

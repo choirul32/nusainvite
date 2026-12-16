@@ -12,13 +12,9 @@ const BATAS_DOK = 200;
 
 // Dilewati sama sekali: arsip, aset marketing, hasil build.
 const ABAIKAN = [/^docs\/arsip\//, /^marketing\//, /^release\//, /^public\//, /^supabase\/migrations\//];
-// Boleh melewati batas. Hapus barisnya setelah berkas dipecah (langkah 3).
+// Boleh melewati batas. Jangan menambah tanpa keputusan user (docs/rules/tokens.md).
 const PENGECUALIAN = new Set([
   'checklist.md', // tabel dibaca build-readiness.js; baca per ID lewat grep
-  'app/dasbor/undangan/[id]/page.tsx',
-  'app/dasbor/_ui/klien.tsx',
-  'app/u/_template/tema-biru.tsx',
-  'app/u/_template/jawa.tsx',
 ]);
 
 const berkas = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean);
