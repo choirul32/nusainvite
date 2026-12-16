@@ -150,7 +150,11 @@ Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk 
 - Tetap: teks ≥15px di HP, area ketuk ≥44px, `FormNatif` untuk route POST native, logika `lib/` tidak berubah.
 
 **Task** (branch `redesign-dasbor`, merge per layar)
-- [ ] R0 Cek kecocokan shadcn + Tailwind v4 dengan Next 16.4 / React 19.3 (`node_modules/next/dist/docs/`); rancang cara memuat CSS Tailwind hanya di layout dasbor tanpa bocor saat navigasi.
+- [x] R0 Cek kecocokan (16 Des 2026). Hasil:
+  - Cocok: tailwindcss + `@tailwindcss/postcss` 4.3.5 (resmi di `next/dist/docs/01-app/01-getting-started/11-css.md`), shadcn CLI 4.24.1 (Tailwind v4), radix-ui peer `react ^19.0`.
+  - Masalah: Next tidak melepas stylesheet saat navigasi (`11-css.md`, "Good to know" Global CSS), jadi impor Tailwind di `app/dasbor/layout.tsx` akan bocor ke halaman tamu/template.
+  - **Keputusan: dua root layout** (dikerjakan di R2). `app/(admin)/layout.tsx` (html/body sendiri, impor `tailwind.css`) berisi `dasbor/` + `masuk/`; `app/(publik)/layout.tsx` (impor `ui.css` seperti sekarang) berisi semua halaman lain. `api/`, `og/`, `icon.tsx`, `apple-icon.tsx`, `manifest.ts` tetap di `app/`. Metadata/viewport bersama di satu modul. Pindah antar grup = muat ulang penuh (`route-groups.md`), jadi CSS mustahil bocor; URL tidak berubah. Perbaiki 3 impor relatif `../` yang rusak saat pindah.
+  - **Transisi R3-R8:** layar lama tetap mengimpor `ui.css` + `dasbor.css` di grup admin; preflight Tailwind aktif tapi berada di `@layer base`, jadi CSS lama (tanpa layer) tetap menang. Cek sekilas layar lama tiap merge; `ui.css` dilepas dari grup admin di R9.
 - [ ] R1 Prototipe HTML 3 layar (Beranda "Perlu dikerjakan", Editor acara, Tamu), versi HP + laptop, dibagikan sebagai artifact → **persetujuan user**.
 - [ ] R2 Fondasi: init shadcn, token warna light/dark, kerangka layout (sidebar + menu bawah + Ctrl+K), komponen dasar (Button, Input, Card, Dialog, Sheet, Toast) + motion preset.
 - [ ] R3 Beranda.
@@ -164,7 +168,7 @@ Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk 
 
 ## NEXT
 
-- Redesign v2: mulai dari R0 → R1 (lihat bagian di atas).
+- Redesign v2: R0 selesai; lanjut R1 prototipe (lihat bagian di atas).
 - Cek di browser: unggah foto/musik (toast, tanpa muat ulang), hapus sesi + Urungkan, hapus musik + Urungkan, ganti template, arsip.
 - Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
 - Berkas musik yang dihapus (tanpa diurungkan) tetap tersisa di storage; perlu sapuan berkala.
