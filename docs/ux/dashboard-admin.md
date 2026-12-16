@@ -135,8 +135,36 @@ Tiap tahap diuji di lebar HP, lalu ditanyakan ke pemilik sebelum commit/deploy.
 - Menu ⋯: "Ganti template" (`?tab=template`, `gantiTemplate` → hanya `draft.tema`, butuh ACC ulang; `terbitkan` kini menyalin `draft.tema` ke `projects.template_kode` bila template aktif) dan "Arsipkan / Keluarkan dari arsip" (`aturArsip` di `lib/arsip.ts`, dialog konfirmasi). Tes di `tests/acara.test.ts`.
 - Belum dicek di browser: server dev lain sedang jalan di port 3100 (Next menolak server kedua di folder yang sama).
 
+## Redesign v2 (grill 16 Des 2026)
+
+Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk dashboard.
+
+**Keputusan**
+- Redesign visual. Framework: **shadcn/ui + Radix + Tailwind**, ikon **lucide-react**, animasi **motion** (sudah terpasang). Font tetap **system-ui**.
+- Warna brand dimodernkan: navy `#14233B`, emas `#F2A93B` hanya untuk aksi utama, latar netral bersih, kartu berbayang tipis.
+- Terang dulu, **siap gelap**: token ditulis berpasangan light/dark, yang dipoles & dites hanya terang.
+- Cakupan Tailwind/shadcn **hanya `/dasbor` + `/masuk`**. Halaman tamu, `/p/<token>`, katalog, template undangan TIDAK disentuh (preflight jangan bocor).
+- Motion untuk: daftar & hapus-urungkan (AnimatePresence + layout), dialog/sheet/toast, langkah editor & progres, transisi antar layar (fade + geser ±8px, ≤180ms, mati saat reduced-motion, tidak menunda data).
+- Navigasi: HP menu bawah (Beranda · Acara · Pesanan); laptop sidebar shadcn yang bisa diciutkan + palet perintah **Ctrl+K**.
+- Tamu: tabel data di laptop (sort, filter Hadir/Tidak/Belum, pilih banyak → kirim WA), kartu di HP.
+- Tetap: teks ≥15px di HP, area ketuk ≥44px, `FormNatif` untuk route POST native, logika `lib/` tidak berubah.
+
+**Task** (branch `redesign-dasbor`, merge per layar)
+- [ ] R0 Cek kecocokan shadcn + Tailwind v4 dengan Next 16.4 / React 19.3 (`node_modules/next/dist/docs/`); rancang cara memuat CSS Tailwind hanya di layout dasbor tanpa bocor saat navigasi.
+- [ ] R1 Prototipe HTML 3 layar (Beranda "Perlu dikerjakan", Editor acara, Tamu), versi HP + laptop, dibagikan sebagai artifact → **persetujuan user**.
+- [ ] R2 Fondasi: init shadcn, token warna light/dark, kerangka layout (sidebar + menu bawah + Ctrl+K), komponen dasar (Button, Input, Card, Dialog, Sheet, Toast) + motion preset.
+- [ ] R3 Beranda.
+- [ ] R4 Editor acara (langkah bercentang + progres, semua tab isian, Persetujuan dengan tombol Kirim lewat WA).
+- [ ] R5 Tamu (tabel laptop + kartu HP).
+- [ ] **Gerbang:** order uji produksi (`docs/qa/uji-manual.md` §0) dijalankan setelah R3–R5 selesai.
+- [ ] R6 Daftar acara.
+- [ ] R7 Pesanan + bukti bayar.
+- [ ] R8 `/masuk`.
+- [ ] R9 Bersih-bersih: hapus `dasbor.css`/inline style yang tak terpakai, audit aksesibilitas (axe), cek HP sungguhan.
+
 ## NEXT
 
+- Redesign v2: mulai dari R0 → R1 (lihat bagian di atas).
 - Cek di browser: unggah foto/musik (toast, tanpa muat ulang), hapus sesi + Urungkan, hapus musik + Urungkan, ganti template, arsip.
 - Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
 - Berkas musik yang dihapus (tanpa diurungkan) tetap tersisa di storage; perlu sapuan berkala.
