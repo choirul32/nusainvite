@@ -56,3 +56,8 @@ itu fitur Supabase berbayar.
   diterima permanen, atau dihapus dari rencana.
 - Jangan menambah dependensi baru untuk menutup utang lama tanpa menghapus satu
   dependensi yang ada.
+
+**Bersih-bersih hasil grill token (16 Des 2026), aturan di `docs/rules/tokens.md`.**
+Langkah 1 selesai (db63339). NEXT, satu commit per langkah, sesi baru:
+- Langkah 2: `git mv docs/engineering/rencana-v2.md docs/arsip/`; pindah `scripts/video/` → `marketing/video/` dan `extract/` → `marketing/sumber-template/` (perbarui npm `video:*`, `docs/product/ide-template.md`, ignore mp4/zip hasil); `release/promo/` ke `.gitignore`; hapus `scripts/isi-slug.ts` + npm `slug:isi`; `lib/bot.ts` → `lib/bot/index.ts`, `lib/perintah-bot.ts` → `lib/bot/`; lengkapi daftar §Script di `docs/tech/README.md`.
+- Langkah 3: pecah `app/dasbor/undangan/[id]/page.tsx`, `app/dasbor/_ui/klien.tsx`, `app/u/_template/tema-biru.tsx`, `jawa.tsx` (per bagian), lalu hapus dari `PENGECUALIAN` di `scripts/cek-ukuran.ts`.
