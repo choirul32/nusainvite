@@ -307,7 +307,7 @@ Bukti DONE hanya dari file, tes yang lulus, atau uji manual bertanggal.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | S-TG.01 | Webhook dengan secret_token | P0 | DONE | M2 | /api/telegram: 401 tanpa header benar (uji curl); daftarkan setelah token bot ada |
-| S-TG.02 | Escape HTML pada semua teks pengguna | P0 | DONE | M2 | `esc()` di lib/bot.ts; tes nama `Budi <b>x</b>` terkirim sebagai `&lt;b&gt;` |
+| S-TG.02 | Escape HTML pada semua teks pengguna | P0 | DONE | M2 | `esc()` di lib/bot/index.ts; tes nama `Budi <b>x</b>` terkirim sebagai `&lt;b&gt;` |
 | S-TG.03 | Tangani 429 retry_after | P1 | DONE | M2 | 429 ditangani: tunggu retry_after (maks 30 dtk) lalu ulang, tes unit |
 | S-TG.04 | Idempotensi update_id | P0 | DONE | M2 | Tabel bot_updates (migrasi 0003) + tes: update yang sama kedua kali tidak dibalas |
 | S-TG.05 | Perintah terdaftar (setMyCommands) | P2 | WIP | M3 | Didaftarkan saat bot mulai lewat scripts/bot-poll.ts: start, rekap, tamu, terbit, bantuan. Belum terdaftar: /buat, /sesi, /tema, /notif, /masuk, /petugas, /pesan, /status |

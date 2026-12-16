@@ -1,5 +1,5 @@
 /* Rekam demo template sungguhan (public/<kode>/index.html) jadi video mentah.
-   Pakai: node scripts/video/rekam-template.mjs <kode>
+   Pakai: node marketing/video/rekam-template.mjs <kode>
    Hasil: .cache/rekam/<kode>/mentah.mp4 + linimasa.json (waktu tiap teks layar).
 
    Chrome headless dibuka lewat CDP, halaman dilayani server statis lokal, lalu

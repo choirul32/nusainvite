@@ -136,7 +136,7 @@ window.UNDANGAN = {
 
 ## 5. Setelah template mandiri jadi
 
-1. Taruh di `public/<kode>/index.html` + `extract/<kode>/` dan zip-nya.
+1. Taruh di `public/<kode>/index.html` + `marketing/sumber-template/<kode>/`. Zip dibuat ulang dari folder itu bila perlu dan tidak di-commit (`*.zip` di-ignore).
 2. Tambahkan redirect `/<kode>` → `/<kode>/index.html` di `next.config.ts`.
 3. Bila akan dijual/dipakai tamu: port ke `app/u/_template/<kode>.tsx`, daftarkan di
    `app/u/_template/daftar.ts`, lalu tambah baris tabel `templates` lewat migrasi baru.

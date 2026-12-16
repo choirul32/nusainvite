@@ -5,7 +5,7 @@ Hambatan utama: belum lihat contoh, bingung perintah "/", paket/harga kurang jel
 Prinsip: bot memandu sampai closing, admin jadi cadangan. Bayar tetap transfer/QRIS manual + foto bukti.
 
 ## Keadaan sebelum (temuan)
-- Teks bebas & foto tanpa pesanan dari calon klien tidak dibalas (`lib/bot.ts` cabang "bukan perintah").
+- Teks bebas & foto tanpa pesanan dari calon klien tidak dibalas (`lib/bot/index.ts` cabang "bukan perintah").
 - Tidak ada contoh undangan; `templates.gambar_url` tidak pernah dikirim.
 - Calon klien tidak punya jalan menghubungi admin.
 - Pesanan aktif mengunci; tidak bisa batal/ganti sendiri. `/tolak` tanpa alasan.

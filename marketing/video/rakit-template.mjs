@@ -1,5 +1,5 @@
 /* Rakit video TikTok final dari rekaman mentah + grafis + musik.
-   Pakai: node scripts/video/rakit-template.mjs <kode>   (jalankan rekam-template.mjs dulu)
+   Pakai: node marketing/video/rakit-template.mjs <kode>   (jalankan rekam-template.mjs dulu)
    Hasil: release/promo/tiktok-template-<kode>.mp4 (1080×1920, 30 fps) */
 import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';

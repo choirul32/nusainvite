@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tanganiUpdate, peranBot, type Update, type BotDeps } from '../lib/bot.ts';
+import { tanganiUpdate, peranBot, type Update, type BotDeps } from '../lib/bot/index.ts';
 import { kirimPratinjau } from '../lib/persetujuan.ts';
 import { modeUjiDiizinkan } from '../lib/mode-uji.ts';
 

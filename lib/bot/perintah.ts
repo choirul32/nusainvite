@@ -1,5 +1,5 @@
-import { panggilBot, type OpsiKirim } from './telegram-api.ts';
-import type { PeranMenu } from './menu.ts';
+import { panggilBot, type OpsiKirim } from '../telegram-api.ts';
+import type { PeranMenu } from '../menu.ts';
 
 /* Daftar perintah "/" (tombol menu biru Telegram) per peran.
    Daftar tamu = bawaan untuk semua orang; peran lain dipasang per chat. */

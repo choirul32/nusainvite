@@ -1,4 +1,4 @@
-import type { BotDeps, Update, Pesan } from './bot/inti.ts';
+import type { BotDeps, Update, Pesan } from './inti.ts';
 import {
   ALIAS, perintahDariMenu, jawabCallback, editPesan, panggilBot, kirim, menuUntuk, GRUP, submenu, judulSubmenu,
   ALASAN_TOLAK, T, kb, teksKartu, tombolKartu, daftarAdmin, kirimKartu, ubahKartu, cariPesanan, tolakBukti,
@@ -6,15 +6,15 @@ import {
   kabariKlienLunas, kabariPemesanBatal, keAdmin, mintaRevisi, modeKlienAktif, peranBot, pesananAktif,
   proyekKlien, setujui, simpanBukti, simpanPengaturan, sudahLunas, tandaiBatal, tandaiLunas, teksBuktiDiterima,
   teksBuktiDitolak, teruskanKeAdmin,
-} from'./bot/inti.ts';
-export type { BotDeps, Update } from './bot/inti.ts';
-export { peranBot, sinkronPerintah, kabariKlienLunas, kabariPemesanBatal, prosesPesananAdmin } from './bot/inti.ts';
+} from'./inti.ts';
+export type { BotDeps, Update } from './inti.ts';
+export { peranBot, sinkronPerintah, kabariKlienLunas, kabariPemesanBatal, prosesPesananAdmin } from './inti.ts';
 import {
   perintahSatu,
-} from'./bot/perintah-satu.ts';
+} from'./perintah-satu.ts';
 import {
   perintahDua,
-} from'./bot/perintah-dua.ts';
+} from'./perintah-dua.ts';
 
 
 export async function tanganiUpdate(deps: BotDeps, update: Update): Promise<{ dibalas: boolean; alasan?: string }> {

@@ -9,3 +9,7 @@ cadangan
 public/axe.min.js
 .vercel
 .cache/
+
+release/promo/
+*.mp4
+marketing/sumber-template/*.zip

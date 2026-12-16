@@ -2,7 +2,7 @@
    Pakai: npm run webhook            (membaca .env.production)
           npm run webhook -- --lepas (hapus webhook, kembali ke long polling `npm run bot`)
    Telegram hanya mengizinkan satu cara: selama webhook terpasang, `npm run bot` akan gagal (409). */
-import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/perintah-bot.ts';
+import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/bot/perintah.ts';
 
 const tokenEnv = process.env.TELEGRAM_BOT_TOKEN;
 const appUrl = (process.env.APP_URL || '').replace(/\/$/, '');

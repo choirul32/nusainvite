@@ -7,13 +7,13 @@ Semua timecode memakai **30 fps**. Kalau rekam 60 fps, kalikan nomor frame denga
 
 - `release/promo/tiktok-organik-30s.mp4` — 1080×1920, 30 fps, 30 detik, ±4,4 MB.
   Ini **Video 1** (organik) dalam bentuk motion graphic: teks layar, musik `public/musik/biru-senja.mp3`, SFX hasil synth. Belum ada VO karena mesin ini tidak punya suara Indonesia; tambahkan VO di editor kalau perlu.
-- Sumber dan cara render ulang: `scripts/video/README.md` (`npm run video:sfx`, `npm run video:frames`, `npm run video:encode`).
+- Sumber dan cara render ulang: `marketing/video/README.md` (`npm run video:sfx`, `npm run video:frames`, `npm run video:encode`).
 
 Video 2 (ads 15 detik) dan Video 3 (B2B) masih naskah di bawah, belum dirender.
 
 ### Video per template (rekaman demo asli, 1080×1920)
 
-Cara render ulang: `scripts/video/README.md` bagian "Video per template".
+Cara render ulang: `marketing/video/README.md` bagian "Video per template".
 
 | Berkas | Durasi | Caption siap tempel |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ CTA sengaja tanpa harga & tanpa "link di bio" supaya bisa dipakai di semua sosme
 **NEXT**
 1. [ ] Tambah VO edge-tts ke Video 1 (`tiktok-organik-30s.mp4`) supaya 4 video siap diposting.
 2. [ ] Tulis naskah 10 video + jadwal 14 hari + caption per video di dokumen ini, untuk direview.
-3. [ ] Bangun mockup bingkai HP + chat Telegram + undangan generik di `scripts/video/`, lalu render 2–3 video per batch.
+3. [ ] Bangun mockup bingkai HP + chat Telegram + undangan generik di `marketing/video/`, lalu render 2–3 video per batch.
 
 ## Format semua video
 

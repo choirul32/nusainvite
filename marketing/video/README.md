@@ -19,8 +19,8 @@ npm run video:encode
 Atau manual:
 
 ```bash
-node scripts/video/make-sfx.mjs .cache/sfx.wav
-node scripts/video/render-frames.mjs .cache/frames 900
+node marketing/video/make-sfx.mjs .cache/sfx.wav
+node marketing/video/render-frames.mjs .cache/frames 900
 ffmpeg -y -framerate 30 -i .cache/frames/f%04d.png \
   -i public/musik/biru-senja.mp3 -i .cache/sfx.wav \
   -filter_complex "[1:a]atrim=0:30,volume=0.55,afade=t=in:st=0:d=1.2,afade=t=out:st=26.2:d=3.8[mus];[2:a]volume=0.8[sfx];[mus][sfx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
@@ -32,7 +32,7 @@ ffmpeg -y -framerate 30 -i .cache/frames/f%04d.png \
 ## Cek sebagian frame
 
 ```bash
-FRAMES=0,240,690,870 node scripts/video/render-frames.mjs .cache/spot 1
+FRAMES=0,240,690,870 node marketing/video/render-frames.mjs .cache/spot 1
 ```
 
 ## Mengubah isi
@@ -50,8 +50,8 @@ Butuh Chrome di `CHROME` env atau path default `C:\Program Files\Google\Chrome\A
 Satu video TikTok per template di katalog (`surat-cinta`, `tiket-konser`, `biru-senja`). Isinya rekaman sungguhan halaman `public/<kode>/index.html`: sampul dibuka, halaman digulir/digeser, lalu ditambah teks layar dan end card.
 
 ```bash
-node scripts/video/rekam-template.mjs surat-cinta   # → .cache/rekam/surat-cinta/mentah.mp4 + linimasa.json
-node scripts/video/rakit-template.mjs surat-cinta   # → release/promo/tiktok-template-surat-cinta.mp4
+node marketing/video/rekam-template.mjs surat-cinta   # → .cache/rekam/surat-cinta/mentah.mp4 + linimasa.json
+node marketing/video/rakit-template.mjs surat-cinta   # → release/promo/tiktok-template-surat-cinta.mp4
 ```
 
 | Berkas | Fungsi |

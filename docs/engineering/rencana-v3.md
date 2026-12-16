@@ -1,6 +1,6 @@
 # Rencana Kerja v3 — Perampingan & Sisa Fitur
 
-Diperbarui: 7 Des 2026 · menggantikan urutan di `rencana-v2.md`
+Diperbarui: 7 Des 2026 · menggantikan urutan di `docs/arsip/rencana-v2.md`
 Keputusan produk tetap mengacu `docs/product/keputusan-v2.md`.
 Dokumen ini hanya mengatur **urutan kerja dan aturan teknis** setelah sesi grilling
 tentang token, pemeliharaan, dan arsitektur.

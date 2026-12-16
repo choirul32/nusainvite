@@ -4,9 +4,9 @@ Disepakati 16 Des 2026 (grill token/arsitektur/script). Berlaku untuk semua agen
 
 ## Jangan dibaca kecuali diminta eksplisit
 
-- `release/`, `extract/`, `marketing/`, `scripts/video/`: aset dan pipeline promosi.
+- `release/`, `marketing/` (termasuk `marketing/video/` dan `marketing/sumber-template/`): aset dan pipeline promosi.
 - `.next/`, `node_modules/` (kecuali `node_modules/next/dist/docs/`), `package-lock.json`, `tsconfig.tsbuildinfo`.
-- `docs/arsip/` dan `docs/engineering/rencana-v2.md`: cukup `grep` bila perlu sejarah keputusan.
+- `docs/arsip/` dan `docs/arsip/rencana-v2.md`: cukup `grep` bila perlu sejarah keputusan.
 
 ## Baca per rentang, bukan utuh
 

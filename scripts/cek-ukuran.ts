@@ -11,11 +11,10 @@ const BATAS = 400;
 const BATAS_DOK = 200;
 
 // Dilewati sama sekali: arsip, aset marketing, hasil build.
-const ABAIKAN = [/^docs\/arsip\//, /^extract\//, /^marketing\//, /^release\//, /^public\//, /^scripts\/video\//, /^supabase\/migrations\//];
+const ABAIKAN = [/^docs\/arsip\//, /^marketing\//, /^release\//, /^public\//, /^supabase\/migrations\//];
 // Boleh melewati batas. Hapus barisnya setelah berkas dipecah (langkah 3).
 const PENGECUALIAN = new Set([
   'checklist.md', // tabel dibaca build-readiness.js; baca per ID lewat grep
-  'docs/engineering/rencana-v2.md', // dipindah ke docs/arsip/ di langkah 2
   'app/dasbor/undangan/[id]/page.tsx',
   'app/dasbor/_ui/klien.tsx',
   'app/u/_template/tema-biru.tsx',

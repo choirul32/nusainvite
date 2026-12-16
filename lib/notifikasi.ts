@@ -87,7 +87,7 @@ export async function beriTahuAdmin(db: Db, teks: string, opsi: { fetchImpl?: ty
 const potong = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
 /* Pesan untuk admin saat klien menjawab pratinjau lewat web (/p/<token>).
-   Jalur bot punya pesannya sendiri di lib/bot.ts. */
+   Jalur bot punya pesannya sendiri di lib/bot/index.ts. */
 export async function teksPersetujuanWeb(
   db: Db,
   projectId: number,

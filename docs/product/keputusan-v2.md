@@ -66,7 +66,7 @@ drag-and-drop.
 | 27 | Syarat terbit | **Lunas + klien menyetujui versi draft yang sama** |
 | 28 | Revisi | Dari **halaman pratinjau**, catatan **per bagian** |
 | 29 | Katalog publik | Landing + **demo template bisa diklik** + harga + tombol order |
-| 30 | Pengerjaan | **Bertahap per lapisan** (7 fase, lihat `docs/engineering/rencana-v2.md`) |
+| 30 | Pengerjaan | **Bertahap per lapisan** (7 fase, lihat `docs/arsip/rencana-v2.md`) |
 
 ## Yang secara eksplisit TIDAK dibuat
 

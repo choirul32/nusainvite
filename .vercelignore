@@ -18,7 +18,7 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 
 # Hasil ekstraksi template: tidak perlu ikut deploy
-extract/
+marketing/sumber-template/
 
 # Sudah otomatis tapi ditulis eksplisit supaya jelas
 node_modules/

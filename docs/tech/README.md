@@ -117,3 +117,29 @@ npm run dev        # http://localhost:3000
 Satu baris per npm script (wajib untuk script baru, lihat `docs/rules/tokens.md`).
 
 - `cek:ukuran`: cek ukuran berkas (peringatan > 250 baris, gagal > 400); ikut `lint`.
+- `dev`: jalankan server pengembangan Next.js (`next dev`).
+- `build`: build produksi Next.js.
+- `start`: jalankan hasil build produksi.
+- `test`: jalankan semua tes `tests/**/*.test.ts` dengan `node --test` (satu per satu).
+- `typecheck`: cek tipe TypeScript tanpa menghasilkan berkas (`tsc --noEmit`).
+- `lint`: ESLint plus cek ukuran berkas.
+- `format`: rapikan seluruh berkas dengan Prettier.
+- `format:check`: cek format Prettier tanpa mengubah berkas.
+- `dev:local`: server pengembangan dengan database PGlite lokal (tanpa Supabase).
+- `seed`: isi database PGlite lokal dengan data contoh (`scripts/seed-dev.ts`).
+- `bersihkan`: bersihkan data lama sesuai retensi; tanpa `--terapkan` hanya menghitung (dry run).
+- `migrate`: jalankan migrasi SQL berurutan dan catat di `schema_migrations`.
+- `deploy:cek`: cek koneksi database dan tabel wajib sebelum/sesudah deploy.
+- `uji:rls`: uji RLS di project Supabase sungguhan.
+- `bot`: jalankan bot Telegram lewat long polling (gagal bila webhook terpasang).
+- `backup`: cadangan harian database lewat `scripts/backup.sh`.
+- `cadangkan`: ekspor cadangan JSON.gz seluruh tabel.
+- `pulihkan`: pulihkan cadangan JSON.gz (menghapus isi tabel dulu).
+- `uptime`: ping `/api/health` dan kirim Telegram bila gagal.
+- `cek:kontras`: periksa kontras warna UI terhadap WCAG 2.1 AA.
+- `video:sfx`: buat efek suara video promosi (`marketing/video/make-sfx.mjs`).
+- `video:frames`: render frame video promosi ke `.cache/frames`.
+- `video:encode`: gabungkan frame, SFX, dan musik jadi mp4 di `release/promo/`.
+- `webhook`: pasang webhook Telegram produksi dan daftar perintah bot (`-- --lepas` untuk melepas).
+- `admin:tambah`: tambah atau perbarui admin dasbor.
+- `vercel-build`: build di Vercel, migrasi dulu bila produksi lalu `next build`.

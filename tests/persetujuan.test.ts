@@ -5,7 +5,7 @@ import {
   hashDraft, pastikanTokenPratinjau, acaraDariTokenPratinjau, statusPersetujuan, bolehTerbit,
   setujui, mintaRevisi, kirimPratinjau,
 } from '../lib/persetujuan.ts';
-import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot.ts';
+import { tanganiUpdate, type Update, type BotDeps } from '../lib/bot/index.ts';
 
 import { siapkanDb } from './bantu.ts';
 const { pg, db } = await siapkanDb();

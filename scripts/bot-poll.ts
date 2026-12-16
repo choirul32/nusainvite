@@ -1,8 +1,8 @@
 import { getDb } from '../lib/db.ts';
-import { tanganiUpdate, type Update } from '../lib/bot.ts';
+import { tanganiUpdate, type Update } from '../lib/bot/index.ts';
 import { kirimRekapHarian } from '../lib/rekap-harian.ts';
 import { modeUjiDiizinkan } from '../lib/mode-uji.ts';
-import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/perintah-bot.ts';
+import { pasangPerintahBawaan, pasangPerintahChat } from '../lib/bot/perintah.ts';
 
 /* Mode pengembangan: ambil update dengan long polling, tanpa perlu domain/HTTPS.
    Jalankan: npm run bot

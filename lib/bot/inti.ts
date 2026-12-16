@@ -26,7 +26,7 @@ import {
 } from'../mode-uji.ts';
 import {
   pasangPerintahChat,
-} from'../perintah-bot.ts';
+} from'./perintah.ts';
 
 
 import {
@@ -300,6 +300,6 @@ export * from '../tautan-tamu.ts';
 export * from '../acara-aktif.ts';
 export * from '../pengingat.ts';
 export * from '../relay.ts';
-export * from '../perintah-bot.ts';
+export * from './perintah.ts';
 
 export type Pesan = NonNullable<Update['message']> & { from: { id: number; first_name?: string } };
