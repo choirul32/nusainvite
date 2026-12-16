@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   hashDraft, pastikanTokenPratinjau, putarTokenPratinjau, statusPersetujuan, bolehTerbit, UMUR_PRATINJAU_HARI,
-  setujuiLewatToken, mintaRevisiLewatToken,
+  setujuiLewatToken, mintaRevisiLewatToken, siapkanPratinjau, kirimPratinjau as kirimPratinjauAsli, adaKlienTelegram,
 } from '../lib/persetujuan.ts';
 import { terbitkan, simpanDraft } from '../lib/acara.ts';
 import { catatRevisi, daftarRevisi, selesaikanRevisi, bagianSah, BAGIAN } from '../lib/revisi.ts';
@@ -201,4 +201,36 @@ test('putar token: tautan lama mati, tautan baru sah', async () => {
   // hash masih hash draft terakhir; token baru harus bisa dipakai.
   const hash = await hashDraft(db, 1);
   assert.equal((await setujuiLewatToken(db, { token: baru, hashAwal: (hash || '').slice(0, 16) })).ok, true);
+});
+
+/* ---------- siapkanPratinjau: klien WA tanpa Telegram ---------- */
+
+test('siapkanPratinjau mencatat hash dan waktu tanpa bot/member, lalu klien WA bisa ACC', async () => {
+  await siapkan();
+  assert.equal(await statusPersetujuan(db, 1), 'belum');
+  const h = await siapkanPratinjau(db, 1, { putar: true });
+  assert.equal(h.ok, true);
+  if (!h.ok) return;
+  assert.equal(await statusPersetujuan(db, 1), 'menunggu');
+  const [a] = await db.query<{ n: string }>(`select count(*)::text n from audit where aksi = 'acara.kirim_pratinjau'`);
+  assert.equal(a.n, '1');
+  const r = await setujuiLewatToken(db, { token: h.token, hashAwal: h.hash16 });
+  assert.equal(r.ok, true);
+  assert.equal(await bolehTerbit(db, 1), true);
+});
+
+test('kirimPratinjau tanpa member klien tetap mencatat pratinjau, klien WA bisa ACC', async () => {
+  await siapkan();
+  const r = await kirimPratinjauAsli({ db, botToken: 'tkn', appUrl: 'https://x.test', fetchImpl: (async () => { throw new Error('tidak boleh kirim'); }) as never }, 1);
+  assert.equal(r.ok, false);
+  assert.equal(await adaKlienTelegram(db, 1), false);
+  assert.equal(await statusPersetujuan(db, 1), 'menunggu');
+  const [p] = await db.query<{ t: string }>(`select pratinjau_token t from projects where id = 1`);
+  const hash = (await hashDraft(db, 1)) || '';
+  assert.equal((await setujuiLewatToken(db, { token: p.t, hashAwal: hash.slice(0, 16) })).ok, true);
+});
+
+test('siapkanPratinjau acara tidak ada gagal', async () => {
+  await siapkan();
+  assert.equal((await siapkanPratinjau(db, 999)).ok, false);
 });

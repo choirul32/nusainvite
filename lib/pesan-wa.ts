@@ -51,3 +51,11 @@ export function tautanWa(hp: string, teks: string): string {
   const n = nomorWa(hp);
   return `https://wa.me/${n || ''}?text=${encodeURIComponent(teks)}`;
 }
+
+/** Pesan WA ke klien berisi tautan pratinjau, untuk dikirim admin dari dasbor. */
+export function pesanPratinjauKlien(tautan: string): string {
+  return `Halo, pratinjau undangan Anda sudah siap. Silakan buka dan periksa nama, jadwal, lokasi, dan foto:
+${tautan}
+
+Kalau sudah benar, tekan Setuju. Kalau ada yang perlu diubah, tulis revisinya di halaman itu. Terima kasih.`;
+}

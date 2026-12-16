@@ -3,6 +3,8 @@ import { selesaikanRevisi } from '@/lib/revisi';
 import { FormNatif, TombolNatif, TombolKirim } from '../../_ui/klien';
 import { Kotak, Judul } from './ui';
 import { waktuLengkap } from './format';
+import TautanSalin from './TautanSalin';
+import { tautanWa, pesanPratinjauKlien } from '@/lib/pesan-wa';
 
 const LABEL: Record<string, string> = {
   mempelai: 'Mempelai & foto',
@@ -19,6 +21,7 @@ const LABEL: Record<string, string> = {
 export default function TabPersetujuan({
   id,
   tautanPratinjau,
+  klienWa = '',
   revisi,
   galatKirim,
   kodeKlien,
@@ -26,6 +29,7 @@ export default function TabPersetujuan({
 }: {
   id: number;
   tautanPratinjau: string | null;
+  klienWa?: string;
   revisi: Revisi[];
   galatKirim?: string;
   /* Kode hanya ditampilkan sekali (setelah dibuat); database menyimpan hash-nya saja. */
@@ -85,17 +89,18 @@ export default function TabPersetujuan({
         </div>
 
         {tautanPratinjau ? (
-          <input
-            readOnly
-            value={tautanPratinjau}
-            aria-label="Tautan pratinjau klien"
-            title={tautanPratinjau}
-            style={{
-              width: '100%', boxSizing: 'border-box', padding: '9px 11px', fontSize: 12.5,
-              borderRadius: 9, border: '1.5px solid #C9D0E0', background: '#FAFAFA',
-              color: '#2C5FA8', fontFamily: 'ui-monospace, monospace',
-            }}
-          />
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <TautanSalin nilai={tautanPratinjau} label="Tautan pratinjau klien" />
+            <a
+              className="ds-tombol"
+              style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
+              href={tautanWa(klienWa, pesanPratinjauKlien(tautanPratinjau))}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Kirim lewat WA
+            </a>
+          </div>
         ) : (
           <p style={{ fontSize: 13, color: '#8B98B0', margin: 0 }}>
             Tautan pratinjau belum dibuat. Kirim pratinjau untuk membuatnya.
@@ -112,7 +117,7 @@ export default function TabPersetujuan({
             {tautanPratinjau ? 'Kirim ulang pratinjau ke klien' : 'Kirim pratinjau ke klien'}
           </TombolNatif>
           <span style={{ fontSize: 12.5, color: '#8B98B0' }}>
-            Dikirim lewat bot Telegram; butuh ID Telegram klien.
+            Terkirim otomatis ke Telegram bila klien sudah terhubung. Selain itu, kirim tautannya lewat WA.
           </span>
         </FormNatif>
 

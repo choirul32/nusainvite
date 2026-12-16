@@ -393,17 +393,26 @@ async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u, a, keadaan, l
       return <TabMusik id={projectId} draft={draft} />;
 
     case 'persetujuan': {
-      const [revisi, kodeAktif, token] = await Promise.all([
+      const [revisi, kodeAktif, [tokenWa]] = await Promise.all([
         daftarRevisi(s.db, projectId),
         adaKodeKlien(s.db, projectId),
-        s.db.query<{ t: string | null }>(`select pratinjau_token as t from projects where id = $1`, [projectId]).then((r) => r[0]?.t ?? null),
+        s.db.query<{ t: string | null; wa: string | null }>(
+          /* Nomor WA klien sengaja tidak ditaruh di draft_config (draft disalin ke
+             published_config saat terbit); sumbernya catatan audit 'undangan.buat'. */
+          `select p.pratinjau_token as t,
+                  (select a.detail->>'klien_wa' from audit a
+                    where a.project_id = p.id and a.aksi = 'undangan.buat'
+                    order by a.id desc limit 1) as wa
+             from projects p where p.id = $1`, [projectId]),
       ]);
+      const token = tokenWa?.t ?? null;
       return (
         <>
           <p className="ds-kosong" style={{ marginBottom: 14 }}>{TEKS_ACC[keadaan.persetujuan]}.</p>
           <TabPersetujuan
             id={projectId}
             tautanPratinjau={token ? `${dasarUrl}/p/${token}` : null}
+            klienWa={tokenWa?.wa ?? ''}
             revisi={revisi}
             kodeKlien={kodeBaru}
             kodeAktif={Boolean(kodeAktif)}

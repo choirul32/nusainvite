@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isiPesan, cekTemplate, nomorWa, tautanWa, PESAN_BAWAAN } from '../lib/pesan-wa.ts';
+import { isiPesan, cekTemplate, nomorWa, tautanWa, pesanPratinjauKlien, PESAN_BAWAAN } from '../lib/pesan-wa.ts';
 import { bacaTempel, KUOTA_BAWAAN } from '../lib/tempel-tamu.ts';
 import {
   tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, tempelTamu, tandaiWa, daftarTamuAdmin,
@@ -102,4 +102,13 @@ test('daftarTamuAdmin: status RSVP dan tanda WhatsApp', async () => {
     ['Bayu', 'tidak', 0, false],
     ['Citra', null, 0, true],
   ]);
+});
+
+test('pesan pratinjau klien memuat tautan dan ter-encode di wa.me', () => {
+  const t = 'https://nusainvite.test/p/abc_DEF-123';
+  const u = tautanWa('08123456789', pesanPratinjauKlien(t));
+  assert.ok(u.startsWith('https://wa.me/628123456789?text='));
+  assert.ok(u.includes(encodeURIComponent(t)));
+  assert.ok(!u.includes(' ') && !u.includes('\n'));
+  assert.ok(tautanWa('', pesanPratinjauKlien(t)).startsWith('https://wa.me/?text='));
 });

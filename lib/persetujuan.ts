@@ -209,28 +209,60 @@ export function isiPratinjau(link: string, projectId: number, hash16: string) {
   };
 }
 
+export type PratinjauSiap = { token: string; hash16: string };
+
+/* Catat pratinjau sebagai "terkirim" tanpa bergantung pada Telegram: token, hash draft,
+   waktu kirim, dan audit. Klien yang menerima tautan lewat WhatsApp baru bisa menyetujui
+   bila ini sudah tercatat. `putar` = token baru (kirim ulang), tautan lama langsung mati. */
+export async function siapkanPratinjau(
+  db: Db,
+  projectId: number,
+  opsi: { putar?: boolean } = {},
+): Promise<({ ok: true } & PratinjauSiap) | { ok: false; alasan: string }> {
+  const hash = await hashDraft(db, projectId);
+  if (!hash) return { ok: false, alasan: 'acara tidak ditemukan' };
+  let token: string;
+  try {
+    token = await (opsi.putar ? putarTokenPratinjau(db, projectId) : pastikanTokenPratinjau(db, projectId));
+  } catch {
+    return { ok: false, alasan: 'acara tidak ditemukan' };
+  }
+  /* Simpan hash sebelum kirim, supaya tombol Setuju yang cepat diketuk sudah punya pembanding. */
+  await db.query(
+    `update projects set pratinjau_hash = $2, pratinjau_dikirim_pada = now(), revisi_pada = null where id = $1`,
+    [projectId, hash],
+  );
+  await db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.kirim_pratinjau', 'projects', $1::text)`, [projectId]);
+  return { ok: true, token, hash16: hash.slice(0, 16) };
+}
+
+export async function adaKlienTelegram(db: Db, projectId: number): Promise<boolean> {
+  const r = await db.query(
+    `select 1 from members where project_id = $1 and peran in ('klien','pemilik') limit 1`,
+    [projectId],
+  );
+  return r.length > 0;
+}
+
+/* Pratinjau selalu dicatat (lewat siapkanPratinjau, kecuali `siap` sudah diberikan pemanggil);
+   pesan Telegram hanya bila acara punya klien/pemilik di Telegram. */
 export async function kirimPratinjau(
-  d: { db: Db; botToken: string; appUrl: string; fetchImpl?: typeof fetch },
+  d: { db: Db; botToken: string; appUrl: string; fetchImpl?: typeof fetch; siap?: PratinjauSiap },
   projectId: number,
 ): Promise<HasilPersetujuan> {
+  let siap = d.siap;
+  if (!siap) {
+    const h = await siapkanPratinjau(d.db, projectId);
+    if (!h.ok) return h;
+    siap = h;
+  }
   const [k] = await d.db.query<{ tg_id: string }>(
     `select tg_id::text from members where project_id = $1 and peran in ('klien','pemilik') order by id limit 1`,
     [projectId],
   );
   if (!k) return { ok: false, alasan: 'Acara ini belum punya klien di Telegram.' };
-  const hash = await hashDraft(d.db, projectId);
-  if (!hash) return { ok: false, alasan: 'acara tidak ditemukan' };
-  const token = await pastikanTokenPratinjau(d.db, projectId);
-  const link = `${d.appUrl}/p/${token}`;
-  const hash16 = hash.slice(0, 16);
-
-  /* Simpan hash sebelum kirim, supaya tombol Setuju yang cepat diketuk sudah punya pembanding. */
-  await d.db.query(
-    `update projects set pratinjau_hash = $2, pratinjau_dikirim_pada = now(), revisi_pada = null where id = $1`,
-    [projectId, hash],
-  );
-  await d.db.query(`insert into audit (project_id, aksi, entitas, entitas_id) values ($1::bigint, 'acara.kirim_pratinjau', 'projects', $1::text)`, [projectId]);
-  const r = await kirimPesan(d.botToken, { chat_id: Number(k.tg_id), parse_mode: 'HTML', ...isiPratinjau(link, projectId, hash16) },
+  const link = `${d.appUrl}/p/${siap.token}`;
+  const r = await kirimPesan(d.botToken, { chat_id: Number(k.tg_id), parse_mode: 'HTML', ...isiPratinjau(link, projectId, siap.hash16) },
     { fetchImpl: d.fetchImpl });
   if (!r?.ok) return { ok: false, alasan: 'Pesan ke klien gagal terkirim lewat Telegram.' };
 
