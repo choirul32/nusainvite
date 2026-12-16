@@ -1,0 +1,154 @@
+/* Tailwind + token shadcn untuk grup (admin) saja (/dasbor, /masuk). Jangan diimpor dari
+   app/(publik): preflight akan mengubah halaman tamu. Lihat docs/ux/dashboard-admin.md R0/R2.
+   Warna dari prototipe R1. Terang dipoles; gelap disiapkan (kelas .dark), belum dites. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: #f5f6f8;
+  --foreground: #14233b;
+  --card: #ffffff;
+  --card-foreground: #14233b;
+  --popover: #ffffff;
+  --popover-foreground: #14233b;
+  --primary: #f2a93b;
+  --primary-foreground: #14233b;
+  --secondary: #eef1f5;
+  --secondary-foreground: #14233b;
+  --muted: #eef1f5;
+  --muted-foreground: #5b6474;
+  --accent: #eef1f5;
+  --accent-foreground: #14233b;
+  --destructive: #a3261b;
+  --border: #e4e7ec;
+  --input: #d5dae1;
+  --ring: #2b4a7a;
+
+  --sidebar: #14233b;
+  --sidebar-foreground: #c9d2e0;
+  --sidebar-primary: #f2a93b;
+  --sidebar-primary-foreground: #14233b;
+  --sidebar-accent: #24375a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2e405c;
+  --sidebar-ring: #f2a93b;
+
+  /* Status (kartu "Perlu dikerjakan", chip, lencana). Teks di atas latarnya ≥ 4.5:1. */
+  --sukses: #17603c;
+  --sukses-latar: #e3f3ea;
+  --info: #1f4e8c;
+  --info-latar: #e6eef9;
+  --peringatan: #7a4b00;
+  --peringatan-latar: #fdf1de;
+  --bahaya: #a3261b;
+  --bahaya-latar: #fde8e7;
+  --netral: #3a4556;
+  --netral-latar: #eef1f5;
+}
+
+.dark {
+  --background: #0e1828;
+  --foreground: #e8ecf2;
+  --card: #15233a;
+  --card-foreground: #e8ecf2;
+  --popover: #15233a;
+  --popover-foreground: #e8ecf2;
+  --primary: #f2a93b;
+  --primary-foreground: #14233b;
+  --secondary: #1f3050;
+  --secondary-foreground: #e8ecf2;
+  --muted: #1f3050;
+  --muted-foreground: #a9b4c6;
+  --accent: #24375a;
+  --accent-foreground: #ffffff;
+  --destructive: #f08a80;
+  --border: #2e405c;
+  --input: #3a4b66;
+  --ring: #f2a93b;
+
+  --sidebar: #0b1422;
+  --sidebar-foreground: #c9d2e0;
+  --sidebar-primary: #f2a93b;
+  --sidebar-primary-foreground: #14233b;
+  --sidebar-accent: #1b2d4a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #24375a;
+  --sidebar-ring: #f2a93b;
+
+  --sukses: #7fd1a4;
+  --sukses-latar: #133826;
+  --info: #9cc0f0;
+  --info-latar: #162c4d;
+  --peringatan: #f5c779;
+  --peringatan-latar: #3b2a0c;
+  --bahaya: #f08a80;
+  --bahaya-latar: #3e1714;
+  --netral: #c9d2e0;
+  --netral-latar: #1f3050;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sukses: var(--sukses);
+  --color-sukses-latar: var(--sukses-latar);
+  --color-info: var(--info);
+  --color-info-latar: var(--info-latar);
+  --color-peringatan: var(--peringatan);
+  --color-peringatan-latar: var(--peringatan-latar);
+  --color-bahaya: var(--bahaya);
+  --color-bahaya-latar: var(--bahaya-latar);
+  --color-netral: var(--netral);
+  --color-netral-latar: var(--netral-latar);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
