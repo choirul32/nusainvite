@@ -112,4 +112,8 @@ cp .env.example .env.local
 npm run dev        # http://localhost:3000
 ```
 
-Belum ada kode aplikasi — ini tahap perencanaan (M0).
+## Script
+
+Satu baris per npm script (wajib untuk script baru, lihat `docs/rules/tokens.md`).
+
+- `cek:ukuran`: cek ukuran berkas (peringatan > 250 baris, gagal > 400); ikut `lint`.
