@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contohProps } from '../app/u/_template/contoh.ts';
-import { susunLayar } from '../app/u/_template/layar.ts';
+import { contohProps } from '../app/(publik)/u/_template/contoh.ts';
+import { susunLayar } from '../app/(publik)/u/_template/layar.ts';
 
 /* Data contoh dipakai pratinjau dashboard. Kalau data ini rusak, pratinjau menampilkan
    template yang salah tanpa ketahuan, jadi bentuknya dikunci di sini. */

@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { contohProps } from '@/app/(publik)/u/_template/contoh';
+import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
+import '@/app/(publik)/u/_template/daftar';
+
+/* Demo publik template React dengan data contoh (tanpa DB), untuk tombol "Lihat template"
+   di katalog beranda. Hanya template yang terdaftar di registry yang bisa dibuka.
+
+   Foto contoh dikosongkan: placeholder ikon terlihat aneh di bingkai foto, sedangkan tiap
+   template sudah punya tampilan cadangan yang rapi bila foto belum diunggah. Tanpa tamu,
+   form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun. */
+
+type Params = { params: Promise<{ kode: string }> };
+
+function cari(kode: string) {
+  return daftarTerdaftar().find((t) => t.kode === kode) ?? null;
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const t = cari((await params).kode);
+  return {
+    title: t ? `Demo ${t.nama} — Nusainvite` : 'Demo tidak ditemukan',
+    robots: { index: false, follow: false },
+  };
+}
+
+export default async function HalamanDemo({ params }: Params) {
+  const t = cari((await params).kode);
+  if (!t) notFound();
+
+  const p = contohProps({ tamu: false, lengkap: true });
+  p.acara = {
+    ...p.acara,
+    fotoSampul: '',
+    fotoMempelai1: '',
+    fotoMempelai2: '',
+    galeri: [],
+    galeriKeterangan: [],
+    qrisPath: '',
+  };
+  return <t.Komponen {...p} />;
+}

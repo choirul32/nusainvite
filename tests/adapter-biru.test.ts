@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kePropsTemaBiru } from '../app/u/_template/adapter-biru.ts';
+import { kePropsTemaBiru } from '../app/(publik)/u/_template/adapter-biru.ts';
 import { susunProps, tautanPratinjau } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 

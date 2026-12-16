@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { susunLayar } from '../app/u/_template/layar.ts';
+import { susunLayar } from '../app/(publik)/u/_template/layar.ts';
 import { susunProps, tautanPratinjau } from '../lib/undangan-props.ts';
 import { susunAcara } from '../lib/undangan.ts';
 

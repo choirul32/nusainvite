@@ -3,8 +3,8 @@ import { getDb, dbSiap } from '@/lib/db';
 import { ambilPublik } from '@/lib/undangan-publik';
 import { alirkanBerkas } from '@/lib/storage';
 import { pathFotoSah } from '@/lib/unggah';
-import { templateUntuk } from '@/app/u/_template/index';
-import '@/app/u/_template/daftar';
+import { templateUntuk } from '@/app/(publik)/u/_template/index';
+import '@/app/(publik)/u/_template/daftar';
 
 /* Kartu pratinjau undangan: foto sampul asli milik klien + nama, tanggal, label template.
    Foto diambil langsung dari storage lewat alirkanBerkas (bukan fetch HTTP ke domain

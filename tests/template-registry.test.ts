@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   daftarkanTemplate, templateUntuk, daftarTerdaftar, templateTersedia,
   TEMPLATE_BAWAAN, type EntriTemplate,
-} from '../app/u/_template/index.ts';
+} from '../app/(publik)/u/_template/index.ts';
 
 /* Registry template. Di fase 2.2/2.3 isinya bertambah; di sini yang diuji adalah
    aturan pencarian dan perilaku saat kode tidak dikenal. */

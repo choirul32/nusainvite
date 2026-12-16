@@ -20,7 +20,7 @@ test('katalog berisi template yang komponennya ada', async () => {
   /* Setiap kode di katalog harus punya berkas komponen di app/u/_template/<kode>.tsx.
      Ini yang mencegah bot menjual template yang tidak bisa dirender. */
   for (const k of kode) {
-    const ada = fs.existsSync(new URL(`../app/u/_template/${k}.tsx`, import.meta.url));
+    const ada = fs.existsSync(new URL(`../app/(publik)/u/_template/${k}.tsx`, import.meta.url));
     assert.ok(ada, `komponen template ${k} tidak ditemukan`);
   }
 });

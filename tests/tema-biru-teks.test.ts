@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { susunAcara } from '../lib/undangan.ts';
-import { adaProfil, namaMempelai, namaSampul } from '../app/u/_template/tema-biru/teks.ts';
+import { adaProfil, namaMempelai, namaSampul } from '../app/(publik)/u/_template/tema-biru/teks.ts';
 
 /* Tema Biru Senja membedakan dua jenis nama: nama panggilan (sampul & boarding pass)
    dan nama lengkap (profil & itinerary). Salah memilih sumber membuat halaman tamu

@@ -155,7 +155,7 @@ Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk 
   - Masalah: Next tidak melepas stylesheet saat navigasi (`11-css.md`, "Good to know" Global CSS), jadi impor Tailwind di `app/dasbor/layout.tsx` akan bocor ke halaman tamu/template.
   - **Keputusan: dua root layout** (dikerjakan di R2). `app/(admin)/layout.tsx` (html/body sendiri, impor `tailwind.css`) berisi `dasbor/` + `masuk/`; `app/(publik)/layout.tsx` (impor `ui.css` seperti sekarang) berisi semua halaman lain. `api/`, `og/`, `icon.tsx`, `apple-icon.tsx`, `manifest.ts` tetap di `app/`. Metadata/viewport bersama di satu modul. Pindah antar grup = muat ulang penuh (`route-groups.md`), jadi CSS mustahil bocor; URL tidak berubah. Perbaiki 3 impor relatif `../` yang rusak saat pindah.
   - **Transisi R3-R8:** layar lama tetap mengimpor `ui.css` + `dasbor.css` di grup admin; preflight Tailwind aktif tapi berada di `@layer base`, jadi CSS lama (tanpa layer) tetap menang. Cek sekilas layar lama tiap merge; `ui.css` dilepas dari grup admin di R9.
-- [ ] R1 Prototipe HTML 3 layar (Beranda "Perlu dikerjakan", Editor acara, Tamu), versi HP + laptop, dibagikan sebagai artifact → **persetujuan user**.
+- [x] R1 Prototipe HTML 3 layar (Beranda "Perlu dikerjakan", Editor acara, Tamu), versi HP + laptop, dibagikan sebagai artifact → **persetujuan user**.
 - [ ] R2 Fondasi: init shadcn, token warna light/dark, kerangka layout (sidebar + menu bawah + Ctrl+K), komponen dasar (Button, Input, Card, Dialog, Sheet, Toast) + motion preset.
 - [ ] R3 Beranda.
 - [ ] R4 Editor acara (langkah bercentang + progres, semua tab isian, Persetujuan dengan tombol Kirim lewat WA).
@@ -168,7 +168,7 @@ Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk 
 
 ## NEXT
 
-- Redesign v2: R1 prototipe 6 artboard (Beranda/Editor/Tamu, HP + laptop) di artifact https://claude.ai/artifact/Erpw8eMZHVW65FAzzSPHqK, menunggu persetujuan user sebelum R2.
+- Redesign v2: R1 disetujui 16 Des (prototipe https://claude.ai/artifact/Erpw8eMZHVW65FAzzSPHqK); sedang R2.
 - Cek di browser: unggah foto/musik (toast, tanpa muat ulang), hapus sesi + Urungkan, hapus musik + Urungkan, ganti template, arsip.
 - Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
 - Berkas musik yang dihapus (tanpa diurungkan) tetap tersisa di storage; perlu sapuan berkala.
