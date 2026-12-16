@@ -38,7 +38,13 @@ Penutup
 - [ ] `npm run backup` (sesudah order)
 - [ ] Bug yang ditemukan dicatat di bawah, diperbaiki, lalu dicentang ulang
 
-Catatan hasil: (tanggal, penguji, temuan)
+Catatan hasil:
+- 16 Des 2026, Claude, lokal (PGlite, port 3100): Masuk/Buat link petugas/Kirim pratinjau
+  terkunci setelah klik ✓; dialog Cabut petugas ✓; form Buat undangan (tel, autocomplete off) ✓.
+  **Bug ditemukan & diperbaiki (bdcc0e7):** klien dari WA tidak bisa Setuju karena pratinjau
+  hanya tercatat bila terkirim lewat Telegram; nomor WA klien tidak pernah terbaca. Setelah
+  perbaikan: status "Menunggu ACC", tombol "Kirim lewat WA" berisi nomor 62…, Setuju ✓,
+  tautan lama 404 ✓. Belum: hapus ucapan, cek lebar 360px (Chrome tidak bisa dikecilkan → HP).
 
 Keputusan pendukung: cadangan manual per order (foto/musik di storage tidak ikut pg_dump;
 uji pemulihan sekali di staging, lihat §6); lupa sandi → `npm run admin:tambah` dari laptop;
