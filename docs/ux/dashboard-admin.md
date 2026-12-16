@@ -168,7 +168,7 @@ Menggantikan prinsip "gaya sekarang dirapikan / mode terang saja" di atas untuk 
 
 ## NEXT
 
-- Redesign v2: R0 selesai; lanjut R1 prototipe (lihat bagian di atas).
+- Redesign v2: R1 prototipe 6 artboard (Beranda/Editor/Tamu, HP + laptop) di artifact https://claude.ai/artifact/Erpw8eMZHVW65FAzzSPHqK, menunggu persetujuan user sebelum R2.
 - Cek di browser: unggah foto/musik (toast, tanpa muat ulang), hapus sesi + Urungkan, hapus musik + Urungkan, ganti template, arsip.
 - Uji layar Tamu di HP sungguhan (cek otomatis hanya di lebar laptop; jendela browser tidak bisa dikecilkan).
 - Berkas musik yang dihapus (tanpa diurungkan) tetap tersisa di storage; perlu sapuan berkala.
