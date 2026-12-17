@@ -8,4 +8,4 @@ export { Toast, tampilkanToast, HapusUrungkan } from './toast';
 export { TombolKirim, FormNatif, TombolNatif, Konfirmasi } from './form';
 export { TolakBukti, FotoBukti } from './bukti';
 export { FormSimpan, TombolSalin } from './simpan';
-export { Pratinjau, PilihTemplate } from './pratinjau';
+export { PilihTemplate } from './pratinjau';

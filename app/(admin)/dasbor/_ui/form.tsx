@@ -50,15 +50,17 @@ export function FormNatif({ action, children, konfirmasi, style, className }: {
 }
 
 /* Tombol submit untuk <FormNatif>. */
-export function TombolNatif({ children, kelas = 'ds-tombol-utama', formAction, gaya, teksProses = 'Memproses…' }: {
+export function TombolNatif({ children, kelas = 'ds-tombol-utama', formAction, gaya, teksProses = 'Memproses…', className }: {
   children: React.ReactNode; kelas?: string; formAction?: string; gaya?: React.CSSProperties; teksProses?: string;
+  /** Kelas penuh (layar v2); menggantikan `kelas`. */
+  className?: string;
 }) {
   const kirim = useContext(KirimNatif);
   return (
     <button
       type="submit"
       formAction={formAction}
-      className={kelas ? `ds-tombol ${kelas}` : undefined}
+      className={className ?? (kelas ? `ds-tombol ${kelas}` : undefined)}
       style={gaya}
       disabled={kirim}
       aria-busy={kirim || undefined}

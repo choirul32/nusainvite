@@ -41,13 +41,15 @@ function Batal() {
 }
 
 /* Aksi penting (Lunas, Terbitkan) lewat dialog konfirmasi dulu. */
-export function Konfirmasi({ action, label, judul, teks, labelYa, centang, className }: {
+export function Konfirmasi({ action, label, judul, teks, labelYa, centang, className, variant = 'default' }: {
   action: Aksi; label: string; judul: string; teks: string; labelYa: string; centang?: boolean; className?: string;
+  /** Gaya tombol pembuka; tombol Ya ikut merah bila `destructive`. */
+  variant?: 'default' | 'outline' | 'destructive';
 }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className={cn(TOMBOL, className)}>
+        <Button variant={variant} className={cn(TOMBOL, variant === 'outline' && 'bg-card', className)}>
           {centang ? <Check aria-hidden="true" /> : null}
           {label}
         </Button>
@@ -60,7 +62,7 @@ export function Konfirmasi({ action, label, judul, teks, labelYa, centang, class
         <form action={action}>
           <DialogFooter>
             <Batal />
-            <TombolProses>{labelYa}</TombolProses>
+            <TombolProses variant={variant === 'destructive' ? 'destructive' : 'default'}>{labelYa}</TombolProses>
           </DialogFooter>
         </form>
       </DialogContent>

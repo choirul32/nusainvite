@@ -184,8 +184,9 @@
   padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
 }
 
-/* Layar v2 (Tailwind) butuh kolom lebih lebar; dihapus bersama berkas ini di R9. */
-.ds-isi:has(> .ds-v2) {
+/* Layar v2 (Tailwind) butuh kolom lebih lebar; dihapus bersama berkas ini di R9.
+   Tanpa `>`: halaman dibungkus motion.div dari template.tsx. */
+.ds-isi:has(.ds-v2) {
   max-width: 1120px;
 }
 

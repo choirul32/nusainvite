@@ -1,20 +1,23 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { cn } from '@/components/utils';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ambilUndanganAdmin } from '@/lib/undangan-admin';
 import { ambilAcara, adaPerubahanBelumTerbit } from '@/lib/acara';
 import { hashDraft, statusPersetujuan } from '@/lib/persetujuan';
 import {
-  aksiBerikut, hMinus, sesiBerikutDari, labelH, langkahSelesai, statusAcara,
+  aksiBerikut, hMinus, sesiBerikutDari, langkahSelesai, statusAcara,
   type KeadaanEditor, type Langkah,
 } from '@/lib/acara-dasbor';
-import { ChipStatus, Chip, namaPasangan } from '../../_ui/komponen';
-import { Pratinjau } from '../../_ui/klien';
-import KartuAksi from './KartuAksi';
+import { namaPasangan, tanggalPendek } from '../../_ui/komponen';
+import { TombolAksi, TerbitTanpaAcc, teksAksi } from './KartuAksi';
 import MenuLagi from './MenuLagi';
 import LayarIsi from './LayarIsi';
+import { KepalaEditor, InfoAcara } from './Kepala';
+import { DaftarLangkah, Progres, langkahBerikut } from './Langkah';
+import { PanelPratinjau, TombolPratinjau } from './Pratinjau';
 import { tanggal } from './format';
-import { LAYAR, LANGKAH_EDITOR, TEKS_ACC, type Layar } from './layar';
+import { LAYAR, TEKS_ACC, type Layar } from './layar';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Editor acara — Dashboard' };
@@ -75,38 +78,80 @@ export default async function EditorAcara({
   const sesiBerikut = sesiBerikutDari(a.sesi.map((x) => x.mulai));
   const h = sesiBerikut ? hMinus(sesiBerikut) : null;
 
-  const pratinjau = <Pratinjau src={`/dasbor-pratinjau/${projectId}`} versi={(hash || '').slice(0, 12)} />;
+  const nama = namaPasangan(draft as { nama1: string; nama2: string });
+  const ringkasan = `/dasbor/undangan/${projectId}`;
+  const ke = (tab: string) => `${ringkasan}?tab=${tab}`;
+  const berikut = langkahBerikut(aksi, selesai);
+  const pAksi = { aksi, projectId, keadaan, linkPublik, orderKode: u.orderKode };
+  const pratinjau = { src: `/dasbor-pratinjau/${projectId}`, versi: (hash || '').slice(0, 12) };
+  const info = <InfoAcara status={status} h={h} tanggal={sesiBerikut ? tanggalPendek(sesiBerikut) : null} lunas={keadaan.lunas} />;
+  const menu = <MenuLagi projectId={projectId} u={u} linkPublik={terbit ? linkPublik : null} />;
+  const kananLaptop = <>{menu}<TerbitTanpaAcc {...pAksi} /><TombolAksi {...pAksi} /></>;
+  const kelola = [
+    { tab: 'tamu', label: 'Tamu', n: hitung?.tamu ?? '0', ket: `${hitung?.rsvp ?? 0} RSVP` },
+    { tab: 'petugas', label: 'Petugas', n: hitung?.petugas ?? '0', ket: 'link check-in' },
+    { tab: 'ucapan', label: 'Ucapan', n: hitung?.ucapan ?? '0', ket: 'dari tamu' },
+  ] as const;
 
   /* ---------- layar satu langkah ---------- */
   if (layar) {
+    /* Layar kelola tamu tidak butuh pratinjau undangan; kolomnya dipakai untuk tabel. */
+    const denganPratinjau = !['tamu', 'petugas', 'ucapan'].includes(layar);
     return (
-      <div className="ds-editor">
-        <Link href={`/dasbor/undangan/${projectId}`} className="ds-kembali">← {namaPasangan(draft as { nama1: string; nama2: string })}</Link>
-        <div className="ds-judul">
-          <h1>{LAYAR[layar]}</h1>
-          {pratinjau}
-        </div>
-        <LayarIsi
-          layar={layar}
-          projectId={projectId}
-          kodeBaru={typeof p.kode === 'string' ? p.kode : undefined}
-          dasarUrl={dasarUrl}
-          u={u}
-          a={a}
-          keadaan={keadaan}
-          linkPublik={linkPublik}
+      <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+        <KepalaEditor
+          nama={nama}
+          judulHp={LAYAR[layar]}
+          kembali={{ href: ringkasan, label: nama }}
+          remah={[{ label: 'Acara', href: '/dasbor/undangan' }, { label: nama, href: ringkasan }, { label: LAYAR[layar] }]}
+          info={info}
+          kanan={kananLaptop}
+          kananHp={denganPratinjau ? <TombolPratinjau {...pratinjau} className="h-10 px-3 text-sm" /> : null}
         />
+        <div className={cn('lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-5', denganPratinjau && 'xl:grid-cols-[220px_minmax(0,1fr)_270px]')}>
+          <nav aria-label="Langkah isi undangan" className="sticky top-6 hidden rounded-xl border bg-card px-2.5 py-3.5 shadow-sm lg:block">
+            <div className="px-2.5 pb-3"><Progres n={selesai.length} /></div>
+            <DaftarLangkah projectId={projectId} selesai={selesai} berikut={berikut} aktif={layar} varian="samping" />
+            <ul className="mt-2.5 flex flex-col gap-0.5 border-t px-0 pt-2.5 text-[13px]">
+              {kelola.map((k) => (
+                <li key={k.tab}>
+                  <Link
+                    href={ke(k.tab)}
+                    aria-current={layar === k.tab ? 'page' : undefined}
+                    className={cn('flex h-9 items-center justify-between rounded-lg px-2.5 hover:bg-muted', layar === k.tab && 'bg-muted font-semibold')}
+                  >
+                    <span>{k.label}</span><strong>{k.n}</strong>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <section aria-labelledby="judul-layar" className="min-w-0">
+            <h2 id="judul-layar" className="mb-3 hidden text-lg font-bold lg:block">{LAYAR[layar]}</h2>
+            <LayarIsi
+              layar={layar}
+              projectId={projectId}
+              kodeBaru={typeof p.kode === 'string' ? p.kode : undefined}
+              dasarUrl={dasarUrl}
+              u={u}
+              a={a}
+              keadaan={keadaan}
+              linkPublik={linkPublik}
+            />
+          </section>
+          {denganPratinjau ? <div className="hidden xl:block"><PanelPratinjau {...pratinjau} /></div> : null}
+        </div>
       </div>
     );
   }
 
   /* ---------- ringkasan ---------- */
   const ketLangkah: Record<Langkah, string> = {
-    mempelai: keadaan.namaLengkap ? namaPasangan(draft as { nama1: string; nama2: string }) : 'Nama panggilan belum diisi',
+    mempelai: keadaan.namaLengkap ? nama : 'Nama panggilan belum diisi',
     acara: a.sesi.length ? `${a.sesi.length} sesi${sesiBerikut ? ` · ${tanggal(sesiBerikut)}` : ''}` : 'Belum ada sesi',
     galeri: `${(draft.galeri ?? []).length} foto${draft.foto_sampul ? ' · ada sampul' : ''}`,
-    amplop: draft.rekening?.nomor ? `${draft.rekening.bank || 'Rekening'} ${draft.rekening.nomor}` : draft.qris_path ? 'QRIS' : 'Opsional · belum diisi',
-    musik: draft.musik_path ? String(draft.musik_label || 'Ada musik') : 'Opsional · tanpa musik',
+    amplop: draft.rekening?.nomor ? `${draft.rekening.bank || 'Rekening'} ${draft.rekening.nomor}` : draft.qris_path ? 'QRIS' : 'Belum diisi',
+    musik: draft.musik_path ? String(draft.musik_label || 'Ada musik') : 'Tanpa musik',
     acc: TEKS_ACC[persetujuan],
     terbit: tuntas
       ? `Terbit${u.expiresAt ? ` · aktif sampai ${tanggal(u.expiresAt)}` : ''}`
@@ -114,59 +159,43 @@ export default async function EditorAcara({
   };
 
   return (
-    <div className="ds-editor">
-      <Link href="/dasbor/undangan" className="ds-kembali">← Semua acara</Link>
-      <div className="ds-ed-kepala">
-        <h1>{namaPasangan(draft as { nama1: string; nama2: string })}</h1>
-        <div className="ds-baris">
-          {h != null ? <Chip warna={h >= 0 && h <= 7 ? 'merah' : undefined}>{labelH(h)}</Chip> : null}
-          <ChipStatus status={status} />
-          {!keadaan.lunas ? <Chip warna="kuning">Belum lunas</Chip> : null}
-          <MenuLagi projectId={projectId} u={u} linkPublik={terbit ? linkPublik : null} />
-        </div>
-      </div>
+    <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+      <KepalaEditor
+        nama={nama}
+        kembali={{ href: '/dasbor/undangan', label: 'Acara' }}
+        remah={[{ label: 'Acara', href: '/dasbor/undangan' }, { label: nama }]}
+        info={info}
+        kanan={kananLaptop}
+        kananHp={menu}
+      />
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_270px] xl:items-start xl:gap-6">
+        <div className="flex flex-col gap-4">
+          <section aria-label="Langkah berikutnya" className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm lg:px-[18px]">
+            <Progres n={selesai.length} besar />
+            <p className="text-[15px] lg:text-sm">{teksAksi(pAksi)}</p>
+            <div className="flex flex-col gap-2.5 lg:hidden">
+              <TombolAksi {...pAksi} penuh />
+              <TerbitTanpaAcc {...pAksi} className="w-full" />
+            </div>
+          </section>
 
-      <KartuAksi aksi={aksi} projectId={projectId} keadaan={keadaan} linkPublik={linkPublik} orderKode={u.orderKode} />
-      {pratinjau}
+          <section aria-labelledby="judul-isi" className="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <h2 id="judul-isi" className="px-4 pt-3.5 pb-2.5 text-[15px] font-bold text-muted-foreground lg:px-[18px]">Isi undangan</h2>
+            <DaftarLangkah projectId={projectId} selesai={selesai} berikut={berikut} ket={ketLangkah} varian="kartu" />
+          </section>
 
-      <h2 className="ds-bagian">Isi undangan</h2>
-      <ol className="ds-langkah">
-        {LANGKAH_EDITOR.map((l) => {
-          const cek = selesai.includes(l.kunci);
-          return (
-            <li key={l.kunci}>
-              <Link href={`/dasbor/undangan/${projectId}?tab=${l.layar}`} className={cek ? 'ds-langkah-selesai' : l.wajib ? 'ds-langkah-wajib' : ''}>
-                <span className="ds-langkah-tanda" aria-label={cek ? 'selesai' : l.wajib ? 'wajib, belum' : 'opsional'}>
-                  {cek ? '✓' : l.wajib ? '' : '–'}
-                </span>
-                <span>
-                  <strong>{LAYAR[l.layar]}</strong>
-                  <small>{ketLangkah[l.kunci]}</small>
-                </span>
-                <span aria-hidden="true">›</span>
+          <section aria-label="Kelola tamu" className="grid grid-cols-3 gap-2 lg:gap-3">
+            {kelola.map((k) => (
+              <Link key={k.tab} href={ke(k.tab)} className="rounded-xl border bg-card p-3 shadow-sm hover:bg-muted lg:px-4">
+                <p className="text-xl font-bold">{k.n}</p>
+                <p className="mt-0.5 text-[15px] text-muted-foreground lg:text-sm">{k.label.toLowerCase()} · {k.ket}</p>
               </Link>
-            </li>
-          );
-        })}
-      </ol>
+            ))}
+          </section>
 
-      <h2 className="ds-bagian">Kelola tamu</h2>
-      <div className="ds-angka">
-        <Link href={`/dasbor/undangan/${projectId}?tab=tamu`}>
-          <small>Tamu</small>
-          <b>{hitung?.tamu ?? 0}</b>
-          <small>{hitung?.rsvp ?? 0} sudah RSVP</small>
-        </Link>
-        <Link href={`/dasbor/undangan/${projectId}?tab=petugas`}>
-          <small>Petugas</small>
-          <b>{hitung?.petugas ?? 0}</b>
-          <small>link check-in</small>
-        </Link>
-        <Link href={`/dasbor/undangan/${projectId}?tab=ucapan`}>
-          <small>Ucapan</small>
-          <b>{hitung?.ucapan ?? 0}</b>
-          <small>dari tamu</small>
-        </Link>
+          <TombolPratinjau {...pratinjau} className="w-full xl:hidden" />
+        </div>
+        <div className="hidden xl:block"><PanelPratinjau {...pratinjau} /></div>
       </div>
     </div>
   );
