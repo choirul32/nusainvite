@@ -16,7 +16,11 @@ const STATUS: Record<StatusAcara, { label: string; nada: Nada }> = {
   arsip: { label: 'Arsip', nada: 'netral' },
 };
 
-function Chip({ nada, children }: { nada: Nada; children: React.ReactNode }) {
+export function ChipStatus({ status }: { status: StatusAcara }) {
+  return <Chip nada={STATUS[status].nada}>{STATUS[status].label}</Chip>;
+}
+
+export function Chip({ nada, children }: { nada: Nada; children: React.ReactNode }) {
   return (
     <span className={cn('inline-flex h-[30px] items-center rounded-full px-3 text-[15px] font-semibold lg:h-[26px] lg:px-2.5 lg:text-[13px]', NADA[nada].latar)}>
       {children}
@@ -27,7 +31,7 @@ function Chip({ nada, children }: { nada: Nada; children: React.ReactNode }) {
 export function InfoAcara({ status, h, tanggal, lunas }: { status: StatusAcara; h: number | null; tanggal: string | null; lunas: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2 lg:gap-3">
-      <Chip nada={STATUS[status].nada}>{STATUS[status].label}</Chip>
+      <ChipStatus status={status} />
       {!lunas ? <Chip nada="peringatan">Belum lunas</Chip> : null}
       {tanggal ? (
         <span className={cn('text-[15px] lg:text-sm', h != null && h >= 0 && h <= 7 ? 'font-semibold text-bahaya' : 'text-muted-foreground')}>
