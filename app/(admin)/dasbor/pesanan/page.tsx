@@ -1,134 +1,104 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ReceiptText, Search } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/components/utils';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { daftarPesanan, ringkasPesanan } from '@/lib/pesanan-dasbor';
-import { rupiah, ALASAN_TOLAK } from '@/lib/jualan';
-import { lunasiPesanan, batalPesanan, terbitkanDariPesanan, tolakBuktiPesanan } from './aksi';
-import { Konfirmasi, TolakBukti, FotoBukti, TombolKirim } from '../_ui/klien';
-import { Chip } from '../_ui/komponen';
+import { BarisPesanan } from './BarisPesanan';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Pesanan — Dashboard' };
 
-const STATUS: Record<string, { warna?: 'hijau' | 'kuning' | 'merah' | 'biru'; label: string }> = {
-  menunggu_verifikasi: { warna: 'merah', label: 'Bukti masuk' },
-  menunggu_bayar: { warna: 'kuning', label: 'Menunggu bayar' },
-  lunas: { warna: 'hijau', label: 'Lunas' },
-  batal: { label: 'Batal' },
-};
-
-/* Antrean pesanan dari bot: bukti masuk di atas, lalu yang belum bayar. */
-export default async function HalamanPesanan({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+/* Pesanan v2 (R7): antrean dari bot, bukti masuk di atas lalu yang belum bayar.
+   Cari kode/nama/template + saring status jadi segmen tautan (GET, tanpa JS). */
+export default async function HalamanPesanan({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
   const s = await sesiAdminBaru();
   if (!s) redirect('/masuk');
   const p = await searchParams;
+  const cari = (p.q || '').trim().toLowerCase();
+  const status = p.status || '';
 
-  const [baris, ringkas] = await Promise.all([
-    daftarPesanan(s.db, { status: p.status, batas: 60 }),
+  const [semua, ringkas] = await Promise.all([
+    daftarPesanan(s.db, { status, batas: cari ? 200 : 60 }),
     ringkasPesanan(s.db),
   ]);
+  const daftar = cari
+    ? semua.filter((o) => `${o.kode} ${o.nama} ${o.templateNama || ''}`.toLowerCase().includes(cari))
+    : semua;
 
-  const saring = [
+  const SARING = [
     { nilai: '', label: 'Semua' },
-    { nilai: 'menunggu_verifikasi', label: `Bukti masuk (${ringkas.menungguVerifikasi})` },
-    { nilai: 'menunggu_bayar', label: `Belum bayar (${ringkas.menungguBayar})` },
-    { nilai: 'lunas', label: `Lunas (${ringkas.lunas})` },
+    { nilai: 'menunggu_verifikasi', label: 'Bukti masuk', n: ringkas.menungguVerifikasi },
+    { nilai: 'menunggu_bayar', label: 'Belum bayar', n: ringkas.menungguBayar },
+    { nilai: 'lunas', label: 'Lunas', n: ringkas.lunas },
     { nilai: 'batal', label: 'Batal' },
   ];
+  const href = (nilai: string) => {
+    const q = new URLSearchParams();
+    if (nilai) q.set('status', nilai);
+    if (p.q) q.set('q', p.q);
+    return q.size ? `/dasbor/pesanan?${q}` : '/dasbor/pesanan';
+  };
 
   return (
-    <>
-      <div className="ds-judul"><h1>Pesanan</h1></div>
+    <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+      <header>
+        <p className="text-[15px] text-muted-foreground lg:text-sm">
+          {ringkas.menungguVerifikasi} bukti masuk · {ringkas.menungguBayar} belum bayar
+        </p>
+        <h1 className="mt-1 text-[26px] leading-tight font-bold lg:text-[28px]">Pesanan</h1>
+      </header>
 
-      <nav className="ds-saring" aria-label="Saring pesanan">
-        {saring.map((f) => (
-          <Link
-            key={f.nilai}
-            href={f.nilai ? `/dasbor/pesanan?status=${f.nilai}` : '/dasbor/pesanan'}
-            aria-current={(p.status || '') === f.nilai ? 'true' : undefined}
-          >
-            {f.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <form action="/dasbor/pesanan" method="get" role="search" className="relative flex-1">
+          {status ? <input type="hidden" name="status" value={status} /> : null}
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Input
+            type="search"
+            name="q"
+            defaultValue={p.q || ''}
+            placeholder="Cari kode, nama, template"
+            aria-label="Cari pesanan"
+            className="h-11 bg-card pl-9 text-base lg:h-10 lg:text-sm"
+          />
+        </form>
+        <nav aria-label="Saring pesanan" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:shrink-0 lg:overflow-visible lg:px-0">
+          <div className="flex w-max min-w-full gap-1 rounded-xl bg-muted p-1">
+            {SARING.map((f) => {
+              const aktif = f.nilai === status;
+              return (
+                <Link
+                  key={f.nilai}
+                  href={href(f.nilai)}
+                  aria-current={aktif ? 'page' : undefined}
+                  className={cn(
+                    'flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-[15px] font-semibold whitespace-nowrap text-muted-foreground lg:h-8 lg:text-sm',
+                    aktif ? 'bg-card text-foreground shadow-sm' : 'hover:text-foreground',
+                  )}
+                >
+                  {f.label}
+                  {f.n != null ? <span className="text-[13px] font-normal text-muted-foreground">{f.n}</span> : null}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
 
-      {baris.length === 0 ? (
-        <p className="ds-kosong">Belum ada pesanan di filter ini.</p>
-      ) : (
-        <div className="ds-daftar">
-          {baris.map((o) => {
-            const st = STATUS[o.status] || { label: o.status };
-            const terbuka = o.status === 'menunggu_verifikasi' || o.status === 'menunggu_bayar';
-            return (
-              <article key={o.id} className="ds-kartu">
-                <div className={o.bukti && terbuka ? 'ds-bukti' : undefined}>
-                  {o.bukti && terbuka ? <FotoBukti src={`/dasbor/bukti/${encodeURIComponent(o.kode)}`} alt={`Bukti bayar ${o.kode}`} /> : null}
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div className="ds-baris" style={{ justifyContent: 'space-between' }}>
-                      <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{o.kode}</strong>
-                      <Chip warna={o.terbit ? 'hijau' : st.warna}>{o.terbit ? 'Terbit' : st.label}</Chip>
-                    </div>
-                    <div className="ds-nominal" style={{ fontSize: 17, marginTop: 4 }}>{rupiah(o.harga)}</div>
-                    <p className="ds-ket">
-                      {[
-                        o.nama || '(tanpa nama)',
-                        o.templateNama,
-                        new Date(o.dibuatPada).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }),
-                      ].filter(Boolean).join(' · ')}
-                    </p>
-                    {o.catatan ? <p className="ds-ket">Catatan: {o.catatan}</p> : null}
-                  </div>
-                </div>
-
-                <div className="ds-aksi">
-                  {o.status === 'menunggu_verifikasi' ? (
-                    <TolakBukti action={tolakBuktiPesanan.bind(null, o.kode, 'pesanan')} kode={o.kode} alasan={ALASAN_TOLAK} />
-                  ) : null}
-                  {o.status === 'menunggu_bayar' ? (
-                    <BatalPesanan kode={o.kode} />
-                  ) : null}
-                  {terbuka ? (
-                    <Konfirmasi
-                      action={lunasiPesanan.bind(null, o.kode, 'pesanan')}
-                      label="✓ Lunas"
-                      kelas="ds-tombol-hijau"
-                      judul={`Tandai ${o.kode} lunas?`}
-                      teks={`Pastikan ${rupiah(o.harga)} sudah masuk ke rekening. Acara dibuat dan klien diminta mengirim data lewat bot.`}
-                      labelYa="Ya, lunas"
-                    />
-                  ) : null}
-                  {o.projectId ? (
-                    <Link href={`/dasbor/undangan/${o.projectId}`} className="ds-tombol ds-tombol-garis">Buka acara</Link>
-                  ) : null}
-                  {o.status === 'lunas' && o.projectId && !o.terbit ? (
-                    <Konfirmasi
-                      action={terbitkanDariPesanan.bind(null, o.kode)}
-                      label="Terbitkan"
-                      kelas="ds-tombol-gelap"
-                      judul={`Terbitkan ${o.kode}?`}
-                      teks="Undangan diterbitkan walaupun klien belum ACC. Pastikan isinya sudah benar."
-                      labelYa="Ya, terbitkan"
-                    />
-                  ) : null}
-                </div>
-              </article>
-            );
-          })}
+      {daftar.length === 0 ? (
+        <div className="flex flex-col items-center gap-2 rounded-xl border bg-card px-6 py-10 text-center shadow-sm">
+          <ReceiptText className="size-8 text-muted-foreground" aria-hidden="true" />
+          <p className="text-base font-semibold">{cari ? 'Tidak ada yang cocok' : 'Belum ada pesanan'}</p>
+          <p className="text-[15px] text-muted-foreground">
+            {cari ? `Tidak ada pesanan untuk “${p.q}”.` : 'Pesanan dari bot Telegram muncul di sini.'}
+          </p>
         </div>
+      ) : (
+        <ul className="flex flex-col gap-3 lg:gap-0 lg:overflow-hidden lg:rounded-xl lg:border lg:bg-card lg:shadow-sm">
+          {daftar.map((o) => <BarisPesanan key={o.id} o={o} />)}
+        </ul>
       )}
-    </>
-  );
-}
-
-/* Batalkan pesanan yang belum dibayar; alasan opsional, klien dikabari lewat bot. */
-function BatalPesanan({ kode }: { kode: string }) {
-  return (
-    <details style={{ flex: '1 1 100%' }}>
-      <summary className="ds-tombol ds-tombol-bahaya" style={{ listStyle: 'none' }}>Batalkan…</summary>
-      <form action={batalPesanan.bind(null, kode)} className="ds-aksi" style={{ marginTop: 8 }}>
-        <input className="ds-input" name="alasan" placeholder="Alasan batal (opsional)" maxLength={200} style={{ flex: '1 1 200px' }} />
-        <TombolKirim kelas="ds-tombol-bahaya">Batalkan pesanan</TombolKirim>
-      </form>
-    </details>
+    </div>
   );
 }
