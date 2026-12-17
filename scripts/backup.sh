@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Cadangan harian database Nusainvite. Aman dijalankan berulang.
-# Pakai: ./scripts/backup.sh  (membaca DATABASE_URL dari .env.local bila ada)
+# Pakai: ./scripts/backup.sh  (DATABASE_URL dari env, .env.backup, atau .env.local)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [ -z "${DATABASE_URL:-}" ] && [ -f .env.local ]; then
-  DATABASE_URL=$(grep -m1 '^DATABASE_URL=' .env.local | cut -d= -f2-)
-fi
-if [ -z "${DATABASE_URL:-}" ]; then echo "DATABASE_URL belum diset" >&2; exit 1; fi
+# Urutan: env saat ini, .env.backup (produksi), lalu .env.local.
+for f in .env.backup .env.local; do
+  if [ -z "${DATABASE_URL:-}" ] && [ -f "$f" ]; then
+    DATABASE_URL=$(grep -m1 '^DATABASE_URL=' "$f" | cut -d= -f2- | tr -d '"\015' || true)
+  fi
+done
+export DATABASE_URL
+if [ -z "${DATABASE_URL:-}" ]; then echo "DATABASE_URL belum diset (isi .env.backup)" >&2; exit 1; fi
 # Tanpa pg_dump (umum di host minim): pakai cadangan logis JSON dari driver aplikasi.
 if ! command -v pg_dump >/dev/null; then
   echo "pg_dump tidak ada — memakai cadangan logis (JSON.gz)"
