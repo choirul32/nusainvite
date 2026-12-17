@@ -1,55 +1,63 @@
 import Link from 'next/link';
-import { FormNatif, TombolNatif } from '../dasbor/_ui/klien';
+import { ArrowLeft, CircleAlert } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { FormNatif, TombolNatif } from '../dasbor/_ui/form';
 
-export const metadata = { title: 'Masuk — Nusainvite' };
+export const metadata = { title: 'Masuk' };
 export const dynamic = 'force-dynamic';
 
-const kartu: React.CSSProperties = { width: '100%', maxWidth: 380, background: '#fff', borderRadius: 18, padding: '26px 22px' };
-const label: React.CSSProperties = { fontSize: 12, color: '#55617A', letterSpacing: '.06em', display: 'block', marginBottom: 5 };
-const input: React.CSSProperties = {
-  fontSize: 16, padding: '12px 12px', borderRadius: 12, border: '1.5px solid #C9D0E0',
-  color: '#14233B', background: '#F6F7FB', width: '100%', boxSizing: 'border-box',
-};
-const tombol: React.CSSProperties = {
-  background: '#F2A93B', color: '#14233B', border: 0, borderRadius: 12,
-  padding: '13px 16px', fontWeight: 700, fontSize: 15, cursor: 'pointer', width: '100%',
-};
+const LABEL = 'text-sm font-semibold';
+const ISIAN = 'h-11 bg-card text-base';
 
-/* Pintu masuk pengelola: email + kata sandi. Petugas check-in tidak lewat sini;
-   mereka memakai link akses yang dibuat admin dari dashboard (tab Petugas). */
+/* Pintu masuk pengelola (R8 v2): email + kata sandi lewat POST native /api/auth/masuk.
+   Petugas check-in tidak lewat sini; mereka memakai link akses dari tab Petugas. */
 export default async function Masuk({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
   const p = await searchParams;
   const galat = p.err || '';
 
   return (
-    <main style={{ minHeight: '100vh', background: '#14233B', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <div style={kartu}>
-        <div style={{ fontSize: 10, letterSpacing: '.18em', color: '#55617A' }}>NUSAINVITE</div>
-        <h1 style={{ fontSize: 22, margin: '6px 0 8px', color: '#14233B' }}>Masuk ke dashboard</h1>
-        <p style={{ fontSize: 13.5, color: '#55617A', margin: '0 0 16px', lineHeight: 1.55 }}>
-          Untuk admin dan pemilik acara. Petugas check-in cukup memakai link dari admin.
-        </p>
-
-        {galat ? (
-          <p role="alert" style={{ background: '#FDECEC', color: '#8A1F1F', padding: '10px 12px', borderRadius: 10, fontSize: 13.5, margin: '0 0 14px' }}>
-            {galat}
+    <main className="flex min-h-dvh items-center justify-center bg-sidebar px-4 py-10">
+      <div className="w-full max-w-[380px]">
+        <div className="rounded-2xl border bg-card p-6 text-card-foreground shadow-lg sm:p-7">
+          <p className="text-[11px] font-semibold tracking-[.18em] text-muted-foreground">NUSAINVITE</p>
+          <h1 className="mt-1.5 text-[22px] leading-tight font-bold">Masuk ke dashboard</h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+            Untuk admin dan pemilik acara. Petugas check-in cukup memakai link dari admin.
           </p>
-        ) : null}
 
-        <FormNatif action="/api/auth/masuk" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <label htmlFor="email" style={label}>EMAIL</label>
-          <input id="email" name="email" type="email" required autoComplete="username" placeholder="nama@nusainvite.web.id" style={input} />
-          <label htmlFor="sandi" style={label}>KATA SANDI</label>
-          <input id="sandi" name="sandi" type="password" required autoComplete="current-password" placeholder="••••••••••" style={input} />
-          <TombolNatif kelas="" gaya={tombol} teksProses="Memproses…">Masuk</TombolNatif>
-        </FormNatif>
+          {galat ? (
+            <p role="alert" className="mt-4 flex items-start gap-2 rounded-lg bg-bahaya-latar px-3 py-2.5 text-[15px] text-bahaya">
+              <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {galat}
+            </p>
+          ) : null}
 
-        <p style={{ fontSize: 12, color: '#55617A', marginTop: 14, lineHeight: 1.5 }}>
-          Lupa sandi? Atur ulang dari laptop pengelola: <code>npm run admin:tambah</code>.
-        </p>
-        <p style={{ marginTop: 6 }}>
-          <Link href="/" style={{ fontSize: 12.5, color: '#2C5FA8' }}>← Kembali ke halaman utama</Link>
-        </p>
+          <FormNatif action="/api/auth/masuk" className="mt-5 flex flex-col gap-4">
+            <div className="grid gap-1.5">
+              <label htmlFor="email" className={LABEL}>Email</label>
+              <Input id="email" name="email" type="email" required autoComplete="username" placeholder="nama@nusainvite.web.id" className={ISIAN} />
+            </div>
+            <div className="grid gap-1.5">
+              <label htmlFor="sandi" className={LABEL}>Kata sandi</label>
+              <Input id="sandi" name="sandi" type="password" required autoComplete="current-password" className={ISIAN} />
+            </div>
+            <TombolNatif className={buttonVariants({ className: 'mt-1 h-11 w-full text-[15px] font-semibold' })} teksProses="Memproses…">
+              Masuk
+            </TombolNatif>
+          </FormNatif>
+
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            Lupa sandi? Atur ulang dari laptop pengelola: <code className="rounded bg-muted px-1 py-0.5 text-[13px]">npm run admin:tambah</code>
+          </p>
+        </div>
+        <Link
+          href="/"
+          className="mx-auto mt-5 flex w-fit items-center gap-1.5 rounded-md px-2 py-2 text-[15px] text-sidebar-foreground hover:text-white"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Kembali ke halaman utama
+        </Link>
       </div>
     </main>
   );
