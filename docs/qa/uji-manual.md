@@ -14,7 +14,7 @@ Pembagian: **C** = Claude di browser (dashboard, `/p/<token>`, halaman tamu);
 Persiapan
 - [ ] P0/P1 UI dashboard diperbaiki (konfirmasi cabut petugas & hapus ucapan, anti kirim dobel, grid 360px, atribut input HP)
 - [ ] `npm run backup` (sebelum order) → berkas ada di `cadangan/`
-- [ ] Push ke `main`, Vercel selesai, `/api/health?db=1` → `ok`, `hilang: []`
+- [x] Push ke `main`, Vercel selesai, `/api/health?db=1` → `ok`, `hilang: []` (17 Des, 296d28a)
 
 Alur (acara bernama `UJI — <nama>`)
 - [ ] C: masuk `/masuk`, buat undangan di `/dasbor/undangan/baru`, tandai lunas
