@@ -452,8 +452,6 @@
 }
 .nx-lompat:focus { left: 8px; }
 
-/* Spinner untuk tombol yang sedang menyimpan (lihat app/_komponen/TombolProses.tsx). */
-@keyframes nx-putar { to { transform: rotate(360deg); } }
 
 :focus-visible {
   outline: 3px solid var(--nx-amber);

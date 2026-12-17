@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormStatus } from 'react-dom';
+import { cn } from '@/components/utils';
 
 /* Tombol submit yang menampilkan keadaan "sedang menyimpan" selama server action
    berjalan. Harus dirender DI DALAM <form> — useFormStatus membaca form induknya,
@@ -12,12 +13,12 @@ import { useFormStatus } from 'react-dom';
 
 export default function TombolProses({
   children,
-  gaya,
+  className,
   teksProses = 'Menyimpan…',
   nonaktif = false,
 }: {
   children: React.ReactNode;
-  gaya?: React.CSSProperties;
+  className?: string;
   teksProses?: string;
   nonaktif?: boolean;
 }) {
@@ -29,31 +30,11 @@ export default function TombolProses({
       type="submit"
       disabled={mati}
       aria-busy={pending || undefined}
-      style={{
-        ...gaya,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-        opacity: mati ? 0.62 : 1,
-        cursor: mati ? 'progress' : gaya?.cursor || 'pointer',
-      }}
+      className={cn(className, 'gap-2', pending && 'disabled:cursor-progress')}
     >
       {pending ? (
         <>
-          <span
-            aria-hidden="true"
-            style={{
-              width: 13,
-              height: 13,
-              borderRadius: '50%',
-              border: '2px solid currentColor',
-              borderTopColor: 'transparent',
-              display: 'inline-block',
-              animation: 'nx-putar .7s linear infinite',
-              flex: 'none',
-            }}
-          />
+          <span aria-hidden="true" className="inline-block size-3.5 flex-none animate-spin rounded-full border-2 border-current border-t-transparent" />
           {teksProses}
         </>
       ) : (

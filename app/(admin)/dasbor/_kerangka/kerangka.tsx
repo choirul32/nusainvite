@@ -106,8 +106,9 @@ export function Kerangka({ email, inisial, buktiBaru, children }: Props) {
               <Search className="size-5" aria-hidden="true" />
             </button>
           </header>
-          <div className="ds flex-1">
-            <main className="ds-isi">{children}</main>
+          {/* SidebarInset sudah <main>; pembungkus isi cukup div. */}
+          <div className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-5 pb-[calc(96px+env(safe-area-inset-bottom))] text-[15px] leading-[1.45] min-[900px]:mx-0 min-[900px]:px-8 min-[900px]:pt-7 min-[900px]:pb-15">
+            {children}
           </div>
         </SidebarInset>
 

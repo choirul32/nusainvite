@@ -6,7 +6,7 @@ import { cn } from '@/components/utils';
 import { TOMBOL } from '../_beranda/gaya';
 import { tampilkanToast } from './toast';
 
-/** Tombol v2 (shadcn). Tanpa `varian` = gaya lama `ds-tombol` (layar yang belum diredesain). */
+/** Varian tombol shadcn untuk FormSimpan/TombolSalin. */
 export type Varian = 'default' | 'outline' | 'destructive' | 'secondary';
 export const kelasV2 = (varian: Varian, className?: string) => cn(TOMBOL, varian === 'outline' && 'bg-card', className);
 
@@ -43,10 +43,10 @@ type AksiHasil = (f: FormData) => Promise<{ ok: boolean; pesan: string }>;
    `menempel`: tombol Simpan menempel di bawah layar dan aktif hanya saat ada perubahan. */
 export function FormSimpan({
   action, children, label = 'Simpan', menempel = false, kosongkan = false, selaluAktif = false,
-  kelasTombol = 'ds-tombol-utama', className, konfirmasi, varian,
+  className, konfirmasi, varian = 'default',
 }: {
   action: AksiHasil; children?: React.ReactNode; label?: string; menempel?: boolean;
-  kosongkan?: boolean; selaluAktif?: boolean; kelasTombol?: string; className?: string;
+  kosongkan?: boolean; selaluAktif?: boolean; className?: string;
   varian?: Varian;
   /** Pertanyaan konfirmasi sebelum kirim (untuk hapus yang tidak bisa diurungkan). */
   konfirmasi?: string;
@@ -82,18 +82,14 @@ export function FormSimpan({
 
   const mati = proses || (!kotor && !selaluAktif);
   const teks = proses ? 'Menyimpan…' : label;
-  const tombol = varian ? (
-    <Button type="submit" variant={varian} className={kelasV2(varian)} disabled={mati} aria-busy={proses || undefined}>{teks}</Button>
-  ) : (
-    <button type="submit" className={`ds-tombol ${kelasTombol}`} disabled={mati} aria-busy={proses || undefined}>{teks}</button>
-  );
+  const tombol = <Button type="submit" variant={varian} className={kelasV2(varian)} disabled={mati} aria-busy={proses || undefined}>{teks}</Button>;
   const status = proses ? 'Menyimpan…' : kotor ? 'Ada perubahan belum disimpan' : 'Semua tersimpan';
 
   return (
     <form onSubmit={kirim} onInput={() => setKotor(true)} onChange={() => setKotor(true)} className={className}>
       {children}
-      {menempel && varian ? (
-        /* Menempel di atas menu bawah HP (56px); data-simpan menggeser toast lama ke atasnya. */
+      {menempel ? (
+        /* Menempel di atas menu bawah HP (56px); data-simpan menggeser toast ke atasnya. */
         <div
           data-simpan
           className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 -mx-1 mt-1 flex items-center gap-3 rounded-xl bg-sidebar py-2 pr-2 pl-4 text-sidebar-accent-foreground shadow-lg md:bottom-3"
@@ -101,28 +97,20 @@ export function FormSimpan({
           <span className="flex-1 text-sm" aria-live="polite">{status}</span>
           {tombol}
         </div>
-      ) : menempel ? (
-        <div className="ds-simpan">
-          <span>{status}</span>
-          {tombol}
-        </div>
-      ) : varian ? (
-        <div className="flex gap-2">{tombol}</div>
       ) : (
-        <div className="ds-form-aksi">{tombol}</div>
+        <div className="flex gap-2">{tombol}</div>
       )}
     </form>
   );
 }
 
 /* Salin tautan undangan dengan satu ketuk. */
-export function TombolSalin({ teks, label = 'Salin link', kelas = 'ds-tombol-utama', varian }: {
-  teks: string; label?: string; kelas?: string; varian?: Varian;
+export function TombolSalin({ teks, label = 'Salin link', varian = 'default' }: {
+  teks: string; label?: string; varian?: Varian;
 }) {
   const salin = () => navigator.clipboard.writeText(teks).then(
     () => tampilkanToast('Link tersalin'),
     () => tampilkanToast('Gagal menyalin. Salin manual: ' + teks, true),
   );
-  if (varian) return <Button type="button" variant={varian} className={kelasV2(varian)} onClick={salin}>{label}</Button>;
-  return <button type="button" className={`ds-tombol ${kelas}`} onClick={salin}>{label}</button>;
+  return <Button type="button" variant={varian} className={kelasV2(varian)} onClick={salin}>{label}</Button>;
 }

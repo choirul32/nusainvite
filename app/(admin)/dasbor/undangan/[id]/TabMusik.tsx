@@ -68,7 +68,6 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
             </div>
           </FormSimpan>
           <HapusUrungkan
-            v2
             label="Hapus musik latar"
             teks="Musik dihapus"
             hapus={hapusMusikAksi.bind(null, id)}

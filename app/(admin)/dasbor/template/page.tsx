@@ -1,8 +1,12 @@
 import Link from 'next/link';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/components/utils';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { contohProps } from '@/app/(publik)/u/_template/contoh';
 import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
 import '@/app/(publik)/u/_template/daftar';
+import { TOMBOL } from '../_beranda/gaya';
+import { Catatan } from '../undangan/[id]/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Template — Dashboard' };
@@ -32,53 +36,55 @@ export default async function HalamanTemplate({ searchParams }: {
      bukan diam-diam jatuh ke template bawaan. */
   const tepat = daftarTerdaftar().find((t) => t.kode === kode) ?? null;
 
-  return (
-    <div>
-      <h1 style={{ fontSize: 22, margin: '0 0 4px' }}>Template</h1>
-      <p style={{ color: '#55617A', fontSize: 13.5, margin: '0 0 16px' }}>
-        Pratinjau memakai data contoh. Template adalah komponen kode: tidak ada editor warna atau
-        drag-and-drop, dan menambah template berarti menambah komponen.
-      </p>
+  const href = (k: string, tamu: boolean) => `/dasbor/template?kode=${k}&tamu=${tamu ? '1' : '0'}`;
 
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        {daftar.map((t) => (
-          <Link
-            key={t.kode}
-            href={`/dasbor/template?kode=${t.kode}&tamu=${tampilkanTamu ? '1' : '0'}`}
-            style={{
-              padding: '8px 14px', borderRadius: 999, fontSize: 13, textDecoration: 'none',
-              background: kode === t.kode ? '#14233B' : '#F0F1F6',
-              color: kode === t.kode ? '#fff' : '#55617A',
-              fontWeight: kode === t.kode ? 700 : 400,
-            }}
-          >
-            {t.nama}
-          </Link>
-        ))}
-        <Link
-          href={`/dasbor/template?kode=${kode}&tamu=${tampilkanTamu ? '0' : '1'}`}
-          style={{ padding: '8px 14px', borderRadius: 999, fontSize: 13, textDecoration: 'none', border: '1.5px solid #C9D0E0', color: '#55617A' }}
-        >
+  return (
+    <div className="flex flex-col gap-4 lg:gap-5">
+      <header>
+        <h1 className="text-[26px] leading-tight font-bold lg:text-[28px]">Template</h1>
+        <p className="mt-2 max-w-2xl text-[15px] text-pretty text-muted-foreground lg:text-sm">
+          Pratinjau memakai data contoh. Template adalah komponen kode: tidak ada editor warna atau
+          drag-and-drop, dan menambah template berarti menambah komponen.
+        </p>
+      </header>
+
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <nav aria-label="Pilih template" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+          <div className="flex w-max min-w-full gap-1 rounded-xl bg-muted p-1">
+            {daftar.map((t) => (
+              <Link
+                key={t.kode}
+                href={href(t.kode, tampilkanTamu)}
+                aria-current={kode === t.kode ? 'page' : undefined}
+                className={cn(
+                  'flex h-9 flex-1 items-center justify-center rounded-lg px-3 text-[15px] font-semibold whitespace-nowrap text-muted-foreground lg:h-8 lg:text-sm',
+                  kode === t.kode ? 'bg-card text-foreground shadow-sm' : 'hover:text-foreground',
+                )}
+              >
+                {t.nama}
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <Link href={href(kode, !tampilkanTamu)} className={buttonVariants({ variant: 'outline', className: cn(TOMBOL, 'bg-card lg:ml-auto') })}>
           {tampilkanTamu ? 'Lihat tanpa nama tamu' : 'Lihat dengan nama tamu'}
         </Link>
       </div>
 
       {!tepat ? (
-        <p style={{ background: '#FDECEC', color: '#8A1F1F', padding: '10px 12px', borderRadius: 10, fontSize: 14 }}>
-          Template <code>{kode}</code> belum punya komponen. Yang tersedia: {daftar.map((t) => t.kode).join(', ')}.
-        </p>
+        <Catatan nada="bahaya">
+          Template <code className="font-mono">{kode}</code> belum punya komponen. Yang tersedia: {daftar.map((t) => t.kode).join(', ')}.
+        </Catatan>
       ) : (
-        <>
-          <p style={{ fontSize: 12, color: '#8B98B0', marginBottom: 8 }}>
+        <section aria-label={`Pratinjau ${tepat.nama}`}>
+          <p className="mb-2 text-[13px] text-muted-foreground">
             Pratinjau di bawah adalah halaman tamu sesungguhnya (landscape). Geser ke samping.
           </p>
-          <div style={{
-            border: '1px solid #E4E0D6', borderRadius: 16, overflow: 'hidden',
-            height: 620, background: '#FAF9F5',
-          }}>
+          {/* contain: template memakai position:fixed (layar penuh); kotak ini jadi wadahnya. */}
+          <div className="relative h-[620px] overflow-hidden rounded-2xl border bg-[#FAF9F5] [contain:layout_paint]">
             {tepat.Komponen(props)}
           </div>
-        </>
+        </section>
       )}
     </div>
   );

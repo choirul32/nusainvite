@@ -42,7 +42,6 @@ export default function TabAcara({
           {sesi.map((s) => (
             <HapusUrungkan
               key={s.id}
-              v2
               className={ITEM}
               label={`Hapus sesi ${s.nama}`}
               teks={`Sesi ${s.nama} dihapus`}

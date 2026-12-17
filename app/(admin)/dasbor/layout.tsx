@@ -4,7 +4,6 @@ import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { ringkasPesanan } from '@/lib/pesanan-dasbor';
 import { Toast } from './_ui/klien';
 import { Kerangka } from './_kerangka/kerangka';
-import './dasbor.css';
 
 export const dynamic = 'force-dynamic';
 

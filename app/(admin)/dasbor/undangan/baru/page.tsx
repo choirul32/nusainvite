@@ -1,20 +1,20 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ChevronLeft } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/components/utils';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import { buatUndangan, HARGA } from '@/lib/undangan-admin';
 import { daftarTemplate } from '@/lib/pesanan';
 import { PilihTemplate } from '../../_ui/klien';
+import { TOMBOL } from '../../_beranda/gaya';
 import TombolProses from '../../../_komponen/TombolProses';
+import { Catatan, INPUT, LABEL, SELECT } from '../[id]/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Buat undangan — Dashboard' };
 
-const input: React.CSSProperties = {
-  width: '100%', boxSizing: 'border-box', padding: '11px 12px', borderRadius: 11,
-  border: '1.5px solid #C9D0E0', background: '#fff', fontSize: 15, color: '#14233B',
-};
-const labelKecil: React.CSSProperties = { fontSize: 12, color: '#55617A', letterSpacing: '.06em', marginBottom: 4, display: 'block' };
-
+/* Buat undangan v2 (R9): satu kartu isian, server action POST biasa (tanpa JS). */
 export default async function BuatUndangan({ searchParams }: {
   searchParams: Promise<{ err?: string }>;
 }) {
@@ -40,54 +40,48 @@ export default async function BuatUndangan({ searchParams }: {
   }
 
   return (
-    <>
-      <Link href="/dasbor/undangan" style={{ fontSize: 13, color: '#55617A', textDecoration: 'none' }}>← Semua undangan</Link>
-      <h1 style={{ fontSize: 22, margin: '10px 0 4px' }}>Buat undangan</h1>
-      <p style={{ color: '#55617A', fontSize: 14, margin: '0 0 20px' }}>
-        Order dibuat otomatis dengan status <strong>menunggu bayar</strong> ({rupiah(HARGA)}). Undangan baru tampil
-        ke tamu setelah order lunas, klien menyetujui, dan kamu menekan terbitkan.
-      </p>
-
-      {p.err ? (
-        <p role="alert" style={{ background: '#FDECEC', color: '#8A1F1F', padding: '10px 12px', borderRadius: 10, fontSize: 14, margin: '0 0 16px' }}>
-          {p.err}
+    <div className="flex max-w-xl flex-col gap-4 lg:gap-5">
+      <header>
+        <Link href="/dasbor/undangan" className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[15px] text-muted-foreground hover:text-foreground lg:min-h-9 lg:text-sm">
+          <ChevronLeft className="size-4" aria-hidden="true" />Semua undangan
+        </Link>
+        <h1 className="mt-1 text-[26px] leading-tight font-bold lg:text-[28px]">Buat undangan</h1>
+        <p className="mt-2 text-[15px] text-pretty text-muted-foreground lg:text-sm">
+          Order dibuat otomatis dengan status <strong className="font-semibold text-foreground">menunggu bayar</strong> ({rupiah(HARGA)}).
+          Undangan baru tampil ke tamu setelah order lunas, klien menyetujui, dan kamu menekan terbitkan.
         </p>
-      ) : null}
+      </header>
 
-      <form action={simpan} style={{ display: 'grid', gap: 14, maxWidth: 520, background: '#fff', border: '1px solid #E4E0D6', borderRadius: 14, padding: 18 }}>
+      {p.err ? <Catatan nada="bahaya"><span role="alert">{p.err}</span></Catatan> : null}
+
+      <form action={simpan} className="@container grid gap-4 rounded-xl border bg-card p-4 shadow-sm lg:p-5">
         <div>
-          <label htmlFor="klienNama" style={labelKecil}>NAMA KLIEN / PEMESAN</label>
-          <input id="klienNama" name="klienNama" autoComplete="off" required maxLength={80} placeholder="Rani" style={input} />
+          <label htmlFor="klienNama" className={LABEL}>Nama klien / pemesan</label>
+          <input id="klienNama" name="klienNama" autoComplete="off" required maxLength={80} placeholder="Rani" className={INPUT} />
         </div>
         <div>
-          <label htmlFor="klienWa" style={labelKecil}>NOMOR WHATSAPP KLIEN (OPSIONAL)</label>
-          <input id="klienWa" name="klienWa" type="tel" inputMode="tel" autoComplete="off" maxLength={20} placeholder="08123456789" style={input} />
+          <label htmlFor="klienWa" className={LABEL}>Nomor WhatsApp klien (opsional)</label>
+          <input id="klienWa" name="klienWa" type="tel" inputMode="tel" autoComplete="off" maxLength={20} placeholder="08123456789" className={INPUT} />
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <div className="grid gap-4 @md:grid-cols-2 @md:gap-3">
           <div>
-            <label htmlFor="nama1" style={labelKecil}>NAMA MEMPELAI 1</label>
-            <input id="nama1" name="nama1" autoComplete="off" required maxLength={60} placeholder="Rani" style={input} />
+            <label htmlFor="nama1" className={LABEL}>Nama mempelai 1</label>
+            <input id="nama1" name="nama1" autoComplete="off" required maxLength={60} placeholder="Rani" className={INPUT} />
           </div>
           <div>
-            <label htmlFor="nama2" style={labelKecil}>NAMA MEMPELAI 2</label>
-            <input id="nama2" name="nama2" autoComplete="off" required maxLength={60} placeholder="Dimas" style={input} />
+            <label htmlFor="nama2" className={LABEL}>Nama mempelai 2</label>
+            <input id="nama2" name="nama2" autoComplete="off" required maxLength={60} placeholder="Dimas" className={INPUT} />
           </div>
         </div>
         <div>
-          <label htmlFor="templateKode" style={labelKecil}>TEMPLATE</label>
-          <PilihTemplate templates={templates} awal="boarding-pass" gaya={input} />
+          <label htmlFor="templateKode" className={LABEL}>Template</label>
+          <PilihTemplate templates={templates} awal="boarding-pass" className={SELECT} />
         </div>
-        <TombolProses
-          gaya={{
-            background: '#F2A93B', color: '#14233B', border: 0, borderRadius: 11,
-            padding: '13px 16px', fontWeight: 700, fontSize: 15,
-          }}
-          teksProses="Membuat…"
-        >
+        <TombolProses className={buttonVariants({ className: cn(TOMBOL, 'w-full @md:w-auto @md:justify-self-start') })} teksProses="Membuat…">
           Buat undangan
         </TombolProses>
       </form>
-    </>
+    </div>
   );
 }
 

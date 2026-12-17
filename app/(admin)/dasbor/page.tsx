@@ -22,7 +22,7 @@ export default async function Beranda() {
   const hari = sekarang.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' });
 
   return (
-    <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+    <div className="flex flex-col gap-4 lg:gap-5">
       <header className="flex items-end justify-between gap-3">
         <div>
           <p className="text-[15px] text-muted-foreground lg:text-sm">{hari}</p>

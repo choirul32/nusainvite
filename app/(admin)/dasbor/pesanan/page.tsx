@@ -42,7 +42,7 @@ export default async function HalamanPesanan({ searchParams }: { searchParams: P
   };
 
   return (
-    <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+    <div className="flex flex-col gap-4 lg:gap-5">
       <header>
         <p className="text-[15px] text-muted-foreground lg:text-sm">
           {ringkas.menungguVerifikasi} bukti masuk · {ringkas.menungguBayar} belum bayar

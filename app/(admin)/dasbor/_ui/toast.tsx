@@ -55,12 +55,21 @@ export function Toast() {
 
   if (!pesan) return null;
   return (
-    <div className={`ds-toast${pesan.gagal ? ' ds-toast-gagal' : ''}`} role={pesan.gagal ? 'alert' : 'status'} onClick={() => setPesan(null)}>
+    <div
+      className={cn(
+        'fixed bottom-[calc(76px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 items-center rounded-xl px-4 py-3 text-[15px] text-white shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200 md:bottom-6',
+        /* Bilah Simpan editor (FormSimpan menempel) menempati bawah layar: toast naik ke atasnya. */
+        '[:root:has([data-simpan])_&]:bottom-[calc(140px+env(safe-area-inset-bottom))] md:[:root:has([data-simpan])_&]:bottom-22',
+        pesan.gagal ? 'bg-bahaya' : 'bg-sidebar',
+      )}
+      role={pesan.gagal ? 'alert' : 'status'}
+      onClick={() => setPesan(null)}
+    >
       {pesan.teks}
       {pesan.urungkan ? (
         <button
           type="button"
-          className="ds-toast-aksi"
+          className="ml-3.5 min-h-8 shrink-0 cursor-pointer rounded-lg bg-primary px-2.5 font-bold text-primary-foreground"
           onClick={(e) => { e.stopPropagation(); diurungkan.current = true; const u = pesan.urungkan; setPesan(null); u?.(); }}
         >
           Urungkan
@@ -85,13 +94,11 @@ type Hasil = { ok: boolean; pesan: string };
    - Dengan `pulihkan`: server langsung menghapus; Urungkan memanggil `pulihkan`.
    - Tanpa `pulihkan` (hapus permanen, mis. sesi beserta RSVP-nya): `children` disembunyikan
      dulu dan server baru menghapus setelah toast lewat tanpa Urungkan. */
-export function HapusUrungkan({ label, teks, hapus, pulihkan, children, kelas = 'ds-tombol-bahaya', gaya, className, v2 }: {
+export function HapusUrungkan({ label, teks, hapus, pulihkan, children, className }: {
   label: string; teks: string; hapus: () => Promise<Hasil>; pulihkan?: () => Promise<Hasil>;
-  children?: React.ReactNode; kelas?: string;
-  /** Gaya pembungkus (kartu item) yang ikut disembunyikan. */
-  gaya?: React.CSSProperties; className?: string;
-  /** Tombol hapus gaya v2 (teks merah, tanpa latar). */
-  v2?: boolean;
+  children?: React.ReactNode;
+  /** Kelas pembungkus (kartu item) yang ikut disembunyikan. */
+  className?: string;
 }) {
   const [sembunyi, setSembunyi] = useState(false);
   const [proses, mulai] = useTransition();
@@ -120,19 +127,11 @@ export function HapusUrungkan({ label, teks, hapus, pulihkan, children, kelas = 
 
   if (sembunyi) return null;
   return (
-    <div style={gaya} className={className}>
+    <div className={className}>
       {children}
-      {v2 ? (
-        <Button type="button" variant="ghost" className={cn(TOMBOL, 'mt-1 -ml-2 text-bahaya hover:bg-bahaya-latar hover:text-bahaya')} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
-          <Trash2 aria-hidden="true" />{proses ? 'Menghapus…' : label}
-        </Button>
-      ) : (
-        <div className="ds-form-aksi">
-          <button type="button" className={`ds-tombol ${kelas}`} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
-            {proses ? 'Menghapus…' : label}
-          </button>
-        </div>
-      )}
+      <Button type="button" variant="ghost" className={cn(TOMBOL, 'mt-1 -ml-2 text-bahaya hover:bg-bahaya-latar hover:text-bahaya')} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
+        <Trash2 aria-hidden="true" />{proses ? 'Menghapus…' : label}
+      </Button>
     </div>
   );
 }

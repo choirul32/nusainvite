@@ -5,7 +5,6 @@
    berkas. Komponen tanpa interaksi ada di ./komponen.tsx (server). */
 
 export { Toast, tampilkanToast, HapusUrungkan } from './toast';
-export { TombolKirim, FormNatif, TombolNatif, Konfirmasi } from './form';
-export { TolakBukti, FotoBukti } from './bukti';
+export { TombolKirim, FormNatif, TombolNatif } from './form';
 export { FormSimpan, TombolSalin } from './simpan';
 export { PilihTemplate } from './pratinjau';

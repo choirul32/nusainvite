@@ -98,7 +98,7 @@ export default async function EditorAcara({
     /* Layar kelola tamu tidak butuh pratinjau undangan; kolomnya dipakai untuk tabel. */
     const denganPratinjau = !['tamu', 'petugas', 'ucapan'].includes(layar);
     return (
-      <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+      <div className="flex flex-col gap-4 lg:gap-5">
         <KepalaEditor
           nama={nama}
           judulHp={LAYAR[layar]}
@@ -159,7 +159,7 @@ export default async function EditorAcara({
   };
 
   return (
-    <div className="ds-v2 flex flex-col gap-4 lg:gap-5">
+    <div className="flex flex-col gap-4 lg:gap-5">
       <KepalaEditor
         nama={nama}
         kembali={{ href: '/dasbor/undangan', label: 'Acara' }}

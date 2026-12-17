@@ -141,6 +141,28 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Tautan lompat-ke-isi dari Dokumen bersama (app/_bersama/dokumen.tsx); di halaman tamu
+   gayanya dari ui.css. */
+.nx-lompat {
+  position: absolute;
+  top: 8px;
+  left: -9999px;
+  z-index: 60;
+  border-radius: 10px;
+  background: var(--sidebar);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nx-lompat:focus {
+  left: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
