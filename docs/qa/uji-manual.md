@@ -12,8 +12,8 @@ Pembagian: **C** = Claude di browser (dashboard, `/p/<token>`, halaman tamu);
 **P** = pemilik di HP (Telegram, kamera QR, WA).
 
 Persiapan
-- [ ] P0/P1 UI dashboard diperbaiki (konfirmasi cabut petugas & hapus ucapan, anti kirim dobel, grid 360px, atribut input HP)
-- [ ] `npm run backup` (sebelum order) → berkas ada di `cadangan/`
+- [x] P0/P1 UI dashboard diperbaiki (konfirmasi cabut petugas & hapus ucapan, anti kirim dobel, grid 360px, atribut input HP) (18 Des: dicek di kode + Chromium headless 360px di 17 layar dasbor; ringkasan acara sempat melebar 16px, diperbaiki di `undangan/[id]/page.tsx`)
+- [x] `npm run backup` (sebelum order) → berkas ada di `cadangan/` (17 Des: `cadangan/2026-12-17-16-13.json.gz`, 11 tabel, dibuat lewat Supabase MCP karena `DATABASE_URL` produksi tidak ada di laptop; md5 per tabel dicocokkan dengan Postgres. Format sama dengan `npm run cadangkan`, bisa dipulihkan dengan `npm run pulihkan`)
 - [x] Push ke `main`, Vercel selesai, `/api/health?db=1` → `ok`, `hilang: []` (17 Des, 296d28a)
 
 Alur (acara bernama `UJI — <nama>`)

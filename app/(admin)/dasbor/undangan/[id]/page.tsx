@@ -168,7 +168,7 @@ export default async function EditorAcara({
         kanan={kananLaptop}
         kananHp={menu}
       />
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_270px] xl:items-start xl:gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_270px] xl:items-start xl:gap-6">
         <div className="flex flex-col gap-4">
           <section aria-label="Langkah berikutnya" className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm lg:px-[18px]">
             <Progres n={selesai.length} besar />
