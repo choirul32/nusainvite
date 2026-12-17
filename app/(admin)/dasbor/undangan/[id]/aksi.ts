@@ -9,7 +9,9 @@ import { terbitkanDanSapuMusik } from '@/lib/terbit';
 import { tandaiLunasUndangan, ambilUndanganAdmin } from '@/lib/undangan-admin';
 import { rakitIsi, simpanIsi, batasiIsi, KUNCI_TEKS } from '@/lib/isi';
 import { sembunyikanUcapan, hapusUcapan } from '@/lib/ucapan';
-import { tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, tempelTamu, tandaiWa } from '@/lib/tamu';
+import {
+  tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, hapusBanyakTamu, pulihkanBanyakTamu, tempelTamu, tandaiWa,
+} from '@/lib/tamu';
 import { cekTemplate } from '@/lib/pesan-wa';
 import { ubahSlug } from '@/lib/slug';
 import { pathMusikSah } from '@/lib/unggah';
@@ -175,6 +177,19 @@ export async function hapusTamuAksi(id: number, tamuId: string): Promise<Hasil> 
 export async function pulihkanTamuAksi(id: number, tamuId: string): Promise<Hasil> {
   const s = await siap();
   return (await pulihkanTamu(s.db, id, tamuId)) ? berhasil(id, 'Tamu dikembalikan') : gagal('Tamu tidak bisa dikembalikan');
+}
+
+/* Hapus pilihan di tabel. Id yang benar-benar terhapus dikembalikan untuk Urungkan. */
+export async function hapusBanyakTamuAksi(id: number, ids: string[]): Promise<Hasil & { ids: string[] }> {
+  const s = await siap();
+  const kena = await hapusBanyakTamu(s.db, id, Array.isArray(ids) ? ids.map(String) : []);
+  return kena.length ? { ...berhasil(id, `${kena.length} tamu dihapus`), ids: kena } : { ...gagal('Tidak ada tamu yang dihapus'), ids: [] };
+}
+
+export async function pulihkanBanyakTamuAksi(id: number, ids: string[]): Promise<Hasil> {
+  const s = await siap();
+  const n = await pulihkanBanyakTamu(s.db, id, Array.isArray(ids) ? ids.map(String) : []);
+  return n ? berhasil(id, `${n} tamu dikembalikan`) : gagal('Tamu tidak bisa dikembalikan');
 }
 
 export async function tempelTamuAksi(id: number, f: FormData): Promise<Hasil> {

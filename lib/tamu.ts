@@ -111,6 +111,31 @@ export async function pulihkanTamu(db: Db, projectId: number, guestId: string): 
   return r.length > 0;
 }
 
+/* Hapus/pulihkan banyak (pilihan di tabel tamu). Id disaring angka dulu, jadi aman digabung. */
+const daftarId = (ids: string[]) => ids.map(idTamu).filter((x): x is string => !!x).slice(0, 1000).join(',');
+
+export async function hapusBanyakTamu(db: Db, projectId: number, ids: string[]): Promise<string[]> {
+  const gabung = daftarId(ids);
+  if (!gabung) return [];
+  const r = await db.query<{ id: string }>(
+    `update guests set dihapus_pada = now()
+      where id = any(string_to_array($1, ',')::bigint[]) and project_id = $2 and dihapus_pada is null returning id::text`,
+    [gabung, projectId],
+  );
+  return r.map((x) => x.id);
+}
+
+export async function pulihkanBanyakTamu(db: Db, projectId: number, ids: string[]): Promise<number> {
+  const gabung = daftarId(ids);
+  if (!gabung) return 0;
+  const r = await db.query(
+    `update guests set dihapus_pada = null
+      where id = any(string_to_array($1, ',')::bigint[]) and project_id = $2 and dihapus_pada is not null returning id`,
+    [gabung, projectId],
+  );
+  return r.length;
+}
+
 export async function hapusSemuaTamu(db: Db, projectId: number): Promise<number> {
   const r = await db.query(
     `update guests set dihapus_pada = now() where project_id = $1 and dihapus_pada is null returning id`,
@@ -149,6 +174,8 @@ export async function tandaiWa(db: Db, projectId: number, guestId: string, jenis
 export type TamuAdmin = {
   id: string; nama: string; kategori: string; kuota: number; nomorMeja: string; hp: string; token: string;
   dibuka: boolean; dikirim: boolean; diingatkan: boolean;
+  /** Waktu tombol WhatsApp pertama kali ditekan (ISO UTC), null = belum. */
+  dikirimPada: string | null; diingatkanPada: string | null;
   /** hadir = minimal satu sesi hadir; tidak = sudah menjawab, tidak ada sesi hadir; null = belum RSVP. */
   rsvp: 'hadir' | 'tidak' | null;
   jumlahHadir: number;
@@ -160,6 +187,8 @@ export async function daftarTamuAdmin(db: Db, projectId: number, batas = 1000): 
             g.dibuka_pada is not null as dibuka,
             g.wa_dikirim_pada is not null as dikirim,
             g.wa_diingatkan_pada is not null as diingatkan,
+            to_char(g.wa_dikirim_pada at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as "dikirimPada",
+            to_char(g.wa_diingatkan_pada at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as "diingatkanPada",
             case when r.n is null then null when r.hadir > 0 then 'hadir' else 'tidak' end as rsvp,
             coalesce(r.orang, 0)::int as "jumlahHadir"
        from guests g

@@ -203,6 +203,9 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
     }
 
     case 'tamu': {
+      /* "10 Des"; dibentuk di server supaya teks hidrasi sama persis. */
+      const tglPendek = (iso: string | null) =>
+        iso ? new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' }) : '';
       const [tamu, [pesan]] = await Promise.all([
         daftarTamuAdmin(s.db, projectId),
         s.db.query<{ undang: string | null; ingat: string | null }>(
@@ -220,11 +223,13 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
           namaAcara={pasangan}
           pesan={{ undang: pesan?.undang ?? null, ingat: pesan?.ingat ?? null }}
           contoh={data(tamu[0]?.nama ?? 'Budi Santoso', tautanTamu(dasarUrl, u.slug, tamu[0]?.token ?? 'contoh'))}
-          tamu={tamu.map(({ token, ...t }) => {
+          tamu={tamu.map(({ token, dikirimPada, diingatkanPada, ...t }) => {
             const link = tautanTamu(dasarUrl, u.slug, token);
             return {
               ...t,
               link,
+              dikirimTgl: tglPendek(dikirimPada),
+              diingatkanTgl: tglPendek(diingatkanPada),
               waUndang: tautanWa(t.hp, isiPesan(teksUndang, data(t.nama, link))),
               waIngat: tautanWa(t.hp, isiPesan(teksIngat, data(t.nama, link))),
             };

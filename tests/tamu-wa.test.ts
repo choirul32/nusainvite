@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { isiPesan, cekTemplate, nomorWa, tautanWa, pesanPratinjauKlien, PESAN_BAWAAN } from '../lib/pesan-wa.ts';
 import { bacaTempel, KUOTA_BAWAAN } from '../lib/tempel-tamu.ts';
 import {
-  tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, tempelTamu, tandaiWa, daftarTamuAdmin,
+  tambahTamu, ubahTamu, hapusTamu, pulihkanTamu, hapusSemuaTamu, hapusBanyakTamu, pulihkanBanyakTamu, tempelTamu, tandaiWa, daftarTamuAdmin,
 } from '../lib/tamu.ts';
 import { siapkanDb } from './bantu.ts';
 
@@ -102,6 +102,23 @@ test('daftarTamuAdmin: status RSVP dan tanda WhatsApp', async () => {
     ['Bayu', 'tidak', 0, false],
     ['Citra', null, 0, true],
   ]);
+  assert.match(d[2].dikirimPada ?? '', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  assert.equal(d[0].dikirimPada, null);
+});
+
+test('hapusBanyakTamu/pulihkanBanyakTamu: hanya tamu acara itu, id aneh diabaikan', async () => {
+  await siapkan();
+  const ids: string[] = [];
+  for (const nama of ['Ani', 'Bayu', 'Citra']) {
+    const h = await tambahTamu(db, 1, { nama, kuota: 1 });
+    if (h.ok) ids.push(h.tamu.id);
+  }
+  assert.deepEqual(await hapusBanyakTamu(db, 2, ids), []);
+  const hapus = await hapusBanyakTamu(db, 1, [ids[0], ids[2], '1; drop table guests', '']);
+  assert.equal(hapus.length, 2);
+  assert.deepEqual((await daftarTamuAdmin(db, 1)).map((t) => t.nama), ['Bayu']);
+  assert.equal(await pulihkanBanyakTamu(db, 1, hapus), 2);
+  assert.equal((await daftarTamuAdmin(db, 1)).length, 3);
 });
 
 test('pesan pratinjau klien memuat tautan dan ter-encode di wa.me', () => {
