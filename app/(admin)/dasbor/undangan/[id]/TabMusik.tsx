@@ -3,7 +3,9 @@ import { simpanMusikAksi, hapusMusikAksi, pulihkanMusikAksi } from './aksi';
 import FormUnggah from '../../../_komponen/FormUnggah';
 import PemilihBerkas from '../../../_komponen/PemilihBerkas';
 import { FormSimpan, HapusUrungkan } from '../../_ui/klien';
-import { input, label, tombol, Kotak, Judul } from './ui';
+import { buttonVariants } from '@/components/ui/button';
+import { TOMBOL } from '../../_beranda/gaya';
+import { INPUT, LABEL, FORM, KET, Kotak, Judul, Catatan } from './ui';
 import { teks } from './format';
 
 /* Tab "Musik": unggah MP3/M4A/OGG (maks 4 MB, lewat route handler) dan label yang tampil di pemutar. */
@@ -18,37 +20,37 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
         </Judul>
 
         {ada ? (
-          <p style={{ fontSize: 13.5, color: '#1B7A4B', background: '#D5EBDD', padding: '9px 12px', borderRadius: 10 }}>
+          <Catatan nada="sukses">
             Musik terpasang{draft.musik_label ? `: ${draft.musik_label}` : ''}.
-          </p>
+          </Catatan>
         ) : (
-          <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada musik latar.</p>
+          <p className={KET}>Belum ada musik latar.</p>
         )}
 
         <FormUnggah
           aksi={`/dasbor/undangan/${id}/unggah`}
-          gaya={{ display: 'grid', gap: 10, marginTop: 6 }}
+          className={`${FORM} mt-3`}
           label="Unggah musik"
-          gayaTombol={tombol}
+          kelasTombol={buttonVariants({ variant: 'default', className: TOMBOL })}
           wajibBerkas
         >
           <input type="hidden" name="tab" value="musik" />
           <PemilihBerkas
             nama="musik"
-            label="BERKAS MUSIK"
+            label="Berkas musik"
             jenis="audio"
             maksByte={4_000_000}
             bantuan="MP3, M4A, atau OGG. Maksimal 4 MB — bisa didengarkan dulu sebelum disimpan."
           />
-          <div style={{ maxWidth: 320 }}>
-            <label htmlFor="musik_label" style={label}>LABEL (OPSIONAL)</label>
+          <div className="max-w-xs">
+            <label htmlFor="musik_label" className={LABEL}>Label (opsional)</label>
             <input
               id="musik_label"
               name="musik_label"
               defaultValue={teks(draft.musik_label)}
               maxLength={80}
               placeholder="Akustik — Nadin Amizah"
-              style={input}
+              className={INPUT}
             />
           </div>
         </FormUnggah>
@@ -57,15 +59,16 @@ export default function TabMusik({ id, draft }: { id: number; draft: Konfigurasi
       {ada ? (
         <Kotak>
           <Judul sub="Mengubah label saja tidak perlu mengunggah ulang berkas.">Label musik</Judul>
-          <FormSimpan action={simpanMusikAksi.bind(null, id)} label="Simpan label" kelasTombol="ds-tombol-garis" className="ds-form">
+          <FormSimpan action={simpanMusikAksi.bind(null, id)} label="Simpan label" varian="outline" className={FORM}>
             <input type="hidden" name="aksi" value="label" />
             <input type="hidden" name="musik_path" value={draft.musik_path || ''} />
-            <div style={{ maxWidth: 320 }}>
-              <label htmlFor="label_ada" style={label}>LABEL</label>
-              <input id="label_ada" name="musik_label" defaultValue={teks(draft.musik_label)} maxLength={80} style={input} />
+            <div className="max-w-xs">
+              <label htmlFor="label_ada" className={LABEL}>Label</label>
+              <input id="label_ada" name="musik_label" defaultValue={teks(draft.musik_label)} maxLength={80} className={INPUT} />
             </div>
           </FormSimpan>
           <HapusUrungkan
+            v2
             label="Hapus musik latar"
             teks="Musik dihapus"
             hapus={hapusMusikAksi.bind(null, id)}

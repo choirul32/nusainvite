@@ -11,11 +11,7 @@ export default function TautanSalin({ nilai, label }: { nilai: string; label: st
       title={nilai}
       onFocus={(e) => e.currentTarget.select()}
       onClick={(e) => e.currentTarget.select()}
-      style={{
-        width: 220, padding: '5px 7px', fontSize: 11.5, borderRadius: 7,
-        border: '1px solid #E4E0D6', background: '#FAFAFA', color: '#2C5FA8',
-        fontFamily: 'ui-monospace, monospace',
-      }}
+      className="h-9 w-full max-w-64 min-w-0 rounded-md border bg-muted/50 px-2 font-mono text-xs text-info outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     />
   );
 }

@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/components/utils';
 import { periksaBerkas, periksaHasilKecil, type JenisBerkas } from '@/lib/berkas';
+import { TOMBOL } from '../dasbor/_beranda/gaya';
 
 /* Pemilih berkas dengan pratinjau, dipakai semua form unggah dashboard.
 
@@ -134,7 +138,7 @@ export default function PemilihBerkas({
 
   return (
     <div>
-      <label htmlFor={nama} style={{ display: 'block', fontSize: 11.5, color: '#55617A', letterSpacing: '.05em', marginBottom: 4 }}>
+      <label htmlFor={nama} className="mb-1.5 block text-[13px] font-medium text-muted-foreground">
         {label}
       </label>
 
@@ -147,46 +151,28 @@ export default function PemilihBerkas({
         name={nama}
         accept={TERIMA[jenis]}
         onChange={pilih}
-        style={{
-          position: 'absolute', width: 1, height: 1, padding: 0, margin: -1,
-          overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0,
-        }}
+        className="sr-only"
       />
 
-      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+      <div className="flex flex-wrap items-start gap-3">
         <div
-          style={{
-            width: 96, height: 96, flex: 'none', borderRadius: 10, overflow: 'hidden',
-            background: '#F0F1F6', border: '1.5px dashed #C9D0E0',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#8B98B0', fontSize: 11, textAlign: 'center', padding: 4,
-          }}
+          className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-dashed border-input bg-muted p-1 text-center text-xs text-muted-foreground"
         >
           {status.fase === 'menyiapkan' ? (
-            <span
-              aria-hidden="true"
-              style={{
-                width: 18, height: 18, borderRadius: '50%',
-                border: '2px solid #C9D0E0', borderTopColor: '#14233B',
-                display: 'inline-block', animation: 'nx-putar .7s linear infinite',
-              }}
-            />
+            <Loader2 className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
           ) : pratinjau && jenis === 'gambar' ? (
-            <img src={pratinjau} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={pratinjau} alt="" className="size-full rounded-md object-cover" />
           ) : (
             <span>{jenis === 'audio' ? '♪' : 'Berkas'}</span>
           )}
         </div>
 
-        <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="grid min-w-0 flex-1 gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
               onClick={() => acuan.current?.click()}
-              style={{
-                background: '#fff', color: '#14233B', border: '1.5px solid #C9D0E0',
-                borderRadius: 9, padding: '7px 12px', fontSize: 12.5, cursor: 'pointer',
-              }}
+              className={buttonVariants({ variant: 'outline', className: cn(TOMBOL, 'bg-card') })}
             >
               {siap ? 'Ganti berkas' : `Pilih ${jenis === 'gambar' ? 'foto' : 'berkas'}`}
             </button>
@@ -194,35 +180,35 @@ export default function PemilihBerkas({
               <button
                 type="button"
                 onClick={bersihkan}
-                style={{ background: 'transparent', border: 0, color: '#8A1F1F', fontSize: 12, cursor: 'pointer', padding: 0 }}
+                className={buttonVariants({ variant: 'ghost', className: cn(TOMBOL, 'text-bahaya hover:bg-bahaya-latar hover:text-bahaya') })}
               >
-                batalkan
+                Batalkan
               </button>
             ) : null}
           </div>
 
           {status.fase === 'menyiapkan' ? (
-            <p role="status" style={{ margin: 0, fontSize: 11.5, color: '#55617A' }}>
+            <p role="status" className="text-[13px] text-muted-foreground">
               Menyiapkan {namaBerkas}…
             </p>
           ) : null}
 
           {siap ? (
-            <p role="status" style={{ margin: 0, fontSize: 11.5, color: '#1B7A4B', overflowWrap: 'anywhere' }}>
+            <p role="status" className="text-[13px] wrap-anywhere text-sukses">
               {status.nama} · {status.keterangan}
             </p>
           ) : null}
 
           {status.fase === 'galat' ? (
-            <p role="alert" style={{ margin: 0, fontSize: 11.5, color: '#8A1F1F' }}>{status.pesan}</p>
+            <p role="alert" className="text-[13px] text-bahaya">{status.pesan}</p>
           ) : null}
 
           {bantuan && status.fase === 'kosong' ? (
-            <p style={{ margin: 0, fontSize: 11, color: '#8B98B0' }}>{bantuan}</p>
+            <p className="text-[13px] text-muted-foreground">{bantuan}</p>
           ) : null}
 
           {pratinjau && jenis === 'audio' ? (
-            <audio controls src={pratinjau} style={{ width: '100%', maxWidth: 280, height: 32, marginTop: 2 }} />
+            <audio controls src={pratinjau} className="mt-0.5 h-9 w-full max-w-72" />
           ) : null}
         </div>
       </div>

@@ -2,6 +2,10 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
+import { Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/components/utils';
+import { TOMBOL } from '../_beranda/gaya';
 
 /* Pesan hasil aksi (?ok= / ?err=) tampil sebagai toast, lalu parameternya dibuang dari
    URL supaya tidak muncul lagi saat halaman disegarkan. */
@@ -81,11 +85,13 @@ type Hasil = { ok: boolean; pesan: string };
    - Dengan `pulihkan`: server langsung menghapus; Urungkan memanggil `pulihkan`.
    - Tanpa `pulihkan` (hapus permanen, mis. sesi beserta RSVP-nya): `children` disembunyikan
      dulu dan server baru menghapus setelah toast lewat tanpa Urungkan. */
-export function HapusUrungkan({ label, teks, hapus, pulihkan, children, kelas = 'ds-tombol-bahaya', gaya }: {
+export function HapusUrungkan({ label, teks, hapus, pulihkan, children, kelas = 'ds-tombol-bahaya', gaya, className, v2 }: {
   label: string; teks: string; hapus: () => Promise<Hasil>; pulihkan?: () => Promise<Hasil>;
   children?: React.ReactNode; kelas?: string;
   /** Gaya pembungkus (kartu item) yang ikut disembunyikan. */
-  gaya?: React.CSSProperties;
+  gaya?: React.CSSProperties; className?: string;
+  /** Tombol hapus gaya v2 (teks merah, tanpa latar). */
+  v2?: boolean;
 }) {
   const [sembunyi, setSembunyi] = useState(false);
   const [proses, mulai] = useTransition();
@@ -114,13 +120,19 @@ export function HapusUrungkan({ label, teks, hapus, pulihkan, children, kelas = 
 
   if (sembunyi) return null;
   return (
-    <div style={gaya}>
+    <div style={gaya} className={className}>
       {children}
-      <div className="ds-form-aksi">
-        <button type="button" className={`ds-tombol ${kelas}`} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
-          {proses ? 'Menghapus…' : label}
-        </button>
-      </div>
+      {v2 ? (
+        <Button type="button" variant="ghost" className={cn(TOMBOL, 'mt-1 -ml-2 text-bahaya hover:bg-bahaya-latar hover:text-bahaya')} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
+          <Trash2 aria-hidden="true" />{proses ? 'Menghapus…' : label}
+        </Button>
+      ) : (
+        <div className="ds-form-aksi">
+          <button type="button" className={`ds-tombol ${kelas}`} onClick={klik} disabled={proses} aria-busy={proses || undefined}>
+            {proses ? 'Menghapus…' : label}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

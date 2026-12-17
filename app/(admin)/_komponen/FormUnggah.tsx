@@ -2,6 +2,8 @@
 
 import { Fragment, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
+import { cn } from '@/components/utils';
 import { tampilkanToast } from '../dasbor/_ui/klien';
 
 /* Form unggah berkas dengan umpan balik "Mengunggah… n%".
@@ -12,18 +14,18 @@ import { tampilkanToast } from '../dasbor/_ui/klien';
 export default function FormUnggah({
   aksi,
   children,
-  gaya,
+  className,
   label,
-  gayaTombol,
+  kelasTombol,
   nonaktif = false,
   wajibBerkas = false,
   catatan,
 }: {
   aksi: string;
   children: React.ReactNode;
-  gaya?: React.CSSProperties;
+  className?: string;
   label: string;
-  gayaTombol?: React.CSSProperties;
+  kelasTombol?: string;
   nonaktif?: boolean;
   /** Form yang hanya menambah/mengganti berkas. Form yang bisa dipakai untuk menghapus
       tanpa berkas baru (QRIS, foto mempelai) membiarkannya false. */
@@ -98,33 +100,18 @@ export default function FormUnggah({
   const mati = sedang || nonaktif;
 
   return (
-    <form ref={acuan} action={aksi} method="post" encType="multipart/form-data" style={gaya} onSubmit={kirim}>
+    <form ref={acuan} action={aksi} method="post" encType="multipart/form-data" className={className} onSubmit={kirim}>
       <Fragment key={putaran}>{children}</Fragment>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+      <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="submit"
           disabled={mati}
+          className={cn(kelasTombol, sedang && 'cursor-progress')}
           aria-busy={sedang || undefined}
-          style={{
-            ...gayaTombol,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 8,
-            opacity: mati ? 0.62 : 1,
-            cursor: sedang ? 'progress' : nonaktif ? 'not-allowed' : gayaTombol?.cursor || 'pointer',
-          }}
         >
           {sedang ? (
             <>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 13, height: 13, borderRadius: '50%',
-                  border: '2px solid currentColor', borderTopColor: 'transparent',
-                  display: 'inline-block', animation: 'nx-putar .7s linear infinite', flex: 'none',
-                }}
-              />
+              <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
               {menyimpan ? 'Menyimpan…' : `Mengunggah… ${persen}%`}
             </>
           ) : (
@@ -134,25 +121,21 @@ export default function FormUnggah({
         {catatan}
       </div>
       {sedang ? (
-        <div style={{ display: 'grid', gap: 4 }}>
+        <div className="grid gap-1">
           {/* Bilah progres: persentase saja mudah terlewat, apalagi saat unggahan cepat. */}
           <div
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={menyimpan ? 100 : persen}
-            style={{ height: 5, background: '#E4E0D6', borderRadius: 999, overflow: 'hidden' }}
+            className="h-1.5 overflow-hidden rounded-full bg-muted"
           >
             <div
-              style={{
-                width: `${menyimpan ? 100 : Math.max(3, persen)}%`,
-                height: '100%',
-                background: menyimpan ? '#1B7A4B' : '#F2A93B',
-                transition: 'width .2s ease',
-              }}
+              className={cn('h-full transition-[width] duration-200', menyimpan ? 'bg-sukses' : 'bg-primary')}
+              style={{ width: `${menyimpan ? 100 : Math.max(3, persen)}%` }}
             />
           </div>
-          <p role="status" style={{ fontSize: 12, color: '#55617A', margin: 0 }}>
+          <p role="status" className="text-[13px] text-muted-foreground">
             {menyimpan
               ? 'Berkas terkirim. Server sedang memvalidasi dan menyimpan…'
               : `Mengunggah berkas… ${persen}%. Jangan tutup halaman ini.`}
@@ -160,7 +143,7 @@ export default function FormUnggah({
         </div>
       ) : null}
       {galat ? (
-        <p role="alert" style={{ fontSize: 12.5, color: '#8A1F1F', background: '#FDECEC', padding: '8px 10px', borderRadius: 8, margin: '2px 0 0' }}>
+        <p role="alert" className="rounded-md bg-bahaya-latar px-3 py-2 text-sm text-bahaya">
           {galat}
         </p>
       ) : null}

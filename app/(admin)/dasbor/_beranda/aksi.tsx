@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Check, ImageIcon, ImageOff } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -15,6 +15,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { cn } from '@/components/utils';
+import { FormNatif, TombolNatif } from '../_ui/form';
 import { TOMBOL } from './gaya';
 
 /* Aksi kartu Beranda v2 (shadcn Dialog). Server action tetap dari ../pesanan/aksi.ts.
@@ -40,12 +41,14 @@ function Batal() {
   );
 }
 
-/* Aksi penting (Lunas, Terbitkan) lewat dialog konfirmasi dulu. */
-export function Konfirmasi({ action, label, judul, teks, labelYa, centang, className, variant = 'default' }: {
-  action: Aksi; label: string; judul: string; teks: string; labelYa: string; centang?: boolean; className?: string;
+/* Aksi penting (Lunas, Terbitkan) lewat dialog konfirmasi dulu.
+   `action` berupa URL = form native POST; `children` = input tersembunyi tambahan. */
+export function Konfirmasi({ action, label, judul, teks, labelYa, centang, className, variant = 'default', children }: {
+  action: Aksi | string; label: string; judul: string; teks: string; labelYa: string; centang?: boolean; className?: string;
   /** Gaya tombol pembuka; tombol Ya ikut merah bila `destructive`. */
-  variant?: 'default' | 'outline' | 'destructive';
+  variant?: 'default' | 'outline' | 'destructive'; children?: React.ReactNode;
 }) {
+  const varYa = variant === 'destructive' ? 'destructive' : 'default';
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -59,12 +62,23 @@ export function Konfirmasi({ action, label, judul, teks, labelYa, centang, class
           <DialogTitle>{judul}</DialogTitle>
           <DialogDescription className="text-[15px]">{teks}</DialogDescription>
         </DialogHeader>
-        <form action={action}>
-          <DialogFooter>
-            <Batal />
-            <TombolProses variant={variant === 'destructive' ? 'destructive' : 'default'}>{labelYa}</TombolProses>
-          </DialogFooter>
-        </form>
+        {typeof action === 'string' ? (
+          <FormNatif action={action}>
+            {children}
+            <DialogFooter>
+              <Batal />
+              <TombolNatif className={buttonVariants({ variant: varYa, className: TOMBOL })}>{labelYa}</TombolNatif>
+            </DialogFooter>
+          </FormNatif>
+        ) : (
+          <form action={action}>
+            {children}
+            <DialogFooter>
+              <Batal />
+              <TombolProses variant={varYa}>{labelYa}</TombolProses>
+            </DialogFooter>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );

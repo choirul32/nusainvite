@@ -1,12 +1,12 @@
 import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanDetailAcara, simpanAcaraSesi, hapusSesiAksi } from './aksi';
 import { FormSimpan, HapusUrungkan } from '../../_ui/klien';
-import { input, label, Kotak, Judul } from './ui';
+import { INPUT, LABEL, FORM, GRID3, ITEM, Kotak, Judul, Catatan } from './ui';
 import { nilaiWaktuWib } from './format';
 
 type Sesi = { id: string; nama: string; mulai: string; zona: string; lokasi: string };
 
-/* Tab "Acara": alamat publik, detail nama + batas RSVP, dan daftar sesi (akad, resepsi, …).
+/* Tab "Acara": batas RSVP dan daftar sesi (akad, resepsi, …).
    Simpan sesi memakai lib/acara.tambahSesi/ubahSesi/hapusSesi yang sudah teruji. */
 export default function TabAcara({
   id,
@@ -21,10 +21,10 @@ export default function TabAcara({
     <>
       <Kotak>
         <Judul sub="Setelah batas ini tamu tidak bisa mengubah RSVP. Kosongkan bila tidak ada batas.">Batas RSVP</Judul>
-        <FormSimpan action={simpanDetailAcara.bind(null, id)} className="ds-form">
-          <div style={{ maxWidth: 300 }}>
-            <label htmlFor="batas_rsvp" style={label}>BATAS UBAH RSVP (WIB)</label>
-            <input id="batas_rsvp" name="batas_rsvp" type="datetime-local" defaultValue={nilaiWaktuWib(draft.batas_rsvp)} style={input} />
+        <FormSimpan action={simpanDetailAcara.bind(null, id)} className={FORM} varian="default">
+          <div className="max-w-xs">
+            <label htmlFor="batas_rsvp" className={LABEL}>Batas ubah RSVP (WIB)</label>
+            <input id="batas_rsvp" name="batas_rsvp" type="datetime-local" defaultValue={nilaiWaktuWib(draft.batas_rsvp)} className={INPUT} />
           </div>
         </FormSimpan>
       </Kotak>
@@ -35,47 +35,57 @@ export default function TabAcara({
         </Judul>
 
         {sesi.length === 0 ? (
-          <p style={{ fontSize: 13.5, color: '#8A5B14', background: '#FCEBC9', padding: '9px 12px', borderRadius: 10 }}>
-            Belum ada sesi. Undangan tidak bisa diterbitkan tanpa sesi.
-          </p>
+          <Catatan className="mb-4">Belum ada sesi. Undangan tidak bisa diterbitkan tanpa sesi.</Catatan>
         ) : null}
 
-        <div style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
+        <div className="mb-5 grid gap-3">
           {sesi.map((s) => (
             <HapusUrungkan
               key={s.id}
-              gaya={{ border: '1px solid #F0F1F6', borderRadius: 12, padding: 12 }}
+              v2
+              className={ITEM}
               label={`Hapus sesi ${s.nama}`}
               teks={`Sesi ${s.nama} dihapus`}
               hapus={hapusSesiAksi.bind(null, id, s.id)}
             >
-              <FormSimpan action={simpanAcaraSesi.bind(null, id)} label="Simpan sesi" kelasTombol="ds-tombol-garis" className="ds-form">
+              <FormSimpan action={simpanAcaraSesi.bind(null, id)} label="Simpan sesi" varian="outline" className={FORM}>
                 <input type="hidden" name="aksi" value="ubah" />
                 <input type="hidden" name="sesiId" value={s.id} />
-                <div className="ds-grid3">
-                  <input name="nama" defaultValue={s.nama} maxLength={60} aria-label="Nama sesi" required style={input} />
-                  <input
-                    name="mulai"
-                    type="datetime-local"
-                    defaultValue={nilaiWaktuWib(s.mulai)}
-                    aria-label="Waktu sesi (WIB)"
-                    required
-                    style={input}
-                  />
-                  <input name="lokasi" defaultValue={s.lokasi} maxLength={120} aria-label="Lokasi sesi" style={input} />
+                <div className={GRID3}>
+                  <div>
+                    <label htmlFor={`nama-${s.id}`} className={LABEL}>Nama sesi</label>
+                    <input id={`nama-${s.id}`} name="nama" defaultValue={s.nama} maxLength={60} required className={INPUT} />
+                  </div>
+                  <div>
+                    <label htmlFor={`mulai-${s.id}`} className={LABEL}>Waktu (WIB)</label>
+                    <input id={`mulai-${s.id}`} name="mulai" type="datetime-local" defaultValue={nilaiWaktuWib(s.mulai)} required className={INPUT} />
+                  </div>
+                  <div>
+                    <label htmlFor={`lokasi-${s.id}`} className={LABEL}>Lokasi</label>
+                    <input id={`lokasi-${s.id}`} name="lokasi" defaultValue={s.lokasi} maxLength={120} className={INPUT} />
+                  </div>
                 </div>
               </FormSimpan>
             </HapusUrungkan>
           ))}
         </div>
 
-        <FormSimpan action={simpanAcaraSesi.bind(null, id)} label="Tambah sesi" kosongkan className="ds-form ds-form-garis">
+        <FormSimpan action={simpanAcaraSesi.bind(null, id)} label="Tambah sesi" kosongkan varian="default" className={`${FORM} border-t border-dashed pt-4`}>
           <input type="hidden" name="aksi" value="tambah" />
-          <div style={{ fontSize: 13, fontWeight: 600, color: '#55617A' }}>Tambah sesi baru</div>
-          <div className="ds-grid3">
-            <input name="nama" placeholder="Akad nikah" maxLength={60} aria-label="Nama sesi baru" required style={input} />
-            <input name="mulai" type="datetime-local" aria-label="Waktu sesi baru (WIB)" required style={input} />
-            <input name="lokasi" placeholder="Masjid Al-Ikhlas" maxLength={120} aria-label="Lokasi sesi baru" style={input} />
+          <h3 className="text-sm font-semibold">Tambah sesi baru</h3>
+          <div className={GRID3}>
+            <div>
+              <label htmlFor="nama-baru" className={LABEL}>Nama sesi</label>
+              <input id="nama-baru" name="nama" placeholder="Akad nikah" maxLength={60} required className={INPUT} />
+            </div>
+            <div>
+              <label htmlFor="mulai-baru" className={LABEL}>Waktu (WIB)</label>
+              <input id="mulai-baru" name="mulai" type="datetime-local" required className={INPUT} />
+            </div>
+            <div>
+              <label htmlFor="lokasi-baru" className={LABEL}>Lokasi</label>
+              <input id="lokasi-baru" name="lokasi" placeholder="Masjid Al-Ikhlas" maxLength={120} className={INPUT} />
+            </div>
           </div>
         </FormSimpan>
       </Kotak>

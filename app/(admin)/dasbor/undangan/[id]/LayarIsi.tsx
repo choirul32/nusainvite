@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Check, ExternalLink } from 'lucide-react';
+import { cn } from '@/components/utils';
 import { sesiAdminBaru } from '@/lib/admin-sekarang';
 import type { ambilUndanganAdmin } from '@/lib/undangan-admin';
 import type { ambilAcara } from '@/lib/acara';
@@ -10,7 +12,8 @@ import { daftarTamuAdmin } from '@/lib/tamu';
 import { tautanTamu } from '@/lib/tautan-tamu';
 import { PESAN_BAWAAN, PENGINGAT_BAWAAN, isiPesan, tautanWa } from '@/lib/pesan-wa';
 import { bolehTanpaAcc, type KeadaanEditor } from '@/lib/acara-dasbor';
-import { FormSimpan, Konfirmasi, TombolSalin } from '../../_ui/klien';
+import { FormSimpan, TombolSalin } from '../../_ui/klien';
+import { Konfirmasi } from '../../_beranda/aksi';
 import TabMempelai from './TabMempelai';
 import TabAcara from './TabAcara';
 import TabGaleri from './TabGaleri';
@@ -23,7 +26,7 @@ import TabPersetujuan from './TabPersetujuan';
 import { simpanSlug, terbitkanUndangan, gantiTemplateAksi } from './aksi';
 import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
 import '@/app/(publik)/u/_template/daftar';
-import { input, label, Kotak, Judul } from './ui';
+import { INPUT, LABEL, KET, FORM, Kotak, Judul, Catatan } from './ui';
 import { tanggal, tanggalPanjang } from './format';
 import { TEKS_ACC, type Layar } from './layar';
 
@@ -74,7 +77,7 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
       const token = tokenWa?.t ?? null;
       return (
         <>
-          <p className="ds-kosong" style={{ marginBottom: 14 }}>{TEKS_ACC[keadaan.persetujuan]}.</p>
+          <Catatan nada={keadaan.persetujuan === 'disetujui' ? 'sukses' : 'info'} className="mb-4">{TEKS_ACC[keadaan.persetujuan]}.</Catatan>
           <TabPersetujuan
             id={projectId}
             tautanPratinjau={token ? `${dasarUrl}/p/${token}` : null}
@@ -97,16 +100,28 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
       const siap = syarat.every(([, v]) => v);
       return (
         <Kotak>
-          <ul className="ds-syarat">
-            {syarat.map(([t, v]) => <li key={t} className={v ? 'ds-syarat-ok' : ''}>{t}</li>)}
+          <Judul>Syarat terbit</Judul>
+          <ul className="mb-4 grid gap-2.5">
+            {syarat.map(([t, v]) => (
+              <li key={t} className={cn('flex items-center gap-2.5 text-[15px] lg:text-sm', !v && 'text-muted-foreground')}>
+                {v ? (
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-sukses text-white">
+                    <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                ) : (
+                  <span className="mx-0.5 size-4 shrink-0 rounded-full border-2 border-muted-foreground/70" aria-hidden="true" />
+                )}
+                <span>{t}<span className="sr-only">{v ? ': terpenuhi' : ': belum'}</span></span>
+              </li>
+            ))}
           </ul>
           {keadaan.terbit ? (
-            <p className="ds-ket">
+            <p className={cn(KET, 'mb-4')}>
               Terbit{u.expiresAt ? `, aktif sampai ${tanggal(u.expiresAt)}` : ''}.
               {keadaan.adaPerubahan ? ' Ada perubahan yang belum tampil ke tamu.' : ''}
             </p>
           ) : null}
-          <div className="ds-aksi">
+          <div className="flex flex-wrap gap-2">
             {siap && (!keadaan.terbit || keadaan.adaPerubahan) ? (
               <Konfirmasi
                 action={terbitkanUndangan.bind(null, projectId, false)}
@@ -114,7 +129,6 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
                 judul="Terbitkan undangan?"
                 teks="Tamu langsung melihat versi ini lewat link undangan."
                 labelYa="Terbitkan"
-                kelas="ds-tombol-hijau"
               />
             ) : null}
             {bolehTanpaAcc(keadaan) ? (
@@ -124,10 +138,10 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
                 judul="Terbitkan tanpa ACC klien?"
                 teks="Hanya untuk keadaan darurat. Admin dianggap menyetujui atas nama klien, dan tamu langsung melihat versi ini."
                 labelYa="Tetap terbitkan"
-                kelas="ds-tombol-garis"
+                variant="outline"
               />
             ) : null}
-            {keadaan.terbit && linkPublik ? <TombolSalin teks={linkPublik} kelas="ds-tombol-garis" /> : null}
+            {keadaan.terbit && linkPublik ? <TombolSalin teks={linkPublik} varian="outline" /> : null}
           </div>
         </Kotak>
       );
@@ -137,18 +151,18 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
       return (
         <Kotak>
           <Judul sub="Alamat yang dibagikan ke tamu. Boleh diganti kapan saja; alamat lama otomatis dialihkan.">Alamat publik</Judul>
-          <FormSimpan action={simpanSlug.bind(null, projectId)} className="ds-form">
-            <div style={{ maxWidth: 420 }}>
-              <label htmlFor="slug" style={label}>ALAMAT</label>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ color: '#8B98B0' }}>/</span>
+          <FormSimpan action={simpanSlug.bind(null, projectId)} className={FORM} varian="default">
+            <div className="max-w-md">
+              <label htmlFor="slug" className={LABEL}>Alamat</label>
+              <div className="flex items-center gap-1.5">
+                <span className="text-muted-foreground">/</span>
                 <input
                   id="slug" name="slug" defaultValue={u.slug || ''} placeholder="rani-dimas" maxLength={40}
                   required autoComplete="off" spellCheck={false}
-                  style={{ ...input, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+                  className={cn(INPUT, 'font-mono')}
                 />
               </div>
-              <p className="ds-ket">Huruf kecil, angka, dan tanda hubung. 3–40 karakter.</p>
+              <p className={cn(KET, 'mt-1.5')}>Huruf kecil, angka, dan tanda hubung. 3–40 karakter.</p>
             </div>
           </FormSimpan>
         </Kotak>
@@ -164,15 +178,23 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
           <Judul sub={`Tamu masih melihat template ${u.templateKode} sampai undangan diterbitkan ulang. Template baru mengubah draf, jadi klien perlu ACC lagi.`}>
             Template undangan
           </Judul>
-          <FormSimpan action={gantiTemplateAksi.bind(null, projectId)} label="Pakai template ini" className="ds-form">
-            <div className="ds-pilihan" role="radiogroup" aria-label="Template">
+          <FormSimpan action={gantiTemplateAksi.bind(null, projectId)} label="Pakai template ini" className={FORM} varian="default">
+            <div className="grid gap-2" role="radiogroup" aria-label="Template">
               {pilihan.map((t) => (
-                <label key={t.kode}>
-                  <input type="radio" name="kode" value={t.kode} defaultChecked={t.kode === terpakai} required />
-                  {t.nama}
-                  {t.kode === terpakai ? <span className="ds-ket"> · dipakai draf</span> : null}
-                  <Link href={`/dasbor/template?kode=${t.kode}`} target="_blank" className="ds-ket" style={{ marginLeft: 'auto' }}>Lihat ↗</Link>
-                </label>
+                <div key={t.kode} className="flex items-center gap-2 rounded-lg border bg-card pr-2 has-checked:border-primary has-checked:bg-primary/10">
+                  <label className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 pl-3 text-[15px] lg:text-sm">
+                    <input type="radio" name="kode" value={t.kode} defaultChecked={t.kode === terpakai} required className="size-4 accent-primary" />
+                    <span className="font-medium">{t.nama}</span>
+                    {t.kode === terpakai ? <span className={KET}>dipakai draf</span> : null}
+                  </label>
+                  <Link
+                    href={`/dasbor/template?kode=${t.kode}`}
+                    target="_blank"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground"
+                  >
+                    Lihat<ExternalLink className="size-3.5" aria-hidden="true" /><span className="sr-only"> template {t.nama} (tab baru)</span>
+                  </Link>
+                </div>
               ))}
             </div>
           </FormSimpan>

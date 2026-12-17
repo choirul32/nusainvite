@@ -6,10 +6,14 @@ import { useFormStatus } from 'react-dom';
 type Aksi = (f: FormData) => void | Promise<void>;
 
 /* Tombol kirim yang mati selama aksi berjalan, supaya tidak terkirim dua kali. */
-export function TombolKirim({ children, kelas = 'ds-tombol-utama', penuh }: { children: React.ReactNode; kelas?: string; penuh?: boolean }) {
+export function TombolKirim({ children, kelas = 'ds-tombol-utama', penuh, className }: {
+  children: React.ReactNode; kelas?: string; penuh?: boolean;
+  /** Kelas penuh (layar v2); menggantikan `kelas`. */
+  className?: string;
+}) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" className={`ds-tombol ${kelas}${penuh ? ' ds-tombol-penuh' : ''}`} disabled={pending}>
+    <button type="submit" className={className ?? `ds-tombol ${kelas}${penuh ? ' ds-tombol-penuh' : ''}`} disabled={pending} aria-busy={pending || undefined}>
       {pending ? 'Memproses…' : children}
     </button>
   );

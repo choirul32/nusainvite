@@ -1,6 +1,10 @@
+import { cn } from '@/components/utils';
+import { buttonVariants } from '@/components/ui/button';
 import TautanSalin from './TautanSalin';
-import { Konfirmasi, FormNatif, TombolNatif } from '../../_ui/klien';
-import { input, label, Kotak, Judul } from './ui';
+import { FormNatif, TombolNatif } from '../../_ui/klien';
+import { Konfirmasi } from '../../_beranda/aksi';
+import { TOMBOL } from '../../_beranda/gaya';
+import { INPUT, LABEL, KET, ITEM, Kotak, Judul } from './ui';
 
 type Petugas = { id: string; nama: string; token: string; dasarUrl: string; slug: string | null };
 
@@ -15,20 +19,20 @@ export default function TabPetugas({ id, petugas }: { id: number; petugas: Petug
         </Judul>
 
         {petugas.length === 0 ? (
-          <p style={{ fontSize: 13.5, color: '#8B98B0' }}>Belum ada petugas. Buat link di bawah untuk orang pertama.</p>
+          <p className={KET}>Belum ada petugas. Buat link di bawah untuk orang pertama.</p>
         ) : (
-          <div style={{ display: 'grid', gap: 10 }}>
+          <div className="grid gap-3">
             {petugas.map((p) => (
-              <div key={p.id} style={{ border: '1px solid #E4E7EE', borderRadius: 10, padding: 10 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center', marginBottom: 6 }}>
-                  <b style={{ fontSize: 14 }}>{p.nama}</b>
+              <div key={p.id} className={ITEM}>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <b className="text-sm">{p.nama}</b>
                   <Konfirmasi
                     action={`/dasbor/undangan/${id}/petugas`}
                     label="Cabut"
                     judul={`Cabut link ${p.nama}?`}
                     teks="Link yang sudah dibagikan langsung tidak berlaku."
                     labelYa="Cabut"
-                    kelas="ds-tombol-bahaya"
+                    variant="destructive"
                   >
                     <input type="hidden" name="aksi" value="cabut" />
                     <input type="hidden" name="id" value={p.id} />
@@ -43,15 +47,15 @@ export default function TabPetugas({ id, petugas }: { id: number; petugas: Petug
 
       <Kotak>
         <Judul sub="Nama ini yang muncul di rekap check-in dan di halaman petugas.">Tambah petugas</Judul>
-        <FormNatif action={`/dasbor/undangan/${id}/petugas`} style={{ display: 'grid', gap: 8, maxWidth: 380 }}>
+        <FormNatif action={`/dasbor/undangan/${id}/petugas`} className="grid max-w-sm gap-3">
           <input type="hidden" name="aksi" value="tambah" />
-          <label style={{ display: 'block' }}>
-            <span style={label}>Nama petugas</span>
-            <input name="nama" required maxLength={80} placeholder="Mis. Rio (penerima tamu)" style={input} />
-          </label>
-          <TombolNatif>Buat link check-in</TombolNatif>
+          <div>
+            <label htmlFor="nama-petugas" className={LABEL}>Nama petugas</label>
+            <input id="nama-petugas" name="nama" required maxLength={80} placeholder="Mis. Rio (penerima tamu)" className={INPUT} />
+          </div>
+          <TombolNatif className={buttonVariants({ variant: 'default', className: cn(TOMBOL, 'justify-self-start') })}>Buat link check-in</TombolNatif>
         </FormNatif>
-        <p style={{ fontSize: 12, color: '#8B98B0', marginTop: 10 }}>
+        <p className={`${KET} mt-3`}>
           Tidak perlu ID Telegram. Kalau petugas kehilangan HP-nya, cabut link lalu buat baru.
         </p>
       </Kotak>

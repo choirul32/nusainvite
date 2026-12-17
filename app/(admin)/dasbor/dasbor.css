@@ -1025,3 +1025,13 @@ a.ds-kartu:hover {
   color: var(--ds-redup);
   margin-bottom: 6px;
 }
+
+/* Bilah Simpan v2 (FormSimpan varian, R4b): toast lama naik ke atasnya. */
+.ds:has([data-simpan]) .ds-toast {
+  bottom: calc(140px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .ds:has([data-simpan]) .ds-toast {
+    bottom: 88px;
+  }
+}
