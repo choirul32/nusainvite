@@ -44,8 +44,10 @@ Cari teks contoh lalu ganti langsung di `index.html`:
   Ilustrasi bawaan berupa data URI SVG; bisa diganti path lokal, mis. `gambar/foto.jpg`.
 - **Personaliasi tamu**: buka `index.html?to=Nama%20Tamu`. Nama tampil di sampul dan
   otomatis terisi di kolom nama form RSVP.
-- **Musik**: backsound disintesis lewat Web Audio (tanpa berkas MP3) dan baru berbunyi
-  setelah tiket dibuka atau tombol musik ditekan.
+- **Musik**: backsound pop-rock arena ±120 BPM (drum, bass, stab akor gitar, arpeggio;
+  progresi A–E–F#m–D) disintesis lewat Web Audio (tanpa berkas MP3) dan baru berbunyi
+  setelah tiket dibuka atau tombol musik ditekan. Level diatur `MUSIC_LEVEL`; musik
+  merunduk (`duckMusic`) selama sorak dan tepuk tangan.
 
 ## Catatan
 
