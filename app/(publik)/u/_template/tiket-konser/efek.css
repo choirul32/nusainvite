@@ -1,0 +1,216 @@
+.tk-akar .tk-jumbo-live::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--rose-stage);
+  animation: tk-pulseDot 1.6s infinite;
+}
+.tk-akar .tk-jumbo-ctrl { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.tk-akar .tk-jumbo-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--ticket-sand);
+  color: var(--ticket-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tk-akar .tk-jumbo-btn:active { transform: scale(0.92); }
+.tk-akar .tk-jumbo-dots { display: flex; gap: 6px; }
+.tk-akar .tk-jumbo-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(23, 25, 38, 0.2);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.tk-akar .tk-jumbo-dots button.tk-on { width: 24px; border-radius: 6px; background: var(--rose-stage); }
+.tk-akar .tk-swatch {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tk-akar .tk-swatch.tk-lit {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 0 2px #fff, 0 0 24px var(--sw, #fff) !important;
+}
+.tk-akar .tk-access-card {
+  perspective: 1200px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.tk-akar .tk-access-card:focus-visible .tk-flip-inner {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+.tk-akar .tk-access-card.tk-flipped .tk-flip-inner { transform: rotateY(180deg); }
+.tk-akar .tk-access-card .tk-flip-face {
+  background: var(--card-bg);
+  color: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+  min-height: 150px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.tk-akar .tk-access-card .tk-flip-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: tk-holo 4s ease-in-out infinite;
+}
+.tk-akar .tk-access-back { transform: rotateY(180deg); }
+.tk-akar .tk-access-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 10px 0 4px;
+  text-transform: uppercase;
+}
+.tk-akar .tk-access-chip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f4c668, #b07d22);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.tk-akar .tk-access-card .tk-flip-hint { margin-top: 12px; }
+.tk-akar .tk-confetti {
+  position: fixed;
+  z-index: 1200;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: tk-confettiFly var(--t, 1.2s) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-akar .tk-sec-heading, .tk-akar .tk-card-spot, .tk-akar .tk-setlist-item .tk-np-eq i, .tk-akar .tk-setlist-item .tk-np-bar span, .tk-akar .tk-setlist-item .tk-track-no, .tk-akar .tk-jumbo-flash, .tk-akar .tk-access-card .tk-flip-face::before, .tk-akar .tk-confetti {
+    animation: none !important;
+  }
+  .tk-akar .tk-flip-inner { transition-duration: 0.01s; }
+  .tk-akar .tk-babak-light { transition: none; }
+}
+@keyframes tk-sweepLeft { 0% { transform: rotate(-16deg); } 100% { transform: rotate(14deg); } }
+@keyframes tk-sweepRight { 0% { transform: rotate(16deg); } 100% { transform: rotate(-14deg); } }
+@keyframes tk-floatSparkle {
+  0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+@keyframes tk-beamOn { 0% { opacity: 0; } 30% { opacity: 1; } 45% { opacity: 0.3; } 70%, 100% { opacity: 0.95; } }
+@keyframes tk-beamSweep {
+  from { transform: rotate(calc(var(--r, 0deg) + 14deg)); }
+  to { transform: rotate(calc(var(--r, 0deg) - 14deg)); }
+}
+@keyframes tk-flashPop { 0%, 6% { opacity: 1; } 7%, 100% { opacity: 0; } }
+@keyframes tk-countPop {
+  0% { opacity: 0; transform: translateY(-50%) scale(1.7); }
+  25% { opacity: 1; transform: translateY(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-50%) scale(0.9); }
+}
+@keyframes tk-ledOn { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+@keyframes tk-passEntrance {
+  from { opacity: 0; transform: translateY(40px) rotate(-3deg) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tk-pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(224, 83, 109, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(224, 83, 109, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 83, 109, 0); }
+}
+@keyframes tk-stubHint {
+  0%, 70%, 100% { transform: none; }
+  76% { transform: translateY(5px) rotate(0.8deg); }
+  84% { transform: translateY(1px) rotate(-0.4deg); }
+  90% { transform: translateY(3px) rotate(0.3deg); }
+}
+@keyframes tk-eqBounce { from { height: 3px; } to { height: 12px; } }
+@keyframes tk-stickPulse {
+  0%, 100% { transform: rotate(-14deg); box-shadow: 0 -3px 8px rgba(255, 180, 58, 0.5); }
+  50% { transform: rotate(14deg); box-shadow: 0 -4px 16px rgba(255, 200, 100, 0.95); }
+}
+@keyframes tk-coneSway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes tk-conePulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes tk-stickSway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes tk-stickFlare { 0% { transform: scale(1); } 30% { transform: scale(2.4); } 100% { transform: scale(1.2); } }
+@keyframes tk-rippleOut { to { transform: scale(9); opacity: 0; } }
+@keyframes tk-hintPulse { 50% { box-shadow: 0 0 14px rgba(255, 180, 58, 0.5); } }
+@keyframes tk-ledFlip { from { transform: rotateX(-80deg); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@keyframes tk-chantScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes tk-stampIn { to { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(1); } }
+@keyframes tk-headWipe {
+  from { clip-path: inset(0 100% 0 0); text-shadow: 0 0 30px rgba(255, 92, 134, 0.9); }
+  to { clip-path: inset(0 0 0 0); text-shadow: none; }
+}
+@keyframes tk-headLed {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  25% { opacity: 0.2; }
+  40% { opacity: 1; }
+  50% { opacity: 0.4; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes tk-headSlam {
+  from { opacity: 0; transform: scale(1.6); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes tk-headNeon {
+  0% { opacity: 0.1; text-shadow: none; }
+  10% { opacity: 1; text-shadow: 0 0 18px #4aa8ff; }
+  14% { opacity: 0.2; }
+  22% { opacity: 1; text-shadow: 0 0 22px #4aa8ff, 0 0 40px #4aa8ff; }
+  100% { opacity: 1; text-shadow: 0 0 10px rgba(74, 168, 255, 0.45); }
+}
+@keyframes tk-headRise { from { opacity: 0; transform: translateY(24px) skewY(4deg); } to { opacity: 1; transform: none; } }
+@keyframes tk-spotSweep {
+  0% { opacity: 0; transform: rotate(-35deg); }
+  20% { opacity: 1; }
+  80% { opacity: 0.9; transform: rotate(25deg); }
+  100% { opacity: 0; transform: rotate(30deg); }
+}
+@keyframes tk-npEq { from { height: 25%; } to { height: 100%; } }
+@keyframes tk-npFill { from { width: 0; } to { width: 100%; } }
+@keyframes tk-trackGlow { 50% { text-shadow: 0 0 30px currentColor; } }
+@keyframes tk-jumboFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+@keyframes tk-holo { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes tk-confettiFly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+/* --- Tambahan data dasbor (tidak ada di demo): foto kosong, QRIS, QR tamu, footer --- */
+.tk-akar .tk-inisial { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 96px; color: rgba(255, 255, 255, 0.5); background: linear-gradient(160deg, #2a1d3d, #0f0c1a); }
+.tk-akar .tk-qris { margin-top: 14px; text-align: center; padding: 16px; border-radius: 16px; background: var(--ticket-cream); color: var(--ticket-ink); }
+.tk-akar .tk-qris img { width: min(220px, 100%); height: auto; margin-top: 10px; border-radius: 8px; }
+.tk-akar .tk-catatan-kado { margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.28); font-size: 13px; line-height: 1.5; }
+.tk-akar .tk-catatan-kado .tk-gift-bank { margin-bottom: 6px; color: var(--led); }
+.tk-akar .tk-catatan { margin-top: 10px; }
+.tk-akar .tk-aksi-tengah { justify-content: center; margin-top: 14px; }
+.tk-akar .tk-lihat-semua { display: block; margin: 12px auto 0; }
+.tk-akar .tk-penutup { margin-top: 16px; font-family: var(--font-serif); font-style: italic; font-size: 16px; text-align: center; }
+.tk-akar .tk-stub-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 auto 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.tk-akar .tk-stub-qr img { background: #fff; padding: 6px; border-radius: 8px; }
+.tk-akar .tk-kaki { position: relative; z-index: 1; padding: 8px 16px 110px; text-align: center; font-size: 11px; color: rgba(251, 247, 239, 0.6); }
+.tk-akar .tk-kaki a { color: inherit; text-decoration: underline; }

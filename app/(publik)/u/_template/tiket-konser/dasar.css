@@ -1,0 +1,211 @@
+/* Font lokal (tanpa CDN). Berkas ada di public/tiket-konser/font. */
+@font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url(/tiket-konser/font/anton-400.woff2) format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url(/tiket-konser/font/space-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-weight: 700; font-display: swap; src: url(/tiket-konser/font/space-mono-700.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url(/tiket-konser/font/cormorant-600-italic.woff2) format('woff2'); }
+@font-face { font-family: 'PT Sans'; font-weight: 400; font-display: swap; src: url(/tiket-konser/font/pt-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'PT Sans'; font-weight: 700; font-display: swap; src: url(/tiket-konser/font/pt-sans-700.woff2) format('woff2'); }
+.tk-akar, .tk-akar * { box-sizing: border-box; margin: 0; padding: 0; }
+.tk-akar {
+  --bg-void: #07070c;
+  --bg-stage: #121524;
+  --ticket-cream: #fbf7ef;
+  --ticket-sand: #f2eadc;
+  --ticket-ink: #171926;
+  --ticket-muted: #5a6078;
+  --gold: #d9a036;
+  --gold-bright: #f4c668;
+  --rose-stage: #e0536d;
+  --navy-stage: #162e58;
+  --emerald-stage: #2f7a5e;
+  --border-soft: rgba(23, 25, 38, 0.14);
+  --led: #ffb43a;
+  --velvet: #6e0f1f;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'PT Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  color: var(--ticket-cream);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: clip;
+  background: radial-gradient(circle at 18% 12%, rgba(217, 160, 54, 0.16), transparent 42%), radial-gradient(circle at 82% 24%, rgba(224, 83, 109, 0.14), transparent 44%), radial-gradient(circle at 50% 85%, rgba(22, 46, 88, 0.35), transparent 55%), var(--bg-void);
+  position: relative;
+}
+.tk-akar .tk-stage-ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.tk-akar .tk-spotlight {
+  position: absolute;
+  top: -20%;
+  width: 52vw;
+  height: 120vh;
+  background: conic-gradient(from 170deg at 50% 0%, transparent 0deg, rgba(244, 198, 104, 0.08) 18deg, transparent 36deg);
+  transform-origin: 50% 0%;
+  filter: blur(8px);
+}
+.tk-akar .tk-spotlight.tk-left { left: -8%; animation: tk-sweepLeft 9s ease-in-out infinite alternate; }
+.tk-akar .tk-spotlight.tk-right {
+  right: -8%;
+  background: conic-gradient(from 170deg at 50% 0%, transparent 0deg, rgba(224, 83, 109, 0.07) 18deg, transparent 36deg);
+  animation: tk-sweepRight 11s ease-in-out infinite alternate;
+}
+.tk-akar .tk-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-bright), transparent 70%);
+  opacity: 0;
+  animation: tk-floatSparkle linear infinite;
+}
+.tk-akar .tk-cover-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 76px 20px 24px;
+  overflow: hidden;
+  transition: opacity 0.6s ease 0.2s, visibility 0s linear 0.8s;
+}
+.tk-akar .tk-cover-gate.tk-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.tk-akar .tk-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0px, rgba(0, 0, 0, 0.08) 9px, rgba(255, 255, 255, 0.07) 18px, rgba(0, 0, 0, 0.1) 27px, rgba(0, 0, 0, 0.42) 36px), linear-gradient(180deg, #9a1a2f 0%, var(--velvet) 55%, #2b040b 100%);
+  transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tk-akar .tk-curtain.tk-l { left: 0; box-shadow: inset -30px 0 40px rgba(0, 0, 0, 0.55); }
+.tk-akar .tk-curtain.tk-r { right: 0; box-shadow: inset 30px 0 40px rgba(0, 0, 0, 0.55); }
+.tk-akar .tk-cover-gate.tk-open .tk-curtain.tk-l { transform: translateX(-102%) skewX(-4deg); }
+.tk-akar .tk-cover-gate.tk-open .tk-curtain.tk-r { transform: translateX(102%) skewX(4deg); }
+.tk-akar .tk-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 3;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 4px, transparent 4px 30px), linear-gradient(180deg, #5a0915, #85162a);
+  -webkit-mask: radial-gradient(22px 14px at 50% 100%, #0000 96%, #000) 0 0 / 44px 100%;
+  mask: radial-gradient(22px 14px at 50% 100%, #0000 96%, #000) 0 0 / 44px 100%;
+  border-bottom: 3px solid var(--gold);
+  transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1) 0.25s;
+}
+.tk-akar .tk-cover-gate.tk-open .tk-valance { transform: translateY(-110%); }
+.tk-akar .tk-gate-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -18vh;
+  width: 140vw;
+  height: 50vh;
+  transform: translateX(-50%);
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 180, 58, 0.28), transparent 62%);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.tk-akar .tk-cover-gate.tk-open .tk-gate-floor { opacity: 0; }
+.tk-akar .tk-gate-beam {
+  position: absolute;
+  top: -10vh;
+  width: 70vw;
+  height: 130vh;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 168deg at 50% 0%, transparent 0deg, rgba(255, 228, 170, 0.5) 12deg, transparent 24deg);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+}
+.tk-akar .tk-gate-beam.tk-b1 { left: -20vw; transform: rotate(-22deg); }
+.tk-akar .tk-gate-beam.tk-b2 { left: 15vw; }
+.tk-akar .tk-gate-beam.tk-b1 { --r: -22deg; }
+.tk-akar .tk-gate-beam.tk-b3 { right: -20vw; transform: rotate(22deg); --r: 22deg; }
+.tk-akar .tk-gate-beam { z-index: 7; }
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-beam {
+  animation: tk-beamOn 0.5s ease forwards, tk-beamSweep 2.6s ease-in-out 0.5s infinite alternate;
+}
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-beam.tk-b1 { animation-delay: 0s, 0.5s; }
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-beam.tk-b3 { animation-delay: 0.35s, 0.85s; }
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-beam.tk-b2 { animation-delay: 0.7s, 1.2s; }
+.tk-akar .tk-gate-black {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(ellipse 70% 22% at 50% 100%, rgba(255, 150, 60, 0.35), transparent), radial-gradient(ellipse at 50% 110%, #1a0d14, #020203 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.tk-akar .tk-cover-gate.tk-blackout .tk-gate-black { opacity: 1; }
+.tk-akar .tk-cover-gate.tk-open .tk-gate-black { opacity: 0; transition-duration: 1s; }
+.tk-akar .tk-gate-crowd {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: 0;
+  height: 120px;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(17px 19px at 50% 38%, #050307 97%, #0000) 0 0 / 46px 100% repeat-x, radial-gradient(15px 17px at 50% 58%, #050307 97%, #0000) 23px 0 / 46px 100% repeat-x, linear-gradient(#0000 62%, #050307 62%);
+  transition: opacity 0.6s ease;
+}
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-crowd { opacity: 1; }
+.tk-akar .tk-cover-gate.tk-open .tk-gate-crowd { opacity: 0; transition-delay: 0.4s; }
+.tk-akar .tk-gate-flash {
+  position: absolute;
+  z-index: 8;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 18px 10px rgba(255, 255, 255, 0.85), 0 0 60px 26px rgba(255, 240, 210, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+.tk-akar .tk-cover-gate.tk-lights .tk-gate-flash { animation: tk-flashPop 2.2s steps(1) var(--d) infinite; }
+.tk-akar .tk-gate-count, .tk-akar .tk-gate-led {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 9;
+  text-align: center;
+  pointer-events: none;
+  font-family: var(--font-display);
+  color: #ffc85a;
+  text-shadow: 0 0 14px rgba(255, 180, 58, 0.9), 0 0 40px rgba(255, 120, 40, 0.55);
+  -webkit-mask: radial-gradient(circle, #000 58%, #0000 62%) 0 0 / 5px 5px;
+  mask: radial-gradient(circle, #000 58%, #0000 62%) 0 0 / 5px 5px;
+}
+.tk-akar .tk-gate-count { font-size: 190px; line-height: 1; transform: translateY(-50%); }
+.tk-akar .tk-gate-count.tk-pop { animation: tk-countPop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.tk-akar .tk-gate-led {
+  transform: translateY(-60%);
+  font-size: clamp(54px, 17vw, 96px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 1s ease, opacity 0.8s ease;
+}
+.tk-akar .tk-gate-led .tk-ch { opacity: 0; display: inline-block; }
+.tk-akar .tk-gate-led .tk-ch.tk-on { animation: tk-ledOn 0.25s steps(2) forwards; }
+.tk-akar .tk-gate-led .tk-amp-line { display: block; font-size: 0.5em; color: #ff8aa0; }
+.tk-akar .tk-cover-gate.tk-open .tk-gate-led { opacity: 0; transform: translateY(-60%) scale(1.5); }
+.tk-akar .tk-pass-photo {
+  position: absolute;
+  top: 46px;
+  right: -10px;
+  width: 76px;
+  height: 76px;
+  padding: 4px 4px 12px;
+  background: #fffdf8;
+  border-radius: 3px;
+  transform: rotate(7deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}

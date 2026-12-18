@@ -1,0 +1,352 @@
+.tk-akar .tk-top-bar { padding: 8px 10px 8px 12px; }
+.tk-akar .tk-stub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 12px 6px 16px;
+  background: var(--ticket-cream);
+  color: var(--ticket-ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  border-radius: 0 8px 8px 0;
+  -webkit-mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 10px;
+  mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 10px;
+  opacity: 0;
+  transform: translateY(-14px) rotate(-6deg);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.4s ease;
+}
+.tk-akar .tk-stub-chip.tk-show { opacity: 1; transform: rotate(-2deg); }
+.tk-akar .tk-stub-chip-k { color: var(--rose-stage); font-weight: 700; white-space: nowrap; }
+.tk-akar .tk-stub-chip-v {
+  font-weight: 700;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tk-akar .tk-stub-chip.tk-checked { background: #dcefe5; }
+.tk-akar .tk-stub-chip.tk-checked .tk-stub-chip-k { color: var(--emerald-stage); }
+.tk-akar .tk-lightstick {
+  width: 6px;
+  height: 15px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, #fff3cf 0 55%, #6b5a3a 55% 100%);
+  box-shadow: 0 -2px 6px rgba(255, 180, 58, 0.25);
+  transform-origin: 50% 100%;
+}
+.tk-akar .tk-music-pill.tk-playing .tk-lightstick { animation: tk-stickPulse 0.8s ease-in-out infinite; }
+.tk-akar .tk-hero-sheet {
+  background: #0d0b15;
+  color: var(--ticket-cream);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 180, 58, 0.18);
+}
+.tk-akar .tk-hero-poster {
+  padding: 22px 22px 6px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(224, 83, 109, 0.22), transparent 70%);
+}
+.tk-akar .tk-hero-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tk-akar .tk-hero-tour-subtitle { color: var(--led); letter-spacing: 0.22em; margin-bottom: 8px; }
+.tk-akar .tk-hero-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+  text-shadow: 0 0 30px rgba(255, 180, 58, 0.25);
+}
+.tk-akar .tk-hero-title .tk-amp { font-size: 0.7em; margin: 2px 0; }
+.tk-akar .tk-hero-tagline { color: rgba(251, 247, 239, 0.75); max-width: 34ch; margin: 0 auto; }
+.tk-akar .tk-stage-svg { width: 100%; height: auto; display: block; }
+.tk-akar .tk-sg-cone {
+  animation: tk-coneSway 7s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.tk-akar .tk-sg-cone.tk-c1 { animation-duration: 6s; }
+.tk-akar .tk-sg-cone.tk-c3 { animation-duration: 8s; animation-delay: -3s; }
+.tk-akar .tk-sg-cone.tk-c2 { animation: tk-conePulse 3.2s ease-in-out infinite; }
+.tk-akar .tk-sg-stick {
+  animation: tk-stickSway 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d) * -1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.tk-akar .tk-sg-cones { mix-blend-mode: screen; }
+.tk-akar .tk-hero-stage {
+  margin-top: 8px;
+  line-height: 0;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.tk-akar .tk-hero-stage:focus-visible { outline: 2px solid var(--led); outline-offset: -2px; }
+.tk-akar .tk-sg-stick.tk-extra { opacity: 0; transition: opacity 0.3s ease; }
+.tk-akar .tk-sg-stick.tk-extra.tk-on { opacity: 1; }
+.tk-akar .tk-sg-stick.tk-lit circle {
+  animation: tk-stickFlare 0.9s ease-out;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.tk-akar .tk-stage-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 220, 150, 0.9);
+  pointer-events: none;
+  animation: tk-rippleOut 0.9s ease-out forwards;
+}
+.tk-akar .tk-stage-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  line-height: 1;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #fff3d6;
+  background: rgba(10, 8, 16, 0.72);
+  border: 1px solid rgba(255, 180, 58, 0.45);
+  padding: 6px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: tk-hintPulse 2s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+.tk-akar .tk-stage-hint.tk-hide { opacity: 0; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tk-akar .tk-sg-stick.tk-lit circle, .tk-akar .tk-stage-ripple, .tk-akar .tk-stage-hint { animation: none; }
+}
+.tk-akar .tk-hero-sheet .tk-ticket-meta-grid { border-top: none; }
+.tk-akar .tk-hero-sheet .tk-perforation { background: transparent; }
+.tk-akar .tk-hero-sheet .tk-perforation-line { border-top-color: rgba(255, 180, 58, 0.3); }
+.tk-akar .tk-countdown-label { color: var(--ticket-muted); }
+.tk-akar .tk-led-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 14px 8px 12px;
+  border-radius: 14px;
+  background: #0b0a10;
+  box-shadow: inset 0 0 0 1px rgba(255, 180, 58, 0.15), inset 0 8px 20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.tk-akar .tk-led-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 0.9px, rgba(11, 10, 16, 0.55) 1.3px) 0 0 / 4px 4px;
+}
+.tk-akar .tk-led-board .tk-cd-item { background: none; border: none; padding: 0; perspective: 300px; }
+.tk-akar .tk-led-board .tk-cd-item + .tk-cd-item { border-left: 1px solid rgba(255, 180, 58, 0.12); }
+.tk-akar .tk-led-board .tk-cd-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  color: var(--led);
+  text-shadow: 0 0 6px rgba(255, 180, 58, 0.85), 0 0 18px rgba(255, 140, 30, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.tk-akar .tk-led-board .tk-cd-num.tk-flip { animation: tk-ledFlip 0.42s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.tk-akar .tk-led-board .tk-cd-unit {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 58, 0.55);
+  margin-top: 4px;
+}
+.tk-akar .tk-screen-sheet {
+  background: linear-gradient(180deg, #16111f 0%, #0c0a13 100%);
+  color: var(--ticket-cream);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 180, 58, 0.16);
+}
+.tk-akar .tk-screen-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 180, 58, 0.22) 1px, transparent 1.4px) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(180deg, #000, transparent);
+  mask: linear-gradient(180deg, #000, transparent);
+}
+.tk-akar .tk-screen-sheet .tk-sec-pad { position: relative; }
+.tk-akar .tk-screen-sheet .tk-sec-kicker { color: var(--led); }
+.tk-akar .tk-screen-sheet .tk-sec-heading { color: var(--ticket-cream); }
+.tk-akar .tk-screen-sheet .tk-sec-desc { color: rgba(251, 247, 239, 0.68); }
+.tk-akar .tk-screen-sheet .tk-setlist-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: none;
+  border-radius: 16px;
+}
+.tk-akar .tk-track-no {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 0.9;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(217, 160, 54, 0.35);
+}
+.tk-akar .tk-setlist-item.tk-encore .tk-track-no {
+  color: var(--rose-stage);
+  text-shadow: 0 0 20px rgba(224, 83, 109, 0.35);
+}
+.tk-akar .tk-screen-sheet .tk-set-badge { background: rgba(255, 180, 58, 0.12); color: var(--led); }
+.tk-akar .tk-screen-sheet .tk-setlist-item.tk-encore .tk-set-badge {
+  background: rgba(224, 83, 109, 0.16);
+  color: #ff8aa1;
+}
+.tk-akar .tk-set-title {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.tk-akar .tk-screen-sheet .tk-set-meta { color: rgba(251, 247, 239, 0.85); }
+.tk-akar .tk-screen-sheet .tk-set-meta em { color: rgba(251, 247, 239, 0.6); }
+.tk-akar .tk-screen-sheet .tk-btn-mini {
+  background: transparent;
+  color: var(--ticket-cream);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.tk-akar .tk-screen-sheet .tk-btn-mini:hover {
+  background: var(--gold);
+  color: var(--ticket-ink);
+  border-color: var(--gold);
+}
+.tk-akar .tk-screen-sheet .tk-swatch { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.tk-akar .tk-artist-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.tk-akar .tk-timeline {
+  position: relative;
+  padding-left: 0;
+  border-left: none;
+  margin-left: 0;
+  border-top: 2px solid var(--ticket-ink);
+}
+.tk-akar .tk-tl-node {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  column-gap: 14px;
+  background: none;
+  border: none;
+  border-bottom: 1.5px dashed rgba(23, 25, 38, 0.22);
+  border-radius: 0;
+  padding: 14px 0;
+  margin: 0;
+}
+.tk-akar .tk-tl-node::before { display: none; }
+.tk-akar .tk-tl-year { grid-row: span 2; color: var(--ticket-ink); }
+.tk-akar .tk-tl-year b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.tk-akar .tk-tl-year span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-stage);
+}
+.tk-akar .tk-tl-title { margin-top: 0; }
+.tk-akar .tk-tl-node.tk-finale { position: relative; }
+.tk-akar .tk-tl-stamp {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  padding: 2px 9px;
+  border: 2px solid var(--rose-stage);
+  border-radius: 6px;
+  color: var(--rose-stage);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+}
+.tk-akar .tk-tl-node.tk-finale .tk-tl-title { padding-right: 76px; }
+.tk-akar .tk-chant-led {
+  position: relative;
+  margin-top: 18px;
+  border-radius: 10px;
+  background: #0b0a10;
+  overflow: hidden;
+  padding: 10px 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 180, 58, 0.15);
+}
+.tk-akar .tk-chant-led::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0b0a10, transparent 12%, transparent 88%, #0b0a10), radial-gradient(circle, transparent 0.8px, rgba(11, 10, 16, 0.5) 1.2px) 0 0 / 3px 3px;
+}
+.tk-akar .tk-chant-track {
+  display: inline-flex;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--led);
+  text-shadow: 0 0 6px rgba(255, 180, 58, 0.8);
+  animation: tk-chantScroll var(--dur, 40s) linear infinite;
+}
+.tk-akar .tk-chant-track span { padding-right: 40px; }
+.tk-akar .tk-ticket-stub-footer { position: relative; overflow: hidden; }
+.tk-akar .tk-checkin-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 4px 14px 6px;
+  border: 3px solid var(--emerald-stage);
+  border-radius: 8px;
+  color: var(--emerald-stage);
+  background: rgba(251, 247, 239, 0.94);
+  box-shadow: 0 0 0 4px rgba(251, 247, 239, 0.94);
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-10deg) scale(2.4);
+  pointer-events: none;
+}

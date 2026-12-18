@@ -3,8 +3,12 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser` (masih
-demo mandiri). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`
+(komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
+demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
+
+NEXT `tiket-konser`: jalankan migrasi `0023_template_tiket_konser.sql`; cek visual dengan foto asli
+dan data dasbor lengkap (kisah, galeri, rekening, RSVP) di HP, termasuk `prefers-reduced-motion`.
 
 ## 1. Ide template
 
