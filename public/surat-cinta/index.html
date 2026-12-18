@@ -97,7 +97,7 @@
     #sampul {
       position: fixed; inset: 0; z-index: 60;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 26px; padding: 28px 18px;
+      --jeda: clamp(10px, 2.4vh, 26px); gap: var(--jeda); padding: 28px 18px;
       background: radial-gradient(ellipse at 50% 42%, rgba(201, 164, 94, .18), transparent 60%), var(--serat), radial-gradient(ellipse at 50% 30%, #4a1922, var(--meja) 75%);
       overflow: hidden; transition: opacity .9s ease, visibility .9s;
     }
@@ -252,6 +252,37 @@
     .kartupos.ganjil { --rot: -1.2deg; } .kartupos.genap { --rot: 1deg; }
     .telegram { --rot: -.8deg; } .catatan-ketik { --rot: .8deg; } .film { --rot: .6deg; } .kartu-tulis { --rot: -.5deg; } .padanan { --rot: -.6deg; }
     .js .polaroid-balik.muncul.tampak:hover { transform: rotate(0) translateY(-4px); transition-duration: .4s; }
+
+    /* ============ STIKER PENGANTIN ============ */
+    .stiker { --lb: min(34vw, 130px); display: flex; justify-content: center; align-items: flex-end; width: max-content; max-width: 100%; margin: 0 auto; }
+    .stiker .potret { position: relative; width: var(--lb); margin: 0; }
+    .stiker .wanita { transform: rotate(-6deg); transform-origin: 50% 100%; z-index: 1; margin-right: calc(var(--lb) * -.12); }
+    .stiker .pria { transform: rotate(5deg); transform-origin: 50% 100%; z-index: 2; margin-left: calc(var(--lb) * -.12); }
+    .stiker img {
+      display: block; width: 100%; height: auto;
+      filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)
+              drop-shadow(2px 2px 0 #fff) drop-shadow(-2px 2px 0 #fff) drop-shadow(2px -2px 0 #fff) drop-shadow(-2px -2px 0 #fff)
+              drop-shadow(0 5px 7px rgba(40, 10, 10, .38));
+    }
+    .stiker img.kotak { aspect-ratio: 3 / 4; object-fit: cover; padding: 6px 6px 18px; box-sizing: border-box; background: #fff; border-radius: 2px; filter: drop-shadow(0 5px 7px rgba(40, 10, 10, .38)); }
+    .stiker .potret::before {
+      content: ''; position: absolute; z-index: 3; top: -7px; left: 50%; width: 40px; height: 15px; margin-left: -20px;
+      background: rgba(238, 224, 178, .66); border-left: 1px dashed rgba(255,255,255,.5); border-right: 1px dashed rgba(255,255,255,.5);
+      box-shadow: 0 1px 2px rgba(60, 40, 10, .22); transform: rotate(var(--tp, -4deg));
+    }
+    .stiker .pria::before { --tp: 5deg; }
+    .stiker-kop { margin: 4px auto 6px; }
+    .stiker-kop .stiker { transform: rotate(var(--gg, 0deg)); }
+    .stiker-sampul { position: relative; z-index: 1; flex-shrink: 0; margin-bottom: calc(-1 * (var(--jeda) + 54px)); pointer-events: none; }
+    .stiker-sampul .stiker { --lb: min(38vw, 150px, 19vh); filter: brightness(.72) saturate(.85); transition: filter .9s ease; }
+    #sampul.buka .tutup { opacity: 0; transition: transform .85s cubic-bezier(.5,0,.25,1), opacity .25s .3s; }
+    #sampul.retak .stiker-sampul .stiker { filter: none; animation: stiker-jatuh 1.4s .3s both; }
+    #sampul.retak .stiker-sampul .potret::before { animation: selotip-tekan 1.4s .3s both; }
+    @keyframes stiker-jatuh {
+      0% { transform: translateY(0); } 30% { transform: translateY(-18px); } 58% { transform: translateY(3px); }
+      74% { transform: translateY(-5px); } 88% { transform: translateY(1px); } 100% { transform: translateY(0); }
+    }
+    @keyframes selotip-tekan { 0%, 40% { opacity: .45; } 58% { opacity: 1; transform: rotate(var(--tp, -4deg)) scale(1.2, .8); } 100% { opacity: 1; transform: rotate(var(--tp, -4deg)); } }
 
     /* ============ KOP SURAT ============ */
     .kop { text-align: center; padding-top: 56px; }
@@ -749,6 +780,9 @@
       .js .kertas, .js .muncul { opacity: 1; transform: rotate(var(--r, 0deg)); }
       .js .muncul { transform: rotate(var(--rot, 0deg)); }
       .cahaya, #kanvas-kelopak { display: none; }
+      #sampul.retak .stiker-sampul .stiker, #sampul.retak .stiker-sampul .potret::before { animation: none !important; }
+      .stiker-sampul .stiker { transition: filter .6s ease !important; }
+      .stiker-kop .stiker { transform: none !important; }
     }
   </style>
 </head>
@@ -839,6 +873,13 @@
       <p>Sepucuk surat untukmu</p>
     </div>
 
+    <div class="stiker-sampul">
+      <div class="stiker">
+        <figure class="potret wanita"><img src="foto/wanita-potong.webp" data-cad="foto/wanita.webp" alt="Nadira" decoding="async" onerror="this.onerror=null;this.src=this.dataset.cad;this.classList.add('kotak')"></figure>
+        <figure class="potret pria"><img src="foto/pria-potong.webp" data-cad="foto/pria.webp" alt="Baskara" decoding="async" onerror="this.onerror=null;this.src=this.dataset.cad;this.classList.add('kotak')"></figure>
+      </div>
+    </div>
+
     <div class="amplop-goyang" id="amplop-goyang">
       <div class="amplop" id="amplop">
         <div class="amplop-belakang"></div>
@@ -891,9 +932,11 @@
         <svg class="bunga-sudut ka" viewBox="0 0 120 120" aria-hidden="true"><use href="#cabang" /></svg>
         <svg class="bunga-sudut ki" viewBox="0 0 120 120" aria-hidden="true"><use href="#cabang" /></svg>
         <p class="tanggal muncul">Yogyakarta, 14 Februari 2027</p>
-        <div class="monogram muncul" style="--d:.15s">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#karangan" /></svg>
-          <b>N&amp;B</b>
+        <div class="stiker-kop muncul" style="--d:.15s">
+          <div class="stiker" id="stiker-kop">
+            <figure class="potret wanita"><img src="foto/wanita-potong.webp" data-cad="foto/wanita.webp" alt="Nadira" decoding="async" onerror="this.onerror=null;this.src=this.dataset.cad;this.classList.add('kotak')"></figure>
+            <figure class="potret pria"><img src="foto/pria-potong.webp" data-cad="foto/pria.webp" alt="Baskara" decoding="async" onerror="this.onerror=null;this.src=this.dataset.cad;this.classList.add('kotak')"></figure>
+          </div>
         </div>
         <div class="kepala muncul" style="--d:.3s"><span class="label walimah">Walimatul Ursy</span></div>
         <h1 class="pasangan muncul" style="--d:.45s">Nadira <em>&amp;</em> Baskara</h1>
@@ -1371,7 +1414,7 @@
 
     /* ---------- kelopak mawar (kanvas) + cahaya lilin ---------- */
     var kanvas = $('kanvas-kelopak'), k2d = kanvas.getContext('2d');
-    var elCahaya = $('cahaya');
+    var elCahaya = $('cahaya'), elStikerKop = $('stiker-kop'), lastGg = null;
     var lemah = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
     var targetSampul = lemah ? 14 : 26, targetBaca = lemah ? 6 : 12, targetKelopak = targetSampul;
     var kelopak = [], dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = innerWidth, H = innerHeight;
@@ -1410,6 +1453,11 @@
       elCahaya.style.transform = 'translate3d(' + cX.toFixed(1) + 'px,' + cY.toFixed(1) + 'px,0)';
       var sx = Math.round((W / 2 - cX) / W * 22), sy = Math.round(10 + (H * 0.35 - cY) / H * 14);
       if (sx !== lastSx || sy !== lastSy) { root.style.setProperty('--sx', sx + 'px'); root.style.setProperty('--sy', sy + 'px'); lastSx = sx; lastSy = sy; }
+      /* stiker kop ikut goyang pelan (maks 2 derajat) */
+      if (terbuka && !gerakMinim) {
+        var gg = Math.round(Math.max(-2, Math.min(2, (cX - W / 2) / W * 5)) * 10) / 10;
+        if (gg !== lastGg) { elStikerKop.style.setProperty('--gg', gg + 'deg'); lastGg = gg; }
+      }
       /* kelopak */
       k2d.setTransform(1, 0, 0, 1, 0, 0); k2d.clearRect(0, 0, kanvas.width, kanvas.height);
       while (kelopak.length < targetKelopak) kelopak.push(kelopakBaru(t > 1500));

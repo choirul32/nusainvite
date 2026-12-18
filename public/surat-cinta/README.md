@@ -27,7 +27,9 @@ Setelah amplop dibuka, tiap bagian adalah **kertas berbeda di atas meja** yang m
 dengan geraknya sendiri (meluncur, berputar, jatuh). Judul ditulis tinta, ornamen
 digambar, kelopak mawar jatuh, dan cahaya lilin mengikuti jari/mouse/gyro.
 
-1. **Sampul amplop**: segel retak jadi serpihan, tutup terbuka 3D, surat ditarik keluar.
+1. **Sampul amplop**: segel retak jadi serpihan, tutup terbuka 3D, surat ditarik keluar. Di atas amplop tampil stiker pengantin
+   (redup, terselip di balik amplop; terang dan menempel saat segel diketuk, lalu jadi
+   kepala kertas kop pertama).
 2. **Kutipan** (perkamen): ayat ditulis huruf demi huruf dengan pena dan bunyi goresan.
 3. **Hitung mundur** (kalender meja): lembar "hari ini" disobek, angka berganti flip.
 4. **Mempelai**: polaroid foto asli, diketuk untuk membaca catatan tangan di baliknya.
@@ -107,3 +109,29 @@ vertikal. Data tamu (RSVP, ucapan, tanda tangan) disimpan **lokal di browser**
 - [x] **Performa adaptif**: hanya transform/opacity, kelopak & cahaya dikurangi bila fps
   turun, reduced-motion mematikan efek berat, ≤ 400 KB di luar foto.
 - [x] **Gerbang uji**: 360px, keyboard & pembaca layar, reduced-motion, tanpa error console.
+
+## Pembuka: stiker pengantin v3 (hasil grill 2026-12-18, selesai)
+
+Tujuan: pengantin langsung terlihat sejak halaman dibuka, tanpa menghilangkan ritual
+buka segel.
+
+- [x] **Bentuk**: dua potret **terpisah** (wanita & pria) sebagai **stiker scrapbook**:
+  potongan tanpa latar + pinggiran kertas putih tebal + selotip.
+- [x] **Tata letak**: miring saling hadap (wanita kiri −6°, pria kanan +5°), sedikit
+  bertumpuk di tengah; nama ditulis tinta di bawahnya.
+- [x] **Sampul**: stiker **redup** di setengah atas layar, bagian bawahnya terselip di
+  balik tepi amplop (wajah sudah terlihat). Nama tamu + tombol tetap di bawah amplop.
+- [x] **Saat segel diketuk**: amplop turun, lampu meja menyala, stiker naik sedikit lalu
+  jatuh menempel (selotip ditekan, pantul kecil); nama ditulis tinta; gyro/jari
+  menggoyang stiker pelan. Reduced-motion: cukup memudar terang.
+- [x] **Sesudah buka**: stiker menjadi **kepala kertas kop pertama** (menggantikan
+  monogram N&B); di bawahnya nama, sapaan, isi surat. Alur scroll tidak berubah.
+- [x] **Sumber potongan** (kode siap; berkas `*-potong.webp` dibuat terpisah): untuk contoh, `pria.webp`/`wanita.webp` dipotong lokal
+  (rembg) → `foto/pria-potong.webp`, `foto/wanita-potong.webp` (webp transparan).
+  **Cadangan**: bila potongan tidak ada/gagal dimuat, stiker tampil sebagai foto
+  kotak bertepi putih (foto asli), jadi tidak pernah rusak. Hapus latar otomatis saat
+  upload di dasbor = pekerjaan terpisah.
+- [x] **Polaroid Mempelai** tetap, memakai foto **utuh** (dengan bokeh) + catatan di
+  baliknya, jadi beda bentuk dan fungsi dengan stiker pembuka.
+- [x] **Gerbang uji**: 360px (stiker + amplop muat satu layar), keyboard/pembaca layar
+  (`alt` per potret), reduced-motion, cadangan tanpa potongan, tanpa error console.
