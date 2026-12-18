@@ -1,0 +1,101 @@
+/* awal */
+@font-face { font-family: 'SC Pinyon'; font-weight: 400; font-display: swap; src: url(/surat-cinta/font/pinyon-script-400.woff2) format('woff2'); }
+@font-face { font-family: 'SC Cormorant'; font-weight: 500; font-display: swap; src: url(/surat-cinta/font/cormorant-500.woff2) format('woff2'); }
+@font-face { font-family: 'SC Cormorant'; font-weight: 600; font-display: swap; src: url(/surat-cinta/font/cormorant-600.woff2) format('woff2'); }
+@font-face { font-family: 'SC Cormorant'; font-weight: 700; font-display: swap; src: url(/surat-cinta/font/cormorant-700.woff2) format('woff2'); }
+@font-face { font-family: 'SC Cormorant'; font-style: italic; font-weight: 400; font-display: swap; src: url(/surat-cinta/font/cormorant-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'SC Cormorant'; font-style: italic; font-weight: 600; font-display: swap; src: url(/surat-cinta/font/cormorant-600-italic.woff2) format('woff2'); }
+@font-face { font-family: 'SC PT Sans'; font-weight: 400; font-display: swap; src: url(/surat-cinta/font/pt-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'SC PT Sans'; font-weight: 700; font-display: swap; src: url(/surat-cinta/font/pt-sans-700.woff2) format('woff2'); }
+@font-face { font-family: 'SC Spline Mono'; font-weight: 400; font-display: swap; src: url(/surat-cinta/font/spline-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'SC Spline Mono'; font-weight: 500; font-display: swap; src: url(/surat-cinta/font/spline-mono-500.woff2) format('woff2'); }
+.sc-akar {
+      --meja: #1d0a0d;
+      --meja-2: #3a151b;
+      --kertas: #f7efe1;
+      --kertas-2: #efe3cd;
+      --putih: #fffaf1;
+      --tinta: #3b2420;
+      --tinta-2: #6c5446;
+      --burgundy: #6e1424;
+      --lilin: #8e1d2e;
+      --lilin-gelap: #560c18;
+      --emas: #8a6a32;
+      --emas-terang: #c9a45e;
+      --sage: #6f7f63;
+      --kraft: #d2b285;
+      --blush: #f6e3dc;
+      --linen: #ecebdf;
+      --mawar-tua: #5b1420;
+      --garis: rgba(59, 36, 32, 0.16);
+      --f-tangan: 'SC Pinyon', 'Brush Script MT', cursive;
+      --f-surat: 'SC Cormorant', Georgia, serif;
+      --f-ui: 'SC PT Sans', system-ui, sans-serif;
+      --f-ketik: 'SC Spline Mono', ui-monospace, monospace;
+      --e-kertas: cubic-bezier(.2, .8, .2, 1);
+      --e-pegas: cubic-bezier(.3, 1.45, .5, 1);
+      --serat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+.sc-akar * { box-sizing: border-box; margin: 0; padding: 0; }
+.sc-akar [hidden] { display: none !important; }
+.sc-akar {
+      min-height: 100vh; background: var(--meja); color: var(--tinta);
+      font-family: var(--f-surat); font-size: 19px; line-height: 1.55; overflow-x: clip;
+      position: relative; isolation: isolate;
+    }
+.sc-akar.sc-terkunci { overflow: hidden; height: 100vh; }
+.sc-akar img, .sc-akar svg, .sc-akar canvas { display: block; max-width: 100%; }
+.sc-akar button, .sc-akar input, .sc-akar select, .sc-akar textarea { font: inherit; color: inherit; }
+.sc-akar button { cursor: pointer; background: none; border: 0; text-align: inherit; }
+.sc-akar a { color: inherit; }
+.sc-akar .sc-ikon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sc-akar .sc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* meja, cahaya lilin, kelopak */
+.sc-akar .sc-meja {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 130% 70% at 50% -10%, #4b1b22, transparent 70%),
+        repeating-linear-gradient(91deg, rgba(0,0,0,.10) 0 2px, transparent 2px 11px, rgba(255,220,180,.025) 11px 12px, transparent 12px 29px),
+        linear-gradient(180deg, #2c1115, #170709);
+    }
+.sc-akar .sc-meja::after { content: ''; position: absolute; inset: 0; background: var(--serat); opacity: .7; }
+.sc-akar .sc-cahaya {
+      position: fixed; left: 0; top: 0; z-index: 50; width: 104vmax; height: 104vmax; margin: -52vmax 0 0 -52vmax;
+      pointer-events: none; will-change: transform; transform: translate3d(50vw, 25vh, 0);
+    }
+.sc-akar .sc-cahaya i {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 196, 120, .16), rgba(255, 170, 90, .06) 31.7%, transparent 69.4%);
+      animation: sc-kedip 3.4s ease-in-out infinite;
+    }
+@keyframes sc-kedip {
+      0%, 100% { opacity: .85; }
+      18% { opacity: 1; }
+      31% { opacity: .7; }
+      47% { opacity: .95; }
+      63% { opacity: .78; }
+      82% { opacity: 1; }
+    }
+.sc-akar .sc-vinyet { position: fixed; inset: 0; z-index: 49; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(10, 2, 4, .5)); }
+.sc-akar #sc-kanvas-kelopak { position: fixed; inset: 0; z-index: 61; width: 100%; height: 100%; pointer-events: none; }
+.sc-akar.sc-hemat .sc-cahaya i { animation: none; }
+/* kertas di luar layar: animasi berulang dijeda (tak terlihat), lanjut lagi saat kembali ke layar */
+.sc-akar .sc-kertas[data-diam] *, .sc-akar .sc-kertas[data-diam] *::before, .sc-akar .sc-kertas[data-diam] *::after { animation-play-state: paused !important; }
+
+/* alat melayang */
+.sc-akar .sc-alat { position: fixed; top: 12px; right: 12px; z-index: 62; display: flex; gap: 8px; opacity: 0; transform: translateY(-10px); transition: opacity .6s .4s, transform .6s .4s; pointer-events: none; }
+.sc-akar.sc-terbuka .sc-alat { opacity: 1; transform: none; pointer-events: auto; }
+.sc-akar .sc-alat button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; background: rgba(42,16,20,.92); color: #f3e3c3; font: 700 12px/1 var(--f-ui); letter-spacing: .04em; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.sc-akar .sc-alat button.sc-bulat { width: 36px; padding: 0; justify-content: center; }
+.sc-akar .sc-alat button:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 2px; }
+.sc-akar .sc-musik { position: fixed; right: 16px; bottom: 18px; z-index: 62; width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,.35); opacity: 0; transform: scale(.6); transition: opacity .5s .6s, transform .5s .6s; pointer-events: none; }
+.sc-akar.sc-terbuka .sc-musik { opacity: 1; transform: none; pointer-events: auto; }
+.sc-akar .sc-musik svg.sc-segel-btn { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-akar .sc-musik.sc-main svg.sc-segel-btn { animation: sc-putar 9s linear infinite; }
+@keyframes sc-putar { to { transform: rotate(360deg); } }
+.sc-akar .sc-musik .sc-ikon { position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; color: #f6e2bf; }
+.sc-akar .sc-musik:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 3px; }
+.sc-akar .sc-gelombang { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(233,199,140,.6); opacity: 0; pointer-events: none; }
+.sc-akar .sc-musik.sc-main .sc-gelombang { animation: sc-denyut 2.4s ease-out infinite; }
+

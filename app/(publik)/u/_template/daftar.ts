@@ -10,5 +10,6 @@ import './boarding-pass.tsx';
 import './bunga.tsx';
 import './jawa.tsx';
 import './tiket-konser.tsx';
+import './surat-cinta.tsx';
 
 export {};

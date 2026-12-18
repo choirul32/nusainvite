@@ -30,9 +30,9 @@ test('harga template baru sama dengan HARGA tunggal', async () => {
   for (const t of ts) assert.equal(Number(t.harga), 49000, `${t.kode} harga ${t.harga}`);
 });
 
-test('urutan katalog: boarding-pass, bunga, jawa, lalu tiket-konser', async () => {
+test('urutan katalog: boarding-pass, bunga, jawa, tiket-konser, lalu surat-cinta', async () => {
   const kode = (await daftarTemplate(db)).map((t) => t.kode);
-  assert.deepEqual(kode, ['boarding-pass', 'bunga', 'jawa', 'tiket-konser']);
+  assert.deepEqual(kode, ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta']);
 });
 
 test('migrasi 0013 idempoten (dijalankan ulang tidak menggandakan)', async () => {

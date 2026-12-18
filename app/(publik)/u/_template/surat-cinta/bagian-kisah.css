@@ -1,0 +1,77 @@
+/* kisah: pita diurai */
+.sc-akar .sc-kisah { position: relative; margin-top: 26px; }
+.sc-akar .sc-kisah-isi { position: relative; padding-left: 26px; }
+.sc-akar .sc-kisah-isi::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; border-left: 1.5px dashed rgba(110,20,36,.45); transform-origin: top; transition: transform 1.4s var(--e-kertas) .6s; }
+.sc-akar .sc-surat-kecil { position: relative; background: var(--putih); padding: 16px 18px; box-shadow: 0 6px 14px rgba(60,30,10,.16); transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rr, 0deg)); }
+.sc-akar .sc-surat-kecil + .sc-surat-kecil { margin-top: 22px; }
+.sc-akar .sc-surat-kecil:nth-child(odd) { --rr: -.8deg; }
+.sc-akar .sc-surat-kecil:nth-child(even) { --rr: .7deg; }
+.sc-akar .sc-surat-kecil::before { content: '\2665'; position: absolute; left: -26px; top: 16px; width: 18px; height: 18px; display: grid; place-items: center; font-size: 12px; color: var(--putih); background: var(--lilin); border-radius: 50%; box-shadow: 0 0 0 3px var(--kertas); transition: transform .5s var(--e-pegas) 1s; }
+.sc-akar .sc-surat-kecil time { display: inline-block; font: 500 11px/1 var(--f-ketik); letter-spacing: .16em; text-transform: uppercase; color: var(--burgundy); border: 1px solid rgba(110,20,36,.4); padding: 4px 7px; transform: rotate(-2deg); }
+.sc-akar .sc-surat-kecil h3 { font: 600 italic 23px/1.2 var(--f-surat); margin: 10px 0 4px; }
+.sc-akar .sc-surat-kecil p { font-size: 17px; color: var(--tinta-2); text-wrap: pretty; }
+.sc-akar .sc-kisah.sc-terikat .sc-kisah-isi { height: 250px; padding-left: 0; }
+.sc-akar .sc-kisah.sc-terikat .sc-kisah-isi::before { transform: scaleY(0); }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil { position: absolute; left: 8%; right: 8%; top: 24px; margin: 0; height: 196px; overflow: hidden; }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil::before { transform: scale(0); }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil { z-index: var(--z, 1); }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil:nth-child(4n+1) { --rr: 4deg; }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil:nth-child(4n+2) { --rr: -3deg; top: 20px; }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil:nth-child(4n+3) { --rr: 2deg; top: 26px; }
+.sc-akar .sc-kisah.sc-terikat .sc-surat-kecil:nth-child(4n) { --rr: -1deg; top: 22px; }
+.sc-akar .sc-ikatan { position: absolute; inset: 0; z-index: 90; pointer-events: none; }
+.sc-akar .sc-ikatan::before, .sc-akar .sc-ikatan::after { content: ''; position: absolute; background: linear-gradient(90deg, #7d1526, #a8303f 50%, #7d1526); box-shadow: 0 2px 4px rgba(60,0,10,.35); transition: transform .7s var(--e-kertas), opacity .7s; }
+.sc-akar .sc-ikatan::before { left: 50%; top: 6px; bottom: 6px; width: 16px; margin-left: -8px; }
+.sc-akar .sc-ikatan::after { left: 4%; right: 4%; top: 50%; height: 16px; margin-top: -8px; background: linear-gradient(180deg, #7d1526, #a8303f 50%, #7d1526); }
+.sc-akar .sc-pita { position: absolute; left: 50%; top: 50%; z-index: 91; width: 118px; height: 86px; margin: -43px 0 0 -59px; touch-action: none; transition: transform .8s var(--e-kertas), opacity .6s; }
+.sc-akar .sc-pita svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(60,0,10,.4)); animation: sc-denyut-pita 2.4s ease-in-out infinite; }
+@keyframes sc-denyut-pita { 50% { transform: scale(1.06) rotate(-2deg); } }
+.sc-akar .sc-pita span { position: absolute; left: 50%; top: 100%; width: 200px; margin-left: -100px; padding-top: 8px; font: 700 12px/1.3 var(--f-ui); color: var(--burgundy); text-align: center; background: none; }
+.sc-akar .sc-pita span::before { content: ''; display: inline-block; vertical-align: middle; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--lilin); animation: sc-titik 1.6s ease-in-out infinite; }
+.sc-akar .sc-pita:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; border-radius: 8px; }
+.sc-akar .sc-kisah.sc-membuka .sc-ikatan::before { transform: scaleY(0); opacity: 0; }
+.sc-akar .sc-kisah.sc-membuka .sc-ikatan::after { transform: scaleX(0); opacity: 0; }
+.sc-akar .sc-kisah.sc-membuka .sc-pita { transform: translate3d(0, 120px, 0) rotate(30deg) scale(.4); opacity: 0; pointer-events: none; }
+.sc-akar .sc-kisah.sc-terurai .sc-ikatan, .sc-akar .sc-kisah.sc-terurai .sc-pita { display: none; }
+
+/* galeri: foto berserak */
+.sc-akar .sc-meja-foto { position: relative; height: var(--tinggi, 690px); margin-top: 24px; }
+.sc-akar .sc-meja-foto .sc-foto {
+      position: absolute; left: var(--x); top: var(--y); width: 48%; background: var(--putih); padding: 8px 8px 4px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.45); text-align: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+      transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--fr));
+      transition: transform .9s var(--e-kertas), opacity .6s, box-shadow .3s;
+    }
+.sc-akar .sc-meja-foto .sc-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; filter: sepia(.12); -webkit-user-drag: none; }
+.sc-akar .sc-meja-foto .sc-foto span { display: block; font: 400 21px/1.3 var(--f-tangan); color: var(--tinta); padding-top: 2px; }
+.sc-akar .sc-meja-foto .sc-foto::after { content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(233,220,190,.75); }
+.sc-akar .sc-meja-foto .sc-foto:focus-visible { outline: 2px solid var(--emas-terang); outline-offset: 4px; }
+.sc-akar .sc-meja-foto .sc-foto.sc-angkat { transition: none; cursor: grabbing; box-shadow: 0 26px 34px rgba(0,0,0,.5); }
+.sc-akar.sc-js .sc-meja-foto .sc-foto:not([data-dibagi]) { opacity: 0; transform: translate3d(0, -90px, 0) rotate(calc(var(--fr) * 3)) scale(1.3); }
+.sc-akar .sc-petunjuk-meja { margin-top: 10px; font: 400 13px/1.4 var(--f-ui); color: #d9c3a3; text-align: center; }
+.sc-akar .sc-titik-geser { display: none; justify-content: center; gap: 6px; margin-top: 6px; }
+.sc-akar .sc-titik-geser i { width: 6px; height: 6px; border-radius: 50%; background: rgba(233,210,170,.35); transition: background .3s, transform .3s; }
+.sc-akar .sc-titik-geser i.sc-on { background: var(--emas-terang); transform: scale(1.4); }
+@media (max-width: 599px) {
+  .sc-akar .sc-meja-foto { height: auto; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 18vw 28px; margin: 18px -18px 0; scrollbar-width: none; }
+  .sc-akar .sc-meja-foto::-webkit-scrollbar { display: none; }
+  .sc-akar .sc-meja-foto .sc-foto { position: relative; left: auto; top: auto; flex: 0 0 64vw; scroll-snap-align: center; touch-action: auto; cursor: pointer; transform: rotate(var(--fr)) scale(.9); transition: transform .5s var(--e-kertas), opacity .6s; }
+  .sc-akar .sc-meja-foto .sc-foto.sc-tengah { transform: rotate(0) scale(1); }
+  .sc-akar .sc-titik-geser { display: flex; }
+}
+.sc-akar .sc-film { position: relative; margin-top: 36px; background: #241316; padding: 14px 14px 12px; box-shadow: 0 14px 30px rgba(0,0,0,.5); transform: rotate(.6deg); }
+.sc-akar .sc-film::before, .sc-akar .sc-film::after { content: ''; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, transparent 0 8px, #f4e7cf 8px 16px); opacity: .5; }
+.sc-akar .sc-film::before { top: 3px; }
+.sc-akar .sc-film::after { bottom: 3px; }
+.sc-akar .sc-film-layar { position: relative; overflow: hidden; }
+.sc-akar .sc-film-layar img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: sepia(.35) contrast(1.05); }
+.sc-akar .sc-film-layar::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.45)); animation: sc-proyektor .18s steps(2) infinite; pointer-events: none; }
+@keyframes sc-proyektor { 50% { opacity: .82; } }
+.sc-akar .sc-film-layar a { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; z-index: 2; }
+.sc-akar .sc-film-layar a::before { content: ''; position: absolute; inset: -6px; border-radius: 99px; border: 1.5px solid rgba(251,240,220,.6); animation: sc-denyut 2.2s ease-out infinite; }
+.sc-akar .sc-film-ket { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; color: #e9dcc4; margin-top: 10px; font-size: 16px; }
+.sc-akar .sc-film-ket a { font: 700 12px/1 var(--f-ui); color: var(--emas-terang); }
+
+
+/* film tanpa poster */
+.sc-akar .sc-film-kosong { width: 100%; aspect-ratio: 16 / 9; background: radial-gradient(ellipse at 50% 40%, #4a1922, #170709); }
