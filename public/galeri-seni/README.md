@@ -48,3 +48,35 @@ lampunya), musik piano gubahan sendiri lewat Web Audio (tanpa berkas audio).
   scroll tetap ringan di HP.
 - `prefers-reduced-motion` dihormati: animasi dipersingkat, konten langsung tampil.
 - RSVP dan buku tamu masih demo di sisi browser (belum tersambung ke server).
+
+## NEXT: interaksi v2 (hasil grill 2026-12-18)
+
+Arah: **sedang, elegan**. Satu interaksi utama per ruang, tetap tenang khas museum.
+Data tamu (lukisan, favorit, paspor) disimpan **lokal di browser** (localStorage, dibungkus
+try/catch). Selfie hanya diproses dan diunduh di HP tamu, tidak pernah diunggah. Sambungan
+ke server dikerjakan terpisah.
+
+- [ ] **Foto real**: ganti SVG di `gambar/` dengan foto webp. Pakai ulang foto
+  `public/tiket-konser/foto/` (pria, wanita, sampul, galeri-1..4) disalin ke `foto/`.
+- [ ] **Gerbang → paspor museum**: tiket yang dicap jadi paspor. Tiap ruang yang dimasuki
+  pertama kali memberi cap (animasi cap + bunyi `suaraCap`). Indikator paspor kecil di dok
+  denah. Ketukan cap tiket sekaligus meminta izin sensor gerak iOS
+  (`DeviceOrientationEvent.requestPermission`).
+- [ ] **Rotunda: tirai ditarik**: karya utama tertutup kain beludru. Tamu menarik tali
+  (seret ke bawah, ketuk, atau Enter), kain jatuh, karya terungkap, dan terdengar tepuk tangan.
+- [ ] **Potret: karya miring ikut HP**: bingkai dan pantulan kaca bergeser oleh gyroscope.
+  Kalau izin ditolak atau tidak ada sensor, efeknya ikut jari/mouse. Mati bila
+  `prefers-reduced-motion`.
+- [ ] **Kisah: pemandu audio**: ikon headset bernomor di tiap karya. Narasi kurator diketik
+  pelan dan dibacakan `speechSynthesis` (`id-ID`). Ada tombol stop. Musik merunduk selama
+  narasi. Teks tetap tampil walau suara tidak tersedia.
+- [ ] **Arsip: kaca pembesar + titik merah**: di lightbox, lensa bulat bisa diseret untuk
+  memperbesar 2,5×. Stiker titik merah "favorit" per foto, jumlahnya tampil di plakat.
+- [ ] **Buku Tamu: lukis karya sendiri**: kanvas kecil, pena dengan 4 warna (hitam, emas,
+  merah tua, biru), tombol ulang. Hasilnya dibingkai di samping ucapan.
+- [ ] **Penutup: sertifikat + selfie**: paspor lengkap membuka **Sertifikat Patron
+  Kehormatan** (nama dari `?to=`, cap emas, tanda tangan mempelai) yang bisa diunduh PNG.
+  **Foto bingkai galeri**: kamera depan (`getUserMedia`), dibingkai emas dengan plakat nama,
+  diunduh PNG. Kalau kamera ditolak, bisa pilih dari galeri HP.
+- [ ] **Gerbang uji**: jalan di 360px, keyboard dan pembaca layar bisa memakai semua
+  interaksi, reduced-motion, mode Malam tetap benar, tanpa error console.
