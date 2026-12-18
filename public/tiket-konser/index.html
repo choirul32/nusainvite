@@ -1845,12 +1845,426 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+
+    /* =====================================================================
+       INTERAKSI v2: BAGIAN TENGAH (lampu per babak, headliner, setlist,
+       jumbotron, merch booth)
+       ===================================================================== */
+    @property --babak {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #ffb43a;
+    }
+
+    /* Lampu panggung per babak: warna berganti halus saat bagian aktif berubah */
+    .babak-light {
+      position: absolute;
+      inset: 0;
+      --babak: #ffb43a;
+      transition: --babak 1.1s ease;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, color-mix(in srgb, var(--babak) 34%, transparent), transparent 70%),
+        radial-gradient(ellipse 60% 30% at 50% 108%, color-mix(in srgb, var(--babak) 22%, transparent), transparent 70%);
+    }
+
+    /* Judul tiap babak masuk dengan efek khasnya sendiri */
+    #sec-mempelai.visible .sec-heading { animation: headWipe 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+    #sec-jadwal.visible .sec-heading { animation: headLed 1s steps(1) 0.15s both; }
+    #sec-kisah.visible .sec-heading { animation: headSlam 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.15s both; }
+    #sec-hadiah.visible .sec-heading { animation: headNeon 1.2s linear 0.15s both; }
+    #sec-rsvp.visible .sec-heading { animation: headRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+
+    @keyframes headWipe {
+      from { clip-path: inset(0 100% 0 0); text-shadow: 0 0 30px rgba(255, 92, 134, 0.9); }
+      to { clip-path: inset(0 0 0 0); text-shadow: none; }
+    }
+    @keyframes headLed {
+      0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: 0.2; } 40% { opacity: 1; } 50% { opacity: 0.4; } 60%, 100% { opacity: 1; }
+    }
+    @keyframes headSlam {
+      from { opacity: 0; transform: scale(1.6); filter: blur(6px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+    @keyframes headNeon {
+      0% { opacity: 0.1; text-shadow: none; }
+      10% { opacity: 1; text-shadow: 0 0 18px #4aa8ff; }
+      14% { opacity: 0.2; }
+      22% { opacity: 1; text-shadow: 0 0 22px #4aa8ff, 0 0 40px #4aa8ff; }
+      100% { opacity: 1; text-shadow: 0 0 10px rgba(74, 168, 255, 0.45); }
+    }
+    @keyframes headRise {
+      from { opacity: 0; transform: translateY(24px) skewY(4deg); }
+      to { opacity: 1; transform: none; }
+    }
+    .sec-heading { transform-origin: 0 50%; }
+
+    /* --- Headliner: kartu artis yang dibalik --- */
+    .artist-card.flip-card {
+      display: block;
+      padding: 0;
+      background: none;
+      border: none;
+      perspective: 1200px;
+      position: relative;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    .artist-card.flip-card:hover { transform: none; box-shadow: none; }
+    .flip-card:focus-visible .flip-inner { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 20px; }
+
+    .flip-inner {
+      display: grid;
+      transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .artist-front { position: relative; aspect-ratio: 4 / 5; background: #0c0a13; }
+    .artist-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .artist-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 7, 12, 0.05) 45%, rgba(8, 7, 12, 0.92));
+    }
+    .front-info { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; }
+    .front-info .artist-role { color: #ff8aa1; }
+    .front-info .artist-name { color: #fff; font-size: 30px; margin: 4px 0 8px; }
+    .front-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--ticket-ink);
+      background: var(--gold-bright);
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .flip-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .artist-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255, 92, 134, 0.25), transparent 50%),
+        linear-gradient(160deg, #1b1426, #0c0a13);
+      color: var(--ticket-cream);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 180, 58, 0.25);
+    }
+    .artist-back .artist-name { color: #fff; font-size: 28px; }
+    .artist-back .artist-parents { color: rgba(251, 247, 239, 0.75); font-size: 14px; }
+    .artist-back .artist-ig { color: var(--gold-bright); font-size: 13px; }
+    .artist-back .flip-hint { align-self: flex-start; margin-top: 8px; }
+    .back-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--led);
+    }
+
+    /* Lampu sorot menyapu kartu saat pertama muncul */
+    .card-spot {
+      position: absolute;
+      inset: -30% -20% 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(255, 236, 190, 0.55) 15deg, transparent 30deg);
+      filter: blur(6px);
+      mix-blend-mode: screen;
+      transform-origin: 50% 0;
+    }
+    .flip-card.in .card-spot { animation: spotSweep 1.6s ease-out forwards; }
+    @keyframes spotSweep {
+      0% { opacity: 0; transform: rotate(-35deg); }
+      20% { opacity: 1; }
+      80% { opacity: 0.9; transform: rotate(25deg); }
+      100% { opacity: 0; transform: rotate(30deg); }
+    }
+
+    /* --- Setlist diputar seperti tracklist --- */
+    .np-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: rgba(251, 247, 239, 0.45);
+    }
+    .np-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .np-eq i { width: 3px; height: 30%; background: currentColor; border-radius: 1px; }
+    .np-bar {
+      position: relative;
+      height: 4px;
+      margin-top: 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .np-bar span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--led));
+      box-shadow: 0 0 10px var(--led);
+    }
+    .np-time {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(251, 247, 239, 0.45);
+    }
+    .setlist-item { transition: opacity 0.5s ease, box-shadow 0.5s ease, background 0.5s ease; }
+    .setlist-item.played { opacity: 0.6; }
+    .setlist-item.playing {
+      background: rgba(255, 180, 58, 0.07) !important;
+      box-shadow: 0 0 0 1px rgba(255, 180, 58, 0.45), 0 0 34px rgba(255, 180, 58, 0.14);
+    }
+    .setlist-item.encore.playing {
+      background: rgba(224, 83, 109, 0.08) !important;
+      box-shadow: 0 0 0 1px rgba(224, 83, 109, 0.5), 0 0 34px rgba(224, 83, 109, 0.16);
+    }
+    .setlist-item.playing .np-head { color: var(--led); }
+    .setlist-item.encore.playing .np-head { color: #ff8aa1; }
+    .setlist-item.playing .np-eq i { animation: npEq 0.8s ease-in-out infinite alternate; }
+    .setlist-item.playing .np-eq i:nth-child(2) { animation-delay: -0.3s; }
+    .setlist-item.playing .np-eq i:nth-child(3) { animation-delay: -0.55s; }
+    .setlist-item.playing .np-eq i:nth-child(4) { animation-delay: -0.15s; }
+    .setlist-item.playing .np-bar span { animation: npFill 7s linear forwards; }
+    .setlist-item.played .np-bar span { width: 100%; }
+    .setlist-item.playing .track-no { animation: trackGlow 1.6s ease-in-out infinite; }
+    @keyframes npEq { from { height: 25%; } to { height: 100%; } }
+    @keyframes npFill { from { width: 0; } to { width: 100%; } }
+    @keyframes trackGlow { 50% { text-shadow: 0 0 30px currentColor; } }
+
+    /* --- Galeri jumbotron --- */
+    .jumbotron { margin-top: 4px; }
+    .jumbo-screen {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050408;
+      border: 6px solid #15111c;
+      box-shadow: 0 0 0 1px rgba(255, 180, 58, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 180, 58, 0.12);
+    }
+    .jumbo-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .jumbo-track::-webkit-scrollbar { display: none; }
+    .jumbo-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+    .jumbo-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .jumbo-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+    }
+    .jumbo-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .jumbo-flash.go { animation: jumboFlash 0.45s ease-out; }
+    @keyframes jumboFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+    .jumbo-led {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--led);
+      background: rgba(5, 4, 8, 0.72);
+      border: 1px solid rgba(255, 180, 58, 0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      pointer-events: none;
+    }
+    .jumbo-live::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: var(--rose-stage);
+      animation: pulseDot 1.6s infinite;
+    }
+    .jumbo-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .jumbo-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--ticket-sand);
+      color: var(--ticket-ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .jumbo-btn:active { transform: scale(0.92); }
+    .jumbo-dots { display: flex; gap: 6px; }
+    .jumbo-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(23, 25, 38, 0.2);
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .jumbo-dots button.on { width: 24px; border-radius: 6px; background: var(--rose-stage); }
+
+    /* --- Merch booth: swatch & kartu akses --- */
+    .swatch {
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .swatch.lit {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 0 2px #fff, 0 0 24px var(--sw, #fff) !important;
+    }
+
+    .access-card {
+      perspective: 1200px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    .access-card:focus-visible .flip-inner { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 18px; }
+    .access-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .access-card .flip-face {
+      background: var(--card-bg);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      min-height: 150px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .access-card .flip-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 60%);
+      background-size: 250% 100%;
+      animation: holo 4s ease-in-out infinite;
+    }
+    @keyframes holo { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+    .access-back { transform: rotateY(180deg); }
+    .access-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin: 10px 0 4px;
+      text-transform: uppercase;
+    }
+    .access-chip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f4c668, #b07d22);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+    .access-card .flip-hint { margin-top: 12px; }
+
+    /* Konfeti kecil (dipakai juga oleh encore) */
+    .confetti {
+      position: fixed;
+      z-index: 1200;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFly var(--t, 1.2s) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+    }
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sec-heading, .card-spot, .setlist-item .np-eq i, .setlist-item .np-bar span,
+      .setlist-item .track-no, .jumbo-flash, .access-card .flip-face::before, .confetti { animation: none !important; }
+      .flip-inner { transition-duration: 0.01s; }
+      .babak-light { transition: none; }
+    }
   </style>
 </head>
 <body>
 
   <!-- AMBIENT STAGE LIGHTS & PARTICLES -->
   <div class="stage-ambient" aria-hidden="true">
+    <div class="babak-light" id="babakLight"></div>
     <div class="spotlight left"></div>
     <div class="spotlight right"></div>
     <div id="particles-container"></div>
@@ -1972,24 +2386,50 @@
         <p class="sec-desc">Dengan memohon rahmat dan ridho Allah SWT, perkenankan kami memperkenalkan dua insan yang akan melangsungkan pernikahan:</p>
 
         <div class="headliner-grid">
-          <article class="artist-card">
-            <img class="artist-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmYmUxZTQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAsMjI1KSBzY2FsZSgyLjQpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PC9zdmc+" alt="Raisa Putri" />
-            <div>
-              <div class="artist-role">Lead Vocal • Mempelai Wanita</div>
-              <h4 class="artist-name">Raisa Putri Maharani, S.Ds.</h4>
-              <p class="artist-parents">Putri pertama dari Bapak H. Hendra Wijaya &amp; Ibu Hj. Ratna Kusuma</p>
-              <a class="artist-ig" href="#sec-mempelai">@raisaputri.art</a>
+          <article class="artist-card flip-card" data-flip tabindex="0" role="button" aria-pressed="false" aria-label="Kartu artis Raisa Putri Maharani: ketuk untuk melihat profil">
+            <div class="flip-inner">
+              <div class="flip-face artist-front">
+                <img src="foto/wanita.webp" alt="Raisa Putri Maharani" loading="lazy" width="790" height="1200" />
+                <span class="front-badge">HEADLINER 01</span>
+                <div class="front-info">
+                  <div class="artist-role">Lead Vocal • Mempelai Wanita</div>
+                  <h4 class="artist-name">Raisa Putri Maharani, S.Ds.</h4>
+                  <span class="flip-hint">&#8635; Ketuk untuk profil</span>
+                </div>
+              </div>
+              <div class="flip-face artist-back">
+                <div class="back-label">ARTIST PROFILE</div>
+                <div class="artist-role">Lead Vocal • Mempelai Wanita</div>
+                <div class="artist-name">Raisa Putri Maharani, S.Ds.</div>
+                <p class="artist-parents">Putri pertama dari Bapak H. Hendra Wijaya &amp; Ibu Hj. Ratna Kusuma</p>
+                <a class="artist-ig" href="#sec-mempelai">@raisaputri.art</a>
+                <span class="flip-hint">&#8635; Ketuk untuk kembali</span>
+              </div>
             </div>
+            <span class="card-spot" aria-hidden="true"></span>
           </article>
 
-          <article class="artist-card">
-            <img class="artist-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNkYmU3ZmIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAsMjI1KSBzY2FsZSgyLjQpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48L3N2Zz4=" alt="Dimas Pratama" />
-            <div>
-              <div class="artist-role">Music Director • Mempelai Pria</div>
-              <h4 class="artist-name">Dimas Pratama Nugroho, S.T.</h4>
-              <p class="artist-parents">Putra kedua dari Bapak Ir. Bambang Nugroho &amp; Ibu Sari Indrawati</p>
-              <a class="artist-ig" href="#sec-mempelai">@dimaspratama.id</a>
+          <article class="artist-card flip-card" data-flip tabindex="0" role="button" aria-pressed="false" aria-label="Kartu artis Dimas Pratama Nugroho: ketuk untuk melihat profil">
+            <div class="flip-inner">
+              <div class="flip-face artist-front">
+                <img src="foto/pria.webp" alt="Dimas Pratama Nugroho" loading="lazy" width="790" height="1200" />
+                <span class="front-badge">HEADLINER 02</span>
+                <div class="front-info">
+                  <div class="artist-role">Music Director • Mempelai Pria</div>
+                  <h4 class="artist-name">Dimas Pratama Nugroho, S.T.</h4>
+                  <span class="flip-hint">&#8635; Ketuk untuk profil</span>
+                </div>
+              </div>
+              <div class="flip-face artist-back">
+                <div class="back-label">ARTIST PROFILE</div>
+                <div class="artist-role">Music Director • Mempelai Pria</div>
+                <div class="artist-name">Dimas Pratama Nugroho, S.T.</div>
+                <p class="artist-parents">Putra kedua dari Bapak Ir. Bambang Nugroho &amp; Ibu Sari Indrawati</p>
+                <a class="artist-ig" href="#sec-mempelai">@dimaspratama.id</a>
+                <span class="flip-hint">&#8635; Ketuk untuk kembali</span>
+              </div>
             </div>
+            <span class="card-spot" aria-hidden="true"></span>
           </article>
         </div>
       </div>
@@ -2002,7 +2442,7 @@
         <h3 class="sec-heading">Susunan Pertunjukan</h3>
         <p class="sec-desc">Pastikan tiket Anda siap sebelum pintu gerbang dibuka. Berikut jadwal lengkap rangkaian acara kami:</p>
 
-        <div class="setlist-item">
+        <div class="setlist-item" data-start="08.00" data-end="10.00">
           <div class="track-no">01</div>
           <div class="track-body">
           <span class="set-badge">Sacred Opening · 2 jam</span>
@@ -2019,7 +2459,7 @@
           </div>
         </div>
 
-        <div class="setlist-item encore">
+        <div class="setlist-item encore" data-start="11.30" data-end="14.30">
           <div class="track-no">02</div>
           <div class="track-body">
           <span class="set-badge">Grand Reception · 3 jam</span>
@@ -2072,18 +2512,21 @@
         <div style="margin-top:22px;">
           <div class="sec-kicker">Backstage &amp; Soundcheck</div>
           <h4 class="sec-heading" style="font-size:24px;">Galeri Momen</h4>
-          <div class="gallery-grid">
-            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmZGYwZTYiLz48cGF0aCBkPSJNMTQwIDQ4MFYyMjBBMTgwIDE4MCAwIDAgMSA1MDAgMjIwVjQ4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2I5NjdhIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIyMjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iMTQ2IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjEzMCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIzNjciIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSI0NDciIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxMzAiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2Y0YjZiYyIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjIyMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTgsMjYwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==', 'Babak I — Harmoni Awal di Taman Kota')">
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNmZGYwZTYiLz48cGF0aCBkPSJNMTQwIDQ4MFYyMjBBMTgwIDE4MCAwIDAgMSA1MDAgMjIwVjQ4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2I5NjdhIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIyMjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iMTQ2IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjEzMCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSIzNjciIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSI2NCIgcj0iMTUiIGZpbGw9IiNmNGI2YmMiLz48Y2lyY2xlIGN4PSI0NDciIGN5PSI5MyIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxMzAiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTczIiByPSIxNSIgZmlsbD0iI2Y0YjZiYyIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjIyMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTgsMjYwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==" alt="Galeri 1" />
-              <div class="gal-cap">Harmoni Awal</div>
+          <div class="jumbotron" id="jumbotron">
+            <div class="jumbo-screen">
+              <div class="jumbo-track" id="jumboTrack" tabindex="0" aria-label="Galeri foto, geser ke samping">
+                <figure class="jumbo-slide" data-cap="Tawa di Jalan Kota"><img src="foto/galeri-2.webp" alt="Tawa di Jalan Kota" loading="lazy" width="1200" height="791" /></figure>
+                <figure class="jumbo-slide" data-cap="Genggaman yang Sama"><img src="foto/galeri-3.webp" alt="Genggaman yang Sama" loading="lazy" width="1200" height="791" /></figure>
+                <figure class="jumbo-slide" data-cap="Pameran Pertama Kami"><img src="foto/galeri-1.webp" alt="Pameran Pertama Kami" loading="lazy" width="1200" height="791" /></figure>
+                <figure class="jumbo-slide" data-cap="Kota Tur Kami"><img src="foto/galeri-4.webp" alt="Kota Tur Kami" loading="lazy" width="1200" height="791" /></figure>
+              </div>
+              <div class="jumbo-flash" id="jumboFlash" aria-hidden="true"></div>
+              <div class="jumbo-led" aria-live="polite"><span class="jumbo-live" id="jumboCap">Tawa di Jalan Kota</span><span id="jumboCount">1/4</span></div>
             </div>
-            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNjZmUzZmIiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIxMDAiIHI9IjUwIiBmaWxsPSIjZjljOTZiIi8+PHBhdGggZD0iTTAgMzYwUTE2MCAyOTAgMzIwIDM2MFQ2NDAgMzQwVjQ4MEgwWiIgZmlsbD0iI2E5YzlhNCIvPjxwYXRoIGQ9Ik03MCAxMTBsOTAtMTgtNjAgNDYtNi0yMHoiIGZpbGw9IiMwMDQ0ODMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjAsMjUwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==', 'Babak II — Senja &amp; Pesawat Kertas Impian')">
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNjZmUzZmIiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIxMDAiIHI9IjUwIiBmaWxsPSIjZjljOTZiIi8+PHBhdGggZD0iTTAgMzYwUTE2MCAyOTAgMzIwIDM2MFQ2NDAgMzQwVjQ4MEgwWiIgZmlsbD0iI2E5YzlhNCIvPjxwYXRoIGQ9Ik03MCAxMTBsOTAtMTgtNjAgNDYtNi0yMHoiIGZpbGw9IiMwMDQ0ODMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjAsMjUwKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYyLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCwtMTQpIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTE4KSBzY2FsZSgxKSI+PHBhdGggZD0iTS0zNC04TDAgNEwzNC04TDggNTBILThaIiBmaWxsPSIjN2I5NjdhIi8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNlMDZkNzciLz48Y2lyY2xlIGN4PSItMjAiIGN5PSIwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iMTUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTE0IiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIwIiByPSIxNSIgZmlsbD0iI2YwOWFhMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIxMCIgcj0iMTUiIGZpbGw9IiNmYmQwZDQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48L2c+PC9nPjwvc3ZnPg==" alt="Galeri 2" />
-              <div class="gal-cap">Langit Senja</div>
-            </div>
-            <div class="gal-card" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNlMmVmZTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLDI3MCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=', 'Babak III — Restu Keluarga Tercinta')">
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxyZWN0IHg9Ii01MDAiIHk9Ii01MDAiIHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiNlMmVmZTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTM0IDUyUTAgNjYgMzQgNTJRODYgNjYgOTYgMjMwSC05NlEtODYgNjYtMzQgNTJaIiBmaWxsPSIjMTYzYTY2Ii8+PHBhdGggZD0iTS0yMCA1NkwwIDEyOEwyMCA1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNLTkgNjJMOSA2Mkw1IDc0TDExIDExNkwwIDEyOEwtMTEgMTE2TC01IDc0WiIgZmlsbD0iI2E4NDM0ZCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDEtMTJDLTQ2LTU4IDMwLTcwIDQxLTM0TDQyLThDMzAtMzAgMjAtMzQtMTAtMzRDLTI4LTMyLTM2LTI2LTQxLTEyWiIgZmlsbD0iIzJiMWMxOCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZTA2ZDc3Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTAsMzAwKSBzY2FsZSguODUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIj48cGF0aCBkPSJNLTYyLTIwQy02MC05MiA2MC05MiA2Mi0yMEw4OCAxNzBILTg4WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc1Ii8+PHBhdGggZD0iTS0zMCA1MlEwIDcwIDMwIDUyUTc4IDY0IDkwIDIzMEgtOTBRLTc4IDY0LTMwIDUyWiIgZmlsbD0iI2Y2ZWZlNCIvPjxwYXRoIGQ9Ik0tMjIgNTZRMCA4OCAyMiA1NiIgZmlsbD0iI2VhYjc5NCIvPjxyZWN0IHg9Ii0xMyIgeT0iMjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2RjYTQ4MSIvPjxlbGxpcHNlIHJ4PSI0MCIgcnk9IjQ2IiBmaWxsPSIjZWFiNzk0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNLTIzIDBxNy03IDE0IDBNOSAwcTctNyAxNCAwIi8+PHBhdGggZD0iTS0xMyAyMXExMyAxMiAyNiAwIi8+PC9nPjxnIGZpbGw9IiNlODg3N2YiIG9wYWNpdHk9Ii40NSI+PGNpcmNsZSBjeD0iLTI1IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE1IiByPSI3Ii8+PC9nPjxwYXRoIGQ9Ik0tNDItNEMtNDYtNjYgNDYtNjYgNDItNEMyOC0zNCA2LTQwIDAtNDJDLTgtMzgtMzAtMzItNDItNFoiIGZpbGw9IiMzMzIxMWQiLz48cGF0aCBkPSJNLTM0LTQ1UTAtNjggMzQtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5YTYyZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTA2ZDc3IiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgY3g9Ii0zNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iLTM2IiByPSI3Ii8+PGNpcmNsZSBjeT0iLTU3IiByPSI4Ii8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLDI3MCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MiwwKSI+PHBhdGggZD0iTS02Mi0yMEMtNjAtOTIgNjAtOTIgNjItMjBMODggMTcwSC04OFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tMzAgNTJRMCA3MCAzMCA1MlE3OCA2NCA5MCAyMzBILTkwUS03OCA2NC0zMCA1MloiIGZpbGw9IiNmNmVmZTQiLz48cGF0aCBkPSJNLTIyIDU2UTAgODggMjIgNTYiIGZpbGw9IiNlYWI3OTQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQyLTRDLTQ2LTY2IDQ2LTY2IDQyLTRDMjgtMzQgNi00MCAwLTQyQy04LTM4LTMwLTMyLTQyLTRaIiBmaWxsPSIjMzMyMTFkIi8+PHBhdGggZD0iTS0zNC00NVEwLTY4IDM0LTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE2MmUiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2UwNmQ3NyIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSItMzYiIGN5PSItMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIzNiIgY3k9Ii0zNiIgcj0iNyIvPjxjaXJjbGUgY3k9Ii01NyIgcj0iOCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsLTE0KSI+PHBhdGggZD0iTS0zNCA1MlEwIDY2IDM0IDUyUTg2IDY2IDk2IDIzMEgtOTZRLTg2IDY2LTM0IDUyWiIgZmlsbD0iIzE2M2E2NiIvPjxwYXRoIGQ9Ik0tMjAgNTZMMCAxMjhMMjAgNTZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTS05IDYyTDkgNjJMNSA3NEwxMSAxMTZMMCAxMjhMLTExIDExNkwtNSA3NFoiIGZpbGw9IiNhODQzNGQiLz48cmVjdCB4PSItMTMiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiNkY2E0ODEiLz48ZWxsaXBzZSByeD0iNDAiIHJ5PSI0NiIgZmlsbD0iI2VhYjc5NCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMmMyMiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMyAwcTctNyAxNCAwTTkgMHE3LTcgMTQgMCIvPjxwYXRoIGQ9Ik0tMTMgMjFxMTMgMTIgMjYgMCIvPjwvZz48ZyBmaWxsPSIjZTg4NzdmIiBvcGFjaXR5PSIuNDUiPjxjaXJjbGUgY3g9Ii0yNSIgY3k9IjE1IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjUiIGN5PSIxNSIgcj0iNyIvPjwvZz48cGF0aCBkPSJNLTQxLTEyQy00Ni01OCAzMC03MCA0MS0zNEw0Mi04QzMwLTMwIDIwLTM0LTEwLTM0Qy0yOC0zMi0zNi0yNi00MS0xMloiIGZpbGw9IiMyYjFjMTgiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjkyIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI5MiIgcj0iNCIgZmlsbD0iI2UwNmQ3NyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDExOCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0tMzQtOEwwIDRMMzQtOEw4IDUwSC04WiIgZmlsbD0iIzdiOTY3YSIvPjxjaXJjbGUgY3g9Ii0yMCIgY3k9IjAiIHI9IjE1IiBmaWxsPSIjZTA2ZDc3Ii8+PGNpcmNsZSBjeD0iLTIwIiBjeT0iMCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTQiIHI9IjE1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xNCIgcj0iNSIgZmlsbD0iI2Y0Yzk1ZCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMCIgcj0iMTUiIGZpbGw9IiNmMDlhYTIiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjAiIHI9IjUiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAiIHI9IjE1IiBmaWxsPSIjZmJkMGQ0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZjRjOTVkIi8+PC9nPjwvZz48L3N2Zz4=" alt="Galeri 3" />
-              <div class="gal-cap">Restu Keluarga</div>
+            <div class="jumbo-ctrl">
+              <button class="jumbo-btn" type="button" id="jumboPrev" aria-label="Foto sebelumnya">&#8249;</button>
+              <div class="jumbo-dots" id="jumboDots"></div>
+              <button class="jumbo-btn" type="button" id="jumboNext" aria-label="Foto berikutnya">&#8250;</button>
             </div>
           </div>
         </div>
@@ -2098,23 +2541,45 @@
         <p class="sec-desc">Kenakan busana terbaik Anda dengan nuansa warna konser malam/siang berikut agar selaras di foto bersama:</p>
 
         <div class="dresscode-swatches">
-          <div class="swatch" style="background:#162e58;">Midnight Navy</div>
-          <div class="swatch" style="background:#d9a036; color:#141622;">Warm Gold</div>
-          <div class="swatch" style="background:#e8dcc8; color:#141622; border:1px solid rgba(0,0,0,0.12);">Ivory Cream</div>
+          <button class="swatch" type="button" style="background:#162e58; --sw:#4a7ad8;">Midnight Navy</button>
+          <button class="swatch" type="button" style="background:#d9a036; color:#141622; --sw:#ffc85a;">Warm Gold</button>
+          <button class="swatch" type="button" style="background:#e8dcc8; color:#141622; --sw:#fff1d6;">Ivory Cream</button>
         </div>
 
-        <div class="gift-card">
-          <div class="gift-bank">BANK BCA • KADO DIGITAL</div>
-          <div class="gift-rek" id="rek1">5420 8891 2026</div>
-          <div class="gift-owner">a.n. Raisa Putri Maharani</div>
-          <button class="btn-copy" type="button" onclick="copyText('542088912026')">Salin Nomor Rekening</button>
+        <div class="access-card" data-flip tabindex="0" role="button" aria-pressed="false" aria-label="Kartu akses BANK BCA: ketuk untuk membuka nomor rekening" style="--card-bg:linear-gradient(135deg, #162e58, #244785);">
+          <div class="flip-inner">
+            <div class="flip-face access-front">
+              <div class="gift-bank">BANK BCA • KADO DIGITAL</div>
+              <span class="access-chip" aria-hidden="true"></span>
+              <div class="access-title">All Access<br />Gift Pass</div>
+              <div class="gift-owner">a.n. Raisa Putri Maharani</div>
+              <span class="flip-hint">&#8635; Ketuk untuk buka nomor</span>
+            </div>
+            <div class="flip-face access-back">
+              <div class="gift-bank">BANK BCA • KADO DIGITAL</div>
+              <div class="gift-rek">5420 8891 2026</div>
+              <div class="gift-owner">a.n. Raisa Putri Maharani</div>
+              <button class="btn-copy" type="button" onclick="copyText('542088912026')">Salin Nomor Rekening</button>
+            </div>
+          </div>
         </div>
 
-        <div class="gift-card" style="background: linear-gradient(135deg, #7c2d41, #a83c56);">
-          <div class="gift-bank">BANK MANDIRI • KADO DIGITAL</div>
-          <div class="gift-rek" id="rek2">1240 0098 7712</div>
-          <div class="gift-owner">a.n. Dimas Pratama Nugroho</div>
-          <button class="btn-copy" type="button" onclick="copyText('124000987712')">Salin Nomor Rekening</button>
+        <div class="access-card" data-flip tabindex="0" role="button" aria-pressed="false" aria-label="Kartu akses BANK MANDIRI: ketuk untuk membuka nomor rekening" style="--card-bg:linear-gradient(135deg, #7c2d41, #a83c56);">
+          <div class="flip-inner">
+            <div class="flip-face access-front">
+              <div class="gift-bank">BANK MANDIRI • KADO DIGITAL</div>
+              <span class="access-chip" aria-hidden="true"></span>
+              <div class="access-title">All Access<br />Gift Pass</div>
+              <div class="gift-owner">a.n. Dimas Pratama Nugroho</div>
+              <span class="flip-hint">&#8635; Ketuk untuk buka nomor</span>
+            </div>
+            <div class="flip-face access-back">
+              <div class="gift-bank">BANK MANDIRI • KADO DIGITAL</div>
+              <div class="gift-rek">1240 0098 7712</div>
+              <div class="gift-owner">a.n. Dimas Pratama Nugroho</div>
+              <button class="btn-copy" type="button" onclick="copyText('124000987712')">Salin Nomor Rekening</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2741,6 +3206,157 @@
       URL.revokeObjectURL(url);
       showToast('Jadwal acara diunduh ke kalender!');
     }
+
+    // 9. Interaksi v2: bagian tengah
+    // Lampu panggung per babak: warna latar ikut bagian yang sedang dibaca
+    const babakLight = document.getElementById('babakLight');
+    const babakColors = {
+      'sec-tiket': '#ffb43a', 'sec-mempelai': '#ff5c86', 'sec-jadwal': '#8a5cff',
+      'sec-kisah': '#ff8a3a', 'sec-hadiah': '#4aa8ff', 'sec-rsvp': '#ff4fa3'
+    };
+    const babakSecs = Object.keys(babakColors).map((id) => document.getElementById(id)).filter(Boolean);
+    let babakNow = '';
+    function updateBabak() {
+      const mid = window.innerHeight * 0.45;
+      let cur = 'sec-tiket';
+      babakSecs.forEach((s) => { if (s.getBoundingClientRect().top < mid) cur = s.id; });
+      if (cur === babakNow) return;
+      babakNow = cur;
+      babakLight.style.setProperty('--babak', babakColors[cur]);
+    }
+    window.addEventListener('scroll', updateBabak, { passive: true });
+    updateBabak();
+
+    // Kartu yang bisa dibalik (headliner & kartu akses kado)
+    document.querySelectorAll('[data-flip]').forEach((card) => {
+      const flip = () => {
+        const on = card.classList.toggle('flipped');
+        card.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        flip();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        flip();
+      });
+    });
+
+    // Lampu sorot menyapu kartu artis saat pertama terlihat
+    const spotObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        spotObs.unobserve(en.target);
+      });
+    }, { threshold: 0.55 });
+    document.querySelectorAll('.flip-card').forEach((c) => spotObs.observe(c));
+
+    // Setlist diputar: sesi di tengah layar = NOW PLAYING
+    const tracks = [...document.querySelectorAll('.setlist-item')];
+    tracks.forEach((item) => {
+      const body = item.querySelector('.track-body');
+      const head = el('div', 'np-head');
+      const eq = el('span', 'np-eq');
+      for (let i = 0; i < 4; i++) eq.appendChild(el('i'));
+      head.append(eq, el('span', 'np-label', 'UP NEXT'));
+      body.prepend(head);
+      const bar = el('div', 'np-bar');
+      bar.appendChild(el('span'));
+      const time = el('div', 'np-time');
+      time.append(el('span', '', item.dataset.start || ''), el('span', '', item.dataset.end || ''));
+      body.append(bar, time);
+    });
+    function setPlaying(idx) {
+      tracks.forEach((t, i) => {
+        t.classList.toggle('playing', i === idx);
+        t.classList.toggle('played', i < idx);
+        t.querySelector('.np-label').textContent = i === idx ? 'NOW PLAYING' : (i < idx ? 'PLAYED' : 'UP NEXT');
+      });
+    }
+    const trackObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) setPlaying(tracks.indexOf(en.target)); });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    tracks.forEach((t) => trackObs.observe(t));
+
+    // Galeri jumbotron: geser antar foto dengan kilatan flash kamera
+    const jTrack = document.getElementById('jumboTrack');
+    const jSlides = [...jTrack.querySelectorAll('.jumbo-slide')];
+    const jDots = document.getElementById('jumboDots');
+    const jFlash = document.getElementById('jumboFlash');
+    let jIdx = -1;
+    jSlides.forEach((s, i) => {
+      const dot = el('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Foto ' + (i + 1));
+      dot.addEventListener('click', () => goSlide(i));
+      jDots.appendChild(dot);
+      s.addEventListener('click', () => openLightbox(s.querySelector('img').src, s.dataset.cap));
+    });
+    function goSlide(i) {
+      const n = (i + jSlides.length) % jSlides.length;
+      jTrack.scrollTo({ left: n * jTrack.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function markSlide(i, withFlash) {
+      if (i === jIdx) return;
+      jIdx = i;
+      [...jDots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      document.getElementById('jumboCap').textContent = jSlides[i].dataset.cap;
+      document.getElementById('jumboCount').textContent = (i + 1) + '/' + jSlides.length;
+      if (!withFlash || reduceMotion) return;
+      jFlash.classList.remove('go');
+      void jFlash.offsetWidth;
+      jFlash.classList.add('go');
+      playFlash();
+    }
+    jTrack.addEventListener('scroll', () => {
+      const i = Math.round(jTrack.scrollLeft / jTrack.clientWidth);
+      if (i >= 0 && i < jSlides.length) markSlide(i, true);
+    }, { passive: true });
+    document.getElementById('jumboPrev').addEventListener('click', () => goSlide(jIdx - 1));
+    document.getElementById('jumboNext').addEventListener('click', () => goSlide(jIdx + 1));
+    markSlide(0, false);
+
+    // Merch booth: swatch dress code menyala & mewarnai lampu panggung
+    const swatches = document.querySelectorAll('.swatch');
+    swatches.forEach((sw) => sw.addEventListener('click', () => {
+      const was = sw.classList.contains('lit');
+      swatches.forEach((o) => o.classList.remove('lit'));
+      if (was) {
+        babakLight.style.setProperty('--babak', babakColors[babakNow] || '#ffb43a');
+        return;
+      }
+      sw.classList.add('lit');
+      babakLight.style.setProperty('--babak', getComputedStyle(sw).getPropertyValue('--sw').trim());
+    }));
+
+    // Konfeti kecil (salin rekening; dipakai juga oleh encore)
+    const confettiColors = ['#ffb43a', '#ff5c86', '#5cc8ff', '#fff1d0', '#8a5cff'];
+    function confettiBurst(x, y, count = 22, spread = 140) {
+      if (reduceMotion) return;
+      for (let i = 0; i < count; i++) {
+        const c = el('span', 'confetti');
+        const ang = (-90 + (Math.random() * 140 - 70)) * Math.PI / 180;
+        const dist = spread * (0.45 + Math.random() * 0.8);
+        c.style.left = x + 'px';
+        c.style.top = y + 'px';
+        c.style.background = confettiColors[i % confettiColors.length];
+        c.style.setProperty('--x', (Math.cos(ang) * dist).toFixed(0) + 'px');
+        c.style.setProperty('--y', (Math.sin(ang) * dist + spread * 0.9).toFixed(0) + 'px');
+        c.style.setProperty('--r', (Math.random() * 900 - 450).toFixed(0) + 'deg');
+        c.style.setProperty('--t', (0.9 + Math.random() * 0.7).toFixed(2) + 's');
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1700);
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.btn-copy');
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      confettiBurst(r.left + r.width / 2, r.top, 22, 130);
+    });
   </script>
 </body>
 </html>

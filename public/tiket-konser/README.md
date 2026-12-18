@@ -64,7 +64,7 @@ UI sekarang sudah disukai, jadi jangan diubah tata letaknya. Masalahnya: bagian 
 transisi monoton (semua `.reveal` fade sama), pembuka kurang nendang, dan penutup kurang meriah.
 Arah: **meriah konser**, tetap ringan di HP; `prefers-reduced-motion` mematikan semuanya.
 
-- [x] **Foto real** di `foto/` (lihat "Foto demo"): poster & sampul sudah dipasang; wanita, pria, galeri menunggu Headliner/Galeri.
+- [x] **Foto real** di `foto/` (lihat "Foto demo"): semua sudah dipasang.
 - [x] **Pembuka**: sobek, lalu hitung 3-2-1, lampu padam total, sorakan, lampu sorot menyala satu per satu
       sambil menyapu, flash kamera acak di kerumunan, nama mempelai muncul huruf demi huruf di
       papan LED, lalu masuk poster. Foto kecil pasangan di tiket sampul.
@@ -72,14 +72,14 @@ Arah: **meriah konser**, tetap ringan di HP; `prefers-reduced-motion` mematikan 
       ber-lightstick SVG tetap di depan.
 - [x] **Lightstick tamu**: ketuk di mana saja di poster, lightstick penonton menyala
       bergelombang dari titik ketukan.
-- [ ] **Transisi**: warna lampu per babak. Tiap bagian punya warna lampu sendiri, dan latar/cahaya
+- [x] **Transisi**: warna lampu per babak. Tiap bagian punya warna lampu sendiri, dan latar/cahaya
       berganti saat di-scroll. Judul tiap bagian masuk dengan efek khasnya sendiri.
-- [ ] **Headliner**: kartu artis yang bisa dibalik. Depan: foto besar + nama panggung, ketuk untuk
+- [x] **Headliner**: kartu artis yang bisa dibalik. Depan: foto besar + nama panggung, ketuk untuk
       melihat orang tua & Instagram. Lampu sorot menyorot kartu saat muncul.
-- [ ] **Setlist diputar**: saat di-scroll, sesi berjalan seperti tracklist (progress bar,
+- [x] **Setlist diputar**: saat di-scroll, sesi berjalan seperti tracklist (progress bar,
       equalizer, NOW PLAYING).
-- [ ] **Galeri jumbotron**: layar panggung yang bisa di-swipe, ganti foto dengan kilatan flash kamera.
-- [ ] **Merch booth**: swatch dress code menyala saat diketuk; kartu rekening seperti kartu
+- [x] **Galeri jumbotron**: layar panggung yang bisa di-swipe, ganti foto dengan kilatan flash kamera.
+- [x] **Merch booth**: swatch dress code menyala saat diketuk; kartu rekening seperti kartu
       akses yang membalik, plus konfeti kecil saat nomor disalin.
 - [ ] **Encore sesudah RSVP**: confetti, sorakan + tepuk tangan, lampu panggung menyala penuh,
       dan tulisan ENCORE.
@@ -99,4 +99,7 @@ Semua dari satu sesi di Pexels, **Pexels License** (bebas untuk komersial, tanpa
 | galeri-1 | https://www.pexels.com/photo/20988559/ |
 | galeri-2, sampul (crop persegi) | https://www.pexels.com/photo/20988568/ |
 | galeri-3 | https://www.pexels.com/photo/20988571/ |
-| galeri-4 (skyline kota tur) | https://www.pexels.com/photo/20988556/ |
+| galeri-4 (skyline "Kota Tur Kami") | https://www.pexels.com/photo/20988556/ |
+
+Catatan uji: Chrome headless (`--virtual-time-budget`) tidak menjalankan animasi CSS yang mulai saat load
+(judul babak tampak kosong). Uji tempo & animasi di Chrome sungguhan.
