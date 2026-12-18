@@ -10,7 +10,7 @@ demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar ti
 NEXT `tiket-konser`: migrasi 0023 sudah jalan (2026-12-18); sisa: cek visual dengan foto asli
 dan data dasbor lengkap (kisah, galeri, rekening, RSVP) di HP, termasuk `prefers-reduced-motion`.
 
-NEXT `surat-cinta` (port 2026-12-18, `app/(publik)/u/_template/surat-cinta/`, migrasi 0024): teks dibuat netral
+NEXT `surat-cinta` (port 2026-12-18, `app/(publik)/u/_template/surat-cinta/`, migrasi 0024 sudah jalan): teks dibuat netral
 (tanpa salam/ayat; isi kutipan dari dasbor). Stiker pembuka selalu foto kotak (belum ada hapus latar saat upload).
 Sisa: uji POST RSVP/ucapan sukses ke Supabase, gyro iOS di perangkat asli, pembaca layar;
 musik belum merunduk saat efek suara (demo punya ducking).
