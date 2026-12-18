@@ -7,7 +7,7 @@ Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
-NEXT `tiket-konser`: jalankan migrasi `0023_template_tiket_konser.sql`; cek visual dengan foto asli
+NEXT `tiket-konser`: migrasi 0023 sudah jalan (2026-12-18); sisa: cek visual dengan foto asli
 dan data dasbor lengkap (kisah, galeri, rekening, RSVP) di HP, termasuk `prefers-reduced-motion`.
 
 ## 1. Ide template
