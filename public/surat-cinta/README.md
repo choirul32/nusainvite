@@ -11,7 +11,7 @@ disimpan di folder sebelahnya. **Tidak butuh Node, build, atau server** — cuku
 | --- | --- |
 | `index.html` | Halaman utama, tempat mengubah semua teks undangan. |
 | `font/` | Font lokal (Pinyon Script, Cormorant Garamond, PT Sans, Spline Sans Mono). Ikon berupa SVG inline. |
-| `gambar/` | Ilustrasi pengganti: potret mempelai, 6 foto galeri, sampul video. |
+| `foto/` | Foto webp: potret mempelai (`wanita`, `pria`), 6 foto galeri, sampul film. |
 
 ## Cara pakai
 
@@ -23,18 +23,25 @@ Berjalan offline. Tidak perlu install apa pun.
 
 ## Halaman
 
-1. **Sampul amplop** — segel lilin "N & B", nama tamu, tombol buka surat.
-2. **Kutipan** — ayat/quote dengan sumber.
-3. **Hitung mundur** — menuju sesi pertama.
-4. **Mempelai** — profil kedua mempelai, orang tua, Instagram.
-5. **Waktu & tempat** — kartu per sesi, tombol Google Maps dan `.ics`, live streaming.
-6. **Dress code & protokol** — palet warna, info parkir.
-7. **Kisah** — timeline 4 momen.
-8. **Galeri & video** — grid 6 foto dengan lightbox, sampul video pre-wedding.
-9. **RSVP "Balas Surat"** — kehadiran per sesi, jumlah tamu, QR check-in.
-10. **Amplop digital** — dua rekening, QRIS, alamat kirim kado.
-11. **Ucapan & doa** — daftar ucapan + form kirim.
-12. **Penutup** — turut mengundang, kredit, tombol bagikan.
+Setelah amplop dibuka, tiap bagian adalah **kertas berbeda di atas meja** yang masuk
+dengan geraknya sendiri (meluncur, berputar, jatuh). Judul ditulis tinta, ornamen
+digambar, kelopak mawar jatuh, dan cahaya lilin mengikuti jari/mouse/gyro.
+
+1. **Sampul amplop**: segel retak jadi serpihan, tutup terbuka 3D, surat ditarik keluar.
+2. **Kutipan** (perkamen): ayat ditulis huruf demi huruf dengan pena dan bunyi goresan.
+3. **Hitung mundur** (kalender meja): lembar "hari ini" disobek, angka berganti flip.
+4. **Mempelai**: polaroid foto asli, diketuk untuk membaca catatan tangan di baliknya.
+5. **Waktu & tempat** (map kraft): seret/ketuk perangko ke kartu pos, cap pos jatuh, tombol
+   Maps dan `.ics` muncul. Telegram siaran langsung diketik.
+6. **Dress code** (linen): kain dijemur di tali, diketuk untuk melihat padanan busana.
+7. **Kisah**: bundel 4 surat diikat pita; tarik pita, surat terurai, lalu paralaks saat scroll.
+8. **Galeri**: foto berserak di meja (bisa diseret), di HP jadi karosel geser; lightbox
+   dengan geser/panah, film pre-wedding.
+9. **RSVP "Balas Surat"**: tekan segel lilin, surat dilipat, masuk amplop, terbang, lalu
+   kartu check-in dicap "TERBALAS".
+10. **Amplop digital** (beludru): amplop dibuka, kartu rekening keluar, salin dicap "TERSALIN".
+11. **Ucapan & doa** (papan gabus): ucapan baru terbang ke papan dan ditempel selotip.
+12. **Penutup**: tanda tangan tamu dengan jari, diunduh sebagai PNG kartu kenangan.
 
 ## Menyesuaikan data
 
@@ -45,8 +52,8 @@ Cari teks contoh lalu ganti langsung di `index.html`:
 - **Rekening**: cari `1370 0192 8471 0`; nomor yang disalin ada di `copyText('...')`.
 - **QR**: dua blok `<svg>` dengan `aria-label` QR Check-in dan QRIS masih contoh.
 - **Kalender**: rentang tanggal UTC ada di `openCalendarModal(...)` tiap sesi.
-- **Gambar**: ganti berkas di `gambar/` (atau ubah `src`). Foto asli dari sumber awal
-  tidak bisa diunduh, jadi diganti ilustrasi SVG bergaya yang sama.
+- **Foto**: ganti berkas di `foto/` (atau ubah `src`). Catatan di balik polaroid ada di
+  `.sisi.belakang`, padanan busana di atribut `data-padanan`.
 - **Personaliasi tamu**: buka `index.html?to=Nama%20Tamu`. Nama tampil di sampul dan
   otomatis mengisi form RSVP serta ucapan.
 - **Mode umum**: `index.html?mode=umum` mengunci kedua form dan menampilkan penjelasan.
@@ -54,48 +61,49 @@ Cari teks contoh lalu ganti langsung di `index.html`:
 
 ## Catatan
 
-- **RSVP & ucapan** hanya tersimpan di memori — tanpa backend, jadi hilang saat halaman
-  dimuat ulang.
-- **Musik** kotak musik disintesis lewat Web Audio (tanpa MP3), mulai otomatis saat
-  amplop dibuka, dan berhenti saat tab ditinggalkan. Tombol segel di pojok kanan bawah
+- **RSVP, ucapan, perangko, dan tanda tangan** disimpan di `localStorage` browser tamu
+  (kunci `surat-cinta:*`), belum tersambung ke server.
+- **Musik** kotak musik + pad senar dengan gema, disintesis lewat Web Audio (tanpa MP3),
+  merunduk saat efek suara, mulai otomatis saat amplop dibuka, dan berhenti saat tab ditinggalkan. Tombol segel di pojok kanan bawah
   untuk jeda/putar.
-- **Membuka amplop**: segel retak, tutup terbuka, surat naik lalu membesar (± 2 detik,
-  dipersingkat bila perangkat meminta gerak minimal).
+- **Gerak & performa**: hanya transform/opacity; kelopak dan kedip lilin dikurangi otomatis
+  bila fps turun atau HP lemah; `prefers-reduced-motion` mematikan efek berat. Ketukan
+  buka amplop juga meminta izin sensor gerak di iOS.
 - **Font & ikon** disimpan lokal; tidak ada CDN atau Google Fonts, jadi aman terhadap CSP
   situs dan tetap jalan offline.
 - **Lisensi font**: Pinyon Script, Cormorant Garamond, PT Sans,
   Spline Sans Mono (semua SIL OFL).
 - Versi situs dibuka di `/surat-cinta` (dialihkan ke `/surat-cinta/index.html`).
 
-## NEXT: interaksi & tampilan v2 (hasil grill 2026-12-18)
+## Interaksi & tampilan v2 (hasil grill 2026-12-18, selesai)
 
 Arah: **penuh, sinematik**. Surat jadi **bundel kertas bertumpuk di meja**: tiap bagian
 kertas berbeda (surat, kartu pos, kalender, polaroid, telegram, memo), scroll tetap
 vertikal. Data tamu (RSVP, ucapan, tanda tangan) disimpan **lokal di browser**
 (localStorage dibungkus try/catch). Sambungan ke server dikerjakan terpisah.
 
-- [ ] **Foto real**: ganti SVG di `gambar/` dengan webp di `foto/` (salin dari
+- [x] **Foto real**: ganti SVG di `gambar/` dengan webp di `foto/` (salin dari
   `public/galeri-seni/foto/`), dibingkai polaroid/foto tua.
-- [ ] **Amplop dipoles**: tetap satu ketukan; buka 3D lebih halus (segel retak, tutup
+- [x] **Amplop dipoles**: tetap satu ketukan; buka 3D lebih halus (segel retak, tutup
   berputar, surat ditarik keluar, bayangan). Ketukan itu juga meminta izin gyro iOS.
-- [ ] **Efek global**: kelopak mawar jatuh (kanvas), kertas masuk bergantian (meluncur,
+- [x] **Efek global**: kelopak mawar jatuh (kanvas), kertas masuk bergantian (meluncur,
   berputar, jatuh di meja) dengan bayangan, cahaya lilin berkedip ikut gyro/jari,
   judul ditulis tinta + ornamen SVG digambar saat muncul.
-- [ ] **Kutipan ditulis tangan**: huruf demi huruf dengan bunyi pena.
-- [ ] **Hitung mundur: kalender sobek**: angka berganti dengan flip kertas.
-- [ ] **Mempelai: polaroid dibalik**: ketuk untuk membalik, ada catatan tangan di belakang.
-- [ ] **Waktu & tempat: kartu pos + perangko**: seret perangko ke kartu (atau ketuk),
+- [x] **Kutipan ditulis tangan**: huruf demi huruf dengan bunyi pena.
+- [x] **Hitung mundur: kalender sobek**: angka berganti dengan flip kertas.
+- [x] **Mempelai: polaroid dibalik**: ketuk untuk membalik, ada catatan tangan di belakang.
+- [x] **Waktu & tempat: kartu pos + perangko**: seret perangko ke kartu (atau ketuk),
   cap pos jatuh, lalu tombol Maps/kalender muncul.
-- [ ] **Dress code: kain swatch**: potongan kain dijepit, ketuk untuk nama dan padanan.
-- [ ] **Kisah: pita diurai**: tarik pita, 4 surat kisah terbuka satu per satu (parallax).
-- [ ] **Galeri: foto berserak**: bisa diseret/ditumpuk, ketuk untuk lightbox; HP jadi
+- [x] **Dress code: kain swatch**: potongan kain dijepit, ketuk untuk nama dan padanan.
+- [x] **Kisah: pita diurai**: tarik pita, 4 surat kisah terbuka satu per satu (parallax).
+- [x] **Galeri: foto berserak**: bisa diseret/ditumpuk, ketuk untuk lightbox; HP jadi
   carousel geser.
-- [ ] **RSVP: segel balasan**: tekan segel lilin, surat dilipat, masuk amplop, terbang.
-- [ ] **Amplop digital: amplop dibuka**: ketuk, kartu rekening keluar, salin dengan cap
+- [x] **RSVP: segel balasan**: tekan segel lilin, surat dilipat, masuk amplop, terbang.
+- [x] **Amplop digital: amplop dibuka**: ketuk, kartu rekening keluar, salin dengan cap
   "Tersalin".
-- [ ] **Ucapan: kartu di papan**: kiriman baru ditempel dengan selotip (animasi).
-- [ ] **Penutup: tanda tangan tamu**: kanvas jari, unduh PNG kartu kenangan.
-- [ ] **Musik digubah ulang**: kotak musik + pad senar (Web Audio), merunduk saat efek.
-- [ ] **Performa adaptif**: hanya transform/opacity, kelopak & cahaya dikurangi bila fps
+- [x] **Ucapan: kartu di papan**: kiriman baru ditempel dengan selotip (animasi).
+- [x] **Penutup: tanda tangan tamu**: kanvas jari, unduh PNG kartu kenangan.
+- [x] **Musik digubah ulang**: kotak musik + pad senar (Web Audio), merunduk saat efek.
+- [x] **Performa adaptif**: hanya transform/opacity, kelopak & cahaya dikurangi bila fps
   turun, reduced-motion mematikan efek berat, ≤ 400 KB di luar foto.
-- [ ] **Gerbang uji**: 360px, keyboard & pembaca layar, reduced-motion, tanpa error console.
+- [x] **Gerbang uji**: 360px, keyboard & pembaca layar, reduced-motion, tanpa error console.
