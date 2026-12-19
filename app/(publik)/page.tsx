@@ -83,6 +83,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Lorong 3D', 'Paralaks giroskop', 'Amplop digital'],
   },
   {
+    kode: 'sampul-majalah',
+    nama: 'Sampul Majalah',
+    deskripsi: 'Nama mempelai setebal judul majalah, sebagian tertutup foto mereka. Sampul dibalik, lalu kisah cinta tampil sebagai wawancara.',
+    gambar: '/preview/sampul-majalah.png',
+    demo: '/sampul-majalah',
+    orientasi: 'Portrait',
+    ciri: ['Judul di belakang foto', 'Sampul dibalik', 'RSVP per sesi'],
+  },
+  {
     kode: 'jawa',
     nama: 'Jawa Klasik',
     deskripsi: 'Nuansa keraton: foto sampul di dalam gunungan, joglo dan pegunungan, foto mempelai berbingkai lengkung. Marun, krem, dan emas.',
