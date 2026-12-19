@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Taman Sari</title>
+<meta name="claude:search" content="Contoh undangan pernikahan Jawa bertema taman air keraton. Tamu masuk lewat gapura, melihat kolam senja dengan pantulan bangunan, lalu menulis doa yang menjadi lilin terapung. Ada profil, kisah, galeri, dan RSVP. Javanese water palace wedding invitation with floating candles.">
+<style>
+@font-face{font-family:Bellefair;src:url(font/bellefair-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mulish;src:url(font/mulish.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:dark;--malam:#062530;--gading:#fff1d8;--lilin:#ffc766;--tinta:#2c1720}
+*{box-sizing:border-box}
+body{margin:0;background:var(--malam);color:var(--gading);font:500 17px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+body.diam{overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Bellefair,Georgia,serif;font-weight:400;line-height:1;text-wrap:balance}
+button,.tbl{font:700 16px/1.2 Mulish,system-ui,sans-serif;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--lilin);color:var(--tinta);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.tipis{background:#062530b0;color:var(--gading);border:1.5px solid #fff1d899}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#taman{height:480svh}
+#kolam{position:sticky;top:0;height:100svh;overflow:hidden;container-type:size;background:linear-gradient(#134a5c,#e9a27c 58%,#0d4452 60%,#062530)}
+#kolam>*{position:absolute}
+#kolam canvas{inset:0;width:100%;height:100%}
+#lilin{touch-action:pan-y;cursor:pointer}
+.teks{left:0;right:0;padding:0 22px;text-align:center;opacity:0;visibility:hidden;text-shadow:0 1px 14px #062530cc;pointer-events:none}
+.teks>*{max-width:34rem;margin-inline:auto}
+.teks a,.teks button{pointer-events:auto;text-shadow:none}
+#nama{top:7cqh}
+#nama h1{font-size:min(19cqw,12cqh);line-height:.92}
+#nama h1 span{display:block}
+@media(min-aspect-ratio:1/1){#nama h1 span{display:inline}#nama h1{font-size:min(11cqw,16cqh);max-width:none}}
+#acara{top:6cqh}
+#acara h2,#doa h2{font-size:clamp(42px,min(12.5cqw,8cqh),78px)}
+.jam{display:flex;justify-content:center;gap:clamp(26px,9cqw,76px);margin:clamp(12px,2.4cqh,24px) auto clamp(8px,1.6cqh,16px)}
+.jam b{display:block;font:400 clamp(42px,min(13cqw,7cqh),66px)/1 Bellefair,serif}
+.aksi{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:clamp(12px,2.2cqh,22px)}
+#doa{top:9cqh}
+#doa p{margin-top:8px}
+#pesan{left:50%;top:0;width:min(290px,78cqw);margin-left:calc(min(290px,78cqw)/-2);background:var(--gading);color:var(--tinta);border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;opacity:0;visibility:hidden;transition:opacity .25s;pointer-events:none;z-index:3}
+#pesan.ada{opacity:1;visibility:visible}
+#pesan b{display:block;margin-top:4px}
+#isyarat{left:0;right:0;bottom:3.4cqh;text-align:center;font-weight:700;text-shadow:0 1px 10px #062530;animation:turun 1.6s infinite alternate ease-in-out;pointer-events:none}
+@keyframes turun{to{transform:translateY(7px)}}
+#gapura{position:fixed;inset:0;z-index:10;overflow:hidden;color:var(--tinta);transition:visibility 0s 2.7s}
+#gapura>svg{position:absolute;left:50%;bottom:0;height:max(100svh,600px);width:auto;transform-origin:50% 60%;transform:translateX(-50%);overflow:visible;transition:transform 2.7s cubic-bezier(.65,0,.35,1),opacity .7s 2s}
+#gapura.masuk{visibility:hidden;pointer-events:none}
+#gapura.masuk>svg{transform:translateX(-50%) scale(7);opacity:0}
+#gapura div{position:absolute;left:0;right:0;text-align:center;padding:0 24px;transition:opacity .5s}
+#gapura.masuk div{opacity:0}
+.kepada{top:4.5svh}
+.kepada h2{font-size:clamp(38px,min(11vw,7svh),64px);overflow-wrap:anywhere;margin-top:2px}
+.pintu{bottom:max(22px,3.2svh)}
+.pintu button{background:var(--tinta);color:var(--gading)}
+.pintu p{font-size:14px;margin-top:10px;color:#fff1d8}
+#suara{position:fixed;right:14px;top:14px;z-index:8;width:50px;padding:0;border-radius:50%}
+#suara svg{width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#suara[aria-pressed=true] .x,#suara[aria-pressed=false] .o{display:none}
+dialog{color-scheme:light;border:0;padding:0;width:min(100%,520px);max-width:100%;margin:auto auto 0;max-height:88svh;background:var(--gading);color:var(--tinta);border-radius:22px 22px 0 0;overflow:auto}
+dialog::backdrop{background:#021319b8}
+dialog>div{padding:28px 24px 30px;display:grid;gap:18px}
+dialog h2{font-size:42px}
+label{font-weight:700}
+input,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:11px 14px;font:500 17px/1.45 Mulish,sans-serif;border:1.5px solid #2c172080;border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:110px;resize:vertical}
+dialog .baris{display:flex;gap:10px;flex-wrap:wrap}
+dialog button{background:var(--tinta);color:var(--gading)}
+dialog .tipis{background:none;color:inherit;border-color:#2c172080}
+dialog ul{list-style:none;margin:0;padding:0}
+dialog li{padding:14px 0;border-top:1px solid #2c172030;overflow-wrap:anywhere}
+dialog li b{display:block}
+.galat{color:#9b2418;font-weight:700}
+[hidden]{display:none!important}
+@media(min-width:620px){dialog{margin:auto;border-radius:22px}}
+</style>
+</head>
+<body class="diam">
+<section id="gapura" aria-label="Gapura masuk">
+  <svg viewBox="0 0 400 800" aria-hidden="true"><defs><linearGradient id="tb" gradientUnits="userSpaceOnUse" x1="0" y1="-50" x2="60" y2="800"><stop stop-color="#f0c79c"/><stop offset=".45" stop-color="#dba57f"/><stop offset="1" stop-color="#a86d58"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#tb)" d="M-1400 -800H1800V1500H-1400zM84 660V380Q84 300 200 246Q316 300 316 380V660z"/><path d="M66 660V374Q66 290 200 224Q334 290 334 374V660" fill="none" stroke="#8d4f47" stroke-width="10"/><path d="M50 660V368Q52 276 200 202Q348 276 350 368V660" fill="none" stroke="#f3d3ab" stroke-width="6"/><path d="M84 660V380Q84 300 200 246Q316 300 316 380V660" fill="none" stroke="#5b2f37" stroke-width="5"/><path d="M59.0 300.0 L56.7 292.9 L51.7 287.8 L45.3 285.4 L38.8 286.1 L33.5 289.4 L30.4 294.4 L29.8 300.0 L31.6 305.0 L35.3 308.4 L39.7 309.9 L44.1 309.2 L47.5 306.8 L49.3 303.5 L49.4 300.0 L48.0 297.1 L45.7 295.3 L43.2 294.8 L41.0 295.5 L39.6 296.9 L39.1 298.6 L39.5 300.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M41.0 344.0 L39.2 338.6 L35.4 334.7 L30.5 332.9 L25.6 333.4 L21.5 335.9 L19.1 339.7 L18.7 344.0 L20.1 347.8 L22.8 350.5 L26.3 351.5 L29.6 351.0 L32.2 349.2 L33.5 346.7 L33.6 344.0 L32.6 341.8 L30.9 340.4 L28.9 340.0 L27.2 340.6 L26.1 341.7 L25.8 342.9 L26.1 344.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M37.0 392.0 L35.2 386.6 L31.4 382.7 L26.5 380.9 L21.6 381.4 L17.5 383.9 L15.1 387.7 L14.7 392.0 L16.1 395.8 L18.8 398.5 L22.3 399.5 L25.6 399.0 L28.2 397.2 L29.5 394.7 L29.6 392.0 L28.6 389.8 L26.9 388.4 L24.9 388.0 L23.2 388.6 L22.1 389.7 L21.8 390.9 L22.1 392.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M37.0 440.0 L35.2 434.6 L31.4 430.7 L26.5 428.9 L21.6 429.4 L17.5 431.9 L15.1 435.7 L14.7 440.0 L16.1 443.8 L18.8 446.5 L22.3 447.5 L25.6 447.0 L28.2 445.2 L29.5 442.7 L29.6 440.0 L28.6 437.8 L26.9 436.4 L24.9 436.0 L23.2 436.6 L22.1 437.7 L21.8 438.9 L22.1 440.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M37.0 488.0 L35.2 482.6 L31.4 478.7 L26.5 476.9 L21.6 477.4 L17.5 479.9 L15.1 483.7 L14.7 488.0 L16.1 491.8 L18.8 494.5 L22.3 495.5 L25.6 495.0 L28.2 493.2 L29.5 490.7 L29.6 488.0 L28.6 485.8 L26.9 484.4 L24.9 484.0 L23.2 484.6 L22.1 485.7 L21.8 486.9 L22.1 488.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M37.0 536.0 L35.2 530.6 L31.4 526.7 L26.5 524.9 L21.6 525.4 L17.5 527.9 L15.1 531.7 L14.7 536.0 L16.1 539.8 L18.8 542.5 L22.3 543.5 L25.6 543.0 L28.2 541.2 L29.5 538.7 L29.6 536.0 L28.6 533.8 L26.9 532.4 L24.9 532.0 L23.2 532.6 L22.1 533.7 L21.8 534.9 L22.1 536.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M37.0 584.0 L35.2 578.6 L31.4 574.7 L26.5 572.9 L21.6 573.4 L17.5 575.9 L15.1 579.7 L14.7 584.0 L16.1 587.8 L18.8 590.5 L22.3 591.5 L25.6 591.0 L28.2 589.2 L29.5 586.7 L29.6 584.0 L28.6 581.8 L26.9 580.4 L24.9 580.0 L23.2 580.6 L22.1 581.7 L21.8 582.9 L22.1 584.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M105.0 252.0 L102.7 244.9 L97.7 239.8 L91.3 237.4 L84.8 238.1 L79.5 241.4 L76.4 246.4 L75.8 252.0 L77.6 257.0 L81.3 260.4 L85.7 261.9 L90.1 261.2 L93.5 258.8 L95.3 255.5 L95.4 252.0 L94.0 249.1 L91.7 247.3 L89.2 246.8 L87.0 247.5 L85.6 248.9 L85.1 250.6 L85.5 252.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M149.0 222.0 L147.0 215.8 L142.6 211.2 L136.9 209.2 L131.2 209.7 L126.5 212.6 L123.8 217.1 L123.2 222.0 L124.9 226.4 L128.1 229.5 L132.0 230.7 L135.9 230.1 L138.8 228.0 L140.4 225.1 L140.5 222.0 L139.3 219.4 L137.3 217.9 L135.0 217.4 L133.1 218.0 L131.8 219.3 L131.4 220.8 L131.8 222.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M72 640h-70v26h70z" fill="#8d4f47"/><path d="M341.0 300.0 L343.3 292.9 L348.3 287.8 L354.7 285.4 L361.2 286.1 L366.5 289.4 L369.6 294.4 L370.2 300.0 L368.4 305.0 L364.7 308.4 L360.3 309.9 L355.9 309.2 L352.5 306.8 L350.7 303.5 L350.6 300.0 L352.0 297.1 L354.3 295.3 L356.8 294.8 L359.0 295.5 L360.4 296.9 L360.9 298.6 L360.6 300.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M359.0 344.0 L360.8 338.6 L364.6 334.7 L369.5 332.9 L374.4 333.4 L378.5 335.9 L380.9 339.7 L381.3 344.0 L379.9 347.8 L377.2 350.5 L373.7 351.5 L370.4 351.0 L367.8 349.2 L366.5 346.7 L366.4 344.0 L367.4 341.8 L369.1 340.4 L371.1 340.0 L372.8 340.6 L373.9 341.7 L374.2 342.9 L373.9 344.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M363.0 392.0 L364.8 386.6 L368.6 382.7 L373.5 380.9 L378.4 381.4 L382.5 383.9 L384.9 387.7 L385.3 392.0 L383.9 395.8 L381.2 398.5 L377.7 399.5 L374.4 399.0 L371.8 397.2 L370.5 394.7 L370.4 392.0 L371.4 389.8 L373.1 388.4 L375.1 388.0 L376.8 388.6 L377.9 389.7 L378.2 390.9 L377.9 392.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M363.0 440.0 L364.8 434.6 L368.6 430.7 L373.5 428.9 L378.4 429.4 L382.5 431.9 L384.9 435.7 L385.3 440.0 L383.9 443.8 L381.2 446.5 L377.7 447.5 L374.4 447.0 L371.8 445.2 L370.5 442.7 L370.4 440.0 L371.4 437.8 L373.1 436.4 L375.1 436.0 L376.8 436.6 L377.9 437.7 L378.2 438.9 L377.9 440.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M363.0 488.0 L364.8 482.6 L368.6 478.7 L373.5 476.9 L378.4 477.4 L382.5 479.9 L384.9 483.7 L385.3 488.0 L383.9 491.8 L381.2 494.5 L377.7 495.5 L374.4 495.0 L371.8 493.2 L370.5 490.7 L370.4 488.0 L371.4 485.8 L373.1 484.4 L375.1 484.0 L376.8 484.6 L377.9 485.7 L378.2 486.9 L377.9 488.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M363.0 536.0 L364.8 530.6 L368.6 526.7 L373.5 524.9 L378.4 525.4 L382.5 527.9 L384.9 531.7 L385.3 536.0 L383.9 539.8 L381.2 542.5 L377.7 543.5 L374.4 543.0 L371.8 541.2 L370.5 538.7 L370.4 536.0 L371.4 533.8 L373.1 532.4 L375.1 532.0 L376.8 532.6 L377.9 533.7 L378.2 534.9 L377.9 536.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M363.0 584.0 L364.8 578.6 L368.6 574.7 L373.5 572.9 L378.4 573.4 L382.5 575.9 L384.9 579.7 L385.3 584.0 L383.9 587.8 L381.2 590.5 L377.7 591.5 L374.4 591.0 L371.8 589.2 L370.5 586.7 L370.4 584.0 L371.4 581.8 L373.1 580.4 L375.1 580.0 L376.8 580.6 L377.9 581.7 L378.2 582.9 L377.9 584.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M295.0 252.0 L297.3 244.9 L302.3 239.8 L308.7 237.4 L315.2 238.1 L320.5 241.4 L323.6 246.4 L324.2 252.0 L322.4 257.0 L318.7 260.4 L314.3 261.9 L309.9 261.2 L306.5 258.8 L304.7 255.5 L304.6 252.0 L306.0 249.1 L308.3 247.3 L310.8 246.8 L313.0 247.5 L314.4 248.9 L314.9 250.6 L314.6 252.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M251.0 222.0 L253.0 215.8 L257.4 211.2 L263.1 209.2 L268.8 209.7 L273.5 212.6 L276.2 217.1 L276.8 222.0 L275.1 226.4 L271.9 229.5 L268.0 230.7 L264.1 230.1 L261.2 228.0 L259.6 225.1 L259.5 222.0 L260.7 219.4 L262.7 217.9 L265.0 217.4 L266.9 218.0 L268.2 219.3 L268.6 220.8 L268.2 222.0" fill="none" stroke="#8d4f47" stroke-width="4.5" stroke-linecap="round"/><path d="M328 640h70v26h-70z" fill="#8d4f47"/><path d="M200 168Q214 188 232 190Q222 204 200 206Q178 204 168 190Q186 188 200 168z" fill="#8d4f47"/><path d="M70 660h260v30h-260z" fill="#c9977a"/><path d="M70 660h260v5h-260z" fill="#f3d3ab"/><path d="M44 690h312v30h-312z" fill="#b98568"/><path d="M44 690h312v5h-312z" fill="#f3d3ab"/><path d="M18 720h364v30h-364z" fill="#a8745c"/><path d="M18 720h364v5h-364z" fill="#f3d3ab"/><path d="M-8 750h416v30h-416z" fill="#976552"/><path d="M-8 750h416v5h-416z" fill="#f3d3ab"/><path d="M-1400 780H1800V1500H-1400z" fill="#875748"/></svg>
+  <div class="kepada"><p>Undangan untuk</p><h2 id="tamu">Tamu Undangan</h2></div>
+  <div class="pintu"><button type="button" id="masuk">Masuk ke taman</button><p>Nama, doa, dan tempat hanya contoh.</p></div>
+</section>
+
+<main id="taman"><div id="kolam">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <canvas id="lilin" aria-label="Kolam berisi lilin doa. Ketuk lilin untuk membaca isinya."></canvas>
+  <div class="teks" id="nama"><p>Akan menikah</p><h1><span>Kirana</span> <span>&amp; Bagas</span></h1></div>
+  <div class="teks" id="acara"><h2>Sabtu, 22&nbsp;Mei&nbsp;2027</h2>
+    <div class="jam"><div>Akad<b>15.30</b></div><div>Resepsi<b>18.30</b></div></div>
+    <p>Taman Kemuning, Yogyakarta. Waktu dalam WIB.</p>
+    <div class="aksi"><a class="tbl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Yogyakarta">Buka peta</a><a class="tbl tipis" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Kirana%20%26%20Bagas&amp;dates=20270522T083000Z/20270522T140000Z">Simpan tanggal</a></div></div>
+  <div class="teks" id="doa"><h2>Titipkan doa pada lilin</h2><p>Setiap doa menyalakan satu lilin di kolam. Ketuk lilin untuk membacanya.</p>
+    <div class="aksi"><button type="button" id="tulis">Nyalakan lilin</button><button type="button" class="tipis" id="semua">Baca semua doa</button></div></div>
+  <div id="pesan" role="status"></div>
+  <p id="isyarat">Geser ke atas</p>
+</div></main>
+<style>
+#lanjut{position:relative;z-index:5;background:var(--malam)}
+.ruang{padding:clamp(64px,9vw,116px) max(5vw,20px)}
+.ruang>div{max-width:1100px;margin:auto}
+.ruang h2{font-size:clamp(46px,7.4vw,78px)}
+.ruang h2+p{margin-top:10px;max-width:54ch}
+.terang,.meja{color-scheme:light}
+.terang{background:var(--gading);color:var(--tinta)}
+.tegel{display:block;width:100%;height:72px}
+.duo{display:grid;gap:56px;margin-top:40px}
+.duo article{text-align:center}
+.duo svg{display:block;width:min(100%,380px);margin:auto}
+.duo h3{font-size:clamp(36px,4.6vw,46px);margin:22px 0 8px}
+.duo p{max-width:30ch;margin:auto}
+.duo a{color:var(--lilin);font-weight:700;display:inline-flex;align-items:center;min-height:46px;text-underline-offset:5px}
+.mundur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin:28px 0 50px}
+.mundur b{display:block;font:400 clamp(50px,13vw,116px)/1 Bellefair,serif;color:#9c4a3c}
+.busana{display:grid;gap:20px;align-items:center}
+.busana h3{font-size:36px;margin-bottom:6px}
+.busana ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.busana li{height:150px;border-radius:99px 99px 0 0;padding:12px 6px;display:flex;align-items:end;justify-content:center;text-align:center;font-weight:700;font-size:15px}
+.kisah{display:grid;gap:34px;margin-top:38px}
+.kisah b{font:400 clamp(64px,9vw,96px)/.9 Bellefair,serif;color:var(--lilin);display:block}
+.kisah h3{font-size:32px;margin:8px 0}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}.busana{grid-template-columns:1fr 1.2fr;gap:56px}.kisah{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}}
+</style>
+<div id="lanjut">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="tg" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)"><path d="M0 0h72v72H0z" fill="#fff1d8"/><path d="M0 0h26A26 26 0 0 1 0 26zM72 0v26A26 26 0 0 1 46 0zM72 72H46A26 26 0 0 1 72 46zM0 72V46A26 26 0 0 1 26 72z" fill="#0d5a68"/><path d="M0 0h13A13 13 0 0 1 0 13zM72 0v13A13 13 0 0 1 59 0zM72 72H59A13 13 0 0 1 72 59zM0 72V59A13 13 0 0 1 13 72z" fill="#ffc766"/><path d="M36 8Q40 32 64 36Q40 40 36 64Q32 40 8 36Q32 32 36 8z" fill="#b4573f"/><circle cx="36" cy="36" r="6" fill="#fff1d8"/><path d="M36 0v5M36 67v5M0 36h5M67 36h5" stroke="#0d5a68" stroke-width="3"/></pattern>
+  <clipPath id="lk"><path d="M20 440V190Q20 80 190 0Q360 80 360 190V440z"/></clipPath></defs></svg>
+<section class="ruang" id="mempelai"><div>
+  <h2>Kedua mempelai</h2><p>Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang <b class="tamu">Tamu Undangan</b> untuk hadir di hari pernikahan kami.</p>
+  <div class="duo">
+    <article><svg viewBox="0 0 380 446" role="img" aria-label="Potret Kirana"><image clip-path="url(#lk)" href="foto/wanita.webp" x="-28" y="-104" width="400" height="608"/><path d="M20 440V190Q20 80 190 0Q360 80 360 190V440" fill="none" stroke="#f3d3ab" stroke-width="7"/><path d="M4 440h372" stroke="#f3d3ab" stroke-width="12"/></svg>
+      <h3>Kirana Dewi Maheswari</h3><p>Putri pertama Bapak Wahyu Santosa dan Ibu Retno Maharani</p><a target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram Kirana</a></article>
+    <article><svg viewBox="0 0 380 446" role="img" aria-label="Potret Bagas"><image clip-path="url(#lk)" href="foto/pria.webp" x="10" y="-88" width="400" height="608"/><path d="M20 440V190Q20 80 190 0Q360 80 360 190V440" fill="none" stroke="#f3d3ab" stroke-width="7"/><path d="M4 440h372" stroke="#f3d3ab" stroke-width="12"/></svg>
+      <h3>Bagas Wirayudha</h3><p>Putra kedua Bapak Dwi Prasetyo dan Ibu Siti Rahayu</p><a target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram Bagas</a></article>
+  </div>
+</div></section>
+<svg class="tegel" aria-hidden="true"><rect width="100%" height="72" fill="url(#tg)"/></svg>
+<section class="ruang terang" id="hitung"><div>
+  <h2 id="jm">Menuju senja itu</h2>
+  <div class="mundur" role="timer" aria-labelledby="jm"><div><b id="mh">0</b>hari</div><div><b id="mj">0</b>jam</div><div><b id="mm">0</b>menit</div><div><b id="md">0</b>detik</div></div>
+  <div class="busana"><div><h3>Busana tamu</h3><p>Batik atau kebaya bernuansa air dan bata. Resepsi berlangsung di luar ruangan, jadi bawalah selendang atau jaket tipis.</p></div>
+  <ul><li style="background:#0d5a68;color:#fff">Biru kolam</li><li style="background:#b4573f;color:#fff">Merah bata</li><li style="background:#f0b9a8;color:#2c1720">Teratai</li></ul></div>
+</div></section>
+<section class="ruang" id="kisah"><div><h2>Kisah kami</h2>
+  <div class="kisah">
+    <div><b>2020</b><h3>Salah naik bus</h3><p>Kirana salah naik bus kota dan turun di halte terakhir. Bagas, yang juga salah naik, duduk di bangku sebelahnya.</p></div>
+    <div><b>2023</b><h3>Payung pinjaman</h3><p>Payung yang dipinjam Bagas tiga tahun lalu akhirnya dikembalikan, lengkap dengan ajakan makan malam.</p></div>
+    <div><b>2026</b><h3>Di tepi kolam</h3><p>Di sebuah taman menjelang malam, Bagas bertanya dan Kirana menjawab sebelum kalimatnya selesai.</p></div>
+  </div></div></section>
+
+<style>
+.bata{background:linear-gradient(#b4573f,#8f3f33)}
+.geser{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px calc(50% - 50vw) 0;padding:4px max(5vw,20px) 14px;scrollbar-width:none}
+.geser button{flex:none;width:min(74vw,330px);height:auto;aspect-ratio:3/4;padding:0;border-radius:200px 200px 0 0;overflow:hidden;background:#5d2c28;scroll-snap-align:center}
+.geser img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.geser button:hover img{transform:scale(1.04)}
+.panah{display:flex;gap:10px;margin-top:14px}
+#besar{width:100%;height:100%;max-height:none;margin:0;border-radius:0;background:var(--malam);color:var(--gading)}
+#besar>div{height:100%;grid-template-rows:minmax(0,1fr) auto;padding:16px}
+#besar figure{margin:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
+#besar img{max-width:100%;max-height:76svh}
+#besar .baris{justify-content:center}
+#besar button{background:var(--gading);color:var(--tinta);padding:0 18px}
+.lantai{background:#0d5a68;position:relative}
+.lantai>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.28}
+.meja{position:relative;background:var(--gading);color:var(--tinta);padding:clamp(40px,6vw,72px) clamp(22px,5vw,60px) clamp(30px,5vw,56px);box-shadow:0 20px 50px #02131980}
+#hadir{display:grid;gap:24px;margin-top:26px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700}
+select{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 12px;font:500 17px Mulish,sans-serif;border:1.5px solid #2c172080;border-radius:10px;background:#fff;color:inherit}
+.pilih{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pilih label{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;border:1.5px solid #2c172080;border-radius:99px;cursor:pointer}
+.pilih label:has(:checked){background:#0d5a68;border-color:#0d5a68;color:#fff}
+.pilih input{width:19px;min-height:0;height:19px;margin:0;accent-color:var(--lilin)}
+.gelap{background:var(--tinta);color:var(--gading);justify-self:start}
+.bukti{margin-top:22px;display:grid;gap:8px}
+.bukti h3{font-size:44px;overflow-wrap:anywhere}
+.bukti .aksi{justify-content:flex-start}
+.bukti .tipis{background:none;color:inherit;border-color:#2c172080}
+.kado{display:grid;gap:14px;margin-top:30px}
+.kado article{border:1.5px solid #2c172060;border-radius:16px;padding:24px}
+.kado h3{font-size:32px}
+.kado .no{font:400 36px/1.15 Bellefair,serif;color:#9c4a3c;margin-top:4px}
+.kado button{margin-top:16px}
+.tutup{text-align:center;background:linear-gradient(#0b3647,#1d6272 38%,#c97868 74%,#f2a983);padding-bottom:0;overflow:hidden}
+.tutup p{margin-inline:auto}
+.tutup .aksi{margin-top:24px}
+.tutup img{display:block;width:max(100vw,1200px);height:auto;margin:30px 0 0 50%;transform:translateX(-50%);max-width:none}
+.kaki{text-align:center;font-size:14px;padding:24px 20px 32px;background:#0d4452}
+@media(min-width:760px){#hadir{grid-template-columns:1fr 1fr;gap:28px 44px}.penuh{grid-column:1/-1}.kado{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="ruang bata" id="galeri"><div><h2>Potongan waktu</h2><p>Geser ke samping, lalu ketuk foto untuk melihatnya utuh.</p><div class="geser" tabindex="0" aria-label="Galeri foto"></div><div class="panah"><button type="button" class="tipis" id="kiri">Sebelumnya</button><button type="button" class="tipis" id="kanan">Berikutnya</button></div></div></section>
+<dialog id="besar" aria-label="Foto galeri"><div><figure><img alt=""><figcaption></figcaption></figure><div class="baris"><button type="button" id="fkiri">Sebelumnya</button><button type="button" id="fkanan">Berikutnya</button><button type="button" data-tutup>Tutup</button></div></div></dialog>
+<section class="ruang lantai" id="rsvp"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#tg)"/></svg><div class="meja">
+  <h2>Konfirmasi hadir</h2><p>Mohon kabari kami paling lambat 15 Mei 2027.</p>
+  <form id="hadir" novalidate>
+    <label for="rnama">Nama<input id="rnama" maxlength="60" autocomplete="name"></label>
+    <fieldset><legend>Apakah Anda akan hadir?</legend><div class="pilih"><label><input type="radio" name="h" value="ya" checked>Hadir</label><label><input type="radio" name="h" value="tidak">Berhalangan</label></div></fieldset>
+    <fieldset class="khusus"><legend>Acara yang dihadiri</legend><div class="pilih"><label><input type="checkbox" name="sesi" value="Akad">Akad</label><label><input type="checkbox" name="sesi" value="Resepsi" checked>Resepsi</label></div></fieldset>
+    <label class="khusus" for="rjumlah">Jumlah orang<select id="rjumlah"><option>1</option><option>2</option></select></label>
+    <p class="galat penuh" id="rgalat" role="alert" hidden></p>
+    <button class="gelap">Kirim</button>
+  </form>
+  <p id="kunci" style="margin-top:20px" hidden>Undangan ini dibagikan secara umum. Konfirmasi kehadiran dan doa hanya tersedia di tautan undangan pribadi.</p>
+  <div class="bukti" id="bukti" tabindex="-1" hidden><p id="bstatus"></p><h3 id="bnama"></h3><p id="brinci"></p><div class="aksi"><button type="button" class="gelap" data-kolam>Nyalakan lilin doa</button><button type="button" class="tipis" id="ubah">Ubah jawaban</button></div></div>
+</div></section>
+<section class="ruang terang" id="kado"><div><h2>Tanda kasih</h2><p>Doa Anda sudah lebih dari cukup. Jika ingin mengirim hadiah, berikut tujuannya.</p>
+  <div class="kado">
+    <article><h3>BCA</h3><p class="no">1234567890</p><p>a.n. Kirana Dewi Maheswari</p><button type="button" class="gelap" data-salin="1234567890">Salin nomor</button></article>
+    <article><h3>Mandiri</h3><p class="no">9876543210</p><p>a.n. Bagas Wirayudha</p><button type="button" class="gelap" data-salin="9876543210">Salin nomor</button></article>
+    <article><h3>Kirim kado</h3><p>Kirana Dewi Maheswari, Jl. Contoh No. 3, Yogyakarta 55000</p><button type="button" class="gelap" data-salin="Kirana Dewi Maheswari, Jl. Contoh No. 3, Yogyakarta 55000">Salin alamat</button></article>
+  </div></div></section>
+<footer class="ruang tutup"><h2>Kami tunggu di taman</h2><p>Terima kasih sudah singgah. Kehadiran dan doa Anda akan membuat malam itu lebih terang.</p><div class="aksi"><button type="button" data-kolam>Kembali ke kolam lilin</button></div><img id="istana" alt="" width="2048" height="512"></footer>
+<p class="kaki">Nama, cerita, doa, dan rekening di halaman ini hanya contoh.<br>Nusainvite</p>
+</div>
+<button id="suara" class="tipis" type="button" aria-label="Suara taman" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="o" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+
+<dialog id="dtulis" aria-labelledby="jt"><div><h2 id="jt">Tulis doamu</h2>
+  <form id="form" novalidate style="display:grid;gap:16px"><label for="fnama">Nama<input id="fnama" maxlength="60" autocomplete="name"></label><label for="fdoa">Doa dan ucapan<textarea id="fdoa" maxlength="300"></textarea></label><p class="galat" role="alert" hidden></p><div class="baris"><button>Apungkan lilin</button><button type="button" class="tipis" data-tutup>Batal</button></div></form></div></dialog>
+<dialog id="dsemua" aria-labelledby="js"><div><h2 id="js">Doa di kolam</h2><ul id="daftar"></ul><div class="baris"><button type="button" data-tutup>Tutup</button></div></div></dialog>
+
+<script>
+{
+  const $ = i => document.getElementById(i), DIAM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BANGUNAN = `<svg xmlns="http://www.w3.org/2000/svg" width="%W%" height="%H%" viewBox="0 0 2048 512"><ellipse cx="-8" cy="369" rx="58" ry="47" fill="#1f5354"/><ellipse cx="22" cy="426" rx="64" ry="58" fill="#1f5354"/><ellipse cx="35" cy="373" rx="58" ry="47" fill="#18464a"/><ellipse cx="65" cy="429" rx="64" ry="58" fill="#18464a"/><ellipse cx="105" cy="278" rx="72" ry="57" fill="#276261"/><ellipse cx="135" cy="372" rx="79" ry="72" fill="#276261"/><ellipse cx="129" cy="312" rx="54" ry="43" fill="#1f5354"/><ellipse cx="159" cy="392" rx="59" ry="54" fill="#1f5354"/><ellipse cx="174" cy="368" rx="52" ry="41" fill="#18464a"/><ellipse cx="204" cy="426" rx="57" ry="52" fill="#18464a"/><ellipse cx="244" cy="274" rx="73" ry="58" fill="#276261"/><ellipse cx="274" cy="369" rx="80" ry="73" fill="#276261"/><ellipse cx="286" cy="357" rx="55" ry="44" fill="#1f5354"/><ellipse cx="316" cy="419" rx="61" ry="55" fill="#1f5354"/><ellipse cx="326" cy="287" rx="75" ry="60" fill="#18464a"/><ellipse cx="356" cy="377" rx="82" ry="75" fill="#18464a"/><ellipse cx="380" cy="371" rx="66" ry="53" fill="#276261"/><ellipse cx="410" cy="427" rx="72" ry="66" fill="#276261"/><ellipse cx="419" cy="316" rx="50" ry="40" fill="#1f5354"/><ellipse cx="449" cy="395" rx="55" ry="50" fill="#1f5354"/><ellipse cx="459" cy="370" rx="78" ry="62" fill="#18464a"/><ellipse cx="489" cy="427" rx="85" ry="78" fill="#18464a"/><ellipse cx="518" cy="311" rx="55" ry="44" fill="#276261"/><ellipse cx="548" cy="391" rx="60" ry="55" fill="#276261"/><ellipse cx="565" cy="308" rx="76" ry="61" fill="#1f5354"/><ellipse cx="595" cy="389" rx="83" ry="76" fill="#1f5354"/><ellipse cx="609" cy="316" rx="59" ry="47" fill="#18464a"/><ellipse cx="639" cy="394" rx="65" ry="59" fill="#18464a"/><ellipse cx="647" cy="326" rx="50" ry="40" fill="#276261"/><ellipse cx="677" cy="400" rx="55" ry="50" fill="#276261"/><ellipse cx="684" cy="276" rx="46" ry="36" fill="#1f5354"/><ellipse cx="714" cy="371" rx="50" ry="46" fill="#1f5354"/><ellipse cx="721" cy="301" rx="54" ry="43" fill="#18464a"/><ellipse cx="751" cy="385" rx="60" ry="54" fill="#18464a"/><ellipse cx="783" cy="359" rx="56" ry="45" fill="#276261"/><ellipse cx="813" cy="420" rx="62" ry="56" fill="#276261"/><ellipse cx="844" cy="378" rx="59" ry="47" fill="#1f5354"/><ellipse cx="874" cy="432" rx="65" ry="59" fill="#1f5354"/><ellipse cx="864" cy="348" rx="54" ry="43" fill="#18464a"/><ellipse cx="894" cy="413" rx="59" ry="54" fill="#18464a"/><ellipse cx="915" cy="340" rx="56" ry="44" fill="#276261"/><ellipse cx="945" cy="409" rx="61" ry="56" fill="#276261"/><ellipse cx="968" cy="329" rx="48" ry="38" fill="#1f5354"/><ellipse cx="998" cy="402" rx="52" ry="48" fill="#1f5354"/><ellipse cx="998" cy="376" rx="72" ry="57" fill="#18464a"/><ellipse cx="1028" cy="430" rx="79" ry="72" fill="#18464a"/><ellipse cx="1062" cy="375" rx="56" ry="45" fill="#276261"/><ellipse cx="1092" cy="430" rx="62" ry="56" fill="#276261"/><ellipse cx="1094" cy="360" rx="46" ry="36" fill="#1f5354"/><ellipse cx="1124" cy="421" rx="50" ry="46" fill="#1f5354"/><ellipse cx="1156" cy="329" rx="78" ry="63" fill="#18464a"/><ellipse cx="1186" cy="402" rx="86" ry="78" fill="#18464a"/><ellipse cx="1204" cy="325" rx="45" ry="36" fill="#276261"/><ellipse cx="1234" cy="400" rx="49" ry="45" fill="#276261"/><ellipse cx="1235" cy="324" rx="72" ry="58" fill="#1f5354"/><ellipse cx="1265" cy="399" rx="79" ry="72" fill="#1f5354"/><ellipse cx="1285" cy="259" rx="66" ry="53" fill="#18464a"/><ellipse cx="1315" cy="360" rx="73" ry="66" fill="#18464a"/><ellipse cx="1344" cy="344" rx="51" ry="41" fill="#276261"/><ellipse cx="1374" cy="411" rx="56" ry="51" fill="#276261"/><ellipse cx="1378" cy="364" rx="58" ry="46" fill="#1f5354"/><ellipse cx="1408" cy="423" rx="64" ry="58" fill="#1f5354"/><ellipse cx="1441" cy="339" rx="44" ry="35" fill="#18464a"/><ellipse cx="1471" cy="408" rx="49" ry="44" fill="#18464a"/><ellipse cx="1457" cy="360" rx="72" ry="58" fill="#276261"/><ellipse cx="1487" cy="421" rx="79" ry="72" fill="#276261"/><ellipse cx="1514" cy="344" rx="47" ry="38" fill="#1f5354"/><ellipse cx="1544" cy="411" rx="52" ry="47" fill="#1f5354"/><ellipse cx="1579" cy="327" rx="51" ry="41" fill="#18464a"/><ellipse cx="1609" cy="401" rx="57" ry="51" fill="#18464a"/><ellipse cx="1596" cy="375" rx="50" ry="40" fill="#276261"/><ellipse cx="1626" cy="430" rx="55" ry="50" fill="#276261"/><ellipse cx="1662" cy="363" rx="45" ry="36" fill="#1f5354"/><ellipse cx="1692" cy="422" rx="50" ry="45" fill="#1f5354"/><ellipse cx="1702" cy="350" rx="80" ry="64" fill="#18464a"/><ellipse cx="1732" cy="415" rx="88" ry="80" fill="#18464a"/><ellipse cx="1736" cy="313" rx="72" ry="57" fill="#276261"/><ellipse cx="1766" cy="393" rx="79" ry="72" fill="#276261"/><ellipse cx="1791" cy="254" rx="61" ry="49" fill="#1f5354"/><ellipse cx="1821" cy="357" rx="67" ry="61" fill="#1f5354"/><ellipse cx="1832" cy="329" rx="45" ry="36" fill="#18464a"/><ellipse cx="1862" cy="402" rx="50" ry="45" fill="#18464a"/><ellipse cx="1883" cy="350" rx="76" ry="61" fill="#276261"/><ellipse cx="1913" cy="415" rx="84" ry="76" fill="#276261"/><ellipse cx="1943" cy="317" rx="45" ry="36" fill="#1f5354"/><ellipse cx="1973" cy="395" rx="50" ry="45" fill="#1f5354"/><ellipse cx="1970" cy="350" rx="51" ry="41" fill="#18464a"/><ellipse cx="2000" cy="415" rx="57" ry="51" fill="#18464a"/><ellipse cx="2015" cy="269" rx="49" ry="39" fill="#276261"/><ellipse cx="2045" cy="366" rx="54" ry="49" fill="#276261"/><ellipse cx="2056" cy="261" rx="64" ry="51" fill="#1f5354"/><ellipse cx="2086" cy="362" rx="71" ry="64" fill="#1f5354"/><path d="M700 512Q705 302.0 635.8 92H640.8Q713 302.0 711 512z" fill="#163c42"/><path d="M638 92Q579 117 531 154Q579 132 638 92z" fill="#163c42"/><path d="M638 92Q576 80 525 126Q576 95 638 92z" fill="#163c42"/><path d="M638 92Q583 43 538 99Q583 58 638 92z" fill="#163c42"/><path d="M638 92Q599 15 568 77Q599 30 638 92z" fill="#163c42"/><path d="M638 92Q623 -2 610 65Q623 13 638 92z" fill="#163c42"/><path d="M638 92Q649 -3 657 64Q649 12 638 92z" fill="#163c42"/><path d="M638 92Q673 11 701 74Q673 26 638 92z" fill="#163c42"/><path d="M638 92Q691 38 734 95Q691 53 638 92z" fill="#163c42"/><path d="M638 92Q700 73 750 121Q700 88 638 92z" fill="#163c42"/><path d="M638 92Q698 111 747 149Q698 126 638 92z" fill="#163c42"/><path d="M765 512Q770 337.0 824.0 162H829.0Q778 337.0 776 512z" fill="#163c42"/><path d="M826 162Q777 182 737 214Q777 197 826 162z" fill="#163c42"/><path d="M826 162Q774 151 732 190Q774 166 826 162z" fill="#163c42"/><path d="M826 162Q780 121 743 168Q780 136 826 162z" fill="#163c42"/><path d="M826 162Q794 96 768 149Q794 111 826 162z" fill="#163c42"/><path d="M826 162Q813 83 803 139Q813 98 826 162z" fill="#163c42"/><path d="M826 162Q835 82 842 138Q835 97 826 162z" fill="#163c42"/><path d="M826 162Q855 93 879 147Q855 108 826 162z" fill="#163c42"/><path d="M826 162Q870 116 906 164Q870 131 826 162z" fill="#163c42"/><path d="M826 162Q877 145 920 186Q877 160 826 162z" fill="#163c42"/><path d="M826 162Q876 177 917 210Q876 192 826 162z" fill="#163c42"/><path d="M1325 512Q1330 312.0 1392.0 112H1397.0Q1338 312.0 1336 512z" fill="#163c42"/><path d="M1394 112Q1338 136 1293 171Q1338 151 1394 112z" fill="#163c42"/><path d="M1394 112Q1335 100 1286 144Q1335 115 1394 112z" fill="#163c42"/><path d="M1394 112Q1342 65 1299 118Q1342 80 1394 112z" fill="#163c42"/><path d="M1394 112Q1357 38 1328 98Q1357 53 1394 112z" fill="#163c42"/><path d="M1394 112Q1380 22 1368 86Q1380 37 1394 112z" fill="#163c42"/><path d="M1394 112Q1404 21 1413 85Q1404 36 1394 112z" fill="#163c42"/><path d="M1394 112Q1427 34 1454 95Q1427 49 1394 112z" fill="#163c42"/><path d="M1394 112Q1444 60 1486 114Q1444 75 1394 112z" fill="#163c42"/><path d="M1394 112Q1453 94 1501 140Q1453 109 1394 112z" fill="#163c42"/><path d="M1394 112Q1451 130 1498 167Q1451 145 1394 112z" fill="#163c42"/><path d="M1263 512Q1268 347.0 1213.2 182H1218.2Q1276 347.0 1274 512z" fill="#163c42"/><path d="M1215 182Q1169 200 1131 231Q1169 215 1215 182z" fill="#163c42"/><path d="M1215 182Q1166 171 1126 209Q1166 186 1215 182z" fill="#163c42"/><path d="M1215 182Q1172 143 1137 187Q1172 158 1215 182z" fill="#163c42"/><path d="M1215 182Q1185 120 1160 170Q1185 135 1215 182z" fill="#163c42"/><path d="M1215 182Q1203 107 1194 160Q1203 122 1215 182z" fill="#163c42"/><path d="M1215 182Q1224 106 1231 160Q1224 121 1215 182z" fill="#163c42"/><path d="M1215 182Q1243 117 1265 168Q1243 132 1215 182z" fill="#163c42"/><path d="M1215 182Q1257 138 1291 184Q1257 153 1215 182z" fill="#163c42"/><path d="M1215 182Q1264 166 1303 205Q1264 181 1215 182z" fill="#163c42"/><path d="M1215 182Q1262 196 1301 227Q1262 211 1215 182z" fill="#163c42"/><path d="M425 512Q430 322.0 488.8 132H493.8Q438 322.0 436 512z" fill="#163c42"/><path d="M491 132Q438 154 394 188Q438 169 491 132z" fill="#163c42"/><path d="M491 132Q435 120 388 163Q435 135 491 132z" fill="#163c42"/><path d="M491 132Q441 87 400 138Q441 102 491 132z" fill="#163c42"/><path d="M491 132Q456 61 428 118Q456 76 491 132z" fill="#163c42"/><path d="M491 132Q477 46 466 107Q477 61 491 132z" fill="#163c42"/><path d="M491 132Q501 45 509 106Q501 60 491 132z" fill="#163c42"/><path d="M491 132Q522 58 548 116Q522 73 491 132z" fill="#163c42"/><path d="M491 132Q539 83 578 134Q539 98 491 132z" fill="#163c42"/><path d="M491 132Q547 115 592 158Q547 130 491 132z" fill="#163c42"/><path d="M491 132Q545 149 589 184Q545 164 491 132z" fill="#163c42"/><path d="M245 512Q250 307.0 182.4 102H187.4Q258 307.0 256 512z" fill="#163c42"/><path d="M184 102Q127 126 80 162Q127 141 184 102z" fill="#163c42"/><path d="M184 102Q124 90 74 135Q124 105 184 102z" fill="#163c42"/><path d="M184 102Q131 54 87 108Q131 69 184 102z" fill="#163c42"/><path d="M184 102Q147 26 116 87Q147 41 184 102z" fill="#163c42"/><path d="M184 102Q170 10 158 75Q170 25 184 102z" fill="#163c42"/><path d="M184 102Q195 9 204 74Q195 24 184 102z" fill="#163c42"/><path d="M184 102Q218 23 246 85Q218 38 184 102z" fill="#163c42"/><path d="M184 102Q236 49 278 104Q236 64 184 102z" fill="#163c42"/><path d="M184 102Q245 84 294 130Q245 99 184 102z" fill="#163c42"/><path d="M184 102Q243 120 291 158Q243 135 184 102z" fill="#163c42"/><path d="M1635 512Q1640 317.0 1575.6 122H1580.6Q1648 317.0 1646 512z" fill="#163c42"/><path d="M1578 122Q1523 145 1479 179Q1523 160 1578 122z" fill="#163c42"/><path d="M1578 122Q1520 110 1473 153Q1520 125 1578 122z" fill="#163c42"/><path d="M1578 122Q1526 76 1485 128Q1526 91 1578 122z" fill="#163c42"/><path d="M1578 122Q1542 50 1513 108Q1542 65 1578 122z" fill="#163c42"/><path d="M1578 122Q1564 34 1552 96Q1564 49 1578 122z" fill="#163c42"/><path d="M1578 122Q1588 33 1596 96Q1588 48 1578 122z" fill="#163c42"/><path d="M1578 122Q1610 46 1636 105Q1610 61 1578 122z" fill="#163c42"/><path d="M1578 122Q1627 71 1667 124Q1627 86 1578 122z" fill="#163c42"/><path d="M1578 122Q1635 104 1682 149Q1635 119 1578 122z" fill="#163c42"/><path d="M1578 122Q1633 139 1679 175Q1633 154 1578 122z" fill="#163c42"/><path d="M1825 512Q1830 302.0 1895.2 92H1900.2Q1838 302.0 1836 512z" fill="#163c42"/><path d="M1897 92Q1839 117 1791 154Q1839 132 1897 92z" fill="#163c42"/><path d="M1897 92Q1835 80 1784 126Q1835 95 1897 92z" fill="#163c42"/><path d="M1897 92Q1842 43 1797 99Q1842 58 1897 92z" fill="#163c42"/><path d="M1897 92Q1859 15 1827 77Q1859 30 1897 92z" fill="#163c42"/><path d="M1897 92Q1882 -2 1870 65Q1882 13 1897 92z" fill="#163c42"/><path d="M1897 92Q1908 -3 1917 64Q1908 12 1897 92z" fill="#163c42"/><path d="M1897 92Q1932 11 1961 74Q1932 26 1897 92z" fill="#163c42"/><path d="M1897 92Q1950 38 1993 95Q1950 53 1897 92z" fill="#163c42"/><path d="M1897 92Q1959 73 2009 121Q1959 88 1897 92z" fill="#163c42"/><path d="M1897 92Q1957 111 2006 149Q1957 126 1897 92z" fill="#163c42"/><path d="M1495 512Q1500 342.0 1552.4 172H1557.4Q1508 342.0 1506 512z" fill="#163c42"/><path d="M1554 172Q1507 191 1468 222Q1507 206 1554 172z" fill="#163c42"/><path d="M1554 172Q1504 161 1463 199Q1504 176 1554 172z" fill="#163c42"/><path d="M1554 172Q1510 132 1473 177Q1510 147 1554 172z" fill="#163c42"/><path d="M1554 172Q1523 108 1498 160Q1523 123 1554 172z" fill="#163c42"/><path d="M1554 172Q1542 95 1532 150Q1542 110 1554 172z" fill="#163c42"/><path d="M1554 172Q1563 94 1570 149Q1563 109 1554 172z" fill="#163c42"/><path d="M1554 172Q1583 105 1606 158Q1583 120 1554 172z" fill="#163c42"/><path d="M1554 172Q1597 127 1632 174Q1597 142 1554 172z" fill="#163c42"/><path d="M1554 172Q1604 156 1645 196Q1604 171 1554 172z" fill="#163c42"/><path d="M1554 172Q1603 186 1643 218Q1603 201 1554 172z" fill="#163c42"/><path d="M85 512Q90 337.0 144.0 162H149.0Q98 337.0 96 512z" fill="#163c42"/><path d="M146 162Q97 182 57 214Q97 197 146 162z" fill="#163c42"/><path d="M146 162Q94 151 52 190Q94 166 146 162z" fill="#163c42"/><path d="M146 162Q100 121 63 168Q100 136 146 162z" fill="#163c42"/><path d="M146 162Q114 96 88 149Q114 111 146 162z" fill="#163c42"/><path d="M146 162Q133 83 123 139Q133 98 146 162z" fill="#163c42"/><path d="M146 162Q155 82 162 138Q155 97 146 162z" fill="#163c42"/><path d="M146 162Q175 93 199 147Q175 108 146 162z" fill="#163c42"/><path d="M146 162Q190 116 226 164Q190 131 146 162z" fill="#163c42"/><path d="M146 162Q197 145 240 186Q197 160 146 162z" fill="#163c42"/><path d="M146 162Q196 177 237 210Q196 192 146 162z" fill="#163c42"/><path d="M914.0 268.0h220.0v244.0h-220.0z" fill="#f3d3ab"/><path d="M1063.6 268.0h70.4v244.0h-70.4z" fill="#dcae87"/><path d="M1112.0 268.0h22.0v244.0h-22.0z" fill="#b87f68"/><path d="M949.0 186.0h150.0v90.0h-150.0z" fill="#f3d3ab"/><path d="M1051.0 186.0h48.0v90.0h-48.0z" fill="#dcae87"/><path d="M1084.0 186.0h15.0v90.0h-15.0z" fill="#b87f68"/><path d="M898.0 270L944.8 240H1103.2L1150.0 270z" fill="#9c4a3c"/><path d="M913.8 270L954.7 240" stroke="#74322f" stroke-width="2"/><path d="M929.5 270L964.6 240" stroke="#74322f" stroke-width="2"/><path d="M945.2 270L974.5 240" stroke="#74322f" stroke-width="2"/><path d="M961.0 270L984.4 240" stroke="#74322f" stroke-width="2"/><path d="M976.8 270L994.3 240" stroke="#74322f" stroke-width="2"/><path d="M992.5 270L1004.2 240" stroke="#74322f" stroke-width="2"/><path d="M1008.2 270L1014.1 240" stroke="#74322f" stroke-width="2"/><path d="M1024.0 270L1024.0 240" stroke="#74322f" stroke-width="2"/><path d="M1039.8 270L1033.9 240" stroke="#74322f" stroke-width="2"/><path d="M1055.5 270L1043.8 240" stroke="#74322f" stroke-width="2"/><path d="M1071.2 270L1053.7 240" stroke="#74322f" stroke-width="2"/><path d="M1087.0 270L1063.6 240" stroke="#74322f" stroke-width="2"/><path d="M1102.8 270L1073.5 240" stroke="#74322f" stroke-width="2"/><path d="M1118.5 270L1083.4 240" stroke="#74322f" stroke-width="2"/><path d="M1134.2 270L1093.3 240" stroke="#74322f" stroke-width="2"/><path d="M1061.8 270L1047.76 240H1103.2L1150.0 270z" fill="#4a1f2a" opacity=".28"/><path d="M898.0 268.0h252.0v6.0h-252.0z" fill="#f3d3ab"/><path d="M941.8 235.0h164.4v7.0h-164.4z" fill="#f3d3ab"/><path d="M927.0 188L977.5 164H1070.5L1121.0 188z" fill="#9c4a3c"/><path d="M944.6 188L986.0 164" stroke="#74322f" stroke-width="2"/><path d="M962.3 188L994.4 164" stroke="#74322f" stroke-width="2"/><path d="M979.9 188L1002.9 164" stroke="#74322f" stroke-width="2"/><path d="M997.5 188L1011.3 164" stroke="#74322f" stroke-width="2"/><path d="M1015.2 188L1019.8 164" stroke="#74322f" stroke-width="2"/><path d="M1032.8 188L1028.2 164" stroke="#74322f" stroke-width="2"/><path d="M1050.5 188L1036.7 164" stroke="#74322f" stroke-width="2"/><path d="M1068.1 188L1045.1 164" stroke="#74322f" stroke-width="2"/><path d="M1085.7 188L1053.6 164" stroke="#74322f" stroke-width="2"/><path d="M1103.4 188L1062.0 164" stroke="#74322f" stroke-width="2"/><path d="M1053.1 188L1037.95 164H1070.5L1121.0 188z" fill="#4a1f2a" opacity=".28"/><path d="M927.0 186.0h194.0v6.0h-194.0z" fill="#f3d3ab"/><path d="M974.5 159.0h99.0v7.0h-99.0z" fill="#f3d3ab"/><path d="M976.0 166L1002.0 120H1046.0L1072.0 166z" fill="#9c4a3c"/><path d="M992.0 166L1009.3 120" stroke="#74322f" stroke-width="2"/><path d="M1008.0 166L1016.7 120" stroke="#74322f" stroke-width="2"/><path d="M1024.0 166L1024.0 120" stroke="#74322f" stroke-width="2"/><path d="M1040.0 166L1031.3 120" stroke="#74322f" stroke-width="2"/><path d="M1056.0 166L1038.7 120" stroke="#74322f" stroke-width="2"/><path d="M1038.4 166L1030.6 120H1046.0L1072.0 166z" fill="#4a1f2a" opacity=".28"/><path d="M976.0 164.0h96.0v6.0h-96.0z" fill="#f3d3ab"/><path d="M999.0 115.0h50.0v7.0h-50.0z" fill="#f3d3ab"/><path d="M1019 118L1024 96L1029 118z" fill="#f3d3ab"/><path d="M962.0 195.0h32.0v44.0h-32.0z" fill="#b87f68"/><path d="M967.0 200.0h22.0v34.0h-22.0z" fill="#51323c"/><path d="M973.1 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M980.5 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M1008.0 195.0h32.0v44.0h-32.0z" fill="#b87f68"/><path d="M1013.0 200.0h22.0v34.0h-22.0z" fill="#51323c"/><path d="M1019.1 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M1026.5 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M1054.0 195.0h32.0v44.0h-32.0z" fill="#b87f68"/><path d="M1059.0 200.0h22.0v34.0h-22.0z" fill="#51323c"/><path d="M1065.1 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M1072.5 200.0h2.4v34.0h-2.4z" fill="#7d4a4b"/><path d="M931.0 303.0h38.0v52.0h-38.0z" fill="#b87f68"/><path d="M936.0 308.0h28.0v42.0h-28.0z" fill="#51323c"/><path d="M944.1 308.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M953.5 308.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1079.0 303.0h38.0v52.0h-38.0z" fill="#b87f68"/><path d="M1084.0 308.0h28.0v42.0h-28.0z" fill="#51323c"/><path d="M1092.1 308.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1101.5 308.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M680.0 334.0h236.0v178.0h-236.0z" fill="#f3d3ab"/><path d="M818.0 334.0h98.0v178.0h-98.0z" fill="#dcae87"/><path d="M666.0 334L724.84 282H871.16L930.0 334z" fill="#9c4a3c"/><path d="M680.7 334L733.0 282" stroke="#74322f" stroke-width="2"/><path d="M695.3 334L741.1 282" stroke="#74322f" stroke-width="2"/><path d="M710.0 334L749.2 282" stroke="#74322f" stroke-width="2"/><path d="M724.7 334L757.4 282" stroke="#74322f" stroke-width="2"/><path d="M739.3 334L765.5 282" stroke="#74322f" stroke-width="2"/><path d="M754.0 334L773.6 282" stroke="#74322f" stroke-width="2"/><path d="M768.7 334L781.7 282" stroke="#74322f" stroke-width="2"/><path d="M783.3 334L789.9 282" stroke="#74322f" stroke-width="2"/><path d="M798.0 334L798.0 282" stroke="#74322f" stroke-width="2"/><path d="M812.7 334L806.1 282" stroke="#74322f" stroke-width="2"/><path d="M827.3 334L814.3 282" stroke="#74322f" stroke-width="2"/><path d="M842.0 334L822.4 282" stroke="#74322f" stroke-width="2"/><path d="M856.7 334L830.5 282" stroke="#74322f" stroke-width="2"/><path d="M871.3 334L838.6 282" stroke="#74322f" stroke-width="2"/><path d="M886.0 334L846.8 282" stroke="#74322f" stroke-width="2"/><path d="M900.7 334L854.9 282" stroke="#74322f" stroke-width="2"/><path d="M915.3 334L863.0 282" stroke="#74322f" stroke-width="2"/><path d="M837.6 334L819.948 282H871.16L930.0 334z" fill="#4a1f2a" opacity=".28"/><path d="M666.0 332.0h264.0v6.0h-264.0z" fill="#f3d3ab"/><path d="M721.8 277.0h152.3v7.0h-152.3z" fill="#f3d3ab"/><path d="M706.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M711.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M718.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M727.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M780.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M785.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M792.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M801.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M854.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M859.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M866.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M875.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M552.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M550.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M590.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M602.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M593.0 486V447.0Q593.0 430.4 616.0 424.0Q639.0 430.4 639.0 447.0V486z" fill="#b87f68" /><path d="M599.0 486V453.0Q599.0 440.8 616.0 436.0Q633.0 440.8 633.0 453.0V486z" fill="#5d3640" /><path d="M424.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M422.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M462.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M474.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M465.0 486V447.0Q465.0 430.4 488.0 424.0Q511.0 430.4 511.0 447.0V486z" fill="#b87f68" /><path d="M471.0 486V453.0Q471.0 440.8 488.0 436.0Q505.0 440.8 505.0 453.0V486z" fill="#5d3640" /><path d="M296.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M294.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M334.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M346.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M337.0 486V447.0Q337.0 430.4 360.0 424.0Q383.0 430.4 383.0 447.0V486z" fill="#b87f68" /><path d="M343.0 486V453.0Q343.0 440.8 360.0 436.0Q377.0 440.8 377.0 453.0V486z" fill="#5d3640" /><path d="M168.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M166.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M206.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M218.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M209.0 486V447.0Q209.0 430.4 232.0 424.0Q255.0 430.4 255.0 447.0V486z" fill="#b87f68" /><path d="M215.0 486V453.0Q215.0 440.8 232.0 436.0Q249.0 440.8 249.0 453.0V486z" fill="#5d3640" /><path d="M40.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M38.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M78.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M90.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M81.0 486V447.0Q81.0 430.4 104.0 424.0Q127.0 430.4 127.0 447.0V486z" fill="#b87f68" /><path d="M87.0 486V453.0Q87.0 440.8 104.0 436.0Q121.0 440.8 121.0 453.0V486z" fill="#5d3640" /><path d="M-88.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M-90.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M-50.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M-38.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M-47.0 486V447.0Q-47.0 430.4 -24.0 424.0Q-1.0 430.4 -1.0 447.0V486z" fill="#b87f68" /><path d="M-41.0 486V453.0Q-41.0 440.8 -24.0 436.0Q-7.0 440.8 -7.0 453.0V486z" fill="#5d3640" /><path d="M1132.0 334.0h236.0v178.0h-236.0z" fill="#f3d3ab"/><path d="M1270.0 334.0h98.0v178.0h-98.0z" fill="#dcae87"/><path d="M1118.0 334L1176.84 282H1323.16L1382.0 334z" fill="#9c4a3c"/><path d="M1132.7 334L1185.0 282" stroke="#74322f" stroke-width="2"/><path d="M1147.3 334L1193.1 282" stroke="#74322f" stroke-width="2"/><path d="M1162.0 334L1201.2 282" stroke="#74322f" stroke-width="2"/><path d="M1176.7 334L1209.4 282" stroke="#74322f" stroke-width="2"/><path d="M1191.3 334L1217.5 282" stroke="#74322f" stroke-width="2"/><path d="M1206.0 334L1225.6 282" stroke="#74322f" stroke-width="2"/><path d="M1220.7 334L1233.7 282" stroke="#74322f" stroke-width="2"/><path d="M1235.3 334L1241.9 282" stroke="#74322f" stroke-width="2"/><path d="M1250.0 334L1250.0 282" stroke="#74322f" stroke-width="2"/><path d="M1264.7 334L1258.1 282" stroke="#74322f" stroke-width="2"/><path d="M1279.3 334L1266.3 282" stroke="#74322f" stroke-width="2"/><path d="M1294.0 334L1274.4 282" stroke="#74322f" stroke-width="2"/><path d="M1308.7 334L1282.5 282" stroke="#74322f" stroke-width="2"/><path d="M1323.3 334L1290.6 282" stroke="#74322f" stroke-width="2"/><path d="M1338.0 334L1298.8 282" stroke="#74322f" stroke-width="2"/><path d="M1352.7 334L1306.9 282" stroke="#74322f" stroke-width="2"/><path d="M1367.3 334L1315.0 282" stroke="#74322f" stroke-width="2"/><path d="M1289.6 334L1271.948 282H1323.16L1382.0 334z" fill="#4a1f2a" opacity=".28"/><path d="M1118.0 332.0h264.0v6.0h-264.0z" fill="#f3d3ab"/><path d="M1173.8 277.0h152.3v7.0h-152.3z" fill="#f3d3ab"/><path d="M1158.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M1163.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M1170.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1179.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1232.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M1237.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M1244.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1253.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1306.0 363.0h36.0v52.0h-36.0z" fill="#b87f68"/><path d="M1311.0 368.0h26.0v42.0h-26.0z" fill="#51323c"/><path d="M1318.5 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1327.1 368.0h2.4v42.0h-2.4z" fill="#7d4a4b"/><path d="M1368.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M1366.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M1406.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M1418.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M1409.0 486V447.0Q1409.0 430.4 1432.0 424.0Q1455.0 430.4 1455.0 447.0V486z" fill="#b87f68" /><path d="M1415.0 486V453.0Q1415.0 440.8 1432.0 436.0Q1449.0 440.8 1449.0 453.0V486z" fill="#5d3640" /><path d="M1496.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M1494.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M1534.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M1546.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M1537.0 486V447.0Q1537.0 430.4 1560.0 424.0Q1583.0 430.4 1583.0 447.0V486z" fill="#b87f68" /><path d="M1543.0 486V453.0Q1543.0 440.8 1560.0 436.0Q1577.0 440.8 1577.0 453.0V486z" fill="#5d3640" /><path d="M1624.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M1622.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M1662.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M1674.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M1665.0 486V447.0Q1665.0 430.4 1688.0 424.0Q1711.0 430.4 1711.0 447.0V486z" fill="#b87f68" /><path d="M1671.0 486V453.0Q1671.0 440.8 1688.0 436.0Q1705.0 440.8 1705.0 453.0V486z" fill="#5d3640" /><path d="M1752.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M1750.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M1790.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M1802.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M1793.0 486V447.0Q1793.0 430.4 1816.0 424.0Q1839.0 430.4 1839.0 447.0V486z" fill="#b87f68" /><path d="M1799.0 486V453.0Q1799.0 440.8 1816.0 436.0Q1833.0 440.8 1833.0 453.0V486z" fill="#5d3640" /><path d="M1880.0 404.0h129.0v108.0h-129.0z" fill="#f3d3ab"/><path d="M1878.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M1918.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M1930.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M1921.0 486V447.0Q1921.0 430.4 1944.0 424.0Q1967.0 430.4 1967.0 447.0V486z" fill="#b87f68" /><path d="M1927.0 486V453.0Q1927.0 440.8 1944.0 436.0Q1961.0 440.8 1961.0 453.0V486z" fill="#5d3640" /><path d="M2008.0 404.0h129.0v108.0h-129.0z" fill="#ecc79f"/><path d="M2006.0 396.0h132.0v11.0h-132.0z" fill="#dcae87"/><path d="M2046.0 382.0h52.0v16.0h-52.0z" fill="#f3d3ab"/><path d="M2058.0 370.0h28.0v14.0h-28.0z" fill="#f3d3ab"/><path d="M2049.0 486V447.0Q2049.0 430.4 2072.0 424.0Q2095.0 430.4 2095.0 447.0V486z" fill="#b87f68" /><path d="M2055.0 486V453.0Q2055.0 440.8 2072.0 436.0Q2089.0 440.8 2089.0 453.0V486z" fill="#5d3640" /><path d="M926 512V352H944V336H964V318H984Q990 290 1024 270Q1058 290 1064 318H1084V336H1104V352H1122V512z" fill="#f3d3ab" stroke="#b87f68" stroke-width="4"/><path d="M978.0 512V412.0Q978.0 378.9 1024 366.0Q1070.0 378.9 1070.0 412.0V512z" fill="#b87f68" /><path d="M986.0 512V418.0Q986.0 390.6 1024 380.0Q1062.0 390.6 1062.0 418.0V512z" fill="#51323c" /><path d="M980.0 356.0 L978.1 350.2 L974.0 345.9 L968.7 344.0 L963.4 344.6 L959.0 347.3 L956.4 351.4 L956.0 356.0 L957.5 360.1 L960.5 363.0 L964.1 364.1 L967.7 363.6 L970.5 361.6 L972.0 358.9 L972.1 356.0 L971.0 353.6 L969.1 352.1 L967.0 351.7 L965.2 352.3 L964.0 353.5 L963.6 354.8 L963.9 356.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M961.0 384.0 L959.5 379.4 L956.3 376.1 L952.2 374.6 L947.9 375.0 L944.5 377.1 L942.5 380.4 L942.1 384.0 L943.3 387.2 L945.6 389.5 L948.5 390.4 L951.4 389.9 L953.5 388.4 L954.7 386.3 L954.8 384.0 L953.9 382.1 L952.4 381.0 L950.8 380.7 L949.3 381.1 L948.4 382.0 L948.1 383.1 L948.4 384.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1011.0 318.0 L1009.2 312.6 L1005.4 308.7 L1000.5 306.9 L995.6 307.4 L991.5 309.9 L989.1 313.7 L988.7 318.0 L990.1 321.8 L992.8 324.5 L996.3 325.5 L999.6 325.0 L1002.2 323.2 L1003.5 320.7 L1003.6 318.0 L1002.6 315.8 L1000.9 314.4 L998.9 314.0 L997.2 314.6 L996.1 315.7 L995.8 316.9 L996.0 318.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M959.0 430.0 L957.5 425.4 L954.3 422.1 L950.2 420.6 L945.9 421.0 L942.5 423.1 L940.5 426.4 L940.1 430.0 L941.3 433.2 L943.6 435.5 L946.5 436.4 L949.4 435.9 L951.5 434.4 L952.7 432.3 L952.8 430.0 L951.9 428.1 L950.4 427.0 L948.8 426.7 L947.3 427.1 L946.4 428.0 L946.1 429.1 L946.4 430.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M959.0 470.0 L957.5 465.4 L954.3 462.1 L950.2 460.6 L945.9 461.0 L942.5 463.1 L940.5 466.4 L940.1 470.0 L941.3 473.2 L943.6 475.5 L946.5 476.4 L949.4 475.9 L951.5 474.4 L952.7 472.3 L952.8 470.0 L951.9 468.1 L950.4 467.0 L948.8 466.7 L947.3 467.1 L946.4 468.0 L946.1 469.1 L946.4 470.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1068.0 356.0 L1069.9 350.2 L1074.0 345.9 L1079.3 344.0 L1084.6 344.6 L1089.0 347.3 L1091.6 351.4 L1092.0 356.0 L1090.5 360.1 L1087.5 363.0 L1083.9 364.1 L1080.3 363.6 L1077.5 361.6 L1076.0 358.9 L1075.9 356.0 L1077.0 353.6 L1078.9 352.1 L1081.0 351.7 L1082.8 352.3 L1084.0 353.5 L1084.4 354.8 L1084.1 356.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1087.0 384.0 L1088.5 379.4 L1091.7 376.1 L1095.8 374.6 L1100.1 375.0 L1103.5 377.1 L1105.5 380.4 L1105.9 384.0 L1104.7 387.2 L1102.4 389.5 L1099.5 390.4 L1096.6 389.9 L1094.5 388.4 L1093.3 386.3 L1093.2 384.0 L1094.1 382.1 L1095.6 381.0 L1097.2 380.7 L1098.7 381.1 L1099.6 382.0 L1099.9 383.1 L1099.7 384.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1037.0 318.0 L1038.8 312.6 L1042.6 308.7 L1047.5 306.9 L1052.4 307.4 L1056.5 309.9 L1058.9 313.7 L1059.3 318.0 L1057.9 321.8 L1055.2 324.5 L1051.7 325.5 L1048.4 325.0 L1045.8 323.2 L1044.5 320.7 L1044.4 318.0 L1045.4 315.8 L1047.1 314.4 L1049.1 314.0 L1050.8 314.6 L1051.9 315.7 L1052.2 316.9 L1052.0 318.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1089.0 430.0 L1090.5 425.4 L1093.7 422.1 L1097.8 420.6 L1102.1 421.0 L1105.5 423.1 L1107.5 426.4 L1107.9 430.0 L1106.7 433.2 L1104.4 435.5 L1101.5 436.4 L1098.6 435.9 L1096.5 434.4 L1095.3 432.3 L1095.2 430.0 L1096.1 428.1 L1097.6 427.0 L1099.2 426.7 L1100.7 427.1 L1101.6 428.0 L1101.9 429.1 L1101.7 430.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><path d="M1089.0 470.0 L1090.5 465.4 L1093.7 462.1 L1097.8 460.6 L1102.1 461.0 L1105.5 463.1 L1107.5 466.4 L1107.9 470.0 L1106.7 473.2 L1104.4 475.5 L1101.5 476.4 L1098.6 475.9 L1096.5 474.4 L1095.3 472.3 L1095.2 470.0 L1096.1 468.1 L1097.6 467.0 L1099.2 466.7 L1100.7 467.1 L1101.6 468.0 L1101.9 469.1 L1101.7 470.0" fill="none" stroke="#b87f68" stroke-width="3.4" stroke-linecap="round"/><circle cx="1024" cy="312" r="11" fill="#b87f68"/><circle cx="1024" cy="312" r="5" fill="#f3d3ab"/><path d="M0.0 486.0h2048.0v10.0h-2048.0z" fill="#dcae87"/><path d="M0.0 494.0h2048.0v18.0h-2048.0z" fill="#f3d3ab"/><path d="M0.0 506.0h2048.0v6.0h-2048.0z" fill="#b87f68"/><path d="M73 466h30l-6 22h-18z" fill="#b87f68"/><path d="M70 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="76" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="100" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="88" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="79" cy="444" r="3" fill="#f6b7a4"/><circle cx="93" cy="440" r="3" fill="#f6b7a4"/><circle cx="101" cy="452" r="3" fill="#f6b7a4"/><path d="M177 466h30l-6 22h-18z" fill="#b87f68"/><path d="M174 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="180" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="204" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="192" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="183" cy="444" r="3" fill="#f6b7a4"/><circle cx="197" cy="440" r="3" fill="#f6b7a4"/><circle cx="205" cy="452" r="3" fill="#f6b7a4"/><path d="M281 466h30l-6 22h-18z" fill="#b87f68"/><path d="M278 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="284" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="308" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="296" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="287" cy="444" r="3" fill="#f6b7a4"/><circle cx="301" cy="440" r="3" fill="#f6b7a4"/><circle cx="309" cy="452" r="3" fill="#f6b7a4"/><path d="M385 466h30l-6 22h-18z" fill="#b87f68"/><path d="M382 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="388" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="412" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="400" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="391" cy="444" r="3" fill="#f6b7a4"/><circle cx="405" cy="440" r="3" fill="#f6b7a4"/><circle cx="413" cy="452" r="3" fill="#f6b7a4"/><path d="M489 466h30l-6 22h-18z" fill="#b87f68"/><path d="M486 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="492" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="516" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="504" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="495" cy="444" r="3" fill="#f6b7a4"/><circle cx="509" cy="440" r="3" fill="#f6b7a4"/><circle cx="517" cy="452" r="3" fill="#f6b7a4"/><path d="M593 466h30l-6 22h-18z" fill="#b87f68"/><path d="M590 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="596" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="620" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="608" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="599" cy="444" r="3" fill="#f6b7a4"/><circle cx="613" cy="440" r="3" fill="#f6b7a4"/><circle cx="621" cy="452" r="3" fill="#f6b7a4"/><path d="M697 466h30l-6 22h-18z" fill="#b87f68"/><path d="M694 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="700" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="724" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="712" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="703" cy="444" r="3" fill="#f6b7a4"/><circle cx="717" cy="440" r="3" fill="#f6b7a4"/><circle cx="725" cy="452" r="3" fill="#f6b7a4"/><path d="M801 466h30l-6 22h-18z" fill="#b87f68"/><path d="M798 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="804" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="828" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="816" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="807" cy="444" r="3" fill="#f6b7a4"/><circle cx="821" cy="440" r="3" fill="#f6b7a4"/><circle cx="829" cy="452" r="3" fill="#f6b7a4"/><path d="M905 466h30l-6 22h-18z" fill="#b87f68"/><path d="M902 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="908" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="932" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="920" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="911" cy="444" r="3" fill="#f6b7a4"/><circle cx="925" cy="440" r="3" fill="#f6b7a4"/><circle cx="933" cy="452" r="3" fill="#f6b7a4"/><path d="M1113 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1110 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1116" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1140" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1128" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1119" cy="444" r="3" fill="#f6b7a4"/><circle cx="1133" cy="440" r="3" fill="#f6b7a4"/><circle cx="1141" cy="452" r="3" fill="#f6b7a4"/><path d="M1217 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1214 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1220" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1244" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1232" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1223" cy="444" r="3" fill="#f6b7a4"/><circle cx="1237" cy="440" r="3" fill="#f6b7a4"/><circle cx="1245" cy="452" r="3" fill="#f6b7a4"/><path d="M1321 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1318 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1324" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1348" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1336" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1327" cy="444" r="3" fill="#f6b7a4"/><circle cx="1341" cy="440" r="3" fill="#f6b7a4"/><circle cx="1349" cy="452" r="3" fill="#f6b7a4"/><path d="M1425 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1422 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1428" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1452" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1440" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1431" cy="444" r="3" fill="#f6b7a4"/><circle cx="1445" cy="440" r="3" fill="#f6b7a4"/><circle cx="1453" cy="452" r="3" fill="#f6b7a4"/><path d="M1529 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1526 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1532" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1556" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1544" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1535" cy="444" r="3" fill="#f6b7a4"/><circle cx="1549" cy="440" r="3" fill="#f6b7a4"/><circle cx="1557" cy="452" r="3" fill="#f6b7a4"/><path d="M1633 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1630 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1636" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1660" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1648" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1639" cy="444" r="3" fill="#f6b7a4"/><circle cx="1653" cy="440" r="3" fill="#f6b7a4"/><circle cx="1661" cy="452" r="3" fill="#f6b7a4"/><path d="M1737 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1734 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1740" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1764" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1752" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1743" cy="444" r="3" fill="#f6b7a4"/><circle cx="1757" cy="440" r="3" fill="#f6b7a4"/><circle cx="1765" cy="452" r="3" fill="#f6b7a4"/><path d="M1841 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1838 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1844" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1868" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1856" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1847" cy="444" r="3" fill="#f6b7a4"/><circle cx="1861" cy="440" r="3" fill="#f6b7a4"/><circle cx="1869" cy="452" r="3" fill="#f6b7a4"/><path d="M1945 466h30l-6 22h-18z" fill="#b87f68"/><path d="M1942 461h36v7h-36z" fill="#7d4a4b"/><ellipse cx="1948" cy="447.9" rx="13" ry="12" fill="#215a52"/><ellipse cx="1972" cy="447.9" rx="13" ry="12" fill="#1b4b49"/><ellipse cx="1960" cy="443.7" rx="13" ry="12" fill="#2d6d5c"/><circle cx="1951" cy="444" r="3" fill="#f6b7a4"/><circle cx="1965" cy="440" r="3" fill="#f6b7a4"/><circle cx="1973" cy="452" r="3" fill="#f6b7a4"/></svg>`, LAMPU = `<svg xmlns="http://www.w3.org/2000/svg" width="%W%" height="%H%" viewBox="0 0 2048 512"><path d="M0 0h2048v512H0z" fill="#000"/><path d="M967.0 200.0h22.0v34.0h-22.0z" fill="#ffcf73"/><path d="M973.1 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M980.5 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M1013.0 200.0h22.0v34.0h-22.0z" fill="#ffcf73"/><path d="M1019.1 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M1026.5 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M1059.0 200.0h22.0v34.0h-22.0z" fill="#ffcf73"/><path d="M1065.1 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M1072.5 200.0h2.4v34.0h-2.4z" fill="#000"/><path d="M936.0 308.0h28.0v42.0h-28.0z" fill="#ffcf73"/><path d="M944.1 308.0h2.4v42.0h-2.4z" fill="#000"/><path d="M953.5 308.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1084.0 308.0h28.0v42.0h-28.0z" fill="#ffcf73"/><path d="M1092.1 308.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1101.5 308.0h2.4v42.0h-2.4z" fill="#000"/><path d="M711.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M718.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M727.1 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M785.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M792.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M801.1 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M859.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M866.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M875.1 368.0h2.4v42.0h-2.4z" fill="#000"/><circle cx="616.0" cy="466" r="6" fill="#ffcf73"/><circle cx="488.0" cy="466" r="6" fill="#ffcf73"/><circle cx="360.0" cy="466" r="6" fill="#ffcf73"/><circle cx="232.0" cy="466" r="6" fill="#ffcf73"/><circle cx="104.0" cy="466" r="6" fill="#ffcf73"/><circle cx="-24.0" cy="466" r="6" fill="#ffcf73"/><path d="M1163.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M1170.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1179.1 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1237.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M1244.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1253.1 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1311.0 368.0h26.0v42.0h-26.0z" fill="#ffcf73"/><path d="M1318.5 368.0h2.4v42.0h-2.4z" fill="#000"/><path d="M1327.1 368.0h2.4v42.0h-2.4z" fill="#000"/><circle cx="1432.0" cy="466" r="6" fill="#ffcf73"/><circle cx="1560.0" cy="466" r="6" fill="#ffcf73"/><circle cx="1688.0" cy="466" r="6" fill="#ffcf73"/><circle cx="1816.0" cy="466" r="6" fill="#ffcf73"/><circle cx="1944.0" cy="466" r="6" fill="#ffcf73"/><circle cx="2072.0" cy="466" r="6" fill="#ffcf73"/><path d="M986.0 512V418.0Q986.0 390.6 1024 380.0Q1062.0 390.6 1062.0 418.0V512z" fill="#ffcf73" /><circle cx="140" cy="476" r="5" fill="#ffcf73"/><circle cx="348" cy="476" r="5" fill="#ffcf73"/><circle cx="556" cy="476" r="5" fill="#ffcf73"/><circle cx="764" cy="476" r="5" fill="#ffcf73"/><circle cx="972" cy="476" r="5" fill="#ffcf73"/><circle cx="1180" cy="476" r="5" fill="#ffcf73"/><circle cx="1388" cy="476" r="5" fill="#ffcf73"/><circle cx="1596" cy="476" r="5" fill="#ffcf73"/><circle cx="1804" cy="476" r="5" fill="#ffcf73"/><circle cx="2012" cy="476" r="5" fill="#ffcf73"/></svg>`;
+  const q = new URLSearchParams(location.search), tamu = (q.get('to') || q.get('kepada') || '').trim().slice(0, 60);
+  if (tamu) { $('tamu').textContent = tamu; $('fnama').value = tamu; }
+  const simpan = {
+    ambil() { try { return JSON.parse(localStorage.getItem('taman-sari:doa')) || []; } catch { return []; } },
+    taruh(v) { try { localStorage.setItem('taman-sari:doa', JSON.stringify(v)); } catch {} },
+  };
+  const jepit = x => Math.min(1, Math.max(0, x));
+  const kf = (p, ...t) => {
+    if (p <= t[0][0]) return t[0][1];
+    for (let i = 1; i < t.length; i++) if (p <= t[i][0]) { const [a, u] = t[i - 1], [b, v] = t[i], k = (p - a) / (b - a); return u + (v - u) * k * k * (3 - 2 * k); }
+    return t[t.length - 1][1];
+  };
+
+  /* ---------- Air: satu shader menggambar langit, bangunan, dan pantulannya ---------- */
+  const FS = `precision highp float;
+uniform vec2 R; uniform float t, wl, sk, malam; uniform sampler2D bg, lp; uniform vec3 rp[6];
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+vec3 langit(vec2 p){
+  float u=clamp((wl-p.y)/R.y,0.,1.2);
+  vec3 s=mix(vec3(.97,.70,.50),vec3(.80,.47,.43),smoothstep(.0,.22,u)); s=mix(s,vec3(.17,.42,.50),smoothstep(.16,.46,u)); s=mix(s,vec3(.06,.25,.34),smoothstep(.42,.8,u));
+  float aw=n(vec2(p.x/R.y*3.+t*.012,u*16.))*n(vec2(p.x/R.y*7.-t*.01,u*34.)); s+=vec3(.30,.15,.09)*smoothstep(.22,.6,aw)*smoothstep(.75,.2,u);
+  vec3 m=mix(vec3(.10,.28,.35),vec3(.015,.075,.12),smoothstep(0.,.55,u));
+  vec2 g=p/R.y*46.; float b=h(floor(g)); float st=step(.965,b)*smoothstep(.16,.0,length(fract(g)-.5))*(.6+.4*sin(t*1.5+b*90.));
+  m+=st*vec3(1.,.93,.8);
+  return mix(s,m,malam);
+}
+vec3 dunia(vec2 p){
+  vec3 c=langit(p); vec2 q=vec2((p.x-R.x*.5)/(2048.*sk)+.5,(wl-p.y)/(512.*sk));
+  if(q.y>0.&&q.y<1.){ q.x=clamp(q.x,.001,.999); vec4 b=texture2D(bg,q); vec3 l=texture2D(lp,q).rgb;
+    vec3 w=b.rgb*mix(vec3(1.02,.93,.88),vec3(.20,.31,.40),malam);
+    w+=b.rgb*vec3(.85,.42,.16)*malam*.42*smoothstep(.62,.0,q.y);
+    c=mix(c,w,b.a); c=mix(c,vec3(1.,.80,.46),l.r*mix(.45,1.,malam)); }
+  return c;
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y); vec3 c;
+  if(p.y<wl) c=dunia(p);
+  else {
+    float d=(p.y-wl)/R.y, z=1./(d+.10); vec2 w=vec2((p.x-R.x*.5)/R.y*z*3.2,z*3.6);
+    float a=n(w*1.15+vec2(t*.22,t*.5))+.5*n(w*2.5-vec2(t*.3,-t*.62)), a2=n(w*1.5+vec2(7.-t*.26,t*.4));
+    vec2 o=vec2(a-.75,a2-.5)*(.012+d*.11);
+    float kil=0.;
+    for(int i=0;i<6;i++){ float u=t-rp[i].z; if(u>0.&&u<4.){ vec2 e=(p-rp[i].xy)/R.y; e.y*=2.3; float r=length(e),f=r-u*.12; float k=exp(-f*f*900.)*(1.-u/4.); o+=normalize(e+1e-4)*sin(f*150.)*k*.045; kil+=k*max(0.,sin(f*150.)); } }
+    vec2 m=vec2(p.x+o.x*R.y,wl-(p.y-wl)*.92+o.y*R.y*1.5); m.y=min(m.y,wl-1.);
+    c=dunia(m);
+    vec3 dl=mix(vec3(.05,.29,.40),vec3(.008,.085,.15),malam);
+    c=mix(c*vec3(.93,.96,1.),dl,clamp(.20+d*.85,0.,.84));
+    c+=mix(vec3(1.,.74,.55),vec3(.35,.55,.6),malam)*smoothstep(1.05,1.36,a)*(.16*(1.-malam)+.07);
+    c+=vec3(.9,.8,.6)*kil*.22;
+    c*=1.-.35*smoothstep(.012,.0,d);
+  }
+  gl_FragColor=vec4(c,1.);
+}`;
+  const air = $('air'), lc = $('lilin'), cx = lc.getContext('2d'), gl = air.getContext('webgl', {alpha: false, antialias: false, powerPreference: 'low-power'});
+  let W, H, rasio, skala, U = {}, siap = false;
+  const muat = (svg, w, h) => new Promise((ok, gagal) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); ok(c); }; im.onerror = gagal; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('%W%', w).replace('%H%', h)); });
+  const susunGL = async () => {
+    const sh = (j, s) => { const o = gl.createShader(j); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    for (const k of ['R', 't', 'wl', 'sk', 'malam', 'bg', 'lp', 'rp']) U[k] = gl.getUniformLocation(pr, k);
+    const L = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), gb = await Promise.all([muat(BANGUNAN, L, L / 4), muat(LAMPU, 1024, 256)]);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gb.forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); });
+    gl.uniform1i(U.bg, 0); gl.uniform1i(U.lp, 1); siap = true; bangun();
+  };
+
+  /* ---------- Lilin ---------- */
+  const CONTOH = [['Keluarga Pak Darto', 'Semoga rumah tangganya setenang air di pagi hari.'], ['Nisa', 'Kirana, akhirnya! Bahagia terus ya kalian berdua.'], ['Mas Galih', 'Semoga rezekinya lancar dan sabarnya panjang.'], ['Tante Wulan', 'Saling menjaga, saling mendengar. Doa Tante selalu ada.'], ['Teman SMA Bagas', 'Gas, jangan lupa tanggal jadian ya. Selamat!'], ['Eyang Putri', 'Rukun, sabar, dan jangan tidur sambil marah.'], ['Dita dan Fajar', 'Semoga jadi pasangan yang makin kompak setiap tahun.']];
+  const TITIK = [[.2, .34], [.74, .42], [.47, .52], [.14, .62], [.84, .66], [.36, .77], [.66, .85], [.5, .68], [.26, .9], [.9, .86], [.6, .6], [.08, .8]];
+  const lilin = []; let nomor = 0;
+  const tambah = (nama, isi, baru) => { const [x, z] = TITIK[nomor % TITIK.length]; lilin.push({nama, isi, x: x + (nomor >= TITIK.length ? .04 : 0), z, f: nomor * 1.7, lahir: baru ? waktu : -99}); nomor++; };
+  const sinar = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,130,.95)'); r.addColorStop(.18, 'rgba(255,176,80,.5)'); r.addColorStop(.5, 'rgba(255,140,50,.14)'); r.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return c; })();
+  let waktu = 0, p = 0, tuju = 0, wl = 0, malam = 0, dipilih = null;
+  const letak = l => { // posisi layar; lilin baru hanyut dari tepi bawah
+    const u = jepit((waktu - l.lahir) / 4.5), e = 1 - (1 - u) ** 3, z = 1.12 + (l.z - 1.12) * e, x = .5 + (l.x - .5) * (.3 + .7 * e);
+    const atas = wl + kf(p, [.62, 0], [.8, .28]) * H, lebar = Math.min(W, H * 1.25), s = (.42 + .75 * z) * Math.min(1.25, Math.max(.85, H / 800));
+    return [W / 2 + (x - .5) * lebar * (.55 + .5 * z) + Math.sin(waktu * .35 + l.f) * 7 * s, atas + z * Math.max(H * .4, (H - atas) * .97) + Math.sin(waktu * .9 + l.f) * 2.2 * s, s];
+  };
+  const gambarLilin = () => {
+    cx.setTransform(rasio, 0, 0, rasio, 0, 0); cx.clearRect(0, 0, W, H);
+    const ada = kf(p, [.02, 0], [.16, 1]);
+    [...lilin].sort((a, b) => a.z - b.z).forEach((l, i) => {
+      const [x, y, s] = letak(l), k = l.lahir > 0 ? 1 : jepit(ada * 2.2 - i * .16); l.s = k > .5 && y < H ? [x, y, s] : null; if (k <= 0) return;
+      const ged = .88 + .12 * Math.sin(waktu * 9 + l.f * 5) * Math.sin(waktu * 5.3 + l.f), a = k * ged * (.55 + .45 * malam);
+      cx.globalCompositeOperation = 'lighter';
+      cx.globalAlpha = a * .75; cx.drawImage(sinar, x - 78 * s, y - 34 * s, 156 * s, 76 * s);
+      cx.globalAlpha = a * .34; for (let j = 0; j < 8; j++) { const b = 15 - j * 1.1; cx.drawImage(sinar, x - b * s + Math.sin(waktu * 2.2 + j * .9 + l.f) * 2.6 * s, y + (j * 9 - 6) * s, b * 2 * s, 34 * s); }
+      cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = k;
+      // teratai
+      cx.fillStyle = '#0b3a3a'; cx.beginPath(); cx.ellipse(x, y + 3 * s, 25 * s, 8 * s, 0, 0, 7); cx.fill();
+      for (const [dx, w, h, c] of [[-15, 8, 13, '#d98b86'], [15, 8, 13, '#d98b86'], [-8, 8, 16, '#f0b0a2'], [8, 8, 16, '#f0b0a2'], [0, 8, 13, '#ffd9c4']]) { cx.fillStyle = c; cx.beginPath(); cx.moveTo((x + dx * .5 * s), y + 5 * s); cx.quadraticCurveTo(x + (dx - w) * s, y - 2 * s, x + dx * 1.25 * s, y - h * .75 * s); cx.quadraticCurveTo(x + (dx + w) * s, y - 2 * s, x + dx * .5 * s, y + 5 * s); cx.fill(); }
+      cx.fillStyle = '#fff1d8'; cx.fillRect(x - 3.4 * s, y - 17 * s, 6.8 * s, 14 * s);
+      const g = Math.sin(waktu * 6 + l.f * 3) * 1.1 * s;
+      cx.fillStyle = '#ffb648'; cx.beginPath(); cx.moveTo(x + g, y - 33 * s); cx.quadraticCurveTo(x + 6 * s, y - 21 * s, x, y - 17 * s); cx.quadraticCurveTo(x - 6 * s, y - 21 * s, x + g, y - 33 * s); cx.fill();
+      cx.fillStyle = '#fffbe8'; cx.beginPath(); cx.ellipse(x, y - 20.5 * s, 2 * s, 4 * s, 0, 0, 7); cx.fill();
+      cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a * .9; cx.drawImage(sinar, x - 30 * s, y - 52 * s, 60 * s, 60 * s); cx.globalCompositeOperation = 'source-over';
+    });
+    cx.globalAlpha = 1;
+    if (dipilih) { const [x, y, s] = letak(dipilih), b = $('pesan'), hb = b.offsetHeight, l = b.offsetWidth; let ty = y - 46 * s - hb; if (ty < 70) ty = y + 26 * s; b.style.transform = `translate(${(Math.min(W - l / 2 - 10, Math.max(l / 2 + 10, x)) - W / 2).toFixed(1)}px,${ty.toFixed(1)}px)`; if (p < .68) pilih(null); }
+  };
+  const pilih = l => { dipilih = l; const b = $('pesan'); b.classList.toggle('ada', !!l); if (l) { const n = document.createElement('b'); n.textContent = l.nama; b.replaceChildren(l.isi, n); } };
+  const riak = new Float32Array(18).fill(-99); let ir = 0;
+  const beriak = (x, y) => { riak.set([x * rasio, y * rasio, waktu], ir * 3); ir = (ir + 1) % 6; };
+
+  /* ---------- Panggung ---------- */
+  const ukur = () => {
+    const r = $('kolam').getBoundingClientRect(); W = r.width; H = r.height; rasio = Math.min(devicePixelRatio || 1, 1.75);
+    const nb = $('nama').offsetTop + $('nama').offsetHeight; skala = Math.min(W / 610, H * .37 / 420, Math.max(H * .26 / 420, (H * .63 - nb) / 418));
+    for (const c of [air, lc]) { c.width = Math.round(W * rasio); c.height = Math.round(H * rasio); }
+  };
+  const teks = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .02 ? 'visible' : 'hidden'; };
+  const lukis = () => {
+    wl = H * kf(p, [.16, .63], [.32, .75], [.58, .75], [.8, -.05]); malam = kf(p, [.06, 0], [.5, 1]);
+    teks('nama', kf(p, [.14, 1], [.23, 0])); teks('acara', kf(p, [.26, 0], [.35, 1], [.55, 1], [.63, 0])); teks('doa', kf(p, [.72, 0], [.82, 1]));
+    $('isyarat').style.opacity = jepit(1 - p * 25);
+    if (siap) {
+      gl.viewport(0, 0, air.width, air.height); gl.uniform2f(U.R, air.width, air.height); gl.uniform1f(U.t, waktu); gl.uniform1f(U.wl, wl * rasio);
+      gl.uniform1f(U.sk, skala * rasio); gl.uniform1f(U.malam, malam); gl.uniform3fv(U.rp, riak); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gambarLilin();
+  };
+  let hidup = false, lalu = 0;
+  const lewat = () => scrollY > $('taman').offsetHeight;
+  const tik = s => { if (!hidup) return; if (lewat()) { hidup = false; return; } const dt = Math.min(.05, (s - lalu) / 1000); lalu = s; waktu += dt; p += (tuju - p) * .12; lukis(); requestAnimationFrame(tik); };
+  const bangun = () => { if (DIAM) { waktu = Math.max(waktu, 10); p = tuju; lukis(); } else if (!hidup && !document.hidden && !lewat()) { hidup = true; lalu = performance.now(); requestAnimationFrame(tik); } };
+  addEventListener('scroll', () => { tuju = jepit(scrollY / ($('taman').offsetHeight - H)); if (DIAM || !hidup) bangun(); }, {passive: true});
+  addEventListener('resize', () => { ukur(); lukis(); });
+  document.addEventListener('visibilitychange', () => { hidup = false; bangun(); });
+  air.addEventListener('webglcontextlost', e => { e.preventDefault(); siap = false; });
+  air.addEventListener('webglcontextrestored', () => susunGL().catch(() => {}));
+  document.fonts?.ready.then(() => { ukur(); lukis(); });
+  ukur(); CONTOH.forEach(([n, i]) => tambah(n, i)); simpan.ambil().forEach(d => tambah(d.n, d.p)); bangun(); if (gl) susunGL().catch(e => console.warn(e));
+
+  lc.addEventListener('click', e => {
+    const r = lc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let dekat = null, jarak = 46;
+    if (p > .68) for (const l of lilin) if (l.s) { const j = Math.hypot(l.s[0] - x, l.s[1] - 10 - y); if (j < jarak) { jarak = j; dekat = l; } }
+    pilih(dekat === dipilih ? null : dekat); if (y > wl) beriak(x, y); if (DIAM) lukis();
+  });
+
+  /* ---------- Doa ---------- */
+  const galat = document.querySelector('#form .galat');
+  $('tulis').onclick = () => { pilih(null); $('dtulis').showModal(); };
+  $('semua').onclick = () => { pilih(null); $('daftar').replaceChildren(...[...lilin].reverse().map(l => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = l.nama; li.append(b, l.isi); return li; })); $('dsemua').showModal(); };
+  document.querySelectorAll('[data-tutup]').forEach(b => b.onclick = () => b.closest('dialog').close());
+  $('form').addEventListener('submit', e => {
+    e.preventDefault(); const n = $('fnama').value.trim(), d = $('fdoa').value.trim();
+    galat.textContent = !n ? 'Isi nama dulu, ya.' : !d ? 'Tulis doa atau ucapannya dulu, ya.' : ''; galat.hidden = !galat.textContent;
+    if (galat.textContent) { $(n ? 'fdoa' : 'fnama').focus(); return; }
+    simpan.taruh([...simpan.ambil(), {n, p: d}].slice(-20)); tambah(n, d, true); $('fdoa').value = ''; $('dtulis').close();
+    const l = lilin[lilin.length - 1]; beriak(W / 2, H * .96); if (DIAM) { l.lahir = -99; lukis(); } setTimeout(() => { if (p > .68) { pilih(l); if (DIAM) lukis(); } }, DIAM ? 0 : 4600);
+  });
+
+  /* ---------- Suara: gemericik air dan petikan siter laras pelog ---------- */
+  const PELOG = [0, 120, 270, 540, 670, 785, 950, 1200], LAGU = [4, 5, 7, 5, 4, 3, 1, 0, 1, 3, 4, 3, 1, 0, 1, 4];
+  let ac, out, jam, kapan = 0, ke = 0, bunyi = false;
+  const petik = (c, t, k) => [[1, 1], [2, .35], [3.01, .12]].forEach(([m, a]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 294 * 2 ** (c / 1200) * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6 / m); o.connect(g).connect(out); o.start(t); o.stop(t + 2.8); });
+  const isi = () => { while (kapan < ac.currentTime + .8) { const c = PELOG[LAGU[ke % 16]]; petik(c, kapan, .11); if (ke % 2) petik(c + 1200, kapan + .48, .03); if (ke % 4 === 0) petik(c - 1200, kapan, .12); kapan += .96; ke++; } };
+  const suara = ya => {
+    bunyi = ya; $('suara').setAttribute('aria-pressed', ya);
+    try {
+      if (ya && !ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .6; out.connect(ac.destination);
+        const b = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), x = b.getChannelData(0); let v = 0; for (let i = 0; i < x.length; i++) { v = v * .96 + (Math.random() * 2 - 1) * .04; x[i] = v * 3 * (1 - Math.abs(i / x.length * 2 - 1) * .3); }
+        const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b; n.loop = true; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; g.gain.value = .16; n.connect(f).connect(g).connect(out); n.start(); kapan = ac.currentTime + 1.4;
+      }
+      if (!ac) return; clearInterval(jam);
+      if (ya) { ac.resume(); kapan = Math.max(kapan, ac.currentTime + .1); isi(); jam = setInterval(isi, 300); } else ac.suspend();
+    } catch { bunyi = false; $('suara').setAttribute('aria-pressed', false); }
+  };
+  $('suara').onclick = () => suara(!bunyi);
+  let jeda = false;
+  document.addEventListener('visibilitychange', () => { if (document.hidden && bunyi) { jeda = true; suara(false); } else if (!document.hidden && jeda) { jeda = false; suara(true); } });
+  $('taman').inert = $('lanjut').inert = true;
+  $('masuk').onclick = () => { $('gapura').classList.add('masuk'); $('gapura').inert = true; $('taman').inert = $('lanjut').inert = false; document.body.classList.remove('diam'); suara(true); };
+
+  /* ---------- Bagian setelah kolam ---------- */
+  {
+    const S = s => document.querySelector(s), semua = s => document.querySelectorAll(s), UMUM = q.get('mode') === 'umum';
+    if (tamu) { semua('.tamu').forEach(e => e.textContent = tamu); $('rnama').value = tamu; }
+    $('istana').src = 'data:image/svg+xml,' + encodeURIComponent(BANGUNAN.replace('%W%', 2048).replace('%H%', 512));
+    semua('[data-kolam]').forEach(b => b.onclick = () => scrollTo({top: $('taman').offsetHeight - H, behavior: 'instant'}));
+
+    const hari = new Date('2027-05-22T15:30:00+07:00');
+    const detak = () => {
+      const x = Math.max(0, Math.floor((hari - Date.now()) / 1000));
+      $('mh').textContent = Math.floor(x / 86400); $('mj').textContent = Math.floor(x / 3600) % 24; $('mm').textContent = Math.floor(x / 60) % 60; $('md').textContent = x % 60;
+      if (!x) { $('jm').textContent = 'Senja itu sudah tiba'; clearInterval(detik); }
+    };
+    const detik = setInterval(detak, 1000); detak();
+
+    const FOTO = [['galeri-2', 'Melihat hasil foto yang buram semua.'], ['poster', 'Menunggu bus, kali ini yang benar.'], ['galeri-3', 'Pegangan, supaya tidak salah jurusan lagi.'], ['galeri-1', 'Berdebat soal lukisan ini setengah jam.']];
+    const g = S('.geser'), lb = $('besar'); let ke = 0;
+    const lihat = i => { ke = (i + FOTO.length) % FOTO.length; const im = lb.querySelector('img'); im.src = `foto/${FOTO[ke][0]}.webp`; im.alt = lb.querySelector('figcaption').textContent = FOTO[ke][1]; };
+    FOTO.forEach(([f, k], i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.loading = 'lazy'; im.src = `foto/${f}.webp`; im.alt = k; b.append(im); b.onclick = () => { lihat(i); lb.showModal(); }; g.append(b); });
+    const langkah = a => g.scrollBy({left: a * (g.firstElementChild.offsetWidth + 16), behavior: DIAM ? 'auto' : 'smooth'});
+    $('kiri').onclick = () => langkah(-1); $('kanan').onclick = () => langkah(1);
+    $('fkiri').onclick = () => lihat(ke - 1); $('fkanan').onclick = () => lihat(ke + 1);
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lihat(ke - 1); if (e.key === 'ArrowRight') lihat(ke + 1); });
+
+    /* RSVP: demo, tersimpan di browser tamu saja. */
+    const KUNCI = 'taman-sari:rsvp', f = $('hadir'), pilihan = () => f.querySelector('[name=h]:checked').value;
+    const khusus = () => semua('.khusus').forEach(e => e.hidden = pilihan() !== 'ya');
+    const bukti = r => {
+      f.hidden = !!r; $('bukti').hidden = !r; if (!r) return;
+      $('bstatus').textContent = r.h === 'ya' ? 'Terima kasih, sampai jumpa di taman.' : 'Terima kasih sudah mengabari.';
+      $('bnama').textContent = r.n; $('brinci').textContent = r.h === 'ya' ? `${r.s.join(' dan ')}, ${r.j} orang. Sabtu, 22 Mei 2027.` : 'Tidak dapat hadir.';
+    };
+    if (UMUM) { f.hidden = true; $('kunci').hidden = false; $('tulis').hidden = true; }
+    else {
+      f.addEventListener('change', khusus);
+      f.addEventListener('submit', e => {
+        e.preventDefault(); const n = $('rnama').value.trim(), h = pilihan(), s = [...f.querySelectorAll('[name=sesi]:checked')].map(c => c.value);
+        const x = !n ? 'Isi nama dulu, ya.' : h === 'ya' && !s.length ? 'Pilih minimal satu acara yang dihadiri.' : '';
+        $('rgalat').textContent = x; $('rgalat').hidden = !x; if (x) { if (!n) $('rnama').focus(); return; }
+        const r = {n, h, s, j: $('rjumlah').value}; try { localStorage.setItem(KUNCI, JSON.stringify(r)); } catch {}
+        bukti(r); $('bukti').focus();
+      });
+      $('ubah').onclick = () => { bukti(null); $('rnama').focus(); };
+      let r = null; try { r = JSON.parse(localStorage.getItem(KUNCI)); } catch {}
+      if (r) { $('rnama').value = r.n; f.querySelector(`[name=h][value=${r.h === 'ya' ? 'ya' : 'tidak'}]`).checked = true; f.querySelectorAll('[name=sesi]').forEach(c => c.checked = r.s.includes(c.value)); $('rjumlah').value = r.j; khusus(); bukti(r); }
+    }
+
+    semua('[data-salin]').forEach(b => {
+      const asli = b.textContent;
+      b.onclick = async () => {
+        let ok = true;
+        try { await navigator.clipboard.writeText(b.dataset.salin); }
+        catch { const t = document.createElement('textarea'); t.value = b.dataset.salin; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); b.focus(); }
+        b.textContent = ok ? 'Tersalin' : 'Tekan lama untuk menyalin'; setTimeout(() => b.textContent = asli, 1800);
+      };
+    });
+  }
+}
+</script>
+</body>
+</html>

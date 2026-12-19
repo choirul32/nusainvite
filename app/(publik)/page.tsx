@@ -101,6 +101,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Wayang bergerak', 'Gamelan slendro', 'Pasaran Jawa'],
   },
   {
+    kode: 'taman-sari',
+    nama: 'Taman Sari',
+    deskripsi: 'Masuk lewat gapura ke kolam keraton saat senja. Setiap doa tamu menjadi lilin yang mengapung di air.',
+    gambar: '/preview/taman-sari.png',
+    demo: '/taman-sari',
+    orientasi: 'Portrait',
+    ciri: ['Pantulan air', 'Lilin doa', 'Senja ke malam'],
+  },
+  {
     kode: 'jawa',
     nama: 'Jawa Klasik',
     deskripsi: 'Nuansa keraton: foto sampul di dalam gunungan, joglo dan pegunungan, foto mempelai berbingkai lengkung. Marun, krem, dan emas.',
