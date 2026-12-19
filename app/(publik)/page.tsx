@@ -92,6 +92,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Judul di belakang foto', 'Sampul dibalik', 'RSVP per sesi'],
   },
   {
+    kode: 'pagelaran-wayang',
+    nama: 'Pagelaran Wayang',
+    deskripsi: 'Lampu blencong dinyalakan, gunungan menyibak, lalu kisah kalian dimainkan dua wayang sampai ke pendopo berlentera.',
+    gambar: '/preview/pagelaran-wayang.png',
+    demo: '/pagelaran-wayang',
+    orientasi: 'Portrait',
+    ciri: ['Wayang bergerak', 'Gamelan slendro', 'Pasaran Jawa'],
+  },
+  {
     kode: 'jawa',
     nama: 'Jawa Klasik',
     deskripsi: 'Nuansa keraton: foto sampul di dalam gunungan, joglo dan pegunungan, foto mempelai berbingkai lengkung. Marun, krem, dan emas.',

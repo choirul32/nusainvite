@@ -32,6 +32,7 @@ export default function configFase(phase: string): NextConfig {
         { source: '/peta-petualangan', destination: '/peta-petualangan/index.html', permanent: false },
         { source: '/diorama-kertas', destination: '/diorama-kertas/index.html', permanent: false },
         { source: '/sampul-majalah', destination: '/sampul-majalah/index.html', permanent: false },
+        { source: '/pagelaran-wayang', destination: '/pagelaran-wayang/index.html', permanent: false },
       ];
     },
     // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
