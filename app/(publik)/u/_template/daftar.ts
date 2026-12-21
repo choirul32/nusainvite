@@ -11,5 +11,6 @@ import './bunga.tsx';
 import './jawa.tsx';
 import './tiket-konser.tsx';
 import './surat-cinta.tsx';
+import './cat-air.tsx';
 
 export {};

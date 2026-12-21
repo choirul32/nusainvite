@@ -54,7 +54,7 @@ test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013'
   const rows = await db.query<{ kode: string; urutan: number }>(
     `select kode, urutan from templates where aktif order by urutan, id`,
   );
-  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta']);
+  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta', 'cat-air']);
   assert.equal(Number(rows[0].urutan), 0);
 });
 

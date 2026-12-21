@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -14,6 +14,11 @@ NEXT `surat-cinta` (port 2026-12-18, `app/(publik)/u/_template/surat-cinta/`, mi
 (tanpa salam/ayat; isi kutipan dari dasbor). Stiker pembuka selalu foto kotak (belum ada hapus latar saat upload).
 Sisa: uji POST RSVP/ucapan sukses ke Supabase, gyro iOS di perangkat asli, pembaca layar;
 musik belum merunduk saat efek suara (demo punya ducking).
+
+NEXT `cat-air` (2026-12-22, `app/(publik)/u/_template/cat-air.tsx` + `cat-air/`, demo `/demo/cat-air`):
+ornamen SVG + filter turbulensi, tanpa berkas gambar; bagian disusun ke bawah (gulir).
+Sudah dicek di 360px (bunga pojok tidak lagi menimpa teks). Sisa: jalankan migrasi 0025
+di produksi **setelah** kode ter-deploy; cek dengan foto sampul/mempelai/galeri asli.
 
 ## 1. Ide template
 
@@ -45,6 +50,38 @@ NEXT:
 - [ ] Isi `demo_url`/foto katalog untuk `jawa` (perintah admin bot).
 - [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
 - [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
+
+### `popup-jawa` — keputusan grill (2026-12-22), belum dibuat
+
+Referensi pasar: riungin.id/invitations. Mereka punya 21 tema biasa dan 28 "Undangan
+Pop-Up 3D" per adat. Pop-up mereka: amplop bertekstur (inisial, ornamen emas, tanggal),
+tombol "Buka undangan", lalu diorama ilustrasi cat air berlapis (sawah, pendopo, wayang,
+bunga depan) dan kartu nama/tanggal. Isinya satu layar saja, tanpa RSVP/ucapan. Tema
+biasa mereka (mis. "Little Us") berisi 10 bagian standar, interaksinya setara template kita.
+**Celah:** gabungkan pembuka pop-up 3D dengan undangan lengkap yang interaktif.
+Yang ditiru hanya mekanik dan gaya. Ilustrasi riungin tidak dipakai.
+
+Keputusan:
+- Cakupan: demo HTML mandiri dulu (§4–§5), port ke produksi di task terpisah.
+- Adat: Jawa. Gaya: lukisan cat air hangat (krem-hijau, sawah, pendopo, kamboja).
+- Pembuka: amplop "Kepada Yth. <nama>" (`?to=`), lalu segel lilin diketuk/ditarik, tutup
+  amplop flip 3D, kartu naik, dan diorama mengembang lapis demi lapis seperti buku pop-up.
+- Isi: tiap bagian jadi halaman pop-up yang terbuka saat di-scroll: mempelai + orang tua,
+  akad & resepsi + hitung mundur, galeri (polaroid terselip di diorama), kisah cinta (timeline).
+- Ucapan tamu: bunga kamboja yang jatuh dan menempel di diorama, diketuk untuk membuka kartu.
+- RSVP dan kado interaktif: animasi stempel saat RSVP, amplop digital membuka saat diketuk,
+  salin rekening.
+- Audio: gamelan lembut setelah amplop dibuka, SFX kertas/segel, getar halus, tombol bisu.
+- Tidak dipakai: parallax gyroscope, mini game/kuis.
+- Ilustrasi: lapisan transparan di-generate lewat skill `sprite-gen` (latar langit/gunung,
+  sawah, pendopo, tokoh/wayang, bunga depan), lalu dirapikan.
+- Performa: muatan awal ≤ 1,5 MB, lapisan WebP ≤ 200 KB, musik dimuat setelah amplop
+  dibuka, `prefers-reduced-motion` dihormati.
+
+NEXT:
+- [ ] Susun daftar lapisan dan prompt ilustrasi, minta persetujuan, lalu generate lewat `sprite-gen`.
+- [ ] Bangun demo `public/popup-jawa/index.html` sesuai checklist §4.
+- [ ] Review di HP 360px, lalu port ke `app/u/_template/` (+ migrasi katalog).
 
 ### Tiga rekomendasi
 
