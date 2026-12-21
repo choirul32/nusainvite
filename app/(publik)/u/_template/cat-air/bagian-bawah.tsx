@@ -10,6 +10,7 @@ export function Galeri({ p }: { p: UndanganProps }) {
       <div className="ca-galeri">
         {(p.acara.galeri ?? []).map((_, i) => (
           <figure key={i} className="ca-foto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.tautan.foto('galeri', i)} alt={ket[i] || `Foto ${i + 1}`} loading="lazy" />
             {ket[i] ? <figcaption className="ca-label">{ket[i]}</figcaption> : null}
           </figure>
@@ -35,6 +36,7 @@ export function Amplop({ p }: { p: UndanganProps }) {
       {p.acara.qrisPath ? (
         <div className="ca-qris">
           <div className="ca-label">QRIS</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.tautan.foto('qris')} alt="Kode QRIS" loading="lazy" />
         </div>
       ) : null}
@@ -95,6 +97,7 @@ export function Rsvp({ p }: { p: UndanganProps }) {
       {p.tamu?.qrUrl ? (
         <div className="ca-qr">
           <div className="ca-label">Tunjukkan saat masuk</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.tamu.qrUrl} alt="Kode QR tamu" width={140} height={140} />
         </div>
       ) : null}

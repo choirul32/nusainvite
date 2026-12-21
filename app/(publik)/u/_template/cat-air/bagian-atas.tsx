@@ -19,6 +19,7 @@ export function Cover({ p }: { p: UndanganProps }) {
         <span className="ca-noda" aria-hidden />
         <div className="ca-lengkung ca-lengkung-besar">
           {p.acara.fotoSampul ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img src={p.tautan.foto('sampul')} alt={`${n1} dan ${n2}`} />
           ) : (
             <span className="ca-monogram" aria-hidden>{n1.charAt(0)}&amp;{n2.charAt(0)}</span>
@@ -60,6 +61,7 @@ export function Mempelai({ p }: { p: UndanganProps }) {
           <div className="ca-orang" key={o.slot}>
             <div className="ca-lengkung">
               {o.ada ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={p.tautan.foto(o.slot)} alt={o.profil.nama || o.cadangan || 'Mempelai'} loading="lazy" />
               ) : (
                 <Inisial nama={o.cadangan || o.profil.nama} />
