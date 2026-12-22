@@ -21,6 +21,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1rem/1.65 Jakarta,system-ui,sans-serif;overflow-x:hidden}
 body.terkunci{overflow:hidden;height:100svh}
 img{max-width:100%;height:auto;display:block}
@@ -108,7 +109,7 @@ h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.1;mar
 main{padding:28px 16px 40px;display:grid;gap:56px;justify-items:center}
 .lipat{width:min(100%,440px);perspective:1400px}
 .halaman{position:relative;background:var(--serat),linear-gradient(175deg,#fbf4e6,var(--kertas) 60%,var(--kertas2));border-radius:4px;padding:34px 22px 30px;
-  box-shadow:var(--bayang);transform-origin:50% 0;transform:rotateX(-72deg) translateY(30px);opacity:0;
+  box-shadow:var(--bayang);overflow:clip;transform-origin:50% 0;transform:rotateX(-72deg) translateY(30px);opacity:0;
   transition:transform 1s var(--pegas),opacity .45s ease}
 .halaman::before{content:"";position:absolute;inset:8px;border:1px solid rgba(176,138,69,.35);border-radius:2px;pointer-events:none}
 .halaman::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(rgba(90,70,30,.12),transparent);border-radius:4px 4px 0 0;pointer-events:none}
@@ -214,7 +215,8 @@ legend{font-weight:600;font-size:.86rem;padding:0 6px}
 .pilih input:checked+span{background:var(--sage2);color:#fbf4e6;border-color:var(--sage2)}
 .pilih input:focus-visible+span{outline:2px solid var(--terakota);outline-offset:2px}
 .wadah-rsvp{position:relative}
-.stempel{position:absolute;right:-6px;top:-18px;width:150px;z-index:5;opacity:0;pointer-events:none;color:var(--terakota);transform:scale(2.6) rotate(-30deg)}
+.stempel{position:absolute;right:-6px;top:-18px;width:150px;z-index:5;opacity:0;visibility:hidden;pointer-events:none;color:var(--terakota);transform:rotate(-14deg)}
+.stempel.cap,.stempel.tetap{visibility:visible}
 .stempel.cap{animation:cap .55s cubic-bezier(.5,0,.7,1.4) forwards}
 .stempel.tetap{opacity:.9;transform:rotate(-14deg)}
 @keyframes cap{0%{opacity:0;transform:scale(2.6) rotate(-30deg)}70%{opacity:1;transform:scale(.92) rotate(-14deg)}100%{opacity:.9;transform:scale(1) rotate(-14deg)}}
