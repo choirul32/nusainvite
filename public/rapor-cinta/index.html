@@ -126,7 +126,7 @@
     .kartu-siswa:nth-child(1) { transform: rotate(-1.2deg); }
     .kartu-siswa:nth-child(2) { transform: rotate(1deg); }
     .geser { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 3px; background: var(--kertas-2); touch-action: pan-y; }
-    .geser svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .geser img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .geser .dulu { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); filter: sepia(.55) saturate(.8) contrast(.95); }
     .geser .garis-geser { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); transform: translateX(-50%); pointer-events: none; }
     .geser .garis-geser::after {
@@ -143,8 +143,8 @@
 
     /* ---------- tebak siapa ---------- */
     .tebak { text-align: center; }
-    .bingkai-tebak { position: relative; width: 210px; margin: 10px auto 16px; background: #fff; padding: 10px 10px 34px; box-shadow: var(--bayang); transform: rotate(-2deg); }
-    .bingkai-tebak svg { width: 100%; aspect-ratio: 1; filter: sepia(.5); }
+    .bingkai-tebak { position: relative; width: 190px; margin: 10px auto 16px; background: #fff; padding: 10px 10px 34px; box-shadow: var(--bayang); transform: rotate(-2deg); }
+    .bingkai-tebak img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; filter: sepia(.5); }
     .bingkai-tebak .ket { position: absolute; bottom: 7px; left: 0; right: 0; font-family: 'Kalam', cursive; font-size: 17px; }
     .pilihan { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .cap {
@@ -178,7 +178,7 @@
     .belakang { transform: rotateY(180deg); background-color: var(--kertas-2); }
     .muka .kelas { font-family: 'Mono', monospace; font-size: 12px; letter-spacing: .1em; color: var(--merah); }
     .muka h3 { font-size: 26px; color: var(--pulpen); margin: 2px 0 10px; }
-    .muka svg { width: 100%; height: 44%; margin-bottom: 10px; }
+    .muka img { width: 100%; height: 44%; object-fit: contain; margin-bottom: 10px; }
     .muka p { font-size: 18px; line-height: 28px; }
     .muka .no { position: absolute; bottom: 10px; right: 16px; font-family: 'Mono', monospace; font-size: 12px; color: var(--tinta-2); }
     .kendali-buku { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -214,11 +214,12 @@
     .galeri { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
     .foto { position: relative; background: #fff; padding: 7px 7px 22px; box-shadow: var(--bayang); border: 0; }
     .foto:nth-child(odd) { transform: rotate(-2deg); } .foto:nth-child(even) { transform: rotate(1.8deg); }
-    .foto svg { width: 100%; aspect-ratio: 1; }
+    .foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
     .foto span { position: absolute; bottom: 2px; left: 0; right: 0; font-family: 'Kalam', cursive; font-size: 14px; text-align: center; }
     #lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(20,25,35,.86); display: none; place-items: center; padding: 20px; }
     #lightbox.buka { display: grid; }
     #lightbox .isi { background: #fff; padding: 12px 12px 38px; width: min(92vw, 460px); position: relative; transform: rotate(-1deg); }
+    #lightbox .isi img { width: 100%; height: auto; }
     #lightbox .isi span { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: 'Kalam', cursive; font-size: 19px; }
     #lightbox .tutup { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; font-size: 22px; }
 
@@ -256,7 +257,7 @@
       position: absolute; width: 64px; height: 64px; transform: translate(-50%,-50%) rotate(var(--r, 0deg)); border: 0; background: none; padding: 0;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)); transition: transform .15s;
     }
-    .stiker svg { width: 100%; height: 100%; }
+    .stiker svg, .stiker img { width: 100%; height: 100%; object-fit: contain; }
     .stiker:hover { transform: translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.1); }
     .stiker.baru { cursor: grab; animation: goyang 1s ease-in-out infinite; z-index: 5; }
     .stiker.baru.seret { cursor: grabbing; animation: none; transform: translate(-50%,-50%) scale(1.18); }
@@ -268,12 +269,13 @@
     .gelembung b { font-family: 'Kalam', cursive; display: block; color: var(--pulpen); }
     .pilih-stiker { display: flex; gap: 8px; flex-wrap: wrap; }
     .pilih-stiker button { width: 52px; height: 52px; border: 2px solid transparent; border-radius: 10px; background: #fff; padding: 4px; }
+    .pilih-stiker button img { width: 100%; height: 100%; object-fit: contain; }
     .pilih-stiker button[aria-pressed=true] { border-color: var(--tinta); background: var(--stabilo); }
     .bar-tempel { display: none; gap: 10px; align-items: center; justify-content: space-between; background: var(--stabilo); border: 2px solid var(--tinta); border-radius: 10px; padding: 8px 12px; font-size: 16px; }
     .bar-tempel.tampil { display: flex; }
     .daftar-ucapan { list-style: none; display: grid; gap: 10px; margin-top: 16px; max-height: 320px; overflow: auto; }
     .daftar-ucapan li { background: #fff; border-radius: 6px; padding: 8px 12px; box-shadow: var(--bayang); font-size: 17px; display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; }
-    .daftar-ucapan li svg { width: 36px; height: 36px; }
+    .daftar-ucapan li svg, .daftar-ucapan li img { width: 36px; height: 36px; object-fit: contain; }
     .daftar-ucapan b { font-family: 'Kalam', cursive; color: var(--pulpen); }
 
     /* ---------- celengan ---------- */
@@ -310,109 +312,10 @@
 </head>
 <body class="terkunci">
 
-<!-- ================= Ilustrasi (SVG buatan sendiri, bebas lisensi) ================= -->
+<!-- Stiker "100" tetap SVG; ilustrasi lain berupa WebP di gambar/ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- anak perempuan -->
-    <symbol id="anak-p" viewBox="0 0 200 250">
-      <rect width="200" height="250" fill="#f6e7c8"/>
-      <circle cx="40" cy="40" r="22" fill="#ffd45c" opacity=".7"/>
-      <path d="M0 200 Q60 180 100 195 T200 190 V250 H0Z" fill="#9cc98a"/>
-      <path d="M58 250 Q60 170 100 165 Q140 170 142 250Z" fill="#e86a7a"/>
-      <path d="M78 170 L100 192 L122 170" fill="none" stroke="#fff" stroke-width="5"/>
-      <circle cx="100" cy="118" r="44" fill="#f2c6a0"/>
-      <path d="M54 118 Q52 66 100 66 Q148 66 146 118 Q140 92 100 90 Q62 92 54 118Z" fill="#3b2a22"/>
-      <circle cx="52" cy="112" r="14" fill="#3b2a22"/><circle cx="148" cy="112" r="14" fill="#3b2a22"/>
-      <circle cx="44" cy="102" r="7" fill="#e86a7a"/><circle cx="156" cy="102" r="7" fill="#e86a7a"/>
-      <circle cx="84" cy="120" r="5" fill="#2a1d18"/><circle cx="116" cy="120" r="5" fill="#2a1d18"/>
-      <circle cx="76" cy="134" r="7" fill="#f09a9a" opacity=".6"/><circle cx="124" cy="134" r="7" fill="#f09a9a" opacity=".6"/>
-      <path d="M88 140 Q100 152 112 140" fill="none" stroke="#2a1d18" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-    <!-- anak laki-laki -->
-    <symbol id="anak-l" viewBox="0 0 200 250">
-      <rect width="200" height="250" fill="#dfe9f2"/>
-      <path d="M150 30 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2Z" fill="#ffd45c" opacity=".8"/>
-      <path d="M0 205 Q80 190 200 205 V250 H0Z" fill="#c9b48a"/>
-      <path d="M56 250 Q58 172 100 167 Q142 172 144 250Z" fill="#fff"/>
-      <path d="M56 222 H144 V250 H56Z" fill="#b8312f"/>
-      <path d="M90 168 L100 186 L110 168" fill="#b8312f"/>
-      <circle cx="100" cy="120" r="43" fill="#e2b48c"/>
-      <path d="M57 116 Q56 72 100 70 Q144 72 143 112 Q128 96 110 98 Q118 88 104 86 Q92 98 60 108Z" fill="#241a15"/>
-      <circle cx="84" cy="122" r="5" fill="#241a15"/><circle cx="116" cy="122" r="5" fill="#241a15"/>
-      <path d="M86 142 Q100 150 114 140" fill="none" stroke="#241a15" stroke-width="4" stroke-linecap="round"/>
-      <path d="M118 140 l6 -3" stroke="#241a15" stroke-width="3" stroke-linecap="round"/>
-    </symbol>
-    <!-- perempuan dewasa -->
-    <symbol id="dewasa-p" viewBox="0 0 200 250">
-      <rect width="200" height="250" fill="#f3e2e2"/>
-      <path d="M30 60 q10 -20 20 0 q10 -20 20 0 q-10 20 -20 30 q-10 -10 -20 -30Z" fill="#e86a7a" opacity=".35"/>
-      <path d="M40 250 Q44 168 100 160 Q156 168 160 250Z" fill="#f7f3ea"/>
-      <path d="M70 250 Q80 200 100 196 Q120 200 130 250Z" fill="#e9dccb"/>
-      <rect x="90" y="140" width="20" height="26" fill="#ebbd98"/>
-      <ellipse cx="100" cy="104" rx="36" ry="42" fill="#efc4a0"/>
-      <path d="M60 116 Q54 52 100 54 Q146 52 140 116 Q138 168 150 186 Q122 176 132 104 Q118 80 92 82 Q70 96 68 104 Q74 176 50 186 Q62 168 60 116Z" fill="#3b2a22"/>
-      <path d="M86 108 q5 -4 10 0 M104 108 q5 -4 10 0" fill="none" stroke="#2a1d18" stroke-width="3" stroke-linecap="round"/>
-      <path d="M90 126 Q100 134 110 126" fill="none" stroke="#b44a55" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="80" cy="118" r="6" fill="#f09a9a" opacity=".45"/><circle cx="120" cy="118" r="6" fill="#f09a9a" opacity=".45"/>
-    </symbol>
-    <!-- laki-laki dewasa -->
-    <symbol id="dewasa-l" viewBox="0 0 200 250">
-      <rect width="200" height="250" fill="#e2e8ee"/>
-      <path d="M36 250 Q40 170 100 162 Q160 170 164 250Z" fill="#2c3e57"/>
-      <path d="M84 166 L100 204 L116 166 Z" fill="#fff"/>
-      <path d="M96 176 L100 186 L104 176 L100 172Z M98 186 L100 214 L102 186Z" fill="#b8312f"/>
-      <rect x="89" y="138" width="22" height="28" fill="#dcab82"/>
-      <ellipse cx="100" cy="102" rx="37" ry="42" fill="#e2b48c"/>
-      <path d="M62 100 Q58 54 102 56 Q144 58 138 98 Q132 76 112 78 Q96 70 80 80 Q66 86 62 100Z" fill="#241a15"/>
-      <path d="M84 104 h10 M106 104 h10" stroke="#241a15" stroke-width="4" stroke-linecap="round"/>
-      <path d="M88 124 Q100 132 112 124" fill="none" stroke="#241a15" stroke-width="3.5" stroke-linecap="round"/>
-    </symbol>
-    <!-- pemandangan galeri -->
-    <symbol id="adegan-sekolah" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#cfe4f1"/><rect y="140" width="200" height="60" fill="#9cc98a"/>
-      <path d="M40 140 V80 L100 46 L160 80 V140Z" fill="#f4e3c3"/><path d="M30 84 L100 42 L170 84" fill="none" stroke="#b8312f" stroke-width="9"/>
-      <rect x="88" y="104" width="24" height="36" fill="#7a5233"/><rect x="54" y="94" width="20" height="18" fill="#7fb1d6"/><rect x="126" y="94" width="20" height="18" fill="#7fb1d6"/>
-      <line x1="100" y1="46" x2="100" y2="20" stroke="#555" stroke-width="2"/><path d="M100 20 h18 v6 h-18Z" fill="#b8312f"/><path d="M100 26 h18 v6 h-18Z" fill="#fff"/>
-    </symbol>
-    <symbol id="adegan-layang" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#ffe9b8"/><circle cx="160" cy="44" r="20" fill="#ffc94a"/>
-      <path d="M0 160 Q100 140 200 162 V200 H0Z" fill="#a9cf8f"/>
-      <path d="M70 40 L100 70 L70 110 L40 70Z" fill="#e86a7a"/><path d="M70 40 V110 M40 70 H100" stroke="#fff" stroke-width="3"/>
-      <path d="M70 110 Q80 140 120 150 T150 170" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <path d="M70 110 l-6 10 8 2 -6 10" fill="none" stroke="#1f4fa3" stroke-width="3"/>
-    </symbol>
-    <symbol id="adegan-sepeda" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#f2dcd2"/><rect y="150" width="200" height="50" fill="#c9b48a"/>
-      <circle cx="62" cy="140" r="26" fill="none" stroke="#23324a" stroke-width="5"/><circle cx="142" cy="140" r="26" fill="none" stroke="#23324a" stroke-width="5"/>
-      <path d="M62 140 L92 96 L130 96 L142 140 M92 96 L106 140 L130 96 M88 86 h14 M130 96 l6 -18 h12" fill="none" stroke="#1f4fa3" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M140 60 q8 -14 16 0 q8 -14 16 0 q-8 14 -16 22 q-8 -8 -16 -22Z" fill="#e86a7a"/>
-    </symbol>
-    <symbol id="adegan-kantin" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#fdf1d6"/>
-      <rect x="20" y="120" width="160" height="12" fill="#a0683e"/><rect x="34" y="132" width="8" height="50" fill="#a0683e"/><rect x="158" y="132" width="8" height="50" fill="#a0683e"/>
-      <path d="M60 120 Q60 92 86 92 H96 Q122 92 122 120Z" fill="#fff" stroke="#23324a" stroke-width="3"/>
-      <path d="M70 92 Q74 74 70 60 M86 92 Q90 72 86 56 M102 92 Q106 74 102 60" fill="none" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>
-      <rect x="132" y="86" width="22" height="34" rx="4" fill="#f4a3b4" stroke="#23324a" stroke-width="3"/><line x1="146" y1="86" x2="152" y2="66" stroke="#3f8f5b" stroke-width="4"/>
-    </symbol>
-    <symbol id="adegan-wisuda" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#e4e0f2"/>
-      <path d="M100 50 L170 78 L100 106 L30 78Z" fill="#23324a"/><path d="M60 92 V122 Q100 142 140 122 V92 L100 106Z" fill="#33476a"/>
-      <path d="M170 78 V122" stroke="#d9a520" stroke-width="4"/><circle cx="170" cy="126" r="6" fill="#d9a520"/>
-      <path d="M40 160 h120" stroke="#b8312f" stroke-width="10" stroke-linecap="round"/><circle cx="40" cy="160" r="9" fill="#f1e6c8"/><circle cx="160" cy="160" r="9" fill="#f1e6c8"/>
-    </symbol>
-    <symbol id="adegan-cincin" viewBox="0 0 200 200">
-      <rect width="200" height="200" fill="#fbe3e3"/>
-      <circle cx="84" cy="112" r="34" fill="none" stroke="#d9a520" stroke-width="10"/><circle cx="120" cy="112" r="34" fill="none" stroke="#e6bf55" stroke-width="10"/>
-      <path d="M120 70 l10 -14 h-20Z" fill="#bfe3f2" stroke="#7fb1d6" stroke-width="2"/>
-      <path d="M40 46 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#ffd45c"/>
-    </symbol>
-    <!-- stiker -->
-    <symbol id="st-bintang" viewBox="0 0 64 64"><path d="M32 4 l8.6 17.5 19.4 2.8 -14 13.6 3.3 19.3 L32 48.1 14.7 57.2 18 37.9 4 24.3 l19.4 -2.8Z" fill="#ffd45c" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"/><circle cx="25" cy="30" r="2.5" fill="#23324a"/><circle cx="39" cy="30" r="2.5" fill="#23324a"/><path d="M27 37 q5 4 10 0" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round"/></symbol>
-    <symbol id="st-hati" viewBox="0 0 64 64"><path d="M32 56 C8 40 4 26 12 16 C20 7 30 11 32 19 C34 11 44 7 52 16 C60 26 56 40 32 56Z" fill="#e86a7a" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"/><path d="M18 22 q3 -5 8 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol>
-    <symbol id="st-senyum" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ffc94a" stroke="#fff" stroke-width="5" paint-order="stroke"/><circle cx="24" cy="27" r="3" fill="#23324a"/><circle cx="40" cy="27" r="3" fill="#23324a"/><path d="M20 37 q12 12 24 0" fill="none" stroke="#23324a" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="st-seratus" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="28" ry="22" fill="#fff" stroke="#c8323a" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="24" fill="#c8323a">100</text><path d="M12 48 q20 8 40 0" fill="none" stroke="#c8323a" stroke-width="2.5"/></symbol>
-    <symbol id="st-pensil" viewBox="0 0 64 64"><g transform="rotate(-40 32 32)" stroke="#fff" stroke-width="4" paint-order="stroke"><rect x="10" y="24" width="36" height="16" fill="#ffd45c"/><rect x="4" y="24" width="8" height="16" fill="#f4a3b4"/><path d="M46 24 L60 32 L46 40Z" fill="#f1d3a8"/><path d="M55 29 L60 32 L55 35Z" fill="#23324a" stroke="none"/></g></symbol>
-    <symbol id="st-pesawat" viewBox="0 0 64 64"><path d="M4 30 L60 8 L44 56 L30 38Z" fill="#fff" stroke="#1f4fa3" stroke-width="3" stroke-linejoin="round"/><path d="M60 8 L30 38 L28 52 L36 42" fill="#dbe5f2" stroke="#1f4fa3" stroke-width="3" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -447,8 +350,8 @@
     <div class="siswa">
       <article class="kartu-siswa">
         <div class="geser" style="--x:55%">
-          <svg viewBox="0 0 200 250" class="sekarang" role="img" aria-label="Ayu sekarang"><use href="#dewasa-p"/></svg>
-          <svg viewBox="0 0 200 250" class="dulu" role="img" aria-label="Ayu waktu kecil"><use href="#anak-p"/></svg>
+          <img src="gambar/dewasa-p.webp" class="sekarang" alt="Ayu sekarang" width="480" height="600">
+          <img src="gambar/anak-p.webp" class="dulu" alt="Ayu waktu kecil" width="480" height="600">
           <span class="tag k">dulu · 1999</span><span class="tag n">sekarang</span>
           <div class="garis-geser"></div>
           <input type="range" min="0" max="100" value="55" aria-label="Geser untuk membandingkan foto Ayu dulu dan sekarang" />
@@ -458,8 +361,8 @@
       </article>
       <article class="kartu-siswa">
         <div class="geser" style="--x:45%">
-          <svg viewBox="0 0 200 250" class="sekarang" role="img" aria-label="Bima sekarang"><use href="#dewasa-l"/></svg>
-          <svg viewBox="0 0 200 250" class="dulu" role="img" aria-label="Bima waktu kecil"><use href="#anak-l"/></svg>
+          <img src="gambar/dewasa-l.webp" class="sekarang" alt="Bima sekarang" width="480" height="600">
+          <img src="gambar/anak-l.webp" class="dulu" alt="Bima waktu kecil" width="480" height="600">
           <span class="tag k">dulu · 1998</span><span class="tag n">sekarang</span>
           <div class="garis-geser"></div>
           <input type="range" min="0" max="100" value="45" aria-label="Geser untuk membandingkan foto Bima dulu dan sekarang" />
@@ -485,7 +388,7 @@
     <h2 id="h-tebak">Tebak, ini <span class="stabilo">siapa</span>?</h2>
     <div id="kuis">
       <div class="bingkai-tebak">
-        <svg viewBox="0 0 200 250" role="img" id="foto-tebak" aria-label="Foto masa kecil"><use href="#anak-p"/></svg>
+        <img src="gambar/anak-p.webp" id="foto-tebak" alt="Foto masa kecil" width="480" height="600">
         <div class="ket" id="ket-tebak">Soal 1 dari 3</div>
         <div class="cap" id="cap" aria-live="polite"></div>
       </div>
@@ -510,27 +413,27 @@
     <div class="buku" id="buku" aria-live="polite">
       <div class="lembar"><div class="muka">
         <div class="kelas">BAB 1 · KELAS 2 SD</div><h3>Teman sebangku</h3>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-sekolah"/></svg>
+        <img src="gambar/adegan-sekolah.webp" alt="" width="600" height="600" loading="lazy">
         <p>Guru menaruh kami di bangku yang sama. Hari pertama sudah rebutan penghapus bergambar.</p>
         <span class="no">1</span></div><div class="belakang"></div></div>
       <div class="lembar"><div class="muka">
         <div class="kelas">BAB 2 · LIBURAN</div><h3>Layangan putus</h3>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-layang"/></svg>
+        <img src="gambar/adegan-layang.webp" alt="" width="600" height="600" loading="lazy">
         <p>Bima mengejar layangan Ayu sampai ke sawah. Pulangnya dimarahi karena celana penuh lumpur.</p>
         <span class="no">2</span></div><div class="belakang"></div></div>
       <div class="lembar"><div class="muka">
         <div class="kelas">BAB 3 · SMP</div><h3>Berpisah sekolah</h3>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-sepeda"/></svg>
+        <img src="gambar/adegan-sepeda.webp" alt="" width="600" height="600" loading="lazy">
         <p>Pindah kota, beda sekolah. Satu-satunya kabar datang dari surat yang jarang dibalas.</p>
         <span class="no">3</span></div><div class="belakang"></div></div>
       <div class="lembar"><div class="muka">
         <div class="kelas">BAB 4 · 2023</div><h3>Reuni kelas</h3>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-kantin"/></svg>
+        <img src="gambar/adegan-kantin.webp" alt="" width="600" height="600" loading="lazy">
         <p>Dua puluh tahun kemudian, kursi di sebelah Ayu kosong. Bima duduk di sana lagi, kali ini tanpa rebutan.</p>
         <span class="no">4</span></div><div class="belakang"></div></div>
       <div class="lembar"><div class="muka">
         <div class="kelas">BAB 5 · 2026</div><h3>Ujian akhir</h3>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-cincin"/></svg>
+        <img src="gambar/adegan-cincin.webp" alt="" width="600" height="600" loading="lazy">
         <p>Bima melamar dengan foto kelas 2 SD di tangan. Jawabannya: lulus dengan nilai sempurna.</p>
         <span class="no">5</span></div><div class="belakang"></div></div>
     </div>
@@ -588,12 +491,12 @@
     <span class="label-bab">Halaman 3 · Kenang-kenangan</span>
     <h2 id="h-galeri">Ditempel di <span class="stabilo">buku tulis</span></h2>
     <div class="galeri" id="galeri">
-      <button class="foto" data-ket="Halaman sekolah"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-sekolah"/></svg><span>sekolah kita</span></button>
-      <button class="foto" data-ket="Musim layangan"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-layang"/></svg><span>musim layangan</span></button>
-      <button class="foto" data-ket="Sepeda pertama"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-sepeda"/></svg><span>sepeda pertama</span></button>
-      <button class="foto" data-ket="Kantin langganan"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-kantin"/></svg><span>kantin langganan</span></button>
-      <button class="foto" data-ket="Wisuda"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-wisuda"/></svg><span>wisuda</span></button>
-      <button class="foto" data-ket="Hari lamaran"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#adegan-cincin"/></svg><span>hari lamaran</span></button>
+      <button class="foto" data-ket="Halaman sekolah"><img src="gambar/adegan-sekolah.webp" alt="" width="600" height="600" loading="lazy"><span>sekolah kita</span></button>
+      <button class="foto" data-ket="Musim layangan"><img src="gambar/adegan-layang.webp" alt="" width="600" height="600" loading="lazy"><span>musim layangan</span></button>
+      <button class="foto" data-ket="Sepeda pertama"><img src="gambar/adegan-sepeda.webp" alt="" width="600" height="600" loading="lazy"><span>sepeda pertama</span></button>
+      <button class="foto" data-ket="Kantin langganan"><img src="gambar/adegan-kantin.webp" alt="" width="600" height="600" loading="lazy"><span>kantin langganan</span></button>
+      <button class="foto" data-ket="Wisuda"><img src="gambar/adegan-wisuda.webp" alt="" width="600" height="600" loading="lazy"><span>wisuda</span></button>
+      <button class="foto" data-ket="Hari lamaran"><img src="gambar/adegan-cincin.webp" alt="" width="600" height="600" loading="lazy"><span>hari lamaran</span></button>
     </div>
   </section>
 
@@ -692,7 +595,7 @@
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
   <button class="tutup" aria-label="Tutup">✕</button>
-  <div class="isi"><svg viewBox="0 0 200 200" aria-hidden="true"><use id="lb-use" href=""/></svg><span id="lb-ket"></span></div>
+  <div class="isi"><img id="lb-img" alt="" width="600" height="600"><span id="lb-ket"></span></div>
 </div>
 <button id="musik" aria-label="Putar atau jeda musik">♪</button>
 <div id="toast" role="status"></div>
@@ -731,14 +634,14 @@
 
   /* ---------- tebak siapa ---------- */
   const soal = [
-    { gbr: '#anak-p', teks: 'Lagi gaya di depan rumah, umur 5 tahun.', jawab: 'ayu' },
-    { gbr: '#anak-l', teks: 'Seragam merah putih, hari pertama sekolah.', jawab: 'bima' },
-    { gbr: '#anak-p', teks: 'Juara lomba makan kerupuk 17-an, 2002.', jawab: 'ayu' }
+    { gbr: 'gambar/anak-p.webp', teks: 'Lagi gaya di depan rumah, umur 5 tahun.', jawab: 'ayu' },
+    { gbr: 'gambar/anak-l.webp', teks: 'Seragam merah putih, hari pertama sekolah.', jawab: 'bima' },
+    { gbr: 'gambar/anak-p.webp', teks: 'Juara lomba makan kerupuk 17-an, 2002.', jawab: 'ayu' }
   ];
   let no = 0, benar = 0, kunci = false;
   const tampilSoal = () => {
     const s = soal[no];
-    $('#foto-tebak use').setAttribute('href', s.gbr);
+    $('#foto-tebak').src = s.gbr;
     $('#ket-tebak').textContent = `Soal ${no + 1} dari ${soal.length}`;
     $('#soal-teks').textContent = s.teks;
     $('#skor').textContent = `Benar: ${benar}`;
@@ -810,7 +713,7 @@
   /* ---------- galeri ---------- */
   const lb = $('#lightbox');
   $$('#galeri .foto').forEach((f) => f.addEventListener('click', () => {
-    $('#lb-use').setAttribute('href', $('use', f).getAttribute('href'));
+    $('#lb-img').src = $('img', f).getAttribute('src');
     $('#lb-ket').textContent = f.dataset.ket;
     lb.classList.add('buka'); $('.tutup', lb).focus();
   }));
@@ -843,7 +746,9 @@
 
   /* ---------- buku tamu stiker ---------- */
   const JENIS = ['bintang', 'hati', 'senyum', 'seratus', 'pensil', 'pesawat'];
-  const svgStiker = (j) => `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#st-${j}"/></svg>`;
+  const svgStiker = (j) => j === 'seratus'
+    ? '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#st-seratus"/></svg>'
+    : `<img src="gambar/st-${j}.webp" alt="" draggable="false">`;
   const contoh = [
     { nama: 'Ibu Retno', pesan: 'Dulu Ibu pisahkan karena ribut terus. Sekarang malah tidak bisa dipisahkan. Selamat, Nak!', jenis: 'seratus', x: 26, y: 24, r: -8 },
     { nama: 'Dimas', pesan: 'Akhirnya juga! Satu kelas sudah menebak dari kelas 2.', jenis: 'bintang', x: 72, y: 38, r: 10 },
