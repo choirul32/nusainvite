@@ -1,0 +1,43 @@
+/* Dasar template Diorama Kertas: font, palet, serat kertas, tombol, dan musik. Semua di bawah .dk-akar. */
+@font-face { font-family: 'DK Cormorant'; font-weight: 600; font-display: swap; src: url(/diorama-kertas/font/cormorant-600.woff2) format('woff2'); }
+@font-face { font-family: 'DK Cormorant'; font-weight: 700; font-display: swap; src: url(/diorama-kertas/font/cormorant-700.woff2) format('woff2'); }
+@font-face { font-family: 'DK Cormorant'; font-style: italic; font-weight: 500; font-display: swap; src: url(/diorama-kertas/font/cormorant-500-italic.woff2) format('woff2'); }
+@font-face { font-family: 'DK Jakarta'; font-weight: 400 700; font-display: swap; src: url(/diorama-kertas/font/plus-jakarta-sans.woff2) format('woff2'); }
+.dk-akar {
+  --luar: #2b231d; --krem: #fbf6ee; --krem-2: #f4eadc; --pasir: #e7d5be; --tanah: #c9a77f; --sage-tua: #56684f;
+  --terakota: #a4573e; --terakota-tua: #7d3f2c; --emas: #9a6f30; --tinta: #2b221c; --tinta-2: #645548; --garis: #e0cdb4;
+  --serif: 'DK Cormorant', Georgia, serif; --sans: 'DK Jakarta', system-ui, -apple-system, sans-serif;
+  position: relative; isolation: isolate; min-height: 100vh; text-align: left; background: var(--krem); color: var(--tinta);
+  font: 400 15px/1.65 var(--sans); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden; overflow-x: clip;
+}
+.dk-akar.dk-mati { height: 100vh; height: 100svh; overflow: hidden; }
+.dk-akar *, .dk-akar *::before, .dk-akar *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.dk-akar img, .dk-akar svg { display: block; }
+.dk-akar button { font: inherit; color: inherit; cursor: pointer; }
+.dk-akar fieldset { border: 0; min-width: 0; }
+.dk-akar p { overflow-wrap: anywhere; }
+.dk-akar :focus-visible { outline: 2px solid var(--terakota); outline-offset: 3px; border-radius: 6px; }
+.dk-akar [tabindex='-1']:focus { outline: none; }
+.dk-akar .dk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Serat kertas: satu lapisan statis di atas semuanya, tidak ikut bergerak */
+.dk-akar .dk-butir {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .15 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* tombol musik global */
+.dk-akar .dk-musik {
+  position: fixed; z-index: 70; top: max(14px, env(safe-area-inset-top)); right: max(14px, calc(50% - 226px));
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--garis);
+  background: rgba(251, 246, 238, .9); display: grid; place-items: center; box-shadow: 0 3px 0 rgba(120, 90, 60, .15);
+}
+.dk-akar .dk-musik svg { width: 20px; height: 20px; color: var(--terakota); }
+.dk-akar .dk-musik[aria-pressed="true"] svg { animation: dk-putar 4s linear infinite; }
+@keyframes dk-putar { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-akar *, .dk-akar *::before, .dk-akar *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .dk-akar .dk-muncul { opacity: 1; transform: none; }
+}

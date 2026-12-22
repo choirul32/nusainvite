@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -157,8 +157,24 @@ Keputusan port (grill 2026-12-22):
 - Catatan wali kelas = kutipan dasbor (kalimat netral bila kosong). Tombol bagikan dihapus; musik hanya dari dasbor.
 
 Dicek headless (320, 360, 390 px): undangan umum serta pratinjau dengan tamu, foto, galeri, dan seret stiker.
-- [ ] NEXT: deploy (migrasi 0029 otomatis lewat `vercel-build`), lalu cek tamu ber-token di HP (RSVP, stiker terkirim) dan iPhone.
-- [ ] Port berikutnya: `diorama-kertas` (ilustrasi sudah siap).
+- [x] Deploy 2026-12-23 (`/demo/rapor-cinta` 200).
+- [ ] NEXT: cek tamu ber-token di HP (RSVP, stiker terkirim) dan iPhone.
+
+### `diorama-kertas` — port dibuat (2026-12-23)
+
+Komponen `app/(publik)/u/_template/diorama-kertas.tsx` + folder `diorama-kertas/` (CSS di bawah `.dk-akar`),
+migrasi `0030_template_diorama_kertas.sql`, demo `/demo/diorama-kertas`. Data umum memakai `susun()` Pop-up Jawa.
+
+Keputusan port (grill 2026-12-23):
+- Kisah memakai ilustrasi bawaan bergiliran (kampus, senja, keluarga); momen terakhir selalu gerbang bunga.
+- Potret tanpa foto: ilustrasi kertas, jenisnya dari kata putra/putri di isian orang tua (sama dengan Rapor Cinta).
+- Giroskop hanya di HP yang tidak meminta izin sensor (Android); iPhone cukup usapan.
+- Musik dasbor, atau kotak musik sintesis bila kosong. Tombol bagikan dihapus; "Putar Ulang Pembuka" dipertahankan.
+- Adegan lorong dan bab tanpa data dilewati; nomor bab menyesuaikan.
+
+Dicek headless di build produksi (320x568, 360x740, 390x844): undangan umum serta pratinjau dengan tamu, foto, galeri,
+nama dan kutipan panjang. Giroskop belum diuji (tidak ada sensor di headless).
+- [ ] NEXT: cek tamu ber-token di HP Android (giroskop, RSVP, doa) dan kelancaran lorong di iPhone.
 
 ### Tiga rekomendasi
 

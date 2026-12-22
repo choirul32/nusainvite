@@ -55,3 +55,4 @@ dengan diorama mini paralaks + tombol putar ulang pembuka.
 - Isi dari tamu selalu ditulis lewat `textContent`.
 - RSVP dan buku doa masih demo di sisi browser (belum tersambung ke server). QRIS hanya pola contoh.
 - Musik kotak musik gubahan sendiri lewat Web Audio, ditambah desir kertas saat berpindah adegan.
+- Sudah diport ke produksi (2026-12-23): `app/(publik)/u/_template/diorama-kertas.tsx`, migrasi 0030. Ilustrasi dan font dipakai dari folder ini.
