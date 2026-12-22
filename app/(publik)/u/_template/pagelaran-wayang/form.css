@@ -1,0 +1,38 @@
+/* Formulir RSVP (kertas gading di atas bata), karcis + kartu check-in, dan pangestu. */
+.pw-akar .pw-kertu-bab>div{background:var(--gading);color:var(--ireng);padding:clamp(26px,5vw,56px) clamp(20px,5vw,56px);outline:2px solid var(--bata);outline-offset:-12px}
+.pw-akar form{display:grid;gap:22px;margin-top:26px}
+.pw-akar label,.pw-akar legend{font-weight:700}
+.pw-akar fieldset{border:0;margin:0;padding:0;min-width:0}
+.pw-akar input:not([type=radio]),.pw-akar select,.pw-akar textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 12px;border:2px solid var(--ireng);border-radius:4px;background:#fff;color:var(--ireng);font:500 18px/1.4 'PW Alegreya',sans-serif}
+.pw-akar input[readonly]{background:#f3ead6}
+.pw-akar textarea{min-height:110px;resize:vertical}
+.pw-akar .pw-pilih{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pw-akar .pw-pilih label{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 18px 0 14px;border:2px solid var(--ireng);border-radius:4px;cursor:pointer}
+.pw-akar .pw-pilih label:has(:checked){background:var(--ireng);color:var(--padhang)}
+.pw-akar .pw-pilih input{width:19px;height:19px;margin:0;accent-color:var(--geni)}
+.pw-akar form .pw-tbl{justify-self:start}
+.pw-akar form.pw-terkunci{opacity:.5}
+.pw-akar .pw-galat{color:#8a2406;font-weight:700}
+.pw-akar .pw-status{min-height:1.45em}
+.pw-akar .pw-kunci{margin-top:20px;font-weight:700}
+.pw-akar .pw-karcis{margin-top:24px;display:grid;gap:6px;justify-items:start}
+.pw-akar .pw-karcis h3{font-size:40px;overflow-wrap:anywhere}
+
+.pw-akar .pj-checkin{display:flex;gap:14px;align-items:center;margin:12px 0 4px;padding:14px;border:2px dashed var(--ireng);border-radius:4px;background:#fff;max-width:100%}
+.pw-akar .pj-checkin .pj-qr img{width:96px;height:96px}
+.pw-akar .pj-checkin>div:last-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.pw-akar .pj-checkin small{text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--bata)}
+.pw-akar .pj-checkin code{font-size:14px}
+
+.pw-akar .pw-form-doa{max-width:640px}
+.pw-akar .pw-form-doa input,.pw-akar .pw-form-doa textarea{border-color:var(--geni)}
+.pw-akar .pw-sawise .pw-bab:not(.pw-padang):not(.pw-bata) .pw-galat{color:#ffb38a}
+.pw-akar .pw-pangestu{list-style:none;margin:32px 0 0;padding:0;columns:290px;column-gap:40px}
+.pw-akar .pw-pangestu li{break-inside:avoid;padding:0 0 30px;overflow-wrap:anywhere}
+.pw-akar .pw-pangestu b{display:block;color:var(--geni);margin-top:6px}
+.pw-akar .pw-pangestu small{display:block;font-size:14px;opacity:.7}
+
+@media (min-width:760px){
+  .pw-akar .pw-kertu-bab form{grid-template-columns:1fr 1fr;gap:26px 40px}
+  .pw-akar .pw-kertu-bab form>label:first-of-type,.pw-akar .pw-penuh{grid-column:1/-1}
+}

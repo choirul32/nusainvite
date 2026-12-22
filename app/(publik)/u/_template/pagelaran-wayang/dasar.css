@@ -1,0 +1,35 @@
+/* Dasar template Pagelaran Wayang: font, palet, tombol, gerbang, tombol suara. Semua di bawah .pw-akar. */
+@font-face { font-family: 'PW Grenze'; font-weight: 500; font-display: swap; src: url(/pagelaran-wayang/font/grenze-500.woff2) format('woff2'); }
+@font-face { font-family: 'PW Alegreya'; font-weight: 500; font-display: swap; src: url(/pagelaran-wayang/font/alegreya-sans-500.woff2) format('woff2'); }
+@font-face { font-family: 'PW Alegreya'; font-weight: 700; font-display: swap; src: url(/pagelaran-wayang/font/alegreya-sans-700.woff2) format('woff2'); }
+.pw-akar {
+  --ireng: #1d0a04; --geni: #f0ae45; --bata: #a83a14; --padhang: #ffe9b5; --gading: #fff6df;
+  position: relative; isolation: isolate; min-height: 100vh; text-align: left;
+  background: var(--ireng); color: var(--padhang);
+  font: 500 19px/1.45 'PW Alegreya', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden; overflow-x: clip;
+}
+.pw-akar.pw-mati { height: 100vh; height: 100svh; overflow: hidden; }
+.pw-akar *{box-sizing:border-box}
+.pw-akar h1,.pw-akar h2,.pw-akar h3,.pw-akar p,.pw-akar figure{margin:0}
+.pw-akar h1,.pw-akar h2,.pw-akar h3{font-family:'PW Grenze',Georgia,serif;font-weight:500;line-height:1;text-wrap:balance}
+.pw-akar img{max-width:100%;display:block}
+.pw-akar button,.pw-akar input,.pw-akar select,.pw-akar textarea{font:inherit;color:inherit}
+.pw-akar [hidden]{display:none!important}
+.pw-akar :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pw-akar .pw-tbl{font:700 18px/1.2 'PW Alegreya',system-ui,sans-serif;min-height:50px;padding:0 22px;border:0;border-radius:4px;background:var(--geni);color:var(--ireng);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.pw-akar .pw-tbl.pw-gelap{background:var(--ireng);color:var(--padhang)}
+.pw-akar .pw-tbl:disabled{opacity:.55;cursor:not-allowed}
+.pw-akar .pw-tautan{background:none;border:0;padding:0;min-height:46px;font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.pw-akar *,.pw-akar *::before,.pw-akar *::after{animation:none!important;transition:none!important}}
+
+.pw-akar .pw-gerbang{position:fixed;inset:0;z-index:20;background:#0d0402;color:var(--padhang);display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;transition:opacity 1.8s,visibility 0s 1.8s}
+.pw-akar .pw-gerbang.pw-murub{opacity:0;visibility:hidden}
+.pw-akar .pw-gerbang h2{font-size:clamp(40px,11vw,64px);overflow-wrap:anywhere}
+.pw-akar .pw-gerbang svg{height:min(36svh,300px);width:auto;aspect-ratio:400/640;margin-bottom:6px;filter:brightness(1.6)}
+.pw-akar .pw-gerbang .pw-tbl{margin-top:22px}
+
+.pw-akar .pw-swara{position:fixed;right:14px;top:46px;z-index:15;width:50px;height:50px;padding:0;border-radius:50%;border:2px solid var(--geni);background:var(--ireng);color:var(--geni);display:none;place-items:center;cursor:pointer}
+.pw-akar .pw-swara.pw-tampil{display:grid}
+.pw-akar .pw-swara svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}

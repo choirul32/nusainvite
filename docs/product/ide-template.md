@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -111,6 +111,24 @@ NEXT:
   `/demo/popup-jawa` dicek headless 360×740 (CDP): amplop → diorama → 8 lembar, tanpa scroll horizontal, tanpa error konsol.
 - [ ] NEXT: jalankan migrasi 0026 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP (galeri, stempel,
   kartu check-in). `minimumScale: 1` ditambahkan di viewport global (2026-12-22).
+
+### `pagelaran-wayang` — port dibuat (2026-12-22)
+
+Komponen `app/(publik)/u/_template/pagelaran-wayang.tsx` + folder `pagelaran-wayang/` (CSS di bawah `.pw-akar`),
+migrasi `0027_template_pagelaran_wayang.sql`, demo `/demo/pagelaran-wayang`. Mesin gerak panggung (`gerak-panggung.ts`)
+dan markup wayang (`ringgit.ts`, diekstrak dari demo) sama dengan demo; data umum memakai `susun()` Pop-up Jawa.
+
+Keputusan port (grill 2026-12-22):
+- Keterangan babak 1-4 diisi dari Kisah dasbor (momen 1-4); sisanya kalimat umum tanpa nama/tempat.
+- Aksara Jawa nama dihilangkan (risiko ejaan). Pasaran Jawa dihitung otomatis dari tanggal sesi.
+- Potret mempelai diberi filter duotone sogan (`#pw-sogan`); galeri tetap warna asli.
+- Busana: teks dresscode dasbor saja (tanpa kotak warna).
+- RSVP dan ucapan terpisah (demo menggabungkannya); musik dasbor, atau gamelan slendro sintesis bila kosong.
+
+Dicek headless 360×740 (CDP): gerbang → panggung 13 titik → 7 bab, tanpa scroll horizontal, tanpa error konsol;
+potret dengan foto diuji dengan menyisipkan foto demo.
+- [ ] NEXT: jalankan migrasi 0027 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP
+  (RSVP terkirim, kartu check-in, ucapan), gyro tidak dipakai; cek di iPhone (sticky + `svh`).
 
 ### Tiga rekomendasi
 

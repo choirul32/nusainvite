@@ -49,3 +49,4 @@ Tidak butuh build atau server. Dibuka di situs lewat `/pagelaran-wayang`.
 ## NEXT
 
 - [ ] Cek ejaan bahasa dan aksara Jawa oleh penutur yang paham.
+- [x] Port ke produksi (2026-12-22): `app/(publik)/u/_template/pagelaran-wayang.tsx`, migrasi 0027. Demo ini tidak diubah; ilustrasi dan font dipakai dari folder ini.
