@@ -39,5 +39,5 @@ font di `font/`, foto contoh di `foto/`. Tidak butuh build atau server. Dibuka d
 - `prefers-reduced-motion`: semua transisi praktis instan, kamboja melayang dan parallax mati.
 - Muatan awal ±1,2 MB (5 lapisan ±0,9 MB + font). Foto galeri/mempelai `loading="lazy"`.
 - Isi dari tamu selalu ditulis lewat `textContent`. RSVP dan doa masih demo di browser
-  (`localStorage`, kunci `popup-jawa:*`), belum tersambung ke server. QR check-in belum ada (datang dari `tamu.qr_url` saat port).
+  (`localStorage`, kunci `popup-jawa:*`), belum tersambung ke server. Versi produksi (`app/(publik)/u/_template/popup-jawa.tsx`) sudah mengirim RSVP/ucapan ke server dan menampilkan QR check-in dari data tamu.
 - Ilustrasi dibuat dengan Astrocade `generate_image`. Kandidat aslinya ada di `marketing/sumber-template/popup-jawa/kandidat/`.

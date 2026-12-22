@@ -1,0 +1,11 @@
+/* Tambahan khusus produksi: bingkai tanpa foto, kartu check-in, tombol nonaktif, tautan kaki. */
+.pj-akar .pj-ig svg { height: 16px; }
+.pj-akar .pj-inisial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 999px 999px 7px 7px; background: var(--kertas2); color: var(--emas); font: 600 calc(4.2*var(--pj-r))/1 'PJ Cormorant', Georgia, serif; }
+.pj-akar .pj-tombol:disabled { opacity: .6; cursor: default; }
+.pj-akar footer a { color: inherit; }
+.pj-akar .pj-checkin { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 14px; border: 1px dashed var(--emas); border-radius: 6px; background: rgba(255,255,255,.55); text-align: left; }
+.pj-akar .pj-qr { flex: none; }
+.pj-akar .pj-qr img { width: 96px; height: 96px; border-radius: 4px; background: #fff; }
+.pj-akar .pj-checkin small { display: block; font-size: calc(.7*var(--pj-r)); letter-spacing: .2em; text-transform: uppercase; color: var(--sage2); }
+.pj-akar .pj-checkin b { display: block; font: 600 calc(1.25*var(--pj-r))/1.2 'PJ Cormorant', Georgia, serif; overflow-wrap: anywhere; }
+.pj-akar .pj-checkin span, .pj-akar .pj-checkin code { display: block; font-size: calc(.84*var(--pj-r)); color: var(--tinta2); overflow-wrap: anywhere; }

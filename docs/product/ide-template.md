@@ -51,7 +51,7 @@ NEXT:
 - [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
 - [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
 
-### `popup-jawa` — demo mandiri dibuat (2026-12-22), belum di-port
+### `popup-jawa` — port dibuat (2026-12-22)
 
 Referensi pasar: riungin.id/invitations. Mereka punya 21 tema biasa dan 28 "Undangan
 Pop-Up 3D" per adat. Pop-up mereka: amplop bertekstur (inisial, ornamen emas, tanggal),
@@ -103,7 +103,14 @@ NEXT:
 - [x] Demo `public/popup-jawa/index.html` (2026-12-22) + README + redirect `/popup-jawa`. Diuji headless di 360×740:
   alur amplop → diorama, 9 lembar, doa, RSVP + stempel, kado, lightbox, `?mode=umum`, reduced-motion; muatan awal ±1,2 MB.
   Belum ada: QR check-in (dari server saat port).
-- [ ] Review di HP 360px, lalu port ke `app/u/_template/` (+ migrasi katalog).
+- [x] Port ke `app/(publik)/u/_template/popup-jawa.tsx` + folder `popup-jawa/` (per bagian, CSS di bawah `.pj-akar`),
+  migrasi `0026_template_popup_jawa.sql`, tes katalog diperbarui. Ilustrasi dan font dipakai dari `public/popup-jawa/`.
+  Beda dari demo: kutipan dari dasbor (tanpa ayat bawaan), RSVP/ucapan benar-benar terkirim, QR check-in dari data tamu,
+  kalender per sesi (.ics), galeri maksimal 5 polaroid di meja (sisanya lewat lightbox), `minimum-scale=1` belum ada
+  (viewport global di `app/_bersama/dokumen.tsx`).
+  `/demo/popup-jawa` dicek headless 360×740 (CDP): amplop → diorama → 8 lembar, tanpa scroll horizontal, tanpa error konsol.
+- [ ] NEXT: jalankan migrasi 0026 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP (galeri, stempel,
+  kartu check-in); putuskan `minimumScale: 1` di viewport global.
 
 ### Tiga rekomendasi
 

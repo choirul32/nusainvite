@@ -1,0 +1,16 @@
+/* Ucapan: kamboja di diorama mini. */
+.pj-akar .pj-taman{position:relative;aspect-ratio:4/5;margin:0 -8px 18px;border-radius:4px;overflow:hidden}
+.pj-akar .pj-taman>img{position:absolute;pointer-events:none}
+.pj-akar .pj-taman .pj-t-langit{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.pj-akar .pj-taman .pj-t-pendopo{left:12%;width:76%;bottom:30%}
+.pj-akar .pj-taman .pj-t-sawah{left:0;width:100%;bottom:-18%}
+.pj-akar .pj-kamboja{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:5px;background:none;cursor:pointer;left:var(--x);top:var(--y);z-index:3}
+.pj-akar .pj-kamboja img{width:100%;height:100%;rotate:var(--r);filter:drop-shadow(0 2px 2px rgba(40,30,10,.35));transition:scale .2s}
+.pj-akar .pj-kamboja:hover img,.pj-akar .pj-kamboja:focus-visible img{scale:1.2}
+.pj-akar .pj-jumlah-doa{position:absolute;left:10px;top:10px;z-index:4;background:rgba(246,236,217,.9);border-radius:999px;padding:4px 12px;font-size:calc(.78*var(--pj-r));color:var(--tinta2)}
+.pj-akar .pj-kartu-doa{background:var(--serat),var(--kertas);padding:26px 22px 18px;border-radius:6px;box-shadow:var(--bayang);text-align:center;width:min(86vw,380px)}
+.pj-akar .pj-kartu-doa img{width:44px;margin:0 auto 6px}
+.pj-akar .pj-kartu-doa h3{font-size:calc(1.5*var(--pj-r))}
+.pj-akar .pj-kartu-doa p{margin:10px 0;white-space:pre-line;overflow-wrap:anywhere}
+.pj-akar .pj-kartu-doa small{color:var(--tinta2)}
+

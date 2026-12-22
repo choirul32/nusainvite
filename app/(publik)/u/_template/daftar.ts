@@ -12,5 +12,6 @@ import './jawa.tsx';
 import './tiket-konser.tsx';
 import './surat-cinta.tsx';
 import './cat-air.tsx';
+import './popup-jawa.tsx';
 
 export {};

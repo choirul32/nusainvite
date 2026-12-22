@@ -1,0 +1,24 @@
+/* Kartu doa, form (ucapan dan RSVP), pilihan hadir, stempel RSVP. */
+.pj-akar form{display:grid;gap:14px}
+.pj-akar label{display:grid;gap:6px;font-size:calc(.9*var(--pj-r));font-weight:600;color:var(--tinta2)}
+.pj-akar input,.pj-akar select,.pj-akar textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid rgba(85,101,74,.45);border-radius:6px;background:rgba(255,252,244,.85);font-weight:400}
+.pj-akar textarea{min-height:96px;resize:vertical}
+.pj-akar .pj-status{min-height:1.5em;margin:0;font-size:calc(.92*var(--pj-r));text-align:center;color:var(--sage2)}
+.pj-akar .pj-status.pj-galat{color:var(--terakota)}
+.pj-akar .pj-kunci{border:1px dashed var(--terakota);border-radius:6px;padding:10px 12px;font-size:calc(.92*var(--pj-r));color:var(--terakota);text-align:center;margin:0}
+.pj-akar fieldset{border:1px solid rgba(176,138,69,.4);border-radius:6px;margin:0;padding:10px 12px 12px}
+.pj-akar form.pj-terkunci-form{opacity:.5;filter:grayscale(.4)}
+.pj-akar legend{font-weight:600;font-size:calc(.92*var(--pj-r));padding:0 6px}
+.pj-akar .pj-pilih{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pj-akar .pj-pilih label{position:relative;display:block}
+.pj-akar .pj-pilih input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
+.pj-akar .pj-pilih span{display:grid;place-items:center;min-height:46px;border-radius:999px;border:1px solid rgba(85,101,74,.45);font-weight:600;color:var(--tinta2)}
+.pj-akar .pj-pilih input:checked+span{background:var(--sage2);color:#fbf4e6;border-color:var(--sage2)}
+.pj-akar .pj-pilih input:focus-visible+span{outline:2px solid var(--terakota);outline-offset:2px}
+.pj-akar .pj-wadah-rsvp{position:relative}
+.pj-akar .pj-stempel{position:absolute;right:-6px;top:-18px;width:150px;z-index:5;opacity:0;visibility:hidden;pointer-events:none;color:var(--terakota);transform:rotate(-14deg)}
+.pj-akar .pj-stempel.pj-cap,.pj-akar .pj-stempel.pj-tetap{visibility:visible}
+.pj-akar .pj-stempel.pj-cap{animation:pj-cap .55s cubic-bezier(.5,0,.7,1.4) forwards}
+.pj-akar .pj-stempel.pj-tetap{opacity:.9;transform:rotate(-14deg)}
+@keyframes pj-cap{0%{opacity:0;transform:scale(2.6) rotate(-30deg)}70%{opacity:1;transform:scale(.92) rotate(-14deg)}100%{opacity:.9;transform:scale(1) rotate(-14deg)}}
+

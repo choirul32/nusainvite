@@ -1,0 +1,23 @@
+/* Tanda kasih: amplop kecil, rekening, salin. */
+.pj-akar .pj-amplop-kecil{position:relative;display:block;width:200px;height:136px;margin:4px auto 14px;border:0;padding:0;background:none;cursor:pointer;perspective:700px}
+.pj-akar .pj-amplop-kecil>span{position:absolute;inset:0;border-radius:5px}
+.pj-akar .pj-amplop-kecil .pj-k-dalam{background:linear-gradient(#cfb284,#e0c79c)}
+.pj-akar .pj-amplop-kecil .pj-k-kartu{inset:8% 8% 6%;background:var(--kertas);border:1px solid var(--emas2);transition:transform .8s var(--pegas) .35s;display:grid;place-items:center;font:600 calc(1.1*var(--pj-r)) 'PJ Cormorant',Georgia,serif}
+.pj-akar .pj-amplop-kecil .pj-k-saku{background:var(--serat),linear-gradient(160deg,var(--amplop),var(--amplop2));clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.pj-akar .pj-amplop-kecil .pj-k-tutup{background:linear-gradient(var(--amplop2),#d2b585);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s;z-index:3}
+.pj-akar .pj-amplop-kecil .pj-k-segel{position:absolute;left:50%;top:60%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b5523f,var(--lilin) 60%,#5e2219);z-index:4;transition:opacity .3s,transform .3s}
+.pj-akar .pj-amplop-kecil[aria-expanded="true"] .pj-k-tutup{transform:rotateX(178deg);z-index:0}
+.pj-akar .pj-amplop-kecil[aria-expanded="true"] .pj-k-kartu{transform:translateY(-55%)}
+.pj-akar .pj-amplop-kecil[aria-expanded="true"] .pj-k-segel{opacity:0;transform:scale(.4)}
+.pj-akar .pj-amplop-kecil .pj-k-dalam{z-index:0}
+.pj-akar .pj-amplop-kecil .pj-k-kartu{z-index:1}
+.pj-akar .pj-amplop-kecil .pj-k-saku{z-index:2}
+.pj-akar .pj-isi-kado{display:grid;gap:12px;transform-origin:50% 0;transition:transform .7s var(--pegas),opacity .4s}
+.pj-akar .pj-isi-kado[hidden]{display:none}
+.pj-akar .pj-isi-kado.pj-muncul{animation:pj-lipat-buka .8s var(--pegas)}
+@keyframes pj-lipat-buka{from{transform:rotateX(-80deg);opacity:0}}
+.pj-akar .pj-rekening{background:rgba(255,255,255,.55);border:1px solid rgba(176,138,69,.35);border-radius:6px;padding:14px;text-align:center}
+.pj-akar .pj-rekening b{display:block;font-size:calc(.78*var(--pj-r));letter-spacing:.2em;color:var(--sage2)}
+.pj-akar .pj-rekening .pj-no{display:block;font:600 calc(1.6*var(--pj-r))/1.3 'PJ Cormorant',Georgia,serif;letter-spacing:.06em;margin:4px 0;user-select:all}
+.pj-akar .pj-rekening p{margin:0 0 10px;font-size:calc(.95*var(--pj-r));color:var(--tinta2)}
+

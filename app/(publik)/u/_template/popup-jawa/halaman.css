@@ -1,0 +1,30 @@
+/* Halaman pop-up (lembar), kepala lembar, hiasan, kutipan, dan mempelai. */
+.pj-akar main{overflow-x:hidden;overflow-x:clip;padding:18px 10px 40px;display:grid;gap:26px;justify-items:center}
+.pj-akar .pj-lipat{width:min(100%,560px);perspective:1400px}
+.pj-akar .pj-halaman{position:relative;background:var(--serat),linear-gradient(175deg,#fbf4e6,var(--kertas) 60%,var(--kertas2));border-radius:6px;padding:30px 18px 26px;
+  box-shadow:var(--bayang);overflow:clip;transform-origin:50% 0;transform:rotateX(-72deg) translateY(30px);opacity:0;
+  transition:transform 1s var(--pegas),opacity .45s ease}
+.pj-akar .pj-halaman::before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,138,69,.35);border-radius:2px;pointer-events:none}
+.pj-akar .pj-halaman::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(rgba(90,70,30,.12),transparent);border-radius:4px 4px 0 0;pointer-events:none}
+.pj-akar .pj-terbuka .pj-halaman{transform:none;opacity:1}
+.pj-akar .pj-pop{transform-origin:50% 100%;transform:rotateX(80deg);opacity:0;transition:transform .9s var(--pegas),opacity .35s ease;transition-delay:calc(.35s + var(--d,0)*.12s)}
+.pj-akar .pj-terbuka .pj-pop{transform:none;opacity:1}
+.pj-akar .pj-lembar{text-align:center;font-size:calc(.72*var(--pj-r));letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
+.pj-akar .pj-halaman h2{text-align:center;font-size:calc(2.5*var(--pj-r));margin:6px 0 4px}
+.pj-akar .pj-hias{display:flex;align-items:center;gap:10px;color:var(--emas);margin:10px auto 18px;width:70%}
+.pj-akar .pj-hias::before,.pj-akar .pj-hias::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.pj-akar .pj-hias::after{background:linear-gradient(90deg,currentColor,transparent)}
+.pj-akar .pj-hias svg{width:22px;height:22px}
+.pj-akar .pj-teks-tengah{text-align:center;color:var(--tinta2);font-size:calc(1*var(--pj-r));margin:0 0 18px}
+.pj-akar .pj-nomor{text-align:center;margin-top:22px;font:500 italic calc(.95*var(--pj-r)) 'PJ Cormorant',Georgia,serif;color:var(--emas)}
+.pj-akar .pj-ayat{font:500 italic calc(1.4*var(--pj-r))/1.5 'PJ Cormorant',Georgia,serif;text-align:center;margin:0}
+.pj-akar .pj-ayat+p{text-align:center;font-size:calc(.78*var(--pj-r));letter-spacing:.12em;color:var(--sage2);margin:12px 0 0}
+.pj-akar .pj-mempelai{display:grid;gap:8px;justify-items:center;text-align:center}
+.pj-akar .pj-bingkai{width:72%;aspect-ratio:3/4;border-radius:999px 999px 10px 10px;padding:5px;background:linear-gradient(var(--emas2),var(--emas));box-shadow:var(--bayang)}
+.pj-akar .pj-bingkai img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 7px 7px;filter:sepia(.18) saturate(.9)}
+.pj-akar .pj-mempelai h3{font-size:calc(1.9*var(--pj-r));margin-top:10px}
+.pj-akar .pj-mempelai p{margin:0;font-size:calc(.95*var(--pj-r));color:var(--tinta2)}
+.pj-akar .pj-ig{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;color:var(--sage2);font-size:calc(.92*var(--pj-r));text-decoration:none}
+.pj-akar .pj-ig svg{width:16px}
+.pj-akar .pj-dan{font:500 italic calc(3*var(--pj-r))/1 'PJ Cormorant',Georgia,serif;color:var(--emas);text-align:center;margin:18px 0}
+

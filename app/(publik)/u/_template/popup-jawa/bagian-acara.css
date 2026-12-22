@@ -1,0 +1,26 @@
+/* Hari bahagia (hitung mundur, sesi, tombol, busana) dan kisah. */
+.pj-akar .pj-hitung{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}
+.pj-akar .pj-hitung div{background:var(--tinta);color:var(--kertas);border-radius:6px;padding:10px 0 8px;text-align:center}
+.pj-akar .pj-hitung b{display:block;font:600 calc(2*var(--pj-r))/1 'PJ Cormorant',Georgia,serif}
+.pj-akar .pj-hitung span{font-size:calc(.66*var(--pj-r));letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.pj-akar .pj-selesai{text-align:center;color:var(--sage2);font-style:italic}
+.pj-akar .pj-sesi{border-top:1px dashed rgba(176,138,69,.6);padding:18px 0 4px;text-align:center}
+.pj-akar .pj-sesi h3{font-size:calc(1.85*var(--pj-r))}
+.pj-akar .pj-sesi .pj-jam{font-weight:600;margin:4px 0 0}
+.pj-akar .pj-sesi p{margin:2px 0;font-size:calc(.95*var(--pj-r));color:var(--tinta2)}
+.pj-akar .pj-tombol-baris{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.pj-akar .pj-tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--sage2);
+  background:transparent;color:var(--sage2);font-weight:600;font-size:calc(.94*var(--pj-r));text-decoration:none;cursor:pointer}
+.pj-akar .pj-tombol.pj-isi{background:var(--sage2);color:#fbf4e6;border-color:var(--sage2)}
+.pj-akar .pj-tombol svg{width:16px;height:16px}
+.pj-akar .pj-busana{margin-top:22px;text-align:center;font-size:calc(.95*var(--pj-r));color:var(--tinta2)}
+.pj-akar .pj-busana .pj-warna{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.pj-akar .pj-busana .pj-warna i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 1px 3px rgba(0,0,0,.2)}
+.pj-akar .pj-kisah{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:18px}
+.pj-akar .pj-kisah::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:2px dotted var(--emas2)}
+.pj-akar .pj-kisah li{position:relative;background:rgba(255,255,255,.45);border:1px solid rgba(176,138,69,.25);border-radius:6px;padding:12px 14px}
+.pj-akar .pj-kisah li::before{content:"";position:absolute;left:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--kertas);border:2px solid var(--emas)}
+.pj-akar .pj-kisah time{font:600 calc(1.1*var(--pj-r)) 'PJ Cormorant',Georgia,serif;color:var(--emas)}
+.pj-akar .pj-kisah h3{font-size:calc(1.45*var(--pj-r));margin:0 0 4px}
+.pj-akar .pj-kisah p{margin:0;font-size:calc(.95*var(--pj-r));color:var(--tinta2)}
+

@@ -1,0 +1,29 @@
+/* Diorama utama: lima lapis naik bergantian (--i), judul, kamboja melayang, petunjuk gulir. */
+.pj-akar .pj-panggung{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;justify-content:center;background:var(--serat),#efe0c2}
+.pj-akar .pj-diorama{position:relative;height:100%;width:100%;max-width:560px;width:min(100%,560px,66vh);width:min(100%,560px,66svh);container-type:inline-size;perspective:1000px;perspective-origin:50% 40%}
+.pj-akar .pj-lapis{position:absolute;transform-origin:50% 100%;transform:rotateX(84deg);opacity:0;
+  transition:transform 1.25s var(--pegas),opacity .5s ease;transition-delay:calc(var(--i)*.2s);will-change:transform}
+.pj-akar .pj-lapis img{width:100%;transform:translate3d(0,var(--py,0px),0)}
+.pj-akar .pj-l1{inset:0;transform:none;transition:opacity 1.2s ease}
+.pj-akar .pj-l1 img{height:100%;object-fit:cover;object-position:50% 70%}
+.pj-akar .pj-l2{left:-1%;right:-1%;bottom:0}
+.pj-akar .pj-l3{left:17%;width:66%;bottom:calc(var(--dw,100vw)*.53);bottom:53cqw}
+.pj-akar .pj-l4{left:31%;width:38%;bottom:calc(var(--dw,100vw)*.2);bottom:20cqw}
+.pj-akar .pj-l5{left:0;right:0;bottom:0;pointer-events:none}
+.pj-akar .pj-buka-diorama .pj-lapis{transform:none;opacity:1}
+.pj-akar .pj-judul{position:absolute;top:max(6%,calc(env(safe-area-inset-top) + 28px));left:0;right:0;text-align:center;padding:0 16%;z-index:8;
+  opacity:0;transform:translateY(14px);transition:opacity 1s ease 1.3s,transform 1.2s var(--pegas) 1.3s}
+.pj-akar .pj-buka-diorama .pj-judul{opacity:1;transform:none}
+.pj-akar .pj-judul small{display:block;font-size:calc(.7*var(--pj-r));letter-spacing:.32em;text-transform:uppercase;color:var(--sage2);margin-bottom:8px}
+.pj-akar .pj-judul h1{font-size:clamp(calc(2.8*var(--pj-r)),15vw,calc(4.2*var(--pj-r)));font-size:clamp(calc(2.8*var(--pj-r)),16cqw,calc(4.2*var(--pj-r)));color:var(--tinta);text-shadow:0 0 18px rgba(250,240,220,.9)}
+.pj-akar .pj-judul h1 .pj-miring{font-size:.7em;color:var(--emas);margin:0 .08em}
+.pj-akar .pj-judul p{margin:10px 0 0;font-size:calc(.88*var(--pj-r));letter-spacing:.14em;color:var(--tinta2);text-shadow:0 0 10px #f8eedd}
+.pj-akar .pj-melayang{position:absolute;top:-8%;width:22px;z-index:6;opacity:0;pointer-events:none}
+.pj-akar .pj-buka-diorama .pj-melayang{animation:pj-jatuh var(--dur) linear var(--tunda) infinite}
+@keyframes pj-jatuh{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}90%{opacity:.9}100%{opacity:0;transform:translate(var(--x),105vh) rotate(540deg)}}
+.pj-akar .pj-gulir{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:999px;background:rgba(246,236,217,.92);font-size:calc(.74*var(--pj-r));white-space:nowrap;color:var(--tinta2);opacity:0;transition:opacity .6s 2.4s;text-decoration:none}
+.pj-akar .pj-buka-diorama .pj-gulir{opacity:1}
+.pj-akar .pj-gulir svg{width:14px;animation:pj-angguk 1.8s ease-in-out infinite}
+@keyframes pj-angguk{50%{transform:translateY(3px)}}
+

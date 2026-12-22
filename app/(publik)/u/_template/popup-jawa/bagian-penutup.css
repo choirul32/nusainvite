@@ -1,0 +1,20 @@
+/* Penutup, kaki halaman, tombol suara, dan gerak dikurangi. */
+.pj-akar .pj-turut{list-style:none;padding:0;margin:0 0 18px;text-align:center;font-size:calc(.95*var(--pj-r));color:var(--tinta2);display:grid;gap:2px}
+.pj-akar .pj-penutup-tokoh{width:46%;margin:6px auto 0}
+.pj-akar .pj-ttd{text-align:center}
+.pj-akar .pj-ttd h3{font-size:calc(2.2*var(--pj-r));margin:4px 0}
+.pj-akar footer{text-align:center;font-size:calc(.76*var(--pj-r));color:var(--tinta2);padding:0 16px calc(90px + env(safe-area-inset-bottom))}
+.pj-akar .pj-musik{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;
+  border:1px solid var(--emas);background:rgba(59,58,43,.9);color:var(--kertas);display:grid;place-items:center;cursor:pointer;box-shadow:var(--bayang);
+  opacity:0;visibility:hidden;transition:opacity .5s}
+.pj-akar .pj-musik.pj-tampil{opacity:1;visibility:visible}
+.pj-akar .pj-musik svg{width:22px;height:22px}
+.pj-akar .pj-musik[aria-pressed="true"] .pj-ikon-bisu,.pj-akar .pj-musik[aria-pressed="false"] .pj-ikon-bunyi{display:none}
+.pj-akar .pj-musik[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--emas2);animation:pj-gaung 2.4s ease-out infinite}
+@keyframes pj-gaung{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){
+.pj-akar *,.pj-akar *::before,.pj-akar *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.pj-akar .pj-melayang{display:none}
+
+}
+

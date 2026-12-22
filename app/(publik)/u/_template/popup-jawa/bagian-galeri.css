@@ -1,0 +1,17 @@
+/* Galeri polaroid di meja diorama dan lightbox. */
+.pj-akar .pj-meja{position:relative;aspect-ratio:3/4.3;margin:0 -8px;border-radius:4px;overflow:hidden;background:linear-gradient(#f4e8cf,#e9dcbc)}
+.pj-akar .pj-meja .pj-sawah{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:.95}
+.pj-akar .pj-meja .pj-depan{position:absolute;left:0;right:0;bottom:0;height:30%;width:100%;object-fit:cover;object-position:50% 100%;z-index:5;pointer-events:none}
+.pj-akar .pj-polaroid{position:absolute;width:44%;padding:6px 6px 0;background:#fffaf0;border:0;box-shadow:0 4px 12px rgba(50,35,10,.28);cursor:zoom-in;text-align:center;
+  left:var(--x);top:var(--y);rotate:var(--r);z-index:var(--z,2)}
+.pj-akar .pj-polaroid img{aspect-ratio:3/2;object-fit:cover;width:100%;filter:sepia(.2) saturate(.85)}
+.pj-akar .pj-polaroid span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 italic calc(.9*var(--pj-r))/2.2 'PJ Cormorant',Georgia,serif;color:var(--tinta2)}
+.pj-akar .pj-polaroid.pj-pop{transition-delay:calc(.4s + var(--d,0)*.15s)}
+.pj-akar dialog{border:0;padding:0;background:transparent;max-width:min(92vw,520px);color:var(--tinta)}
+.pj-akar dialog::backdrop{background:rgba(40,34,20,.72)}
+.pj-akar .pj-lihat figure{margin:0;background:#fffaf0;padding:10px 10px 0;box-shadow:var(--bayang)}
+.pj-akar .pj-lihat figcaption{font:500 italic calc(1.1*var(--pj-r))/2.6 'PJ Cormorant',Georgia,serif;text-align:center}
+.pj-akar .pj-lihat .pj-kendali{display:flex;justify-content:space-between;margin-top:10px}
+.pj-akar .pj-bulat{width:48px;height:48px;border-radius:50%;border:0;background:var(--kertas);color:var(--tinta);display:grid;place-items:center;cursor:pointer;box-shadow:var(--bayang)}
+.pj-akar .pj-bulat svg{width:20px;height:20px}
+
