@@ -51,7 +51,7 @@ NEXT:
 - [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
 - [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
 
-### `popup-jawa` — keputusan grill (2026-12-22), belum dibuat
+### `popup-jawa` — demo mandiri dibuat (2026-12-22), belum di-port
 
 Referensi pasar: riungin.id/invitations. Mereka punya 21 tema biasa dan 28 "Undangan
 Pop-Up 3D" per adat. Pop-up mereka: amplop bertekstur (inisial, ornamen emas, tanggal),
@@ -78,9 +78,31 @@ Keputusan:
 - Performa: muatan awal ≤ 1,5 MB, lapisan WebP ≤ 200 KB, musik dimuat setelah amplop
   dibuka, `prefers-reduced-motion` dihormati.
 
+Lapisan ilustrasi (disetujui 2026-12-22; GPT lewat `sprite-gen`, 2 kandidat per lapisan;
+potret 900×1600, WebP ≤ 200 KB; amplop, segel, polaroid, dan kartu dibuat dengan SVG/CSS):
+
+| Berkas | Isi | Latar |
+| --- | --- | --- |
+| `l1-langit.webp` | Langit krem-peach saat fajar, dua gunung berapi biru-hijau berkabut, burung kecil | Opaque |
+| `l2-sawah.webp` | Sawah terasering, pohon kelapa, pematang (55% bawah) | Transparan |
+| `l3-pendopo.webp` | Pendopo joglo, atap tumpang, janur kuning, tangga batu | Transparan |
+| `l4-tokoh.webp` | Pengantin Jawa (paes ageng, beskap-blangkon) tampak samping, wajah samar | Transparan |
+| `l5-bunga.webp` | Bingkai depan: kamboja, daun pisang, melati di pojok bawah/samping, tengah kosong | Transparan |
+| `kamboja.webp` | Satu kuntum kamboja 256 px (ucapan tamu) | Transparan |
+
+Gaya dasar semua prompt: "soft traditional watercolor illustration, warm cream and sage-green
+palette with muted gold accents, visible paper grain and pigment blooms, gentle wet edges,
+storybook pop-up diorama layer, no text, no watermark".
+
 NEXT:
-- [ ] Susun daftar lapisan dan prompt ilustrasi, minta persetujuan, lalu generate lewat `sprite-gen`.
-- [ ] Bangun demo `public/popup-jawa/index.html` sesuai checklist §4.
+- [x] Generate 6 lapisan (2026-12-22, lewat Astrocade `generate_image`, bukan `sprite-gen`). Kandidat a/b di
+  `marketing/sumber-template/popup-jawa/kandidat/`; terpilih: langit-b, sawah-a, pendopo-b, tokoh-b,
+  bunga-b, kamboja-a. Hasil kompres di `public/popup-jawa/` (total ±0,9 MB): langit 900×1601 126 KB,
+  sawah 760×998 182 KB, pendopo 900×812 195 KB, tokoh 700×1067 193 KB, bunga 760×1356 167 KB,
+  kamboja 256 px 15 KB. Sawah dan bunga diperkecil ke 760 px dan piksel alpha < 10 dikosongkan supaya ≤ 200 KB.
+- [x] Demo `public/popup-jawa/index.html` (2026-12-22) + README + redirect `/popup-jawa`. Diuji headless di 360×740:
+  alur amplop → diorama, 9 lembar, doa, RSVP + stempel, kado, lightbox, `?mode=umum`, reduced-motion; muatan awal ±1,2 MB.
+  Belum ada: QR check-in (dari server saat port).
 - [ ] Review di HP 360px, lalu port ke `app/u/_template/` (+ migrasi katalog).
 
 ### Tiga rekomendasi
