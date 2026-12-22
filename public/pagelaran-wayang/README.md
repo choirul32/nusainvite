@@ -35,6 +35,10 @@ Tidak butuh build atau server. Dibuka di situs lewat `/pagelaran-wayang`.
 
 ## Catatan teknis
 
+- Ilustrasi gunungan, pendopo, payung, dan badan blencong adalah WebP di `gambar/` (Astrocade, 2026-12-22),
+  dipasang sebagai `<image>` di dalam `<symbol>`/`<svg>` lama sehingga `ukur()`, `taruh()`, dan `<use>` tidak berubah.
+  Tokoh Damar/Laras, lentera, kober, dan api blencong tetap SVG. Lentera digantung dari y 286 (tepi tritisan pendopo baru).
+
 - Font lokal karena CSP situs: Grenze, Alegreya Sans, Noto Sans Javanese (lisensi OFL).
 - Gamelan laras slendro dibuat lewat Web Audio, tanpa berkas mp3. Berhenti saat tab disembunyikan.
 - Isi dari tamu selalu ditulis lewat `textContent`. RSVP dan ucapan masih demo di browser
