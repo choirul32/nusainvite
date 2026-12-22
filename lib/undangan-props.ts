@@ -26,6 +26,8 @@ export type UcapanProps = {
   pesan: string;
   /** Sudah diformat, mis. "7 Des 2026, 09.12". */
   waktu: string;
+  /** "jenis:x:y" (lib/stiker.ts); null bila ucapan dikirim tanpa stiker. */
+  stiker?: string | null;
 };
 
 export type SesiProps = Sesi & {
@@ -81,7 +83,7 @@ type SumberSusun = {
   sesi: Sesi[];
   rsvp: Record<string, { status: 'hadir' | 'tidak'; jumlah: number }>;
   guest: { nama: string; kategori: string; kuota: number; qrToken: string | null; nomorMeja: string } | null;
-  ucapan?: { id: string; nama: string; pesan: string; dibuatPada: string }[];
+  ucapan?: { id: string; nama: string; pesan: string; dibuatPada: string; stiker?: string | null }[];
 };
 
 function waktuSingkat(iso: string): string {
@@ -139,6 +141,7 @@ export function susunProps(
       nama: u.nama,
       pesan: u.pesan,
       waktu: waktuSingkat(u.dibuatPada),
+      stiker: u.stiker ?? null,
     })),
     tautan,
     aksiRsvp,

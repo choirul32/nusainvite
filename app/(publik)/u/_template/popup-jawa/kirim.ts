@@ -13,12 +13,13 @@ export async function kirimRsvp(form: HTMLFormElement): Promise<Hasil> {
   }
 }
 
-export async function kirimUcapan(token: string, slug: string, pesan: string): Promise<Hasil> {
+export async function kirimUcapan(token: string, slug: string, pesan: string, stiker?: string): Promise<Hasil> {
   try {
     const fd = new FormData();
     fd.set('token', token);
     fd.set('slug', slug);
     fd.set('pesan', pesan);
+    if (stiker) fd.set('stiker', stiker);
     const r = await fetch('/api/ucapan', { method: 'POST', body: fd, headers: { 'x-ucapan-json': '1' } });
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; galat?: string; alasan?: string };
     return j.ok ? { ok: true, teks: '' } : { ok: false, teks: j.galat || j.alasan || 'Ucapan gagal dikirim. Coba lagi.' };

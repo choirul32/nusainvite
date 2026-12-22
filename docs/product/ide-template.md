@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -143,7 +143,22 @@ Keputusan port (grill 2026-12-22):
 
 Dicek headless di build produksi (360x740 dan 320x568): undangan umum serta pratinjau dengan tamu, foto, dan galeri.
 - [ ] NEXT: cek dengan foto asli + tamu ber-token di HP (RSVP terkirim, kartu check-in, ucapan) dan di iPhone.
-- [ ] Port berikutnya: `rapor-cinta`, `diorama-kertas` (ilustrasi sudah siap).
+
+### `rapor-cinta` — port dibuat (2026-12-22)
+
+Komponen `app/(publik)/u/_template/rapor-cinta.tsx` + folder `rapor-cinta/` (CSS di bawah `.rc-akar`),
+migrasi `0029_template_rapor_cinta.sql`, demo `/demo/rapor-cinta`. Data umum memakai `susun()` Pop-up Jawa.
+
+Keputusan port (grill 2026-12-22):
+- Slider "dulu": ilustrasi anak bawaan (jenisnya dari kata putra/putri di isian orang tua); "sekarang": foto dasbor.
+- Kuis: maksimal 3 soal otomatis dari data (tanggal, tahun momen Kisah, lokasi); soal tanpa data dilewati.
+- Stiker ucapan disimpan di kolom baru `ucapan.stiker` ("jenis:x:y", `lib/stiker.ts`). Ucapan tanpa stiker mendapat
+  posisi tetap dari id-nya; papan menampilkan 24 terbaru, daftar di bawahnya memuat semuanya.
+- Catatan wali kelas = kutipan dasbor (kalimat netral bila kosong). Tombol bagikan dihapus; musik hanya dari dasbor.
+
+Dicek headless (320, 360, 390 px): undangan umum serta pratinjau dengan tamu, foto, galeri, dan seret stiker.
+- [ ] NEXT: deploy (migrasi 0029 otomatis lewat `vercel-build`), lalu cek tamu ber-token di HP (RSVP, stiker terkirim) dan iPhone.
+- [ ] Port berikutnya: `diorama-kertas` (ilustrasi sudah siap).
 
 ### Tiga rekomendasi
 

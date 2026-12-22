@@ -34,6 +34,7 @@ export default function configFase(phase: string): NextConfig {
         { source: '/sampul-majalah', destination: '/sampul-majalah/index.html', permanent: false },
         { source: '/pagelaran-wayang', destination: '/pagelaran-wayang/index.html', permanent: false },
         { source: '/taman-sari', destination: '/taman-sari/index.html', permanent: false },
+        { source: '/rapor-cinta', destination: '/rapor-cinta/index.html', permanent: false },
         { source: '/popup-jawa', destination: '/popup-jawa/index.html', permanent: false },
       ];
     },

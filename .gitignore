@@ -14,3 +14,6 @@ release/promo/
 *.mp4
 marketing/sumber-template/*.zip
 .rahasia/
+
+# Kandidat gambar template (puluhan MB, hanya disimpan lokal)
+marketing/sumber-template/*/kandidat/
