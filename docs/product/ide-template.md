@@ -110,7 +110,7 @@ NEXT:
   (viewport global di `app/_bersama/dokumen.tsx`).
   `/demo/popup-jawa` dicek headless 360×740 (CDP): amplop → diorama → 8 lembar, tanpa scroll horizontal, tanpa error konsol.
 - [ ] NEXT: jalankan migrasi 0026 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP (galeri, stempel,
-  kartu check-in); putuskan `minimumScale: 1` di viewport global.
+  kartu check-in). `minimumScale: 1` ditambahkan di viewport global (2026-12-22).
 
 ### Tiga rekomendasi
 
