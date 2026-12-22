@@ -120,7 +120,7 @@ export default function Sampul({ d, onBuka, onSelesai }: Props) {
       <div className="tk-gate-led" aria-hidden="true" ref={led}>
         {[d.nama1, d.nama2].map((nama, i) => (
           <Fragment key={i}>
-            {i > 0 ? <span className="tk-amp-line">&amp;</span> : null}
+            {i > 0 ? <span className="tk-ch tk-amp-line">&amp;</span> : null}
             <span style={{ display: 'block' }}>
               {[...nama].map((c, k) => <span key={k} className="tk-ch">{c}</span>)}
             </span>

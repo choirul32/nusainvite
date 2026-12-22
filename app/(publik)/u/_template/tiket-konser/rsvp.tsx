@@ -118,7 +118,6 @@ export default function Rsvp({ d }: { d: DataRsvp }) {
   return (
     <section className="tk-ticket-sheet tk-reveal" id="tk-sec-rsvp">
       <div className="tk-sec-pad">
-        <div className="tk-sec-kicker">Check-In &amp; Fan Chant</div>
         <h3 className="tk-sec-heading">Konfirmasi Kehadiran</h3>
         <p className="tk-sec-desc">
           Silakan lakukan check-in tiket Anda dan tinggalkan doa restu untuk kedua mempelai.
@@ -147,9 +146,9 @@ export default function Rsvp({ d }: { d: DataRsvp }) {
               <div className="tk-form-group">
                 <label className="tk-form-label" htmlFor="tk-status-hadir">Status Kehadiran</label>
                 <select className="tk-form-select" id="tk-status-hadir" value={pilihan} onChange={(e) => setPilihan(e.target.value)}>
-                  <option value="semua">Hadir — Siap Meramaikan Konser Cinta</option>
-                  {d.sesi.length > 1 ? d.sesi.map((s) => <option key={s.id} value={`sesi:${s.id}`}>Hadir — Khusus {s.nama}</option>) : null}
-                  <option value="tidak">Maaf, Berhalangan Hadir</option>
+                  <option value="semua">{d.sesi.length > 1 ? 'Hadir di semua acara' : 'Hadir'}</option>
+                  {d.sesi.length > 1 ? d.sesi.map((s) => <option key={s.id} value={`sesi:${s.id}`}>Hadir di {s.nama} saja</option>) : null}
+                  <option value="tidak">Maaf, berhalangan hadir</option>
                 </select>
               </div>
             ) : null}

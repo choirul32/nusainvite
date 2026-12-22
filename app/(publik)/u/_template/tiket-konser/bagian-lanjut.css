@@ -190,7 +190,6 @@
   mask: linear-gradient(180deg, #000, transparent);
 }
 .tk-akar .tk-screen-sheet .tk-sec-pad { position: relative; }
-.tk-akar .tk-screen-sheet .tk-sec-kicker { color: var(--led); }
 .tk-akar .tk-screen-sheet .tk-sec-heading { color: var(--ticket-cream); }
 .tk-akar .tk-screen-sheet .tk-sec-desc { color: rgba(251, 247, 239, 0.68); }
 .tk-akar .tk-screen-sheet .tk-setlist-item {
@@ -285,23 +284,6 @@
   color: var(--rose-stage);
 }
 .tk-akar .tk-tl-title { margin-top: 0; }
-.tk-akar .tk-tl-node.tk-finale { position: relative; }
-.tk-akar .tk-tl-stamp {
-  position: absolute;
-  right: 0;
-  top: 8px;
-  padding: 2px 9px;
-  border: 2px solid var(--rose-stage);
-  border-radius: 6px;
-  color: var(--rose-stage);
-  font-family: var(--font-display);
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transform: rotate(-12deg);
-  opacity: 0.85;
-}
-.tk-akar .tk-tl-node.tk-finale .tk-tl-title { padding-right: 76px; }
 .tk-akar .tk-chant-led {
   position: relative;
   margin-top: 18px;

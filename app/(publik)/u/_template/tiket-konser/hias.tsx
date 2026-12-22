@@ -1,22 +1,10 @@
 import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { acak } from './format';
+import { BARIS_BELAKANG, BARIS_DEPAN, LENGAN, jalurLengan, jalurPenonton } from './penonton';
 
 /* Ilustrasi panggung konser (SVG inline, tanpa berkas): dinding LED, lampu sorot, rangka truss,
    siluet penonton, dan lightstick. Foto pasangan (bila ada) menjadi latar panggung. */
 
-type Kepala = [number, number, number, number, number, number]; // cx, cy, r, x badan, y badan, lebar badan
-const PENONTON: Kepala[] = [
-  [-6, 244, 9.1, -21, 250, 29], [13, 243, 8.8, -1, 249, 28], [35, 245, 8.7, 21, 251, 28], [54, 249, 10.7, 37, 256, 34],
-  [76, 251, 9.6, 60, 258, 31], [93, 249, 9.4, 78, 256, 30], [114, 247, 9.5, 99, 254, 30], [135, 245, 9.4, 120, 252, 30],
-  [157, 247, 9.2, 143, 253, 29], [177, 245, 9.9, 161, 252, 32], [197, 248, 11, 180, 256, 35], [215, 246, 8.7, 201, 252, 28],
-  [235, 246, 10.7, 218, 253, 34], [255, 249, 10.2, 238, 256, 33], [272, 247, 9.7, 257, 254, 31], [296, 249, 9.2, 281, 255, 29],
-  [319, 243, 8.4, 306, 249, 27], [342, 250, 10.9, 324, 258, 35], [359, 251, 10.6, 342, 258, 34], [378, 244, 8.7, 364, 250, 28],
-  [399, 243, 8, 386, 249, 26],
-];
-const LENGAN: [number, number, number, number][] = [
-  [39, 247, 43.56, 199], [139, 247, 145.3, 200], [161, 249, 171.47, 203], [181, 247, 191.23, 208],
-  [211, 248, 204.38, 209], [259, 251, 265.85, 203], [268, 249, 265.28, 209], [374, 246, 364.83, 209],
-];
 /* Lightstick yang selalu ada (x, y, jeda animasi) + tambahan yang baru muncul setelah panggung diketuk. */
 const TONGKAT: [number, number, number][] = [
   [41.6, 190, 0], [143.3, 191, 0.23], [169.5, 194, 0.46], [189.2, 199, 0.69],
@@ -26,6 +14,7 @@ const TONGKAT: [number, number, number][] = [
 function Tongkat({ x, y, d, tambahan }: { x: number; y: number; d: number; tambahan?: boolean }) {
   return (
     <g className={`tk-sg-stick${tambahan ? ' tk-extra' : ''}`} style={{ ['--d' as string]: `${d.toFixed(2)}s` } as CSSProperties}>
+      {tambahan ? <path d={`M${x} ${y + 11}q2 14 1 34`} fill="none" stroke="#1b1424" strokeWidth="3.6" strokeLinecap="round" /> : null}
       <rect x={x - 1.6} y={y} width="3.2" height="10" rx="1.6" fill="#ffe7b0" />
       <circle cx={x} cy={y + 2} r="8" fill="url(#tk-sgStick)" />
     </g>
@@ -71,7 +60,7 @@ export function PanggungSvg({ foto, refSvg, refTongkat }: {
     <svg ref={refSvg} className="tk-stage-svg" viewBox="0 0 400 250" role="img" aria-label="Foto kedua mempelai di atas panggung, disorot lampu, di depan penonton ber-lightstick">
       <Gradien />
       <rect width="400" height="250" fill="url(#tk-sgBg)" />
-      {foto ? <image href={foto} x="-88" y="-34" width="480" height="300" preserveAspectRatio="xMidYMid slice" /> : null}
+      {foto ? <image href={foto} x="-88" y="-37" width="490" height="306" preserveAspectRatio="xMidYMid slice" /> : null}
       <rect width="400" height="250" fill="url(#tk-sgShade)" />
       <Kisi />
       <g className="tk-sg-cones" filter="url(#tk-sgBlur)">
@@ -92,18 +81,10 @@ export function PanggungSvg({ foto, refSvg, refTongkat }: {
       <rect x="0" y="226" width="400" height="24" fill="#0e0b15" />
       <rect x="0" y="224" width="400" height="3" fill="#d9a036" opacity=".55" />
       <ellipse cx="200" cy="228" rx="78" ry="10" fill="url(#tk-sgSpot)" />
-      <g fill="#040408">
-        {PENONTON.map(([cx, cy, r, bx, by, w]) => (
-          <g key={cx}>
-            <circle cx={cx} cy={cy} r={r} />
-            <rect x={bx} y={by} width={w} height="30" rx="8" />
-          </g>
-        ))}
-        {LENGAN.map(([a, b, c, d]) => {
-          const s = c >= a ? 1 : -1;
-          return <path key={a} d={`M${a} ${b} L${c} ${d} L${c - s * 4} ${d + 2} L${a - s * 5} ${b + 2} Z`} />;
-        })}
-      </g>
+      <path d={BARIS_BELAKANG.map(jalurPenonton).join('')} fill="#1b1424" />
+      <path d={BARIS_DEPAN.map(jalurPenonton).join('')} fill="#6b4a22" transform="translate(0 -.7)" />
+      <path d={BARIS_DEPAN.map(jalurPenonton).join('')} fill="#060509" />
+      <path d={LENGAN.map(jalurLengan).join('')} fill="none" stroke="#060509" strokeWidth="5" strokeLinecap="round" />
       <g className="tk-sg-sticks" ref={refTongkat}>
         {TONGKAT.map(([x, y, d]) => <Tongkat key={x} x={x} y={y} d={d} />)}
         {Array.from({ length: 18 }, (_, i) => (

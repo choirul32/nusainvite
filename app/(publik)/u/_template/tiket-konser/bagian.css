@@ -64,15 +64,6 @@
 }
 .tk-akar .tk-cd-unit { font-size: 10.5px; color: var(--ticket-muted); margin-top: 2px; font-weight: 600; }
 .tk-akar .tk-sec-pad { padding: 24px 22px; }
-.tk-akar .tk-sec-kicker {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rose-stage);
-  font-weight: 700;
-  margin-bottom: 4px;
-}
 .tk-akar .tk-sec-desc { font-size: 13.5px; line-height: 1.6; color: var(--ticket-muted); margin-bottom: 18px; }
 .tk-akar .tk-headliner-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .tk-akar .tk-artist-card {
@@ -235,7 +226,7 @@
   padding: 13px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--navy-stage), var(--rose-stage));
+  background: var(--navy-stage);
   color: #fff;
   font-weight: 700;
   font-size: 14px;
@@ -378,4 +369,3 @@
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-.tk-akar .tk-sec-kicker { letter-spacing: 0.2em; }

@@ -27,7 +27,7 @@ Berjalan offline. Tidak perlu install apa pun.
    Tanggal/Gate/Section/Seat, dan hitung mundur papan LED.
 3. **Headliner** — profil kedua mempelai dengan peran panggung, orang tua, dan Instagram.
 4. **Setlist** (layar gelap, gaya tracklist 01/02) — jadwal tiap sesi (akad/resepsi) dengan tombol Maps dan Simpan Kalender.
-5. **Kisah & galeri** — "tour dates" perjalanan (babak terakhir dicap SOLD OUT) dan galeri yang bisa diketuk (lightbox).
+5. **Kisah & galeri** — "tour dates" perjalanan dan galeri yang bisa diketuk (lightbox).
 6. **Dress code & kado digital** — palet warna dan kartu rekening dengan tombol salin.
 7. **RSVP & ucapan** — form konfirmasi, LED fan chant berjalan, daftar ucapan. Setelah kirim, stub barcode
    dicap "CHECKED IN" (atau "DOA TERKIRIM" bila berhalangan) dan chip di top bar ikut berubah.
@@ -37,7 +37,7 @@ Berjalan offline. Tidak perlu install apa pun.
 Cari teks contoh lalu ganti langsung di `index.html`:
 
 - **Nama mempelai**: cari `Raisa` dan `Dimas` (ada di sampul, tiket, profil, dan form).
-- **Tanggal**: hitung mundur memakai `const targetDate = new Date('2026-12-20T08:00:00+07:00')`.
+- **Tanggal**: hitung mundur memakai `const targetDate = new Date('2027-06-20T08:00:00+07:00')`.
   Tanggal di teks jadwal dan stub juga perlu disesuaikan manual.
 - **Rekening**: cari `gift-rek`; nomor yang disalin ada di pemanggilan `copyText('...')`.
 - **Galeri**: ganti `src` gambar dan nilai `openLightbox('...')` dengan URL yang sama.

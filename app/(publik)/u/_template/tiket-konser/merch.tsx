@@ -44,7 +44,6 @@ export default function Merch({ d }: { d: DataMerch }) {
   return (
     <section className="tk-ticket-sheet tk-screen-sheet tk-reveal" id="tk-sec-hadiah">
       <div className="tk-sec-pad">
-        <div className="tk-sec-kicker">Audience Dress Code &amp; Gift</div>
         <h3 className="tk-sec-heading">Panduan Tamu VIP</h3>
         <p className="tk-sec-desc">
           {d.dresscode
@@ -75,16 +74,16 @@ export default function Merch({ d }: { d: DataMerch }) {
             gaya={{ ['--card-bg' as string]: 'linear-gradient(135deg, #162e58, #244785)' } as CSSProperties}
             depan={
               <div className="tk-flip-face tk-access-front">
-                <div className="tk-gift-bank">{bank} • KADO DIGITAL</div>
+                <div className="tk-gift-bank">KADO DIGITAL</div>
                 <span className="tk-access-chip" aria-hidden="true" />
-                <div className="tk-access-title">All Access<br />Gift Pass</div>
+                <div className="tk-access-title">{bank}</div>
                 <div className="tk-gift-owner">a.n. {r.atasNama || '—'}</div>
                 <span className="tk-flip-hint">&#8635; Ketuk untuk buka nomor</span>
               </div>
             }
             belakang={
               <div className="tk-flip-face tk-access-back">
-                <div className="tk-gift-bank">{bank} • KADO DIGITAL</div>
+                <div className="tk-gift-bank">{bank}</div>
                 <div className="tk-gift-rek">{rapikan(r.nomor)}</div>
                 <div className="tk-gift-owner">a.n. {r.atasNama || '—'}</div>
                 <button className="tk-btn-copy" type="button" onClick={(e) => salin(e, r.nomor)}>Salin Nomor Rekening</button>

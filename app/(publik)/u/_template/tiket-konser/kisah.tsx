@@ -35,28 +35,22 @@ export default function Kisah({ babak, galeri }: { babak: Babak[]; galeri: FotoG
       <div className="tk-sec-pad">
         {babak.length > 0 ? (
           <>
-            <div className="tk-sec-kicker">Tour Dates · Discography of Us</div>
-            <h3 className="tk-sec-heading">Perjalanan Tur Cinta</h3>
-            <p className="tk-sec-desc">{babak.length} babak perjalanan yang membawa kami hingga ke panggung pelaminan hari ini.</p>
+            <h3 className="tk-sec-heading">Perjalanan Kami</h3>
+            <p className="tk-sec-desc">{babak.length} babak perjalanan yang membawa kami sampai ke pelaminan.</p>
             <div className="tk-timeline">
-              {babak.map((b, i) => {
-                const akhir = i === babak.length - 1;
-                return (
-                  <div className={`tk-tl-node${akhir ? ' tk-finale' : ''}`} key={`${b.judul}-${i}`}>
-                    {akhir ? <span className="tk-tl-stamp" aria-hidden="true">Sold Out</span> : null}
-                    <div className="tk-tl-year"><b>{b.tahun}</b><span>{b.label}</span></div>
-                    <div className="tk-tl-title">{b.judul}</div>
-                    {b.teks ? <div className="tk-tl-text">{b.teks}</div> : null}
-                  </div>
-                );
-              })}
+              {babak.map((b, i) => (
+                <div className="tk-tl-node" key={`${b.judul}-${i}`}>
+                  <div className="tk-tl-year"><b>{b.tahun}</b><span>{b.label}</span></div>
+                  <div className="tk-tl-title">{b.judul}</div>
+                  {b.teks ? <div className="tk-tl-text">{b.teks}</div> : null}
+                </div>
+              ))}
             </div>
           </>
         ) : null}
 
         {galeri.length > 0 ? (
           <div style={babak.length > 0 ? { marginTop: 22 } : undefined}>
-            <div className="tk-sec-kicker">Backstage &amp; Soundcheck</div>
             <h4 className="tk-sec-heading" style={{ fontSize: 24 }}>Galeri Momen</h4>
             <div className="tk-jumbotron">
               <div className="tk-jumbo-screen">

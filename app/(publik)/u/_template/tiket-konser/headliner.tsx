@@ -15,8 +15,7 @@ export function Headliner({ orang }: { orang: DataOrang[] }) {
   return (
     <section className="tk-ticket-sheet tk-reveal" id="tk-sec-mempelai">
       <div className="tk-sec-pad">
-        <div className="tk-sec-kicker">Main Headliners</div>
-        <h3 className="tk-sec-heading">Bintang Utama Panggung</h3>
+        <h3 className="tk-sec-heading">Bintang Utama</h3>
         <p className="tk-sec-desc">Dengan memohon rahmat dan ridho Allah SWT, perkenankan kami memperkenalkan dua insan yang akan melangsungkan pernikahan:</p>
 
         <div className="tk-headliner-grid">

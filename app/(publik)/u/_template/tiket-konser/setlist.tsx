@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Ikon from './ikon';
 import { useKonser } from './konteks';
 import { buatIcs } from './format';
 
@@ -53,8 +54,7 @@ export default function Setlist({ trek, mapsUrl, liveUrl, catatan, namaPasangan 
   return (
     <section className="tk-ticket-sheet tk-screen-sheet tk-reveal" id="tk-sec-jadwal">
       <div className="tk-sec-pad">
-        <div className="tk-sec-kicker">Official Setlist &amp; Venue</div>
-        <h3 className="tk-sec-heading">Susunan Pertunjukan</h3>
+        <h3 className="tk-sec-heading">Susunan Acara</h3>
         <p className="tk-sec-desc">Pastikan tiket Anda siap sebelum pintu gerbang dibuka. Berikut jadwal lengkap rangkaian acara kami:</p>
 
         {trek.map((t, i) => (
@@ -78,9 +78,9 @@ export default function Setlist({ trek, mapsUrl, liveUrl, catatan, namaPasangan 
               </div>
               <div className="tk-set-actions">
                 {mapsUrl ? (
-                  <a className="tk-btn-mini" href={mapsUrl} target="_blank" rel="noopener noreferrer">&#128205; {i === 0 ? 'Buka Google Maps' : 'Petunjuk Arah'}</a>
+                  <a className="tk-btn-mini" href={mapsUrl} target="_blank" rel="noopener noreferrer"><Ikon nama="peta" /> {i === 0 ? 'Buka Google Maps' : 'Petunjuk Arah'}</a>
                 ) : null}
-                <button className="tk-btn-mini" type="button" onClick={() => simpanKalender(t)}>&#128197; Simpan Kalender</button>
+                <button className="tk-btn-mini" type="button" onClick={() => simpanKalender(t)}><Ikon nama="kalender" /> Simpan Kalender</button>
               </div>
               <div className="tk-np-bar"><span /></div>
               <div className="tk-np-time"><span>{t.mulaiTeks}</span></div>
@@ -90,7 +90,7 @@ export default function Setlist({ trek, mapsUrl, liveUrl, catatan, namaPasangan 
 
         {liveUrl ? (
           <div className="tk-set-actions tk-aksi-tengah">
-            <a className="tk-btn-mini" href={liveUrl} target="_blank" rel="noopener noreferrer">&#128250; Siaran Langsung</a>
+            <a className="tk-btn-mini" href={liveUrl} target="_blank" rel="noopener noreferrer"><Ikon nama="siaran" /> Siaran Langsung</a>
           </div>
         ) : null}
         {catatan.map((c) => <p className="tk-sec-desc tk-catatan" key={c}>{c}</p>)}
