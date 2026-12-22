@@ -39,7 +39,7 @@ Tidak butuh build atau server. Dibuka di situs lewat `/poster-tur`.
   (`.duo`, `.duo.kertas`), jadi foto berwarna biasa langsung menyatu. Latar foto yang gelap
   memberi hasil paling tegas.
 - **Warna aksen**: `--red` dan `--red-deep` di `:root`.
-- **Tanggal**: hitung mundur memakai `new Date('2026-12-20T08:00:00+07:00')`; data kalender di
+- **Tanggal**: hitung mundur memakai `new Date('2027-06-20T08:00:00+07:00')`; data kalender di
   objek `EVENTS` (waktu UTC). Teks tanggal di poster, setlist, dan gerbang diganti manual.
 
 ## Catatan teknis
