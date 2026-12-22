@@ -20,7 +20,9 @@ function pecah(ms: number): Sisa {
   return { h, j, m, d: s };
 }
 
-export default function Hitung({ mulai, sekarangIso }: { mulai: string[]; sekarangIso: string }) {
+type Props = { mulai: string[]; sekarangIso: string; teksSelesai?: string };
+
+export default function Hitung({ mulai, sekarangIso, teksSelesai = 'Acara telah berlangsung. Matur nuwun atas doa restunya.' }: Props) {
   const [selesai, setSelesai] = useState(() => berikutnya(mulai.map((x) => new Date(x).getTime()), new Date(sekarangIso).getTime()) === null);
   const [sisa, setSisa] = useState<Sisa>({ h: 0, j: 0, m: 0, d: 0 });
 
@@ -39,7 +41,7 @@ export default function Hitung({ mulai, sekarangIso }: { mulai: string[]; sekara
     return () => clearInterval(iv);
   }, [mulai]);
 
-  if (selesai) return <p className="pj-selesai">Acara telah berlangsung. Matur nuwun atas doa restunya.</p>;
+  if (selesai) return <p className="pj-selesai">{teksSelesai}</p>;
   const sel: [string, number][] = [['Hari', sisa.h], ['Jam', sisa.j], ['Menit', sisa.m], ['Detik', sisa.d]];
   return (
     <div className="pj-hitung pj-pop" style={{ ['--d' as string]: 0 }} role="timer" aria-label="Hitung mundur menuju acara">

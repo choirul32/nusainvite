@@ -1,0 +1,117 @@
+/* Isi stage RSVP, Peti, Guild, Tamat. */
+.pt-akar .pt-isian { display: block; margin-bottom: 13px; }
+.pt-akar .pt-isian > span, .pt-akar .pt-legenda { display: block; font: 700 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 7px; }
+.pt-akar .pt-isian input, .pt-akar .pt-isian textarea { width: 100%; padding: 11px 12px; border: 1.5px solid var(--garis); border-radius: 10px; background: #fff; color: var(--tinta); font: 400 14px/1.4 var(--sans); }
+.pt-akar .pt-isian textarea { resize: vertical; min-height: 80px; }
+.pt-akar .pt-isian input:focus, .pt-akar .pt-isian textarea:focus { outline: 2px solid var(--zamrud); outline-offset: -1px; }
+.pt-akar fieldset { border: 0; }
+.pt-akar .pt-sesi { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--garis); }
+.pt-akar .pt-sesi > span { font: 800 14px/1.2 var(--fantasi); }
+.pt-akar .pt-sesi small { display: block; font: 400 10.5px/1.4 var(--mono); color: var(--tinta-2); }
+.pt-akar .pt-pilih { display: flex; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--garis); flex-shrink: 0; }
+.pt-akar .pt-pilih input { position: absolute; opacity: 0; pointer-events: none; }
+.pt-akar .pt-pilih label { padding: 8px 10px; cursor: pointer; font: 700 10.5px/1 var(--mono); text-transform: uppercase; }
+.pt-akar .pt-pilih input:checked + label { background: var(--zamrud); color: #fff; }
+.pt-akar .pt-pilih input:checked + label.pt-tidak { background: var(--merah); }
+.pt-akar .pt-pilih input:focus-visible + label { outline: 2px solid var(--emas); outline-offset: -2px; }
+.pt-akar .pt-jumlah { display: flex; justify-content: space-between; align-items: center; padding: 11px 0 15px; border-top: 1px dashed var(--garis); }
+.pt-akar .pt-stepper { display: flex; align-items: center; border: 1.5px solid var(--garis); border-radius: 10px; overflow: hidden; }
+.pt-akar .pt-stepper button { width: 36px; height: 34px; border: 0; background: #fff; cursor: pointer; font-size: 17px; }
+.pt-akar .pt-stepper output { min-width: 36px; text-align: center; font: 700 15px/1 var(--mono); }
+.pt-akar .pt-pemberitahuan { display: flex; gap: 10px; padding: 11px 13px; margin-bottom: 14px; border: 1.5px dashed var(--emas); border-radius: 12px; font-size: 12.5px; line-height: 1.55; color: var(--tinta-2); }
+.pt-akar .pt-pemberitahuan[hidden] { display: none; }
+
+.pt-akar .pt-pass {
+  position: relative; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px;
+  border-radius: 16px; background: linear-gradient(135deg, var(--hutan-2), var(--hutan-3)); color: var(--perkamen);
+  border: 2px solid var(--emas); overflow: hidden;
+}
+.pt-akar .pt-pass .pt-qr { padding: 5px; background: #fff; border-radius: 8px; flex-shrink: 0; }
+.pt-akar .pt-pass small { font: 700 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--emas-terang); }
+.pt-akar .pt-pass b { display: block; font: 800 16px/1.25 var(--fantasi); margin: 6px 0 4px; overflow-wrap: anywhere; }
+.pt-akar .pt-pass span, .pt-akar .pt-pass code { display: block; font: 400 10.5px/1.5 var(--mono); opacity: .8; }
+.pt-akar .pt-pass .pt-cek { top: 12px; right: 10px; border-color: #7fe0b5; color: #7fe0b5; }
+.pt-akar .pt-pass.pt-dicap .pt-cek { animation: pt-cap .35s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+
+/* ---------- Stage 7: peti harta ---------- */
+.pt-akar .pt-peti-wrap { text-align: center; }
+.pt-akar .pt-peti { width: 150px; height: auto; margin: 4px auto 0; display: block; cursor: pointer; overflow: visible; }
+.pt-akar .pt-peti image { transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .3s ease; }
+.pt-akar .pt-peti .pt-peti-buka { opacity: 0; }
+.pt-akar .pt-peti-wrap.pt-terbuka .pt-peti .pt-peti-tutup { opacity: 0; }
+.pt-akar .pt-peti-wrap.pt-terbuka .pt-peti .pt-peti-buka { opacity: 1; animation: pt-peti-loncat .6s cubic-bezier(.34, 1.5, .64, 1); }
+@keyframes pt-peti-loncat { 0% { transform: scale(1.06, .9); } 55% { transform: scale(.97, 1.06); } 100% { transform: none; } }
+.pt-akar .pt-peti .pt-sinar { opacity: 0; transition: opacity .5s ease .15s; }
+.pt-akar .pt-peti-wrap.pt-terbuka .pt-peti .pt-sinar { opacity: 1; }
+.pt-akar .pt-peti:focus-visible { outline: 3px solid var(--emas); outline-offset: 6px; border-radius: 12px; }
+.pt-akar .pt-koin { position: absolute; left: 50%; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2b0, var(--emas) 60%, #9a6a12); opacity: 0; pointer-events: none; }
+.pt-akar .pt-peti-wrap.pt-terbuka .pt-koin { animation: pt-koin .9s cubic-bezier(.2, .8, .4, 1) forwards; }
+@keyframes pt-koin { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+.pt-akar .pt-btn-peti { margin-top: 10px; }
+.pt-akar .pt-harta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s ease; }
+.pt-akar .pt-harta > div { overflow: hidden; }
+.pt-akar .pt-peti-wrap.pt-terbuka + .pt-harta { grid-template-rows: 1fr; }
+.pt-akar .pt-harta-isi { display: grid; gap: 10px; padding-top: 16px; text-align: left; }
+.pt-akar .pt-rek { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 14px; color: var(--perkamen); background: linear-gradient(135deg, #1d5c44, #133e2e); border: 1.5px solid rgba(247, 202, 91, .45); }
+.pt-akar .pt-rek.pt-coklat { background: linear-gradient(135deg, #4a3723, #2b2116); }
+.pt-akar .pt-rek small { font: 700 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--emas-terang); }
+.pt-akar .pt-rek .pt-nomor { display: block; font: 700 18px/1.3 var(--mono); margin: 5px 0 2px; }
+.pt-akar .pt-rek span:not(.pt-nomor) { font-size: 12px; opacity: .85; }
+.pt-akar .pt-rek .pt-btn { background: rgba(255, 255, 255, .1); color: var(--perkamen); border-color: rgba(247, 202, 91, .5); }
+.pt-akar .pt-rek .pt-qr { padding: 4px; background: #fff; border-radius: 6px; flex-shrink: 0; }
+.pt-akar .pt-alamat { padding: 13px 14px; border-radius: 14px; border: 1.5px dashed var(--garis); }
+.pt-akar .pt-alamat .pt-atas { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pt-akar .pt-alamat p { font-size: 12.5px; line-height: 1.6; color: var(--tinta-2); margin-top: 6px; }
+.pt-akar .pt-tautan { border: 0; background: none; cursor: pointer; font: 700 10.5px/1 var(--mono); text-transform: uppercase; color: var(--zamrud); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Stage 8: papan guild ---------- */
+.pt-akar .pt-papan-guild { margin-top: 16px; padding: 14px 12px; border-radius: 14px; background: #6b4a2b; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 2px, transparent 2px 46px); max-height: 420px; overflow-y: auto; display: grid; gap: 12px; }
+.pt-akar .pt-catatan { position: relative; padding: 14px 13px 12px; background: #fbf1d6; border-radius: 3px; color: var(--tinta); box-shadow: 0 4px 8px rgba(0, 0, 0, .25); }
+.pt-akar .pt-catatan:nth-child(odd) { transform: rotate(-.8deg); } .pt-akar .pt-catatan:nth-child(even) { transform: rotate(.7deg); }
+.pt-akar .pt-catatan::before { content: ""; position: absolute; top: -5px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a7a, var(--merah)); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+.pt-akar .pt-catatan p { font-size: 13px; line-height: 1.55; }
+.pt-akar .pt-catatan footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font: 700 11.5px/1.3 var(--sans); }
+.pt-akar .pt-catatan time { font: 400 10.5px/1.3 var(--mono); color: var(--tinta-2); }
+.pt-akar .pt-catatan.pt-baru { animation: pt-tempel .5s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pt-tempel { from { opacity: 0; transform: translateY(-14px) rotate(-4deg) scale(1.05); } }
+
+/* ---------- Stage 9: quest selesai ---------- */
+.pt-akar .pt-tamat { text-align: center; }
+.pt-akar .pt-tamat .pt-stage-badan { padding: 26px 20px 28px; }
+.pt-akar .pt-tamat-judul { font: 800 28px/1.1 var(--fantasi); color: var(--zamrud); }
+.pt-akar .pt-tamat .pt-teks { font-size: 14px; line-height: 1.7; color: var(--tinta-2); margin: 12px auto 0; max-width: 420px; }
+.pt-akar .pt-ttd { font: 800 26px/1.2 var(--fantasi); margin: 16px 0 2px; }
+.pt-akar .pt-kredit { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--garis); }
+.pt-akar .pt-kredit p { font-size: 12.5px; line-height: 1.7; color: var(--tinta-2); margin-top: 6px; }
+.pt-akar .pt-lanjut { margin-top: 20px; font: 700 10.5px/1 var(--mono); letter-spacing: .2em; color: var(--merah); animation: pt-kedip 1.2s steps(2, start) infinite; }
+@keyframes pt-kedip { to { visibility: hidden; } }
+.pt-akar .pt-kaki { margin-top: 22px; text-align: center; font: 400 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(251, 244, 228, .5); }
+
+/* Tambahan port: kartu check-in bersama, galat, salin */
+.pt-akar .pt-pilih label { display: flex; align-items: center; min-height: 40px; }
+.pt-akar .pt-stepper button { width: 44px; height: 42px; }
+.pt-akar .pt-sesi { flex-wrap: wrap; }
+.pt-akar .pt-pilih { position: relative; }
+.pt-akar .pt-stepper button:disabled { opacity: .35; }
+.pt-akar .pt-isian input[readonly] { background: var(--perkamen-2); }
+.pt-akar .pt-galat { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: #9c2a2a; font-weight: 700; }
+.pt-akar .pt-status { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--tinta-2); text-align: center; }
+.pt-akar .pt-pass { margin-top: 0; }
+.pt-akar .pt-pass-teks { min-width: 0; padding-right: 84px; }
+.pt-akar .pt-pass-aksi { margin-top: 12px; text-align: center; }
+.pt-akar .pt-tautan { min-height: 40px; }
+.pt-akar .pj-checkin { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 14px; border-radius: 16px; background: #fff8ea; border: 1.5px solid var(--garis); }
+.pt-akar .pj-qr { padding: 5px; background: #fff; border-radius: 8px; flex-shrink: 0; }
+.pt-akar .pj-checkin small { font: 700 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--zamrud); }
+.pt-akar .pj-checkin b { display: block; font: 800 15px/1.25 var(--fantasi); margin: 6px 0 4px; overflow-wrap: anywhere; }
+.pt-akar .pj-checkin span, .pt-akar .pj-checkin code { display: block; font: 400 11px/1.5 var(--mono); color: var(--tinta-2); }
+.pt-akar .pt-peti-wrap { position: relative; }
+.pt-akar .pt-peti-tombol { display: block; margin: 0 auto; border: 0; background: none; cursor: pointer; }
+.pt-akar .pt-harta > div { visibility: hidden; transition: visibility .6s; }
+.pt-akar .pt-peti-wrap.pt-terbuka + .pt-harta > div { visibility: visible; }
+.pt-akar .pt-rek > div { min-width: 0; overflow-wrap: anywhere; }
+.pt-akar .pt-qris { flex-direction: column; text-align: center; }
+.pt-akar .pt-qris img { width: min(100%, 240px); padding: 8px; background: #fff; border-radius: 10px; }
+.pt-akar .pt-catatan p { overflow-wrap: anywhere; }
+.pt-akar .pt-tamat .pt-stage-kepala { text-align: center; }
+.pt-akar .pt-kaki a { display: inline-block; padding: 8px 0; }

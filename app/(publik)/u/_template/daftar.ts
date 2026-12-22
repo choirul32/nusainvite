@@ -14,5 +14,6 @@ import './surat-cinta.tsx';
 import './cat-air.tsx';
 import './popup-jawa.tsx';
 import './pagelaran-wayang.tsx';
+import './peta-petualangan.tsx';
 
 export {};

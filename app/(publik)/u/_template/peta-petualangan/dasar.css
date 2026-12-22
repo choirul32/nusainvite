@@ -1,0 +1,59 @@
+/* Dasar template Peta Petualangan: font, palet, reset, kunang-kunang, lightbox. Semua di bawah .pt-akar. */
+@font-face { font-family: 'PT Cinzel'; font-weight: 600 800; font-display: swap; src: url(/peta-petualangan/font/cinzel.woff2) format('woff2'); }
+@font-face { font-family: 'PT Jakarta'; font-weight: 400 800; font-display: swap; src: url(/peta-petualangan/font/plus-jakarta-sans.woff2) format('woff2'); }
+@font-face { font-family: 'PT Mono'; font-weight: 400; font-display: swap; src: url(/peta-petualangan/font/space-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'PT Mono'; font-weight: 700; font-display: swap; src: url(/peta-petualangan/font/space-mono-700.woff2) format('woff2'); }
+.pt-akar {
+  --hutan: #0b1614; --hutan-2: #132622; --hutan-3: #1c3530;
+  --perkamen: #fbf4e4; --perkamen-2: #efe2c6; --tinta: #241c15; --tinta-2: #635343;
+  --emas: #d49b2a; --emas-terang: #f7ca5b; --zamrud: #267356; --merah: #b83b3b; --langit: #3b7ea1;
+  --garis: rgba(36, 28, 21, .16);
+  --fantasi: 'PT Cinzel', Georgia, serif;
+  --sans: 'PT Jakarta', system-ui, sans-serif;
+  --mono: 'PT Mono', ui-monospace, monospace;
+  position: relative; isolation: isolate; min-height: 100vh; text-align: left;
+  background: var(--hutan); color: var(--perkamen); font: 400 16px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden; overflow-x: clip;
+}
+.pt-akar.pt-mati { height: 100vh; height: 100svh; overflow: hidden; }
+.pt-akar * { box-sizing: border-box; margin: 0; padding: 0; }
+.pt-akar img { display: block; max-width: 100%; height: auto; }
+.pt-akar button { font: inherit; color: inherit; }
+.pt-akar a { color: inherit; }
+.pt-akar fieldset { border: 0; min-width: 0; }
+.pt-akar ul { list-style: none; }
+.pt-akar [hidden] { display: none !important; }
+.pt-akar :focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
+.pt-akar .pt-ikon { width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Latar tetap: cahaya hutan + kunang-kunang (hanya transform & opacity) */
+.pt-akar .pt-kunang {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(212, 155, 42, .12), transparent 42%),
+    radial-gradient(circle at 85% 40%, rgba(38, 115, 86, .16), transparent 46%),
+    radial-gradient(circle at 40% 92%, rgba(59, 126, 161, .12), transparent 50%);
+}
+.pt-akar .pt-kunang span {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, #ffe484 0%, rgba(212, 155, 42, 0) 70%);
+  animation: pt-kunang ease-in-out infinite alternate;
+}
+@keyframes pt-kunang { 0% { transform: translate(0, 0) scale(.7); opacity: .2; } 50% { opacity: .9; } 100% { transform: translate(24px, -40px) scale(1.2); opacity: .3; } }
+
+/* Lightbox (<dialog>) */
+.pt-akar dialog.pt-modal {
+  margin: auto; width: min(calc(100% - 36px), 440px); max-height: none; padding: 14px; border-radius: 18px;
+  background: var(--perkamen); color: var(--tinta); border: 2px solid var(--emas); text-align: center;
+}
+.pt-akar dialog.pt-modal::backdrop { background: rgba(5, 10, 9, .92); }
+.pt-akar .pt-modal img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 12px; background: var(--perkamen-2); }
+.pt-akar .pt-modal h4 { font: 800 16px/1.3 var(--fantasi); margin: 12px 0 4px; }
+.pt-akar .pt-modal p { font-size: 13px; color: var(--tinta-2); }
+.pt-akar .pt-modal-kendali { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-akar *, .pt-akar *::before, .pt-akar *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .pt-akar .pt-kunang span { display: none; }
+}

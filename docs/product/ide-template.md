@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -109,7 +109,7 @@ NEXT:
   kalender per sesi (.ics), galeri maksimal 5 polaroid di meja (sisanya lewat lightbox), `minimum-scale=1` belum ada
   (viewport global di `app/_bersama/dokumen.tsx`).
   `/demo/popup-jawa` dicek headless 360×740 (CDP): amplop → diorama → 8 lembar, tanpa scroll horizontal, tanpa error konsol.
-- [ ] NEXT: jalankan migrasi 0026 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP (galeri, stempel,
+- [ ] NEXT (migrasi 0026 sudah jalan): cek dengan foto asli + tamu ber-token di HP (galeri, stempel,
   kartu check-in). `minimumScale: 1` ditambahkan di viewport global (2026-12-22).
 
 ### `pagelaran-wayang` — port dibuat (2026-12-22)
@@ -127,8 +127,23 @@ Keputusan port (grill 2026-12-22):
 
 Dicek headless 360×740 (CDP): gerbang → panggung 13 titik → 7 bab, tanpa scroll horizontal, tanpa error konsol;
 potret dengan foto diuji dengan menyisipkan foto demo.
-- [ ] NEXT: jalankan migrasi 0027 di produksi setelah deploy; cek dengan foto asli + tamu ber-token di HP
+- [ ] NEXT (migrasi 0027 sudah jalan 2026-12-22, otomatis lewat `vercel-build`): cek dengan foto asli + tamu ber-token di HP
   (RSVP terkirim, kartu check-in, ucapan), gyro tidak dipakai; cek di iPhone (sticky + `svh`).
+
+### `peta-petualangan` — port dibuat (2026-12-22)
+
+Komponen `app/(publik)/u/_template/peta-petualangan.tsx` + folder `peta-petualangan/` (CSS di bawah `.pt-akar`),
+migrasi `0028_template_peta_petualangan.sql`, demo `/demo/peta-petualangan`. Data umum memakai `susun()` Pop-up Jawa.
+
+Keputusan port (grill 2026-12-22):
+- Kelas dan statistik karakter: teks umum netral (Penjelajah/Navigator, 99-100%), karena tidak ada kolomnya di dasbor.
+- Peta selalu 4 titik: 3 momen Kisah (sisanya kalimat umum) + kastil hari-H; stage Kisah hanya momen yang diisi.
+- Kelangkaan relik otomatis menurut urutan foto. Stage tanpa data dilewati, nomor dan XP menyesuaikan (total tetap 100).
+- Tombol bagikan dihapus (tautan tamu berisi token pribadi). Tombol suara mematikan BGM dan efek sekaligus.
+
+Dicek headless di build produksi (360x740 dan 320x568): undangan umum serta pratinjau dengan tamu, foto, dan galeri.
+- [ ] NEXT: cek dengan foto asli + tamu ber-token di HP (RSVP terkirim, kartu check-in, ucapan) dan di iPhone.
+- [ ] Port berikutnya: `rapor-cinta`, `diorama-kertas` (ilustrasi sudah siap).
 
 ### Tiga rekomendasi
 

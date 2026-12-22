@@ -1,0 +1,108 @@
+/* HUD, peta mini, stage, jejak kaki, dok, toast. */
+.pt-akar .pt-hud {
+  position: sticky; top: 0; z-index: 80;
+  padding: 9px 14px 10px; padding-top: max(9px, env(safe-area-inset-top));
+  background: rgba(11, 22, 20, .96); border-bottom: 2px solid rgba(212, 155, 42, .5);
+}
+.pt-akar .pt-hud-baris { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pt-akar .pt-hud-stage { font: 700 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--emas-terang); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-akar .pt-hud-xp { font: 700 10.5px/1 var(--mono); color: var(--perkamen); white-space: nowrap; }
+.pt-akar .pt-tbl {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; cursor: pointer;
+  border: 1px solid rgba(212, 155, 42, .55); border-radius: 8px; background: transparent;
+  font: 700 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--emas-terang);
+}
+.pt-akar .pt-tbl[aria-pressed="true"] { background: var(--emas); color: var(--hutan); }
+.pt-akar .pt-tbl .pt-ikon { width: 13px; height: 13px; }
+/* peta mini: titik tiap stage + bidak tamu */
+.pt-akar .pt-mini { position: relative; height: 16px; margin-top: 8px; }
+.pt-akar .pt-mini::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7px; border-top: 2px dashed rgba(212, 155, 42, .35); }
+.pt-akar .pt-mini-isi { position: absolute; left: 6px; top: 7px; height: 2px; background: var(--emas-terang); width: 0; transition: width .6s ease; }
+.pt-akar .pt-mini-titik { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hutan-3); border: 2px solid rgba(212, 155, 42, .5); transition: background-color .3s, border-color .3s; }
+.pt-akar .pt-mini-titik.pt-lewat { background: var(--emas); border-color: var(--emas-terang); }
+.pt-akar .pt-mini-titik.pt-akhir { width: 14px; height: 14px; top: 1px; margin-left: -7px; border-radius: 3px; border-color: var(--merah); }
+.pt-akar .pt-mini-bidak {
+  position: absolute; top: -5px; left: 6px; width: 16px; height: 20px; margin-left: -8px;
+  transition: left .6s cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* ================= DUNIA & STAGE ================= */
+.pt-akar .pt-dunia { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 26px 14px 120px; }
+.pt-akar .pt-stage {
+  position: relative; background: var(--perkamen); color: var(--tinta);
+  border-radius: 20px; border: 2px solid rgba(212, 155, 42, .55);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .45); overflow: hidden;
+}
+.pt-akar .pt-stage-kepala {
+  position: relative;
+  padding: 16px 18px 14px; background: var(--hutan-2); color: var(--perkamen);
+  border-bottom: 3px solid var(--emas);
+}
+.pt-akar .pt-stage-no { padding-right: 96px; font: 700 10.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--emas-terang); }
+.pt-akar .pt-stage-kepala h2 { font: 800 23px/1.12 var(--fantasi); margin-top: 6px; }
+.pt-akar .pt-lencana { position: absolute; right: 14px; top: 11px; padding: 5px 9px; border: 1px solid var(--emas); border-radius: 999px; font: 700 10.5px/1 var(--mono); color: var(--emas-terang); text-transform: uppercase; letter-spacing: .06em; }
+.pt-akar .pt-stage-badan { padding: 18px; }
+.pt-akar .pt-pengantar { font-size: 13.5px; line-height: 1.6; color: var(--tinta-2); margin-bottom: 14px; }
+
+/* cap CHECKPOINT saat stage dicapai */
+.pt-akar .pt-cek {
+  position: absolute; right: 12px; top: 7px; z-index: 2;
+  padding: 3px 7px; border: 2.5px solid var(--emas-terang); border-radius: 6px;
+  font: 700 10.5px/1.1 var(--mono); letter-spacing: .12em; color: var(--emas-terang); text-align: center;
+  transform: rotate(8deg) scale(2); opacity: 0; pointer-events: none;
+}
+.pt-akar .pt-cek small { display: block; font-size: 9px; letter-spacing: .08em; }
+.pt-akar .pt-stage.pt-tercapai .pt-cek { animation: pt-cap .35s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+.pt-akar .pt-stage.pt-tercapai .pt-lencana { opacity: 0; }
+.pt-akar .pt-lencana { transition: opacity .2s; }
+.pt-akar .pt-tamat .pt-stage-no { padding: 0 74px; }
+@keyframes pt-cap { to { opacity: .95; transform: rotate(8deg) scale(1); } }
+
+.pt-akar .pt-muncul { transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+.pt-akar.pt-js .pt-muncul { opacity: 0; transform: translateY(20px); }
+.pt-akar.pt-js .pt-muncul.pt-tampak { opacity: 1; transform: none; }
+
+/* jejak kaki antar stage, muncul satu per satu */
+.pt-akar .pt-jejak { position: relative; height: 78px; margin: 0 auto; width: 60px; }
+.pt-akar .pt-jejak i {
+  position: absolute; width: 9px; height: 13px; border-radius: 50% 50% 45% 45%;
+  background: var(--emas-terang); opacity: 0; transform: scale(.4);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.pt-akar .pt-jejak.pt-jalan i { opacity: .85; transform: scale(1); }
+.pt-akar .pt-jejak i:nth-child(1) { left: 20px; top: 2px; }
+.pt-akar .pt-jejak i:nth-child(2) { left: 32px; top: 16px; transition-delay: .12s; }
+.pt-akar .pt-jejak i:nth-child(3) { left: 21px; top: 30px; transition-delay: .24s; }
+.pt-akar .pt-jejak i:nth-child(4) { left: 33px; top: 44px; transition-delay: .36s; }
+.pt-akar .pt-jejak i:nth-child(5) { left: 22px; top: 58px; transition-delay: .48s; }
+.pt-akar .pt-dok {
+  position: fixed; z-index: 90; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 24px), 520px); transform: translateX(-50%) translateY(150%);
+  display: flex; gap: 2px; padding: 5px; overflow-x: auto; scrollbar-width: none;
+  background: rgba(11, 22, 20, .97); border: 2px solid var(--emas); border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1) .3s;
+}
+.pt-akar .pt-dok::-webkit-scrollbar { display: none; }
+.pt-akar .pt-dok.pt-tampil { transform: translateX(-50%); }
+.pt-akar .pt-dok a { flex-shrink: 0; padding: 8px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap; color: rgba(251, 244, 228, .75); font: 700 10.5px/1 var(--sans); }
+.pt-akar .pt-dok a.pt-aktif { background: var(--emas); color: var(--hutan); }
+.pt-akar .pt-toast {
+  position: fixed; left: 50%; top: 74px; z-index: 1100; transform: translateX(-50%);
+  max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 12px;
+  background: var(--zamrud); color: #fff; border: 2px solid var(--emas-terang);
+  font: 700 12px/1.4 var(--sans); text-align: center; box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+  animation: pt-toast .3s ease;
+}
+.pt-akar .pt-toast[hidden] { display: none; }
+@keyframes pt-toast { from { opacity: 0; transform: translate(-50%, -10px); } }
+@media (max-width: 400px) { .pt-akar .pt-stage-kepala h2 { font-size: 21px; } }
+
+/* Tambahan port: jangkar tidak tertutup HUD, sasaran ketuk lebih besar */
+.pt-akar .pt-stage { scroll-margin-top: 84px; }
+.pt-akar .pt-hud-kanan { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pt-akar .pt-tbl { min-height: 38px; }
+.pt-akar .pt-dok a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; }
+.pt-akar .pt-stage-no { line-height: 1.35; }
+.pt-akar .pt-stage-kepala .pt-cek { top: 9px; transform-origin: 100% 0; }
+.pt-akar .pt-toast { top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); width: max-content; }

@@ -50,3 +50,4 @@ Audio (tanpa berkas audio).
 - `prefers-reduced-motion` dihormati: kunang-kunang mati, animasi dipersingkat.
 - Isi dari tamu selalu ditulis lewat `textContent`.
 - RSVP dan papan guild masih demo di sisi browser (belum tersambung ke server).
+- Sudah diport ke produksi (2026-12-22): `app/(publik)/u/_template/peta-petualangan.tsx`, migrasi 0028. Ilustrasi dan font dipakai dari folder ini.
