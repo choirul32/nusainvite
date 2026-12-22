@@ -15,7 +15,7 @@ export type Pesanan = {
 
 export async function daftarTemplate(db: Db): Promise<Template[]> {
   return db.query<Template>(
-    `select id::text, kode, nama, deskripsi, gambar_url, harga, demo_url, poin from templates where aktif order by harga, id`,
+    `select id::text, kode, nama, deskripsi, gambar_url, harga, demo_url, poin from templates where aktif order by harga, templates.id`,
   );
 }
 
