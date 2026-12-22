@@ -371,9 +371,12 @@
     /* ---------- Stage 7: peti harta ---------- */
     .peti-wrap { text-align: center; }
     .peti { width: 150px; height: auto; margin: 4px auto 0; display: block; cursor: pointer; overflow: visible; }
-    .peti .tutup { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.34, 1.5, .64, 1); }
+    .peti image { transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .3s ease; }
+    .peti .peti-buka { opacity: 0; }
+    .peti-wrap.terbuka .peti .peti-tutup { opacity: 0; }
+    .peti-wrap.terbuka .peti .peti-buka { opacity: 1; animation: peti-loncat .6s cubic-bezier(.34, 1.5, .64, 1); }
+    @keyframes peti-loncat { 0% { transform: scale(1.06, .9); } 55% { transform: scale(.97, 1.06); } 100% { transform: none; } }
     .peti .sinar { opacity: 0; transition: opacity .5s ease .15s; }
-    .peti-wrap.terbuka .peti .tutup { transform: translateY(-14px) rotate(-14deg); }
     .peti-wrap.terbuka .peti .sinar { opacity: 1; }
     .peti:focus-visible { outline: 3px solid var(--emas); outline-offset: 6px; border-radius: 12px; }
     .koin { position: absolute; left: 50%; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2b0, var(--emas) 60%, #9a6a12); opacity: 0; pointer-events: none; }
@@ -489,15 +492,11 @@
     <symbol id="p-cincin" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6" /><path d="M9 5l3-2.5L15 5l-3 3.5z" /></symbol>
     <symbol id="p-kastil" viewBox="0 0 24 24"><path d="M4 21V9h3v2h2V9h6v2h2V9h3v12zM10 21v-4a2 2 0 0 1 4 0v4M12 9V3l4 1.5L12 6" /></symbol>
     <!-- bidak tamu -->
-    <symbol id="bidak" viewBox="0 0 16 20"><ellipse cx="8" cy="18" rx="6" ry="2" fill="rgba(0,0,0,.3)" /><path d="M3 17c0-3 2-4 2-6a3 3 0 1 1 6 0c0 2 2 3 2 6z" fill="#f7ca5b" stroke="#7a5410" stroke-width="1" /><circle cx="8" cy="5" r="3.2" fill="#f7ca5b" stroke="#7a5410" stroke-width="1" /></symbol>
+    <symbol id="bidak" viewBox="0 0 16 20"><ellipse cx="8" cy="18.8" rx="5" ry="1.4" fill="rgba(0,0,0,.3)" /><image href="gambar/bidak.webp" x="1.8" y="0" width="12.4" height="19.2" /></symbol>
     <!-- dekorasi peta -->
-    <symbol id="peta-dekor" viewBox="0 0 340 220">
-      <path d="M18 70 C 40 60, 52 82, 74 74 S 110 54, 128 64" fill="none" stroke="#7fb0c8" stroke-width="5" stroke-linecap="round" opacity=".7" />
-      <path d="M128 64 C 150 76, 160 58, 178 50" fill="none" stroke="#7fb0c8" stroke-width="4" stroke-linecap="round" opacity=".6" />
-      <g fill="#a98a5a" opacity=".55"><path d="M196 196 l14 -24 l14 24z" /><path d="M214 196 l11 -18 l11 18z" /><path d="M64 120 l12 -20 l12 20z" /><path d="M78 120 l9 -15 l9 15z" /></g>
-      <g fill="#5f8f6b" opacity=".6"><circle cx="100" cy="196" r="7" /><circle cx="112" cy="200" r="6" /><circle cx="270" cy="190" r="7" /><circle cx="282" cy="194" r="6" /><circle cx="24" cy="120" r="6" /><circle cx="210" cy="30" r="6" /><circle cx="222" cy="34" r="5" /></g>
-      <g transform="translate(300 182)"><circle r="20" fill="none" stroke="#8c6a3c" stroke-width="1.2" stroke-dasharray="3 3" /><path d="M0 -15 L4 0 L0 15 L-4 0z" fill="#b83b3b" /><path d="M0 15 L4 0 L-4 0z" fill="#8c6a3c" /><text y="-22" text-anchor="middle" font-size="9" font-family="monospace" font-weight="700" fill="#5e492a">U</text></g>
-    </symbol>
+    <radialGradient id="g-peta" cx=".5" cy=".5" r=".53"><stop offset=".66" stop-color="#fff" /><stop offset="1" stop-color="#000" /></radialGradient>
+    <mask id="m-peta" maskContentUnits="userSpaceOnUse"><rect width="340" height="220" fill="url(#g-peta)" /></mask>
+    <symbol id="peta-dekor" viewBox="0 0 340 220"><image href="gambar/peta.webp" width="340" height="220" preserveAspectRatio="xMidYMid slice" mask="url(#m-peta)" /></symbol>
   </svg>
 
   <div class="kunang" id="kunang" aria-hidden="true"></div>
@@ -597,7 +596,7 @@
         <p class="pengantar">Dengan memohon rahmat Tuhan Yang Maha Esa, dua petualang ini siap membentuk guild keluarga baru.</p>
         <div class="karakter">
           <article class="kartu-kar">
-            <img class="avatar" src="gambar/nadya.svg" alt="Potret Nadya" width="480" height="480" data-lb="gambar/nadya.svg" data-judul="Nadya Alisha Putri" data-ket="Strategist &amp; Healer" />
+            <img class="avatar" src="gambar/nadya.webp" alt="Potret Nadya" width="640" height="640" data-lb="gambar/nadya.webp" data-judul="Nadya Alisha Putri" data-ket="Strategist &amp; Healer" />
             <div>
               <p class="kelas">Strategist &amp; Healer · Mempelai Wanita</p>
               <h3>Nadya Alisha Putri, S.Ars.</h3>
@@ -610,7 +609,7 @@
             </div>
           </article>
           <article class="kartu-kar">
-            <img class="avatar" src="gambar/arka.svg" alt="Potret Arka" width="480" height="480" data-lb="gambar/arka.svg" data-judul="Arka Mahendra Putra" data-ket="Guardian &amp; Navigator" />
+            <img class="avatar" src="gambar/arka.webp" alt="Potret Arka" width="640" height="640" data-lb="gambar/arka.webp" data-judul="Arka Mahendra Putra" data-ket="Guardian &amp; Navigator" />
             <div>
               <p class="kelas">Guardian &amp; Navigator · Mempelai Pria</p>
               <h3>Arka Mahendra Putra, S.Kom.</h3>
@@ -636,13 +635,13 @@
       <div class="stage-badan">
         <p class="pengantar">Geser untuk membuka tiap bab petualangan kami.</p>
         <div class="geser" id="geser-bab" tabindex="0" aria-label="Bab kisah, geser ke samping">
-          <article class="bab"><img src="gambar/kampus.svg" alt="Ilustrasi bab pertama" width="640" height="480" loading="lazy" data-lb="gambar/kampus.svg" data-judul="Bab I — Pertemuan di Persimpangan Kampus" data-ket="September 2021" />
+          <article class="bab"><img src="gambar/bab1.webp" alt="Ilustrasi bab pertama" width="960" height="600" loading="lazy" data-lb="gambar/bab1.webp" data-judul="Bab I — Pertemuan di Persimpangan Kampus" data-ket="September 2021" />
             <div class="bab-isi"><p class="bab-no">Bab I · September 2021</p><h3>Pertemuan di Persimpangan Kampus</h3><p>Tugas kelompok lintas jurusan memaksa kami satu tim. Dari diskusi revisi, obrolan merambat hingga larut malam tentang mimpi masa depan.</p></div></article>
-          <article class="bab"><img src="gambar/sampul.svg" alt="Ilustrasi bab kedua" width="480" height="480" loading="lazy" data-lb="gambar/sampul.svg" data-judul="Bab II — Ekspedisi Kopi &amp; Janji Setia" data-ket="Mei 2023" />
+          <article class="bab"><img src="gambar/bab2.webp" alt="Ilustrasi bab kedua" width="960" height="600" loading="lazy" data-lb="gambar/bab2.webp" data-judul="Bab II — Ekspedisi Kopi &amp; Janji Setia" data-ket="Mei 2023" />
             <div class="bab-isi"><p class="bab-no">Bab II · Mei 2023</p><h3>Ekspedisi Kopi &amp; Janji Setia</h3><p>Di tengah hujan sore Yogyakarta, kami sepakat menjadi rekan seperjalanan utama, dalam suka maupun duka.</p></div></article>
-          <article class="bab"><img src="gambar/keluarga.svg" alt="Ilustrasi bab ketiga" width="640" height="480" loading="lazy" data-lb="gambar/keluarga.svg" data-judul="Bab III — Pertemuan Dua Klan" data-ket="November 2025" />
+          <article class="bab"><img src="gambar/bab3.webp" alt="Ilustrasi bab ketiga" width="960" height="600" loading="lazy" data-lb="gambar/bab3.webp" data-judul="Bab III — Pertemuan Dua Klan" data-ket="November 2025" />
             <div class="bab-isi"><p class="bab-no">Bab III · November 2025</p><h3>Pertemuan Dua Klan</h3><p>Lamaran hangat yang menyatukan restu kedua orang tua dan keluarga besar sebagai bekal menuju gerbang pernikahan.</p></div></article>
-          <article class="bab"><img src="gambar/gerbang.svg" alt="Ilustrasi bab terakhir" width="640" height="480" loading="lazy" data-lb="gambar/gerbang.svg" data-judul="Final — Happily Ever After" data-ket="27 Desember 2026" />
+          <article class="bab"><img src="gambar/bab4.webp" alt="Ilustrasi bab terakhir" width="960" height="600" loading="lazy" data-lb="gambar/bab4.webp" data-judul="Final — Happily Ever After" data-ket="27 Desember 2026" />
             <div class="bab-isi"><p class="bab-no">Final · 27 Desember 2026</p><h3>Happily Ever After Dimulai</h3><p>Babak baru berumah tangga resmi dibuka. Kehadiran dan doa Anda adalah anugerah terindah dalam petualangan kami.</p></div></article>
         </div>
         <div class="kendali">
@@ -710,12 +709,12 @@
       <div class="stage-badan">
         <p class="pengantar">Item langka yang terkumpul sepanjang perjalanan. Ketuk untuk memeriksa.</p>
         <div class="inventori">
-          <button class="slot legenda" type="button" data-lb="gambar/gerbang.svg" data-judul="Relik Legendaris — Gerbang Bunga" data-ket="Sesi foto pra-nikah, 2026"><img src="gambar/gerbang.svg" alt="" width="640" height="480" loading="lazy" /><span>Gerbang</span></button>
-          <button class="slot" type="button" data-lb="gambar/nadya.svg" data-judul="Relik — Potret Nadya" data-ket="Kartu karakter"><img src="gambar/nadya.svg" alt="" width="480" height="480" loading="lazy" /><span>Nadya</span></button>
-          <button class="slot" type="button" data-lb="gambar/arka.svg" data-judul="Relik — Potret Arka" data-ket="Kartu karakter"><img src="gambar/arka.svg" alt="" width="480" height="480" loading="lazy" /><span>Arka</span></button>
-          <button class="slot langka" type="button" data-lb="gambar/kampus.svg" data-judul="Relik Langka — Pesawat Kertas" data-ket="Kampus, 2021"><img src="gambar/kampus.svg" alt="" width="640" height="480" loading="lazy" /><span>Kampus</span></button>
-          <button class="slot epik" type="button" data-lb="gambar/sampul.svg" data-judul="Relik Epik — Senja Berdua" data-ket="Prawirotaman, 2023"><img src="gambar/sampul.svg" alt="" width="480" height="480" loading="lazy" /><span>Senja</span></button>
-          <button class="slot legenda" type="button" data-lb="gambar/keluarga.svg" data-judul="Relik Legendaris — Restu Klan" data-ket="Lamaran, November 2025"><img src="gambar/keluarga.svg" alt="" width="640" height="480" loading="lazy" /><span>Restu</span></button>
+          <button class="slot legenda" type="button" data-lb="gambar/bab4.webp" data-judul="Relik Legendaris — Gerbang Kastil" data-ket="Sesi foto pra-nikah, 2026"><img src="gambar/bab4.webp" alt="" width="960" height="600" loading="lazy" /><span>Gerbang</span></button>
+          <button class="slot" type="button" data-lb="gambar/nadya.webp" data-judul="Relik — Potret Nadya" data-ket="Kartu karakter"><img src="gambar/nadya.webp" alt="" width="640" height="640" loading="lazy" /><span>Nadya</span></button>
+          <button class="slot" type="button" data-lb="gambar/arka.webp" data-judul="Relik — Potret Arka" data-ket="Kartu karakter"><img src="gambar/arka.webp" alt="" width="640" height="640" loading="lazy" /><span>Arka</span></button>
+          <button class="slot langka" type="button" data-lb="gambar/bab1.webp" data-judul="Relik Langka — Persimpangan Kampus" data-ket="Kampus, 2021"><img src="gambar/bab1.webp" alt="" width="960" height="600" loading="lazy" /><span>Kampus</span></button>
+          <button class="slot epik" type="button" data-lb="gambar/bab2.webp" data-judul="Relik Epik — Payung di Prawirotaman" data-ket="Prawirotaman, 2023"><img src="gambar/bab2.webp" alt="" width="960" height="600" loading="lazy" /><span>Senja</span></button>
+          <button class="slot legenda" type="button" data-lb="gambar/bab3.webp" data-judul="Relik Legendaris — Restu Klan" data-ket="Lamaran, November 2025"><img src="gambar/bab3.webp" alt="" width="960" height="600" loading="lazy" /><span>Restu</span></button>
         </div>
         <p class="legenda-rar"><span><i style="background:var(--emas)"></i>Biasa</span><span><i style="background:var(--langit)"></i>Langka</span><span><i style="background:#9a5cc6"></i>Epik</span><span><i style="background:var(--emas-terang)"></i>Legendaris</span></p>
       </div>
@@ -783,15 +782,8 @@
         <div class="peti-wrap" id="peti-wrap" style="position:relative">
           <svg class="peti" id="peti" viewBox="0 0 150 120" role="button" tabindex="0" aria-label="Buka peti harta" aria-expanded="false">
             <g class="sinar"><path d="M75 52 L20 0 L130 0z" fill="rgba(247,202,91,.35)" /><circle cx="75" cy="56" r="34" fill="rgba(247,202,91,.35)" /></g>
-            <rect x="18" y="56" width="114" height="58" rx="6" fill="#8a5a2b" stroke="#4a2d14" stroke-width="3" />
-            <rect x="18" y="76" width="114" height="8" fill="#d49b2a" />
-            <rect x="34" y="56" width="10" height="58" fill="#d49b2a" opacity=".85" /><rect x="106" y="56" width="10" height="58" fill="#d49b2a" opacity=".85" />
-            <g class="tutup">
-              <path d="M18 58 V40 Q75 4 132 40 V58z" fill="#a06a33" stroke="#4a2d14" stroke-width="3" />
-              <rect x="34" y="22" width="10" height="36" fill="#d49b2a" opacity=".85" /><rect x="106" y="22" width="10" height="36" fill="#d49b2a" opacity=".85" />
-            </g>
-            <rect x="65" y="62" width="20" height="22" rx="3" fill="#f7ca5b" stroke="#7a5410" stroke-width="2" />
-            <circle cx="75" cy="71" r="3" fill="#4a2d14" /><rect x="74" y="72" width="2" height="7" fill="#4a2d14" />
+            <image class="peti-tutup" href="gambar/peti-tutup.webp" x="10" y="3.4" width="130" height="116.6" />
+            <image class="peti-buka" href="gambar/peti-buka.webp" x="10" y="3.4" width="130" height="116.6" />
           </svg>
           <span class="koin" style="--x:-60px;--y:-50px"></span><span class="koin" style="--x:50px;--y:-62px;animation-delay:.05s"></span><span class="koin" style="--x:-28px;--y:-80px;animation-delay:.1s"></span><span class="koin" style="--x:70px;--y:-20px;animation-delay:.08s"></span><span class="koin" style="--x:-76px;--y:-12px;animation-delay:.12s"></span><span class="koin" style="--x:18px;--y:-90px;animation-delay:.03s"></span>
           <button class="btn btn-peti" id="btn-peti" type="button">Buka Peti</button>

@@ -18,7 +18,8 @@ Font disimpan lokal karena CSP situs (`font-src 'self'`) memblokir Google Fonts.
 | --- | --- |
 | `index.html` | Halaman utama, tempat mengubah semua teks undangan. |
 | `font/` | Cinzel (variable 600–800), Plus Jakarta Sans (variable), Space Mono. |
-| `gambar/` | Ilustrasi pengganti (sama dengan template Galeri Seni). |
+| `gambar/*.webp` | Ilustrasi Astrocade (2026-12-22): `peta` (latar `#peta-dekor`, tepi dipudarkan mask `#m-peta`), `bidak`, `peti-tutup`/`peti-buka` (kanvas sama 300×269, crossfade `.terbuka`), `nadya`/`arka`, `bab1`–`bab4` (16:10, juga dipakai slot relik). Kandidat yang tidak dipilih ada di `marketing/sumber-template/peta-petualangan/kandidat/` (tidak di-commit). |
+| `gambar/*.svg` | Ilustrasi lama yang dipakai bersama template Galeri Seni; jangan dihapus. |
 
 ## Stage
 
