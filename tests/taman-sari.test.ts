@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kunciDoa, kurva, pisahJam, susunLilin, TITIK, type Doa } from '../app/(publik)/u/_template/taman-sari/letak.ts';
+import { selisihArah } from '../app/(publik)/u/_template/taman-sari/satwa.ts';
 
 const doa = (n: number): Doa => ({ nama: `Tamu ${n}`, pesan: `Doa ${n}` });
 /* Urut dari yang terbaru, seperti jawaban server. */
@@ -43,4 +44,10 @@ test('kurva adegan dan jam', () => {
   assert.equal(kurva(9, [0, 2], [1, 4]), 4);
   assert.deepEqual(pisahJam('09.00 WIB'), ['09.00', 'WIB']);
   assert.deepEqual(pisahJam('09.00'), ['09.00', '']);
+});
+
+test('koi berbelok lewat arah terpendek', () => {
+  assert.ok(Math.abs(selisihArah(3, -3) - (2 * Math.PI - 6)) < 1e-9);
+  assert.ok(Math.abs(selisihArah(-3, 3) + (2 * Math.PI - 6)) < 1e-9);
+  assert.equal(selisihArah(1, 1), 0);
 });

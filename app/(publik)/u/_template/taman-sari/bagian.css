@@ -1,19 +1,31 @@
 /* Bagian setelah kolam. */
 .ts-lanjut { position: relative; z-index: 5; background: var(--malam); }
+/* Kanal: air sebagai alas, tiap bagian adalah teras yang melintang di atasnya, perahu lewat di bawah teras. */
+.ts-kanal { position: relative; overflow: clip; background: linear-gradient(#0b485600, #04202cb0 40%), url(/taman-sari/gambar/air.webp) center top / 480px; }
+.ts-jalur { position: absolute; inset: 0 0 3svh; pointer-events: none; }
+.ts-perahu { --t: clamp(170px, 27svh, 260px); position: sticky; top: calc(50svh - var(--t) / 2); height: var(--t); }
+.ts-perahu::before { content: ''; position: absolute; left: 50%; top: 50%; width: 340px; height: 420px; background: radial-gradient(closest-side, #ffc76659, #ffb04a1f 55%, transparent); transform: translate(calc(-50% + var(--x, 0px)), -50%); }
+.ts-perahu img { position: relative; display: block; width: auto; height: 100%; margin: auto; transform: translateX(var(--x, 0px)) rotate(var(--putar, 0deg)); filter: drop-shadow(0 10px 9px #02131999); }
+.ts-celah { position: relative; height: 46svh; }
+.ts-celah img { position: absolute; width: 66px; height: auto; left: 6%; top: 24%; filter: drop-shadow(0 0 18px #ffb648a0); animation: ts-apung 4s infinite alternate ease-in-out; }
+.ts-celah img + img { left: auto; right: 7%; top: 60%; width: 54px; animation-delay: -2s; }
+@keyframes ts-apung { to { transform: translateY(8px) rotate(3deg); } }
+.ts-kanal .ts-ruang { position: relative; z-index: 1; background-color: var(--malam); border-block: 12px solid #c98b68; box-shadow: 0 -2px 0 #7d4a38, 0 2px 0 #7d4a38, 0 18px 30px #021319b0; }
+.ts-kanal .ts-terang { background-color: var(--gading); }
+.ts-dermaga { position: relative; z-index: 0; height: calc(min(100vw, 620px) * .547 + clamp(170px, 27svh, 260px) + 5svh); }
+.ts-dermaga img { display: block; width: min(100vw, 620px); height: auto; margin: -12px auto 0; filter: drop-shadow(0 16px 14px #021319a0); }
 .ts-ruang { padding: clamp(64px, 9vw, 116px) max(5vw, 20px); }
 .ts-ruang > div { max-width: 1100px; margin: auto; }
 .ts-ruang h2 { font-size: clamp(42px, 7.4vw, 78px); }
 .ts-terang { background: var(--gading); color: var(--tinta); }
-.ts-tegel { height: 72px; background: url(/taman-sari/tegel.svg) center / 72px 72px repeat-x; }
 .ts-pengantar { margin-top: 14px; max-width: 54ch; }
 .ts-kutipan { margin: 26px 0 30px; max-width: 34ch; }
 .ts-kutipan p { font: 400 clamp(25px, 3.6vw, 34px)/1.25 'TS Bellefair', serif; color: var(--lilin); }
 .ts-kutipan cite { display: block; margin-top: 10px; font-style: normal; }
 .ts-duo { display: grid; gap: 56px; margin-top: 40px; }
 .ts-duo article { text-align: center; min-width: 0; }
-.ts-duo svg { display: block; width: min(100%, 380px); margin: auto; overflow: hidden; }
-.ts-bingkai { fill: none; stroke: #f3d3ab; }
-.ts-inisial { fill: var(--gading); font: 400 190px 'TS Bellefair', serif; }
+.ts-duo svg { display: block; width: min(86%, 340px); margin: auto; overflow: hidden; }
+.ts-inisial { fill: var(--gading); font: 400 260px 'TS Bellefair', serif; }
 .ts-duo h3 { font-size: clamp(34px, 4.6vw, 46px); margin: 22px 0 8px; }
 .ts-duo p { max-width: 30ch; margin: auto; }
 .ts-duo a { display: inline-flex; align-items: center; min-height: 46px; color: var(--lilin); font-weight: 700; text-underline-offset: 5px; }
@@ -31,27 +43,44 @@
 .ts-catatan p { max-width: 54ch; }
 .ts-catatan p + p { margin-top: 8px; }
 
-.ts-kisah { display: grid; gap: 34px; margin-top: 38px; }
+.ts-kanal .ts-lorong { background: linear-gradient(#0214198c, #0214198c), url(/taman-sari/gambar/lorong.webp) center top / max(100%, 720px) repeat-y #06242b; text-align: center; }
+.ts-kisah { display: grid; gap: 56px; margin-top: 10px; }
+.ts-kisah p { max-width: 36ch; margin-inline: auto; }
+.ts-lentera { position: relative; width: 104px; margin: 0 auto 16px; transform-origin: 50% 0; cursor: pointer; }
+.ts-lentera img { display: block; width: 100%; height: auto; filter: brightness(.55); transition: filter 1.4s; }
+.ts-lentera::before, .ts-lentera::after { content: ''; position: absolute; left: 50%; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.ts-lentera::before { top: 62%; width: 320px; height: 320px; background: radial-gradient(closest-side, #ffc76680, #ff9d3a24 55%, transparent); transform: translate(-50%, -50%); }
+.ts-lentera::after { top: 56%; width: 15px; height: 27px; border-radius: 50% 50% 48% 48% / 72% 72% 28% 28%; background: radial-gradient(ellipse at 50% 78%, #fffbe8 22%, #ffc24f 55%, #ff9a2e); box-shadow: 0 0 22px 6px #ffb64890; transform-origin: 50% 100%; translate: -50% 0; animation: ts-kedip .9s infinite alternate ease-in-out; }
+.ts-nyala .ts-lentera img { filter: brightness(1.12); }
+.ts-nyala .ts-lentera::before, .ts-nyala .ts-lentera::after { opacity: 1; }
+.ts-ayun { animation: ts-ayun 2.4s ease-out; }
+@keyframes ts-kedip { to { transform: scale(.9, 1.1) rotate(2deg); } }
+@keyframes ts-ayun { 15% { rotate: 9deg; } 38% { rotate: -6deg; } 60% { rotate: 3.5deg; } 80% { rotate: -1.5deg; } }
 .ts-kisah b { display: block; color: var(--lilin); font: 400 clamp(64px, 9vw, 96px)/.9 'TS Bellefair', serif; }
 .ts-kisah b.ts-panjang { font-size: clamp(34px, 4vw, 46px); line-height: 1; }
 .ts-kisah h3 { font-size: 32px; margin: 8px 0; }
 
-.ts-bata { background: linear-gradient(#b4573f, #8f3f33); }
+/* Foto berdiri di tepi air; salinan terbalik di bawahnya menjadi pantulan. */
+.ts-kanal .ts-cermin { background: linear-gradient(#083642e6, #0b485640 60%), url(/taman-sari/gambar/air.webp) center / 480px; }
+.ts-riak-air { position: absolute; width: 0; height: 0; }
+.ts-pantul { display: block; height: 34%; overflow: hidden; opacity: .5; mask-image: linear-gradient(#000, transparent); -webkit-mask-image: linear-gradient(#000, transparent); }
+.ts-geser .ts-pantul img { height: 294%; transform: scaleY(-1); filter: url(#ts-riak); }
 .ts-geser { display: flex; gap: 16px; margin: 32px calc(50% - 50vw) 14px; padding: 4px max(5vw, 20px, 50vw - 550px) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.ts-geser button { flex: none; width: min(74vw, 330px); aspect-ratio: 3/4; padding: 0; border: 0; border-radius: 200px 200px 0 0; overflow: hidden; background: #5d2c28; scroll-snap-align: center; cursor: pointer; }
-.ts-geser img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ts-geser button { flex: none; width: min(74vw, 330px); padding: 0; border: 0; background: none; scroll-snap-align: center; cursor: pointer; }
+.ts-geser img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.ts-geser button > img { border: 6px solid #e9cdaa; border-bottom-width: 10px; border-radius: 200px 200px 0 0; background: #0b4856; }
 .ts-besar { width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; background: var(--malam); color: var(--gading); }
 .ts-besar-isi { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; height: 100%; padding: 16px; }
 .ts-besar figure { display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; }
 .ts-besar img { max-width: 100%; max-height: 76svh; }
 
-.ts-tutup { padding-bottom: 0; overflow: hidden; text-align: center; background: linear-gradient(#0b3647, #1d6272 38%, #c97868 74%, #f2a983); }
+.ts-tutup { padding-bottom: 0; overflow: hidden; text-align: center; background: linear-gradient(#0b3647, #2c6b80 34%, #e2a08a 72%, #ffd9a8); }
 .ts-tutup h2 { font-size: clamp(28px, min(13vw, 150vw / var(--kata)), 92px); margin-bottom: 18px; }
 .ts-tutup p { max-width: 46ch; margin-inline: auto; }
 .ts-turut { margin-top: 34px; }
 .ts-turut h3 { font-size: 30px; margin-bottom: 10px; }
 .ts-tutup .ts-aksi { margin-top: 28px; }
-.ts-istana { display: block; width: max(100vw, 1200px); max-width: none; height: auto; margin: 30px 0 0 50%; transform: translateX(-50%); }
+.ts-istana { display: block; width: max(100vw, 860px); max-width: none; height: auto; margin: 30px 0 0 50%; transform: translateX(-50%); }
 .ts-kaki { padding: 24px 20px calc(80px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; background: #0d4452; }
 @media (min-width: 760px) {
   .ts-duo { grid-template-columns: 1fr 1fr; }

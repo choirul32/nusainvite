@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { efek, jedaKonteks } from '../popup-jawa/bunyi';
 import { suaraTaman } from './bunyi';
-import { GAPURA } from './gapura';
-import { kataTerpanjang } from './letak';
+import Gapura from './gapura';
 
-/* Akar halaman: gapura pembuka (kamera menembusnya saat ditekan), musik, dan tombol suara.
+/* Akar halaman: gapura pembuka (pintu terbuka, lalu kamera menembusnya), musik, dan tombol suara.
    Musik undangan dari dasbor diputar bila ada; bila tidak, siter pelog dari Web Audio. */
 
 const LAMA_MASUK = 2700;
@@ -53,14 +52,7 @@ export default function Kerangka({ tamu, musik, children }: { tamu: string; musi
     <div className={`ts-akar${tutup ? ' ts-terkunci' : ''}`}>
       {musik ? <audio ref={audio} src={musik} loop preload="none" /> : null}
       {tahap === 'lepas' ? null : (
-        <section className={`ts-gapura${tutup ? '' : ' ts-masuk'}`} aria-label="Gapura masuk" inert={!tutup}>
-          <svg viewBox="0 0 400 800" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GAPURA }} />
-          <div className="ts-kepada">
-            <p>Undangan untuk</p>
-            <h2 className={tamu.length > 26 ? 'ts-panjang' : undefined} style={{ ['--kata' as string]: kataTerpanjang(tamu) }}>{tamu}</h2>
-          </div>
-          <div className="ts-pintu"><button className="ts-tombol ts-gelap" type="button" onClick={masuk}>Masuk ke taman</button></div>
-        </section>
+        <Gapura tamu={tamu} terbuka={!tutup} onMasuk={masuk} />
       )}
       <div inert={tutup}>{children}</div>
       {tutup ? null : (

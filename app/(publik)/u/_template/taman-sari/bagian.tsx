@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { DataAcara, DataKisah, DataKutipan, DataOrang, DataPenutup } from '../popup-jawa/tipe';
+import type { DataAcara, DataKutipan, DataOrang, DataPenutup } from '../popup-jawa/tipe';
 import HitungMundur from '../HitungMundur';
 import TombolKalender from '../bunga/kalender';
 import KeKolam from './ke-kolam';
@@ -15,22 +15,25 @@ export function Bagian({ kunci, judul, kelas = '', children }: { kunci: string; 
   );
 }
 
-const LENGKUNG = 'M20 440V190Q20 80 190 0Q360 80 360 190V440';
+/* Bingkai yang sama dengan gapura (704x987). */
+const LENGKUNG = 'M146 874V338Q146 118 352 118Q558 118 558 338V874Z';
 
 function Potret({ o, inisial, id }: { o: DataOrang; inisial: string; id: string }) {
   return (
-    <svg viewBox="0 0 380 446" role="img" aria-label={o.foto ? `Potret ${o.nama}` : `Inisial ${o.nama}`}>
-      <clipPath id={id}><path d={`${LENGKUNG}z`} /></clipPath>
-      {o.foto ? (
-        <image clipPath={`url(#${id})`} href={o.foto} x="20" y="0" width="340" height="440" preserveAspectRatio="xMidYMid slice" />
-      ) : (
-        <>
-          <image clipPath={`url(#${id})`} href="/taman-sari/istana.svg" x="-660" y="15" width="1700" height="425" opacity=".28" />
-          <text x="190" y="270" textAnchor="middle" className="ts-inisial">{inisial}</text>
-        </>
-      )}
-      <path d={LENGKUNG} className="ts-bingkai" strokeWidth="7" />
-      <path d="M4 440h372" className="ts-bingkai" strokeWidth="12" />
+    <svg viewBox="0 0 704 987" role="img" aria-label={o.foto ? `Potret ${o.nama}` : `Inisial ${o.nama}`}>
+      <clipPath id={id}><path d={LENGKUNG} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        <rect width="704" height="987" fill="#0b4856" />
+        {o.foto ? (
+          <image href={o.foto} x="140" y="112" width="424" height="768" preserveAspectRatio="xMidYMid slice" />
+        ) : (
+          <>
+            <image href="/taman-sari/gambar/istana.webp" x="-460" y="172" width="1624" height="706" opacity=".3" />
+            <text x="352" y="560" textAnchor="middle" className="ts-inisial">{inisial}</text>
+          </>
+        )}
+      </g>
+      <image href="/taman-sari/gambar/bingkai.webp" width="704" height="987" />
     </svg>
   );
 }
@@ -88,17 +91,23 @@ export function Acara({ d, depan }: { d: DataAcara; depan: { mulai: string; nama
   );
 }
 
-export function Kisah({ kisah }: { kisah: DataKisah[] }) {
+/** Air terbuka di antara dua tempat; di sinilah perahu terlihat lewat. */
+export function Celah({ teratai = 0 }: { teratai?: 0 | 1 | 2 }) {
   return (
-    <ol className="ts-kisah">
-      {kisah.map((k, i) => (
-        <li key={i}>
-          {k.tahun ? <b className={k.tahun.length > 6 ? 'ts-panjang' : undefined}>{k.tahun}</b> : null}
-          <h3>{k.judul}</h3>
-          {k.teks ? <p>{k.teks}</p> : null}
-        </li>
-      ))}
-    </ol>
+    <div className="ts-celah" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {Array.from({ length: teratai }, (_, i) => <img key={i} src="/taman-sari/gambar/teratai.webp" alt="" width={240} height={223} loading="lazy" />)}
+    </div>
+  );
+}
+
+/** Tangga batu dari teras RSVP turun ke air; perahu berhenti di kakinya. */
+export function Dermaga() {
+  return (
+    <div className="ts-dermaga" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/taman-sari/gambar/dermaga.webp" alt="" width={900} height={492} loading="lazy" />
+    </div>
   );
 }
 
@@ -114,7 +123,7 @@ export function Penutup({ d }: { d: DataPenutup }) {
         <div className="ts-aksi"><KeKolam>Kembali ke kolam lilin</KeKolam></div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="ts-istana" src="/taman-sari/istana.svg" alt="" width={2048} height={512} loading="lazy" />
+      <img className="ts-istana" src="/taman-sari/gambar/istana.webp" alt="" width={1400} height={609} loading="lazy" />
     </section>
   );
 }

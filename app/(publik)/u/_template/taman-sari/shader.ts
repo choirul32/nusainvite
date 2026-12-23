@@ -14,11 +14,11 @@ vec3 langit(vec2 p){
   return mix(s,m,malam);
 }
 vec3 dunia(vec2 p){
-  vec3 c=langit(p); vec2 q=vec2((p.x-R.x*.5)/(2048.*sk)+.5,(wl-p.y)/(512.*sk));
-  if(q.y>0.&&q.y<1.){ q.x=clamp(q.x,.001,.999); vec4 b=texture2D(bg,q); vec3 l=texture2D(lp,q).rgb;
+  vec3 c=langit(p); vec2 q=vec2((p.x-R.x*.5)/(1400.*sk)+.5,(wl-p.y)/(609.*sk));
+  if(q.y>0.&&q.y<1.){ q.x=clamp(1.-abs(mod(q.x,2.)-1.),.002,.998); vec4 b=texture2D(bg,q); vec3 l=texture2D(lp,q).rgb;
     vec3 w=b.rgb*mix(vec3(1.02,.93,.88),vec3(.20,.31,.40),malam);
-    w+=b.rgb*vec3(.85,.42,.16)*malam*.42*smoothstep(.62,.0,q.y);
-    c=mix(c,w,b.a); c=mix(c,vec3(1.,.80,.46),l.r*mix(.45,1.,malam)); }
+    w+=b.rgb*vec3(1.,.5,.2)*malam*(.3*smoothstep(.5,.0,q.y)+l.r*1.3);
+    c=c*(1.-b.a)+w; c+=vec3(1.,.62,.26)*l.r*mix(.08,.55,malam); }
   return c;
 }
 void main(){
@@ -38,6 +38,7 @@ void main(){
     c+=vec3(.9,.8,.6)*kil*.22;
     c*=1.-.35*smoothstep(.012,.0,d);
   }
+  float kuas=n(vec2(p.x/R.y*9.,p.y/R.y*70.))*.6+n(p/R.y*vec2(60.,150.))*.4; c*=.94+.12*kuas;
   gl_FragColor=vec4(c,1.);
 }`;
 

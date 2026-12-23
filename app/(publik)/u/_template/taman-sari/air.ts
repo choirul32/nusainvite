@@ -1,7 +1,36 @@
 import { FS, VS } from './shader';
 
 /* Penggambar air. `Air` memakai WebGL; `airCadangan` menggambar versi diam di kanvas 2D untuk
-   perangkat tanpa WebGL. Istana dan lampunya berkas SVG di /taman-sari/. */
+   perangkat tanpa WebGL. Istana berupa gambar gouache; cahaya lampunya dibuat di sini. */
+
+/** Ukuran istana dalam satuan gambar; `skala` mengubahnya ke px layar. */
+export const ISTANA = { L: 1400, T: 609 };
+
+/* Letak lampu di gambar istana: [x, y dari atas, jari-jari] sebagai pecahan lebar/tinggi. */
+const LAMPU: [number, number, number][] = [
+  [0.055, 0.86, 0.03], [0.122, 0.86, 0.03], [0.189, 0.86, 0.03], [0.811, 0.86, 0.03], [0.878, 0.86, 0.03], [0.945, 0.86, 0.03],
+  [0.5, 0.9, 0.075], [0.5, 0.35, 0.025], [0.295, 0.76, 0.04], [0.706, 0.76, 0.04],
+];
+
+function petaLampu(): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = 700;
+  c.height = 304;
+  const g = c.getContext('2d');
+  if (!g) return c;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'lighter';
+  for (const [x, y, j] of LAMPU) {
+    const r = g.createRadialGradient(x * 700, y * 304, 0, x * 700, y * 304, j * 700);
+    r.addColorStop(0, '#c00');
+    r.addColorStop(0.35, '#600');
+    r.addColorStop(1, '#000');
+    g.fillStyle = r;
+    g.fillRect(0, 0, c.width, c.height);
+  }
+  return c;
+}
 
 export type Keadaan = { W: number; H: number; rasio: number; skala: number; wl: number; malam: number; waktu: number; riak: Float32Array };
 
@@ -32,7 +61,7 @@ export class Air {
     return o;
   }
 
-  async susun(istana: HTMLImageElement, lebarLayar: number): Promise<void> {
+  susun(istana: HTMLImageElement): void {
     const { gl } = this;
     const pr = gl.createProgram();
     gl.attachShader(pr, this.bayang(gl.VERTEX_SHADER, VS));
@@ -47,14 +76,9 @@ export class Air {
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     for (const k of NAMA) this.u[k] = gl.getUniformLocation(pr, k);
 
-    const lampu = await muatGambar('/taman-sari/lampu.svg');
-    const besar = Math.min(lebarLayar > 1100 ? 4096 : 2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    ([[istana, besar], [lampu, 1024]] as const).forEach(([im, l], i) => {
-      const c = document.createElement('canvas');
-      c.width = l;
-      c.height = l / 4;
-      c.getContext('2d')?.drawImage(im, 0, 0, l, l / 4);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    [istana, petaLampu()].forEach((c, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -96,8 +120,8 @@ export function airCadangan(cx: CanvasRenderingContext2D, istana: HTMLImageEleme
   isi(0, wl, ['#0f4057', '#2b6b80', '#f0a981']);
   isi(Math.max(0, wl), H, ['#a8746a', '#0d4452', '#062530']);
   if (istana && wl > 0) {
-    const l = 2048 * skala;
-    const t = 512 * skala;
+    const l = ISTANA.L * skala;
+    const t = ISTANA.T * skala;
     cx.drawImage(istana, W / 2 - l / 2, wl - t, l, t);
     cx.save();
     cx.translate(0, wl * 2);

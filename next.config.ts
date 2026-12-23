@@ -38,7 +38,8 @@ export default function configFase(phase: string): NextConfig {
         { source: '/sampul-majalah', destination: '/demo/sampul-majalah', permanent: false },
         { source: '/sampul-majalah/index.html', destination: '/demo/sampul-majalah', permanent: false },
         { source: '/pagelaran-wayang', destination: '/pagelaran-wayang/index.html', permanent: false },
-        { source: '/taman-sari', destination: '/taman-sari/index.html', permanent: false },
+        { source: '/taman-sari', destination: '/demo/taman-sari', permanent: false },
+        { source: '/taman-sari/index.html', destination: '/demo/taman-sari', permanent: false },
         { source: '/rapor-cinta', destination: '/rapor-cinta/index.html', permanent: false },
         { source: '/popup-jawa', destination: '/popup-jawa/index.html', permanent: false },
       ];

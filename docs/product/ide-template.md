@@ -36,12 +36,6 @@ di `public/cat-air/`, musik mulai di sentuhan pertama, pembuka dilewati saat kem
 Diuji headless 320, 360, 1280 px (sentuhan, nama panjang, tanpa foto, undangan umum, reduced-motion).
 Sisa: migrasi 0033 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran usapan, suara, RSVP bertoken).
 
-NEXT `taman-sari` (port + poles 2026-12-23, `app/(publik)/u/_template/taman-sari.tsx` + `taman-sari/`, demo `/demo/taman-sari`):
-konsep sama dengan demo mandiri `public/taman-sari/`. Ucapan tamu = lilin (12 terbaru, sisanya di "Baca semua doa"); lilin hiasan
-mengisi kolam selama doa masih sedikit. Tanpa WebGL kolam digambar di kanvas 2D; resolusi turun sendiri di bawah 30 bingkai/detik.
-Diuji headless 320, 360, 390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, tanpa WebGL, reduced-motion).
-Sudah di produksi 2026-12-23. Sisa: cek di HP Android dan iPhone (kelancaran air, suara, RSVP dan doa bertoken ke Supabase).
-
 NEXT `poster-tur` (konsep baru + port 2026-12-23, `app/(publik)/u/_template/poster-tur.tsx` + `poster-tur/`, demo `/demo/poster-tur`):
 hasil grill: pembuka sablon (dua tarikan rakel: merah, lalu hitam), ucapan = stiker di dinding, tanpa foto = poster inisial,
 tinta merah saja. Foto diraster halftone di kanvas (`halftone.ts`), harus same-origin (`/api/gambar`). Kelas CSS berawalan `sn-`
@@ -68,6 +62,15 @@ Diuji headless 320, 360, 390, 844x390, 1280 px (sentuhan, nama panjang, 3 acara,
 potong di build produksi dengan unggahan tiruan.
 Sudah di produksi 2026-12-23 (migrasi 0037 jalan). Sisa: simpan foto tanpa latar ke storage sungguhan; cek di HP Android dan iPhone (balik halaman,
 suara, papan ketik TTS, RSVP dan ucapan bertoken).
+
+NEXT `taman-sari` versi gouache (selesai 2026-12-24, `app/(publik)/u/_template/taman-sari.tsx` + `taman-sari/`, demo `/demo/taman-sari`):
+- Alur: pintu gapura digeser/diketuk → kolam (nama saat senja, jadwal saat malam, doa) → kanal dengan perahu yang ikut scroll
+  dan merapat di dermaga RSVP → kado → penutup fajar. Perahu = `position: sticky` di `.ts-kanal`, berhenti sendiri di ujungnya.
+- Kolam: lilin doa diseret ke air (tombol tetap ada), koi mendekat saat air diketuk, usap menyamping = tabur melati, kunang-kunang.
+- Aset: istana-b, bingkai-a, pintu-a, perahu-a, teratai-b, lentera-b, lorong-b, dermaga-a, koi a+b (pilihan user 2026-12-24).
+  Kandidat di `marketing/sumber-template/taman-sari/kandidat/` (tidak di-commit). Demo HTML lama dihapus dan dialihkan.
+- Diuji headless 320 (`prefers-reduced-motion`), 360, 1280 px dengan data demo.
+Sisa: cek di HP Android dan iPhone (geser pintu, seret lilin, kelancaran air, RSVP dan doa bertoken ke Supabase).
 
 ## 1. Ide template
 
