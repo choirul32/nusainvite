@@ -13,7 +13,8 @@ NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali
 3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
 4. **Port ke produksi**: ✅ `taman-sari`, `poster-tur`, `galeri-seni`, dan `sampul-majalah` 2026-12-23 (lihat NEXT di bawah). Semua template di
    beranda kini bisa dipesan.
-5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
+5. ✅ `popup-jawa`, `rapor-cinta` masuk beranda 2026-12-23. Kartu beranda di `app/(publik)/katalog.ts`; tes katalog menjaga
+   agar semua template aktif punya kartu.
 
 NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
 gaya maskapai retro 60-an "Love Airlines", tetap mendatar, maksimal 7 layar geser. Menggantikan desain Biru Senja untuk
