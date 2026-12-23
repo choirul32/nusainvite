@@ -10,7 +10,7 @@ import { jenisPasangan } from '../rapor-cinta/data.ts';
 
 const GAMBAR = '/diorama-kertas/gambar';
 
-export type KunciAdegan = 'sampul' | 'ayat' | 'mempelai' | 'tanggal' | 'gerbang';
+export type KunciAdegan = 'sampul' | 'ayat' | 'mempelai' | 'tanggal';
 export type KunciBab = 'kisah' | 'acara' | 'galeri' | 'rsvp' | 'kasih' | 'doa';
 export type InfoBab = { kunci: KunciBab; no: string; alt: boolean };
 export type Momen = DataKisah & { gambar: string };
@@ -85,7 +85,7 @@ export function susunDiorama(p: UndanganProps): DataDiorama {
   })) as [Potret, Potret];
   const momen = susunMomen(kisah);
   const hariH = susunHariH(p);
-  const adegan: KunciAdegan[] = ['sampul', ...(d.kutipan ? ['ayat' as const] : []), 'mempelai', ...(hariH ? ['tanggal' as const] : []), 'gerbang'];
+  const adegan: KunciAdegan[] = ['sampul', ...(d.kutipan ? ['ayat' as const] : []), 'mempelai', ...(hariH ? ['tanggal' as const] : [])];
   return {
     ...d, mempelai: potret, momen, hariH, adegan,
     tanggal: hariH ? `${hariH.hari}, ${hariH.tanggal} ${/\d{4}$/.exec(d.sampul.tanggal)?.[0] ?? ''}`.trim() : '',

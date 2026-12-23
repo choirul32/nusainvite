@@ -6,14 +6,23 @@ import type { DataDiorama, KunciAdegan } from './data';
 
 export type DataLorong = Pick<DataDiorama, 'adegan' | 'sampul' | 'kutipan' | 'mempelai' | 'hariH' | 'acara'>;
 
-type Props = { kunci: KunciAdegan; d: DataLorong; onBuka: () => void; onMasuk: () => void };
+type Props = { kunci: KunciAdegan; d: DataLorong; /** Adegan penutup lorong; memuat tombol masuk ke halaman. */ terakhir: boolean; onBuka: () => void; onMasuk: () => void };
 
 /** Ukuran huruf ayat mengecil untuk kutipan panjang supaya tetap muat di dalam gerbang. */
 function kelasAyat(teks: string): string {
   return `dk-ayat${teks.length > 340 ? ' dk-sangat-panjang' : teks.length > 210 ? ' dk-panjang' : ''}`;
 }
 
-export default function IsiAdegan({ kunci, d, onBuka, onMasuk }: Props): ReactNode {
+export default function IsiAdegan({ kunci, d, terakhir, onBuka, onMasuk }: Props): ReactNode {
+  return (
+    <>
+      <Tulisan kunci={kunci} d={d} onBuka={onBuka} />
+      {terakhir ? <div className="dk-masuk"><button className="dk-tombol" type="button" onClick={onMasuk}>Masuk ke Undangan</button></div> : null}
+    </>
+  );
+}
+
+function Tulisan({ kunci, d, onBuka }: Pick<Props, 'kunci' | 'd' | 'onBuka'>): ReactNode {
   switch (kunci) {
     case 'sampul': {
       const { nama1, nama2, tanggal, tamu, tagline } = d.sampul;
@@ -68,14 +77,5 @@ export default function IsiAdegan({ kunci, d, onBuka, onMasuk }: Props): ReactNo
           </p>
         </>
       ) : null;
-    case 'gerbang':
-      return (
-        <>
-          <p className="dk-kecil">Satu lembar lagi</p>
-          <h2 className="dk-judul-adegan">Selamat datang di cerita kami</h2>
-          <p className="dk-teks-adegan">Rangkaian acara dan ruang doa menanti di balik gerbang ini.</p>
-          <button className="dk-tombol" type="button" onClick={onMasuk}>Masuk ke Undangan</button>
-        </>
-      );
   }
 }

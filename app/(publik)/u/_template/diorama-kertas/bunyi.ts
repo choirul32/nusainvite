@@ -9,15 +9,33 @@ let jadwal: ReturnType<typeof setInterval> | undefined;
 let waktuNot = 0;
 let ketuk = 0;
 
-export function aktifkanBunyi(nyala: boolean): boolean {
-  aktif = nyala;
-  if (!nyala) return true;
+let kertasBuf: AudioBuffer | null = null;
+const LAMA_DESIR = 0.42;
+
+/** Buat konteks audio (masih diam) dan bunyi desir lebih awal; membunyikannya tetap butuh gestur. */
+export function siapkanBunyi(): boolean {
   try {
     if (!ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
     }
+    if (!kertasBuf) {
+      kertasBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * LAMA_DESIR), ctx.sampleRate);
+      const d = kertasBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.3 ? 1 : 0.35);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function aktifkanBunyi(nyala: boolean): boolean {
+  aktif = nyala;
+  if (!nyala) return true;
+  try {
+    if (!siapkanBunyi() || !ctx) return false;
     if (ctx.state === 'suspended') void ctx.resume();
     return true;
   } catch {
@@ -28,19 +46,15 @@ export function aktifkanBunyi(nyala: boolean): boolean {
 /** Desir kertas. */
 export function desir(vol = 1): void {
   if (!ctx || !aktif) return;
-  const panjang = 0.42;
-  const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * panjang), ctx.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.3 ? 1 : 0.35);
   const src = ctx.createBufferSource();
   const f = ctx.createBiquadFilter();
   const g = ctx.createGain();
   const t = ctx.currentTime;
-  src.buffer = buf;
+  src.buffer = kertasBuf;
   f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = 0.7;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(0.05 * vol, t + 0.05);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + panjang);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + LAMA_DESIR);
   src.connect(f).connect(g).connect(ctx.destination);
   src.start(t);
 }

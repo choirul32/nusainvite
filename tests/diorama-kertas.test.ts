@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { susunBab, susunDiorama, susunMomen, tahunHuruf } from '../app/(publik)/u/_template/diorama-kertas/data.ts';
 import { JARAK, susunLapisan } from '../app/(publik)/u/_template/diorama-kertas/adegan.ts';
-import { pekat } from '../app/(publik)/u/_template/diorama-kertas/kamera.ts';
+import { arahLepas, langkahPegas, pekat } from '../app/(publik)/u/_template/diorama-kertas/kamera.ts';
 import { contohProps } from '../app/(publik)/u/_template/contoh.ts';
 
 const kosong = { tahun: '', judul: '', teks: '' };
@@ -42,7 +42,7 @@ test('susunDiorama: data lengkap memakai foto dasbor, tanpa data adegan dilewati
 });
 
 test('kamera: hanya isi adegan yang dituju terbaca penuh, sisanya tersembunyi', () => {
-  const lapis = susunLapisan(['sampul', 'mempelai', 'gerbang']);
+  const lapis = susunLapisan(['sampul', 'mempelai', 'tanggal']);
   assert.equal(new Set(lapis.map((l) => l.id)).size, lapis.length);
   for (const i of [0, 1, 2]) {
     const isi = lapis.filter((l) => l.jenis === 'isi').map((l) => [l.adegan, pekat(l.jenis, l.z + i * JARAK)]);
@@ -50,4 +50,31 @@ test('kamera: hanya isi adegan yang dituju terbaca penuh, sisanya tersembunyi', 
   }
   assert.ok(lapis.every((l, i) => i === 0 || l.z > lapis[i - 1].z), 'urut dari yang terjauh');
   assert.ok(!lapis.some((l) => /NaN|undefined/.test(l.html)));
+});
+
+test('pegas kamera: teks tujuan terbaca cepat, tidak melewati adegan, dan mewarisi kecepatan jari', () => {
+  const jalan = (v: number) => {
+    const p = { x: 0, v };
+    let terbaca = 0;
+    let puncak = 0;
+    for (let t = 1; t <= 90; t++) {
+      langkahPegas(p, JARAK, 1 / 60, 9, 0.86);
+      puncak = Math.max(puncak, p.x);
+      if (!terbaca && pekat('isi', p.x - JARAK - 60) > 0.6) terbaca = t / 60;
+    }
+    return { terbaca, puncak, akhir: p.x };
+  };
+  const diam = jalan(0);
+  const jentik = jalan(3000);
+  assert.ok(diam.terbaca < 0.45, `terbaca ${diam.terbaca}`);
+  assert.ok(jentik.terbaca < diam.terbaca);
+  assert.ok(Math.abs(diam.akhir - JARAK) < 1 && jentik.puncak < JARAK + 120, `puncak ${jentik.puncak}`);
+});
+
+test('usapan: jentikan pendek dihitung, seretan yang dibalik dibatalkan', () => {
+  assert.equal(arahLepas(20, 700), 1);
+  assert.equal(arahLepas(-20, -700), -1);
+  assert.equal(arahLepas(90, 0), 1);
+  assert.equal(arahLepas(30, 0), 0);
+  assert.equal(arahLepas(90, -200), 0);
 });

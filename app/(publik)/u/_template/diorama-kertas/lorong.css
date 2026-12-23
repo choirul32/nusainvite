@@ -1,5 +1,5 @@
 /* Lorong diorama 3D: panggung, lapis kertas, isi adegan, dan kendali. */
-.dk-akar .dk-lorong { position: fixed; inset: 0; z-index: 50; background: var(--luar); transition: opacity .9s ease .2s; }
+.dk-akar .dk-lorong { position: fixed; inset: 0; z-index: 50; background: var(--luar); transition: opacity .45s ease .12s; }
 .dk-akar .dk-lorong.dk-keluar { opacity: 0; pointer-events: none; }
 .dk-akar .dk-panggung {
   position: relative; height: 100%; width: min(100%, 480px); margin: 0 auto; overflow: hidden;
@@ -14,7 +14,7 @@
 
 .dk-akar .dk-isi {
   position: absolute; left: 50%; top: 50%; width: min(292px, 78%);
-  transform: translate(-50%, -53%); text-align: center;
+  transform: translate(-50%, -49%); text-align: center;
   text-shadow: 0 1px 0 rgba(255, 250, 241, .8);
 }
 .dk-akar .dk-lapis.dk-aktif .dk-isi { pointer-events: auto; }
@@ -111,6 +111,7 @@
 .dk-akar .dk-jadwal-ringkas span { display: block; }
 .dk-akar .dk-lorong .pj-selesai { font-size: 14px; color: var(--tinta-2); }
 @media (max-height: 700px) {
+  .dk-akar .dk-ayat { padding: 0 24px; }
   .dk-akar .dk-ayat.dk-panjang { font-size: 15.5px; }
   .dk-akar .dk-ayat.dk-sangat-panjang { font-size: 12.5px; }
 }

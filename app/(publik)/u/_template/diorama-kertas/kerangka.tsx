@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { kurangiGerak } from '../popup-jawa/gerak';
 import { aktifkanBunyi, desir, kotakMusik } from './bunyi';
 import type { DataLorong } from './isi-adegan';
+import { tabur } from './kelopak';
 import { KonteksDiorama } from './konteks';
 import Lorong from './lorong';
 import { Ikon } from './umum';
@@ -64,11 +65,12 @@ export default function Kerangka({ d, pasangan, musik, children }: Props) {
   const masuk = useCallback(() => {
     window.scrollTo(0, 0);
     desir(0.5);
+    if (isi.current?.parentElement) tabur(isi.current.parentElement, 18);
     setFase((f) => (f === 'lorong' ? 'keluar' : f));
   }, []);
   useEffect(() => {
     if (fase !== 'keluar') return;
-    const t = setTimeout(() => { setFase('halaman'); isi.current?.focus({ preventScroll: true }); }, kurangiGerak() ? 0 : 1150);
+    const t = setTimeout(() => { setFase('halaman'); isi.current?.focus({ preventScroll: true }); }, kurangiGerak() ? 0 : 620);
     return () => clearTimeout(t);
   }, [fase]);
   const konteks = useMemo(() => ({
