@@ -33,8 +33,8 @@ font di `font/`, foto contoh di `foto/`. Tidak butuh build atau server. Dibuka d
 
 ## Catatan teknis
 
-- Gamelan pelog (saron, bonang imbal, kempul, gong) dan SFX kertas/segel/stempel dibuat lewat Web Audio,
-  tanpa berkas mp3. Suara baru mulai setelah amplop dibuka. Tombol bisu mematikan semuanya.
+- Musik: lagu demo `/musik/demo.mp3` (lewat `/musik/demo.js`); SFX kertas/segel/stempel lewat Web Audio.
+  Suara baru mulai setelah amplop dibuka. Tombol bisu mematikan semuanya.
 - Getar halus (`navigator.vibrate`) saat segel pecah, stempel, dan salin. Dimatikan bila `prefers-reduced-motion`.
 - `prefers-reduced-motion`: semua transisi praktis instan, kamboja melayang dan parallax mati.
 - Muatan awal ±1,2 MB (5 lapisan ±0,9 MB + font). Foto galeri/mempelai `loading="lazy"`.

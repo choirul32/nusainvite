@@ -34,8 +34,7 @@ Font disimpan lokal karena CSP situs (`font-src 'self'`) memblokir Google Fonts.
 8. **Papan Guild**: ucapan ditempel sebagai kertas berpin.
 9. **Quest Complete**: penutup, turut mengundang, bagikan.
 
-XP: 9 checkpoint × 10 + RSVP 10 = 100 (LEVEL UP). BGM harpa gubahan sendiri lewat Web
-Audio (tanpa berkas audio).
+XP: 9 checkpoint × 10 + RSVP 10 = 100 (LEVEL UP). BGM: lagu demo `/musik/demo.mp3` (lewat `/musik/demo.js`).
 
 ## Parameter URL
 

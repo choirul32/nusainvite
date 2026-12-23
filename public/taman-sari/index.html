@@ -218,6 +218,7 @@ select{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 12px
   <form id="form" novalidate style="display:grid;gap:16px"><label for="fnama">Nama<input id="fnama" maxlength="60" autocomplete="name"></label><label for="fdoa">Doa dan ucapan<textarea id="fdoa" maxlength="300"></textarea></label><p class="galat" role="alert" hidden></p><div class="baris"><button>Apungkan lilin</button><button type="button" class="tipis" data-tutup>Batal</button></div></form></div></dialog>
 <dialog id="dsemua" aria-labelledby="js"><div><h2 id="js">Doa di kolam</h2><ul id="daftar"></ul><div class="baris"><button type="button" data-tutup>Tutup</button></div></div></dialog>
 
+<script src="/musik/demo.js"></script>
 <script>
 {
   const $ = i => document.getElementById(i), DIAM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -377,21 +378,19 @@ void main(){
     const l = lilin[lilin.length - 1]; beriak(W / 2, H * .96); if (DIAM) { l.lahir = -99; lukis(); } setTimeout(() => { if (p > .68) { pilih(l); if (DIAM) lukis(); } }, DIAM ? 0 : 4600);
   });
 
-  /* ---------- Suara: gemericik air dan petikan siter laras pelog ---------- */
-  const PELOG = [0, 120, 270, 540, 670, 785, 950, 1200], LAGU = [4, 5, 7, 5, 4, 3, 1, 0, 1, 3, 4, 3, 1, 0, 1, 4];
-  let ac, out, jam, kapan = 0, ke = 0, bunyi = false;
-  const petik = (c, t, k) => [[1, 1], [2, .35], [3.01, .12]].forEach(([m, a]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 294 * 2 ** (c / 1200) * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6 / m); o.connect(g).connect(out); o.start(t); o.stop(t + 2.8); });
-  const isi = () => { while (kapan < ac.currentTime + .8) { const c = PELOG[LAGU[ke % 16]]; petik(c, kapan, .11); if (ke % 2) petik(c + 1200, kapan + .48, .03); if (ke % 4 === 0) petik(c - 1200, kapan, .12); kapan += .96; ke++; } };
+  /* ---------- Suara: gemericik air (Web Audio) dan lagu demo (/musik/demo.js) ---------- */
+  let ac, out, lagu, bunyi = false;
   const suara = ya => {
     bunyi = ya; $('suara').setAttribute('aria-pressed', ya);
     try {
       if (ya && !ac) {
         ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .6; out.connect(ac.destination);
         const b = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), x = b.getChannelData(0); let v = 0; for (let i = 0; i < x.length; i++) { v = v * .96 + (Math.random() * 2 - 1) * .04; x[i] = v * 3 * (1 - Math.abs(i / x.length * 2 - 1) * .3); }
-        const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b; n.loop = true; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; g.gain.value = .16; n.connect(f).connect(g).connect(out); n.start(); kapan = ac.currentTime + 1.4;
+        const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b; n.loop = true; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; g.gain.value = .16; n.connect(f).connect(g).connect(out); n.start();
+        const keras = ac.createGain(); keras.gain.value = .9; keras.connect(ac.destination); lagu = window.laguDemo(ac, keras);
       }
-      if (!ac) return; clearInterval(jam);
-      if (ya) { ac.resume(); kapan = Math.max(kapan, ac.currentTime + .1); isi(); jam = setInterval(isi, 300); } else ac.suspend();
+      if (!ac) return;
+      if (ya) { ac.resume(); lagu.main(); } else { lagu.jeda(); ac.suspend(); }
     } catch { bunyi = false; $('suara').setAttribute('aria-pressed', false); }
   };
   $('suara').onclick = () => suara(!bunyi);

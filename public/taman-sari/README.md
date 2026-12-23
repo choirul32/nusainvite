@@ -35,7 +35,7 @@ Tidak butuh build atau server. Dibuka di situs lewat `/taman-sari`.
 - Air, pantulan, dan langit digambar satu shader WebGL. Tanpa WebGL, latar menjadi gradasi biasa
   dan lilin tetap berfungsi. Resolusi dibatasi 1,75x; penggambaran berhenti saat kolam di luar layar.
 - Font lokal karena CSP situs: Bellefair dan Mulish (lisensi OFL).
-- Suara air dan petikan laras pelog dibuat lewat Web Audio, tanpa berkas mp3.
+- Suara air lewat Web Audio; musik: lagu demo `/musik/demo.mp3` (lewat `/musik/demo.js`).
 - Isi dari tamu selalu ditulis lewat `textContent`. RSVP dan doa masih demo di browser
   (`localStorage`, kunci `taman-sari:*`), belum tersambung ke server.
 - `prefers-reduced-motion`: air dan lilin diam, adegan tetap mengikuti scroll.
