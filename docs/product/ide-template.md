@@ -40,7 +40,7 @@ NEXT `taman-sari` (port + poles 2026-12-23, `app/(publik)/u/_template/taman-sari
 konsep sama dengan demo mandiri `public/taman-sari/`. Ucapan tamu = lilin (12 terbaru, sisanya di "Baca semua doa"); lilin hiasan
 mengisi kolam selama doa masih sedikit. Tanpa WebGL kolam digambar di kanvas 2D; resolusi turun sendiri di bawah 30 bingkai/detik.
 Diuji headless 320, 360, 390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, tanpa WebGL, reduced-motion).
-Sisa: migrasi 0034 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran air, suara, RSVP dan doa bertoken ke Supabase).
+Sudah di produksi 2026-12-23. Sisa: cek di HP Android dan iPhone (kelancaran air, suara, RSVP dan doa bertoken ke Supabase).
 
 ## 1. Ide template
 
