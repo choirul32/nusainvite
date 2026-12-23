@@ -5,7 +5,7 @@ import type { FotoGaleri } from '../popup-jawa/tipe';
 import Dialog from '../popup-jawa/dialog';
 import { kurangiGerak } from '../popup-jawa/gerak';
 
-/* Galeri geser berbingkai lengkung dan lightbox (tombol serta panah keyboard). */
+/* Galeri geser berbingkai lengkung dengan pantulan di air dan lightbox (tombol serta panah keyboard). */
 export default function Galeri({ foto }: { foto: FotoGaleri[] }) {
   const deret = useRef<HTMLDivElement>(null);
   const [ke, setKe] = useState<number | null>(null);
@@ -18,11 +18,21 @@ export default function Galeri({ foto }: { foto: FotoGaleri[] }) {
   };
   return (
     <>
+      <svg className="ts-riak-air" aria-hidden="true">
+        <filter id="ts-riak" x="-5%" width="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".008 .07" numOctaves="2" seed="4" />
+          <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div className="ts-geser" ref={deret} tabIndex={0} role="group" aria-label="Galeri foto, geser ke samping">
         {foto.map((x, i) => (
           <button key={x.src} type="button" onClick={() => setKe(i)} aria-label={`Perbesar foto: ${x.alt}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.src} alt="" loading="lazy" />
+            <span className="ts-pantul" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.src} alt="" loading="lazy" />
+            </span>
           </button>
         ))}
       </div>

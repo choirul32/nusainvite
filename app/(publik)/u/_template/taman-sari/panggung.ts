@@ -1,4 +1,5 @@
 import { Air, airCadangan, muatGambar, type Keadaan } from './air';
+import { Satwa } from './satwa';
 import { buatSinar, gambarLilin } from './lilin';
 import { BATAS_DOA, jepit, kurva, kunciDoa, susunLilin, TITIK, type Doa, type Tempat } from './letak';
 
@@ -10,7 +11,7 @@ export type Elemen = {
   taman: HTMLElement; kolam: HTMLElement; air: HTMLCanvasElement; lilin: HTMLCanvasElement;
   nama: HTMLElement; acara: HTMLElement; doa: HTMLElement; pesan: HTMLElement; isyarat: HTMLElement;
 };
-type Lilin = Tempat & { f: number; lahir: number; layar: [number, number, number] | null };
+type Lilin = Tempat & { f: number; lahir: number; asal: [number, number] | null; layar: [number, number, number] | null };
 
 const LAMA = -99;
 
@@ -21,6 +22,12 @@ export class Panggung {
   private air: Air | null = null;
   private istana: HTMLImageElement | null = null;
   private cadangan = false;
+  private satwa = new Satwa();
+  private koi: HTMLImageElement[] = [];
+  private teratai: HTMLImageElement | null = null;
+  private jatuh: [number, number] | null = null;
+  private usap: { id: number; x: number; y: number; t: number } | null = null;
+  private usapTadi = false;
   private sinar = buatSinar();
   private lilin: Lilin[] = [];
   private dipilih: Lilin | null = null;
@@ -44,6 +51,9 @@ export class Panggung {
     window.addEventListener('scroll', () => { this.baca(); if (this.diam || !this.hidup) this.bangun(); }, { ...o, passive: true });
     document.addEventListener('visibilitychange', () => { this.hidup = false; this.bangun(); }, o);
     el.lilin.addEventListener('click', (e) => this.ketuk(e), o);
+    el.lilin.addEventListener('pointerdown', (e) => { this.usapTadi = false; this.usap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp }; }, o);
+    window.addEventListener('pointermove', (e) => this.tabur(e), { ...o, passive: true });
+    for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { this.usap = null; }, o);
     el.pesan.addEventListener('click', () => this.pilih(null), o);
     el.air.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (this.air) this.air.siap = false; this.cadangan = true; }, o);
     el.air.addEventListener('webglcontextrestored', () => void this.susunAir(), o);
@@ -54,7 +64,18 @@ export class Panggung {
     this.baca();
     this.p = this.tuju;
     void this.susunAir();
+    void this.muatIsi();
     this.bangun();
+  }
+
+  private async muatIsi(): Promise<void> {
+    const g = '/taman-sari/gambar/';
+    const muat = (n: string) => muatGambar(`${g}${n}.webp`).catch(() => null);
+    const [teratai, merah, emas] = await Promise.all(['teratai', 'koi-merah', 'koi-emas'].map(muat));
+    if (this.mati) return;
+    this.teratai = teratai;
+    if (merah && emas) this.koi = [merah, emas];
+    this.lukis();
   }
 
   hancur(): void {
@@ -66,11 +87,11 @@ export class Panggung {
 
   private async susunAir(): Promise<void> {
     try {
-      this.istana ??= await muatGambar('/taman-sari/istana.svg');
+      this.istana ??= await muatGambar('/taman-sari/gambar/istana.webp');
       if (this.mati) return;
       if (!this.gl) throw new Error('Tanpa WebGL');
       const air = new Air(this.gl);
-      await air.susun(this.istana, this.k.W);
+      air.susun(this.istana);
       this.air = air;
       this.cadangan = false;
     } catch {
@@ -84,15 +105,28 @@ export class Panggung {
     const awal = this.lilin.length === 0;
     const lama = new Map(this.lilin.map((l) => [l.kunci, l]));
     this.lilin = susunLilin(daftar, this.lilin)
-      .map((t) => lama.get(t.kunci) ?? { ...t, f: t.titik * 1.7, lahir: awal || this.diam ? LAMA : this.k.waktu, layar: null })
+      .map((t) => lama.get(t.kunci) ?? { ...t, f: t.titik * 1.7, lahir: awal || this.diam ? LAMA : this.k.waktu, asal: soroti && t.kunci === kunciDoa(soroti) ? this.jatuh : null, layar: null })
       .sort((a, b) => TITIK[a.titik][1] - TITIK[b.titik][1]);
     if (this.dipilih && !this.lilin.includes(this.dipilih)) this.pilih(null);
     if (soroti) {
       const l = this.lilin.find((x) => x.kunci === kunciDoa(soroti));
-      this.beriak(this.k.W / 2, this.k.H * 0.96);
+      const [jx, jy] = this.jatuh ?? [this.k.W / 2, this.k.H * 0.96];
+      this.jatuh = null;
+      this.beriak(jx, jy);
       if (l) setTimeout(() => { if (!this.mati && this.p > BATAS_DOA) { this.pilih(l); if (this.diam) this.lukis(); } }, this.diam ? 0 : 4600);
     }
     this.lukis();
+  }
+
+  /** Lilin dilepas tamu di titik layar ini. Benar bila jatuh di air; doa berikutnya hanyut dari sini. */
+  lepasLilin(clientX: number, clientY: number): boolean {
+    const r = this.el.lilin.getBoundingClientRect();
+    const x = clientX - r.left;
+    const y = clientY - r.top;
+    if (x < 0 || y < Math.max(0, this.k.wl) || x > r.width || y > r.height) return false;
+    this.jatuh = [x, y];
+    this.beriak(x, y);
+    return true;
   }
 
   pilih(l: Lilin | null): void {
@@ -113,7 +147,23 @@ export class Panggung {
     this.riakKe = (this.riakKe + 1) % 6;
   }
 
+  /* Usapan menyamping menabur melati. Usapan vertikal tetap scroll (touch-action: pan-y). */
+  private tabur(e: PointerEvent): void {
+    const u = this.usap;
+    if (!u || u.id !== e.pointerId || this.diam) return;
+    const dx = e.clientX - u.x;
+    const dy = e.clientY - u.y;
+    if (Math.hypot(dx, dy) < 16) return;
+    this.usapTadi = true;
+    const r = this.el.lilin.getBoundingClientRect();
+    const s = Math.max(0.016, (e.timeStamp - u.t) / 1000);
+    const y = e.clientY - r.top;
+    if (y > this.k.wl) this.satwa.tabur(e.clientX - r.left, y, dx / s, dy / s, this.k.waktu);
+    this.usap = { id: u.id, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  }
+
   private ketuk(e: MouseEvent): void {
+    if (this.usapTadi) { this.usapTadi = false; return; }
     const r = this.el.lilin.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
@@ -122,12 +172,12 @@ export class Panggung {
     if (this.p > BATAS_DOA) {
       for (const l of this.lilin) {
         if (!l.layar || !l.doa) continue;
-        const j = Math.hypot(l.layar[0] - x, l.layar[1] - 10 - y);
+        const j = Math.hypot(l.layar[0] - x, l.layar[1] - 12 * l.layar[2] - y);
         if (j < jarak) { jarak = j; dekat = l; }
       }
     }
     this.pilih(dekat === this.dipilih ? null : dekat);
-    if (y > this.k.wl) this.beriak(x, y);
+    if (y > this.k.wl) { this.beriak(x, y); if (!dekat) this.satwa.panggil(x, y, this.k.waktu); }
     if (this.diam) this.lukis();
   }
 
@@ -142,7 +192,8 @@ export class Panggung {
     const H = Math.max(1, kolam.clientHeight);
     const bawahNama = nama.offsetTop + nama.offsetHeight;
     const rasio = Math.min(window.devicePixelRatio || 1, this.mutu);
-    Object.assign(this.k, { W, H, rasio, skala: Math.min(W / 610, (H * 0.37) / 420, Math.max((H * 0.26) / 420, (H * 0.63 - bawahNama) / 418)) });
+    Object.assign(this.k, { W, H, rasio, skala: Math.min(W / 700, (H * 0.4) / 609, Math.max((H * 0.26) / 609, (H * 0.63 - bawahNama) / 609)) });
+    this.satwa.ukur(W, H);
     for (const c of [air, lilin]) { c.width = Math.round(W * rasio); c.height = Math.round(H * rasio); }
   }
 
@@ -154,11 +205,10 @@ export class Panggung {
     const x = 0.5 + (tx - 0.5) * (0.3 + 0.7 * e);
     const atas = wl + kurva(this.p, [0.62, 0], [0.8, 0.28]) * H;
     const s = (0.42 + 0.75 * z) * Math.min(1.25, Math.max(0.85, H / 800));
-    return [
-      W / 2 + (x - 0.5) * Math.min(W, H * 1.25) * (0.55 + 0.5 * z) + Math.sin(waktu * 0.35 + l.f) * 7 * s,
-      atas + z * Math.max(H * 0.4, (H - atas) * 0.97) + Math.sin(waktu * 0.9 + l.f) * 2.2 * s,
-      s,
-    ];
+    const lx = W / 2 + (x - 0.5) * Math.min(W, H * 1.25) * (0.55 + 0.5 * z);
+    const ly = atas + z * Math.max(H * 0.4, (H - atas) * 0.97);
+    const [ax, ay] = l.asal ?? [lx, ly];
+    return [ax + (lx - ax) * e + Math.sin(waktu * 0.35 + l.f) * 7 * s, ay + (ly - ay) * e + Math.sin(waktu * 0.9 + l.f) * 2.2 * s, s];
   }
 
   private lukisLilin(): void {
@@ -168,12 +218,15 @@ export class Panggung {
     cx.clearRect(0, 0, k.W, k.H);
     if (this.cadangan) airCadangan(cx, this.istana, k);
     const ada = kurva(this.p, [0.02, 0], [0.16, 1]);
+    this.satwa.gambarKoi(cx, this.koi, kurva(this.p, [0.7, 0], [0.8, 1]));
+    this.satwa.gambarMelati(cx, k.waktu);
     this.lilin.forEach((l, i) => {
       const [x, y, s] = this.letak(l);
       const muncul = l.lahir > LAMA ? 1 : jepit(ada * 2.2 - i * 0.1);
       l.layar = muncul > 0.5 && y < k.H ? [x, y, s] : null;
-      if (muncul > 0) gambarLilin(cx, this.sinar, { x, y, s, f: l.f, k: muncul, waktu: k.waktu, malam: k.malam });
+      if (muncul > 0) gambarLilin(cx, this.sinar, this.teratai, { x, y, s, f: l.f, k: muncul, waktu: k.waktu, malam: k.malam });
     });
+    this.satwa.gambarKunang(cx, this.sinar, k.malam, k.waktu);
     if (this.dipilih) this.taruhPesan(this.dipilih);
   }
 
@@ -184,7 +237,7 @@ export class Panggung {
     const b = this.el.pesan;
     const tinggi = b.offsetHeight;
     const paruh = b.offsetWidth / 2 + 10;
-    const atas = y - 46 * s - tinggi;
+    const atas = y - 60 * s - tinggi;
     const ty = atas < 70 ? Math.max(12, Math.min(y + 26 * s, H - tinggi - 12)) : atas;
     b.style.transform = `translate(${(Math.min(W - paruh, Math.max(paruh, x)) - W / 2).toFixed(1)}px,${ty.toFixed(1)}px)`;
   }
@@ -227,6 +280,7 @@ export class Panggung {
     this.jagaMutu(ms);
     const dt = Math.min(0.05, Math.max(0, ms) / 1000);
     this.k.waktu += dt;
+    this.satwa.langkah(dt, this.k.waktu);
     this.p += (this.tuju - this.p) * (1 - Math.exp(-dt * 7.7));
     this.lukis();
     requestAnimationFrame(this.tik);

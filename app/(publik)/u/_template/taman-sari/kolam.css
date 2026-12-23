@@ -24,6 +24,9 @@
 .ts-jam.ts-tiga b { font-size: clamp(28px, min(9cqw, 6cqh), 56px); }
 .ts-doa { top: 9cqh; }
 .ts-doa p { margin-top: 8px; }
+.ts-seret { width: min(92px, 11cqh); margin: 10px auto 0; pointer-events: auto; touch-action: none; cursor: grab; transition: transform .35s; filter: drop-shadow(0 0 16px #ffb64899); }
+.ts-seret.ts-diseret { transition: none; cursor: grabbing; }
+.ts-seret img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .ts-pesan { left: 50%; top: 0; z-index: 3; width: min(290px, 78cqw); max-height: 60cqh; margin-left: calc(min(290px, 78cqw) / -2); padding: 14px 18px; border-radius: 14px; overflow: auto; background: var(--gading); color: var(--tinta); font-size: 16px; line-height: 1.45; opacity: 0; visibility: hidden; transition: opacity .25s; }
 .ts-pesan.ts-ada { opacity: 1; visibility: visible; }
 .ts-pesan :is(p, b) { overflow-wrap: anywhere; }

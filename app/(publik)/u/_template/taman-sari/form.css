@@ -1,6 +1,5 @@
-/* RSVP di lantai tegel, isian form, dan tanda kasih. */
-.ts-lantai { background: linear-gradient(#0d5a68c0, #0d5a68c0), url(/taman-sari/tegel.svg) center / 72px 72px; }
-.ts-lantai > div { max-width: 760px; padding: clamp(36px, 6vw, 72px) clamp(22px, 5vw, 60px); background: var(--gading); color: var(--tinta); box-shadow: 0 20px 50px #02131980; }
+/* RSVP di teras dermaga, isian form, dan tanda kasih. */
+.ts-lantai > div { max-width: 760px; }
 .ts-form { display: grid; gap: 24px; margin-top: 18px; }
 .ts-form .ts-tombol { justify-self: start; }
 .ts-akar legend, .ts-isian { font-weight: 700; }

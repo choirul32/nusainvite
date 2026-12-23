@@ -7,6 +7,7 @@ import { kirimUcapan } from '../popup-jawa/kirim';
 import { kurangiGerak } from '../popup-jawa/gerak';
 import { suaraLilin } from './bunyi';
 import { kataTerpanjang, kunciDoa, pisahJam, tanggalRapat, type Doa } from './letak';
+import LilinSeret from './lilin-seret';
 import { Panggung } from './panggung';
 
 /* Kolam menempel di layar: nama saat senja, jadwal saat malam, lalu lilin doa dilihat dari atas.
@@ -103,10 +104,11 @@ export default function Kolam({ judul, tanggal, acara, ucapan }: Props) {
           <h2>{bisaTulis ? 'Titipkan doa pada lilin' : 'Lilin doa'}</h2>
           <p>
             {bisaTulis
-              ? 'Setiap doa menyalakan satu lilin di kolam.'
+              ? 'Seret lilin ini ke air, lalu tulis doamu.'
               : 'Doa bisa dikirim lewat tautan undangan pribadi dari mempelai.'}
             {semua.length > 0 ? ' Ketuk lilin untuk membacanya.' : null}
           </p>
+          {bisaTulis ? <LilinSeret onLepas={(x, y) => { if (panggung.current?.lepasLilin(x, y)) buka('tulis'); }} /> : null}
           <div className="ts-aksi">
             {bisaTulis ? <button className="ts-tombol" type="button" onClick={() => buka('tulis')}>Nyalakan lilin</button> : null}
             {semua.length > 0 ? <button className="ts-tombol ts-tipis" type="button" onClick={() => buka('semua')}>Baca {semua.length} doa</button> : null}
