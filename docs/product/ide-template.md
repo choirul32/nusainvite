@@ -47,7 +47,7 @@ hasil grill: pembuka sablon (dua tarikan rakel: merah, lalu hitam), ucapan = sti
 tinta merah saja. Foto diraster halftone di kanvas (`halftone.ts`), harus same-origin (`/api/gambar`). Kelas CSS berawalan `sn-`
 karena `pt-` sudah dipakai `peta-petualangan`. Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto,
 foto terang, undangan umum, isi kosong, reduced-motion).
-Sisa: migrasi 0035 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran tarikan, suara, RSVP dan ucapan bertoken).
+Sudah di produksi 2026-12-23 (migrasi 0035 jalan). Sisa: cek di HP Android dan iPhone (kelancaran tarikan, suara, RSVP dan ucapan bertoken).
 
 ## 1. Ide template
 
