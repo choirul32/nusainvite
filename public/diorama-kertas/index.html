@@ -53,7 +53,8 @@
       background: radial-gradient(130% 75% at 50% 38%, #fffaf1 0%, #f7ead7 46%, #ead5b9 100%);
       box-shadow: 0 0 80px rgba(0, 0, 0, .5);
     }
-    .dunia { position: absolute; inset: 0; transform-style: preserve-3d; }
+    /* pointer-events none: bidang z 0 ini ada di depan lapisan isi (z -60) dan menelan ketukan tombolnya. */
+    .dunia { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
     .lapis { position: absolute; inset: 0; pointer-events: none; backface-visibility: hidden; }
     .lapis > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .kabut { position: absolute; inset: -90%; background: #f4e7d4; }
@@ -649,6 +650,7 @@
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
 
+  <script src="/musik/demo.js"></script>
   <script>
   (function () {
     'use strict';
@@ -1177,9 +1179,9 @@
     });
 
     /* =====================================================
-       Suara: kotak musik gubahan sendiri + desir kertas (Web Audio)
+       Suara: lagu demo (/musik/demo.js) + desir kertas (Web Audio)
        ===================================================== */
-    var ctx = null, master = null, musikMain = false, jadwal = null, waktuNot = 0, ketuk = 0, sudahMulai = false;
+    var ctx = null, master = null, lagu = null, musikMain = false, sudahMulai = false;
     function audio() {
       if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
       if (ctx && ctx.state === 'suspended') ctx.resume();
@@ -1206,37 +1208,20 @@
       });
     }
     function denting() { if (!ctx) return; var t = ctx.currentTime; [84, 88, 91].forEach(function (m, i) { bel(m, t + i * 0.09, 0.05); }); }
-    /* F – C – Dm – B♭, kotak musik 3/4 terasa lambat */
-    var AKOR = [[53, 60, 65, 69], [48, 55, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62]];
-    var MEL = [77, 0, 76, 0, 72, 0, 74, 76, 76, 0, 74, 0, 72, 0, 67, 0, 69, 0, 72, 0, 74, 0, 77, 0, 74, 0, 72, 0, 70, 0, 72, 0];
-    var KETUK = 60 / 84 / 2;
-    function jadwalkan() {
-      while (waktuNot < ctx.currentTime + 0.4) {
-        var bar = Math.floor(ketuk / 8) % 4, sub = ketuk % 8, ak = AKOR[bar];
-        if (sub % 2 === 0) bel(ak[[0, 1, 2, 3][sub / 2]] + 12, waktuNot, 0.035, master);
-        var m = MEL[ketuk % 32];
-        if (m && Math.floor(ketuk / 32) % 2 === 1) bel(m, waktuNot, 0.06, master);
-        waktuNot += KETUK; ketuk++;
-      }
-    }
     function mulaiMusik() {
       var a = audio(); if (!a) return;
       if (!master) {
-        master = a.createGain();
-        var tunda = a.createDelay(); tunda.delayTime.value = 0.34;
-        var umpan = a.createGain(); umpan.gain.value = 0.3;
-        var basah = a.createGain(); basah.gain.value = 0.28;
-        master.connect(a.destination); master.connect(tunda); tunda.connect(umpan); umpan.connect(tunda); tunda.connect(basah); basah.connect(a.destination);
+        master = a.createGain(); master.connect(a.destination);
+        lagu = window.laguDemo(a, master);
       }
       master.gain.cancelScheduledValues(a.currentTime);
       master.gain.setValueAtTime(0.0001, a.currentTime);
       master.gain.exponentialRampToValueAtTime(0.9, a.currentTime + 2);
-      waktuNot = a.currentTime + 0.15;
-      clearInterval(jadwal); jadwal = setInterval(jadwalkan, 100); jadwalkan();
+      lagu.main();
       musikMain = true; $('btn-musik').setAttribute('aria-pressed', 'true'); $('btn-musik').setAttribute('aria-label', 'Jeda musik');
     }
     function hentikanMusik() {
-      clearInterval(jadwal); jadwal = null;
+      if (lagu) lagu.jeda(800);
       if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2); }
       musikMain = false; $('btn-musik').setAttribute('aria-pressed', 'false'); $('btn-musik').setAttribute('aria-label', 'Putar musik');
     }

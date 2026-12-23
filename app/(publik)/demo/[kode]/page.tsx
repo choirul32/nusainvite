@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { contohProps } from '@/app/(publik)/u/_template/contoh';
+import { contohProps, MUSIK_DEMO } from '@/app/(publik)/u/_template/contoh';
 import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
 import { propsDemoBoarding } from '@/app/(publik)/u/_template/boarding-pass/demo';
 import { propsDemoGaleri } from '@/app/(publik)/u/_template/galeri-seni/demo';
@@ -53,5 +53,6 @@ export default async function HalamanDemo({ params }: Params) {
     galeriKeterangan: [],
     qrisPath: '',
   };
+  p.tautan = { ...p.tautan, musik: MUSIK_DEMO };
   return <t.Komponen {...p} />;
 }

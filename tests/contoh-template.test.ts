@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contohProps } from '../app/(publik)/u/_template/contoh.ts';
+import { existsSync } from 'node:fs';
+import { propsDemoBoarding } from '../app/(publik)/u/_template/boarding-pass/demo.ts';
+import { contohProps, MUSIK_DEMO } from '../app/(publik)/u/_template/contoh.ts';
+import { propsDemoGaleri } from '../app/(publik)/u/_template/galeri-seni/demo.ts';
+import { propsDemoPoster } from '../app/(publik)/u/_template/poster-tur/demo.ts';
+import { propsDemoMajalah } from '../app/(publik)/u/_template/sampul-majalah/demo.ts';
 import { susunLayar } from '../app/(publik)/u/_template/layar.ts';
 
 /* Data contoh dipakai pratinjau dashboard. Kalau data ini rusak, pratinjau menampilkan
@@ -45,4 +50,12 @@ test('foto contoh memakai slot yang berbeda per kebutuhan', () => {
   const p = contohProps();
   assert.notEqual(p.tautan.foto('sampul'), p.tautan.foto('m1'));
   assert.notEqual(p.tautan.foto('galeri', 0), p.tautan.foto('galeri', 1));
+});
+
+test('semua demo memakai lagu demo yang sama, pratinjau dasbor tetap tanpa lagu', () => {
+  for (const buat of [propsDemoBoarding, propsDemoGaleri, propsDemoPoster, propsDemoMajalah]) {
+    assert.equal(buat().tautan.musik, MUSIK_DEMO);
+  }
+  assert.ok(existsSync(`public${MUSIK_DEMO}`));
+  assert.equal(contohProps().tautan.musik, null);
 });

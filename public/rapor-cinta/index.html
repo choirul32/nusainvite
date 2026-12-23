@@ -620,7 +620,17 @@
     document.body.classList.remove('terkunci');
     setTimeout(() => $('#sampul').remove(), 1500);
     window.scrollTo(0, 0);
+    $('#musik').classList.add('ada');
+    lagu.play().catch(() => {});
   });
+
+  /* ---------- musik: lagu demo, tombol mengikuti keadaan audio ---------- */
+  const lagu = new Audio('/musik/demo.mp3');
+  lagu.loop = true; lagu.preload = 'none';
+  lagu.addEventListener('play', () => $('#musik').classList.add('main'));
+  lagu.addEventListener('pause', () => $('#musik').classList.remove('main'));
+  $('#musik').addEventListener('click', () => { if (lagu.paused) lagu.play().catch(() => {}); else lagu.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) lagu.pause(); });
 
   /* ---------- muncul saat di-scroll ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('terlihat'); io.unobserve(e.target); } }), { threshold: .15 });

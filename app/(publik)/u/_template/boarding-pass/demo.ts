@@ -1,6 +1,6 @@
 import type { UndanganProps } from '../../../../../lib/undangan-props.ts';
 import { formatWaktu } from '../../../../../lib/waktu.ts';
-import { contohProps } from '../contoh.ts';
+import { contohProps, MUSIK_DEMO } from '../contoh.ts';
 
 /* Data demo publik (/demo/boarding-pass). Foto contoh dipinjam dari demo Tiket Konser.
    `pratinjau: true` + tanpa aksi form: RSVP hanya disimulasikan di peramban. */
@@ -25,6 +25,7 @@ export function propsDemoBoarding(): UndanganProps {
     tautan: {
       ...p.tautan,
       qr: null,
+      musik: MUSIK_DEMO,
       foto: (slot, n) => `/tiket-konser/foto/${n == null ? FOTO[slot] ?? slot : `galeri-${n + 1}`}.webp`,
     },
   };

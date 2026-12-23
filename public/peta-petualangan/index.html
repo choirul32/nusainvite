@@ -871,6 +871,7 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
+  <script src="/musik/demo.js"></script>
   <script>
   (function () {
     'use strict';
@@ -1237,49 +1238,22 @@
       if (navigator.share) navigator.share(data).catch(function () {}); else salin(data.url, 'Tautan undangan disalin');
     });
 
-    /* ---------- BGM: harpa fantasi gubahan sendiri (Web Audio) ---------- */
-    var master = null, musikMain = false, jadwal = null, waktuNot = 0, langkah = 0;
-    /* D – A – Bm – G, tiap birama 8 ketukan arpeggio + melodi */
-    var AKOR = [[50, 57, 62, 66], [45, 52, 57, 61], [47, 54, 59, 62], [43, 50, 55, 59]];
-    var MEL = [74, 0, 78, 0, 76, 74, 0, 0, 73, 0, 76, 0, 81, 0, 0, 0, 78, 0, 74, 0, 76, 78, 0, 0, 79, 0, 78, 76, 74, 0, 0, 0];
-    var KETUK = 60 / 92 / 2;
-    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-    function petik(m, t, vol, pjg) {
-      var a = ctx, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
-      o.type = 'triangle'; o.frequency.value = hz(m);
-      f.type = 'lowpass'; f.frequency.setValueAtTime(4200, t); f.frequency.exponentialRampToValueAtTime(900, t + pjg * 0.6);
-      o.connect(f); f.connect(g); g.connect(master);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + pjg);
-      o.start(t); o.stop(t + pjg + 0.05);
-    }
-    function jadwalkan() {
-      while (waktuNot < ctx.currentTime + 0.4) {
-        var bar = Math.floor(langkah / 8) % 4, sub = langkah % 8, ak = AKOR[bar];
-        petik(ak[[0, 1, 2, 3, 2, 1, 2, 3][sub]] + 12, waktuNot, 0.045, 1.4);
-        if (sub === 0) petik(ak[0], waktuNot, 0.07, 2.4);
-        var m = MEL[langkah % 32];
-        if (m && Math.floor(langkah / 32) % 2 === 1) petik(m, waktuNot, 0.075, 1.8);
-        waktuNot += KETUK; langkah++;
-      }
-    }
+    /* ---------- BGM: lagu demo (/musik/demo.js) ---------- */
+    var master = null, lagu = null, musikMain = false;
     function mulaiMusik() {
       var a = audio(); if (!a) return;
       if (!master) {
-        master = a.createGain();
-        var tunda = a.createDelay(); tunda.delayTime.value = 0.3;
-        var umpan = a.createGain(); umpan.gain.value = 0.32;
-        var basah = a.createGain(); basah.gain.value = 0.3;
-        master.connect(a.destination); master.connect(tunda); tunda.connect(umpan); umpan.connect(tunda); tunda.connect(basah); basah.connect(a.destination);
+        master = a.createGain(); master.connect(a.destination);
+        lagu = window.laguDemo(a, master);
       }
       master.gain.cancelScheduledValues(a.currentTime);
       master.gain.setValueAtTime(0.0001, a.currentTime);
       master.gain.exponentialRampToValueAtTime(0.85, a.currentTime + 2);
-      waktuNot = a.currentTime + 0.15;
-      clearInterval(jadwal); jadwal = setInterval(jadwalkan, 100); jadwalkan();
+      lagu.main();
       musikMain = true; $('btn-musik').setAttribute('aria-pressed', 'true'); $('label-musik').textContent = 'Jeda';
     }
     function hentikanMusik() {
-      clearInterval(jadwal); jadwal = null;
+      if (lagu) lagu.jeda(800);
       if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2); }
       musikMain = false; $('btn-musik').setAttribute('aria-pressed', 'false'); $('label-musik').textContent = 'BGM';
     }

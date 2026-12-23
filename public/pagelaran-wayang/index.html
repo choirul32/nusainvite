@@ -226,8 +226,9 @@ textarea{min-height:100px;resize:vertical}
 <p class="sikil">Nama, cerita, ucapan, dan rekening di halaman ini hanya contoh.<br>Nusainvite</p>
 </div>
 
-<button id="swara" type="button" aria-label="Gamelan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="o" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+<button id="swara" type="button" aria-label="Musik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="o" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 
+<script src="/musik/demo.js"></script>
 <script>
 {
   const $ = i => document.getElementById(i), NS = 'http://www.w3.org/2000/svg';
@@ -322,29 +323,14 @@ textarea{min-height:100px;resize:vertical}
   addEventListener('resize', () => { ukur(); baca(); gambar(p); });
   ukur(); gambar(0); baca();
 
-  /* Gamelan sintetis, laras slendro. Tanpa berkas audio. */
-  const SL = {1: 270, 2: 310, 3: 357, 5: 410, 6: 471}, BAL = [6, 5, 3, 2, 3, 5, 2, 1, 2, 3, 5, 6, 3, 2, 1, 6];
-  let ctx, out, jam, kapan = 0, ke = 0, muni = false;
-  const pukul = (f, t, lama, kuat, harm) => harm.forEach(([m, a]) => {
-    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * m;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(kuat * a, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + lama / Math.sqrt(m));
-    o.connect(g).connect(out); o.start(t); o.stop(t + lama + .1);
-  });
-  const SARON = [[1, 1], [2.76, .28], [5.4, .08]], GONG = [[1, 1], [1.012, .8], [2.02, .3], [2.9, .1]];
-  const isi = () => { while (kapan < ctx.currentTime + .7) {
-    const n = BAL[ke % 16], sesudah = BAL[(ke + 1) % 16];
-    pukul(SL[n], kapan, 2.2, .1, SARON);
-    pukul(SL[n] * 2, kapan + .425, .9, .03, SARON); pukul(SL[sesudah] * 2, kapan + .64, .9, .025, SARON);
-    if (ke % 4 === 3) pukul(SL[n] / 2, kapan, 3.6, .13, GONG);
-    if (ke % 16 === 15) pukul(62, kapan, 7, .34, GONG);
-    kapan += .85; ke++;
-  } };
+  /* Lagu demo dari /musik/demo.js. */
+  let ctx, out, lagu, muni = false;
   const swara = ya => {
     muni = ya; $('swara').setAttribute('aria-pressed', ya);
     try {
-      if (ya && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .6; out.connect(ctx.destination); pukul(62, ctx.currentTime + .1, 7, .4, GONG); kapan = ctx.currentTime + 2.2; }
-      if (!ctx) return; clearInterval(jam);
-      if (ya) { ctx.resume(); kapan = Math.max(kapan, ctx.currentTime + .1); isi(); jam = setInterval(isi, 250); } else ctx.suspend();
+      if (ya && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); lagu = window.laguDemo(ctx, out); }
+      if (!ctx) return;
+      if (ya) { ctx.resume(); lagu.main(); } else { lagu.jeda(); ctx.suspend(); }
     } catch { muni = false; $('swara').setAttribute('aria-pressed', false); }
   };
   $('swara').onclick = () => swara(!muni);
