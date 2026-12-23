@@ -3,9 +3,9 @@ import type { MetadataRoute } from 'next';
 /* Manifest PWA: undangan dibuka dari HP, jadi bisa dipasang ke layar utama. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Nusainvite — Undangan Boarding Pass',
+    name: 'Nusainvite: undangan pernikahan digital',
     short_name: 'Nusainvite',
-    description: 'Undangan pernikahan bergaya boarding pass dengan RSVP dan check-in QR.',
+    description: 'Undangan pernikahan yang bisa dimainkan tamu, dengan RSVP dan check-in QR.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F6F7FB',

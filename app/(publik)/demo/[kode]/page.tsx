@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import type { UndanganProps } from '@/lib/undangan-props';
 import { contohProps, MUSIK_DEMO } from '@/app/(publik)/u/_template/contoh';
 import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
 import { propsDemoBoarding } from '@/app/(publik)/u/_template/boarding-pass/demo';
@@ -21,13 +22,23 @@ import '@/app/(publik)/u/_template/daftar';
 
 const PAKAI_TAMU = new Set(['boarding-pass', 'bunga', 'jawa', 'cat-air', 'taman-sari']);
 
-type Params = { params: Promise<{ kode: string }> };
+/* Template yang menampilkan nama dari `?to=` (landing page mengirim nama ketikan pengunjung).
+   Sisanya tetap memakai data umum tanpa tamu. */
+const TERIMA_NAMA = new Set(['pagelaran-wayang']);
+
+type Params = { params: Promise<{ kode: string }>; searchParams: Promise<{ to?: string | string[] }> };
+
+function namaDari(to: string | string[] | undefined): string {
+  return (typeof to === 'string' ? to : '').replace(/\s+/g, ' ').trim().slice(0, 40);
+}
+
+const pakaiNama = (p: UndanganProps, nama: string): UndanganProps => (nama && p.tamu ? { ...p, tamu: { ...p.tamu, nama } } : p);
 
 function cari(kode: string) {
   return daftarTerdaftar().find((t) => t.kode === kode) ?? null;
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export async function generateMetadata({ params }: Pick<Params, 'params'>): Promise<Metadata> {
   const t = cari((await params).kode);
   return {
     title: t ? `Demo ${t.nama} — Nusainvite` : 'Demo tidak ditemukan',
@@ -35,15 +46,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function HalamanDemo({ params }: Params) {
+export default async function HalamanDemo({ params, searchParams }: Params) {
   const t = cari((await params).kode);
   if (!t) notFound();
+  const nama = namaDari((await searchParams).to);
 
-  if (t.kode === 'poster-tur') return <t.Komponen {...propsDemoPoster()} />;
-  if (t.kode === 'sampul-majalah') return <t.Komponen {...propsDemoMajalah()} />;
-  if (t.kode === 'diorama-kertas') return <t.Komponen {...propsDemoDiorama()} />;
-  if (t.kode === 'galeri-seni') return <t.Komponen {...propsDemoGaleri()} />;
-  if (PAKAI_TAMU.has(t.kode)) return <t.Komponen {...propsDemoBoarding()} />;
+  if (t.kode === 'poster-tur') return <t.Komponen {...pakaiNama(propsDemoPoster(), nama)} />;
+  if (t.kode === 'sampul-majalah') return <t.Komponen {...pakaiNama(propsDemoMajalah(), nama)} />;
+  if (t.kode === 'diorama-kertas') return <t.Komponen {...pakaiNama(propsDemoDiorama(), nama)} />;
+  if (t.kode === 'galeri-seni') return <t.Komponen {...pakaiNama(propsDemoGaleri(), nama)} />;
+  if (PAKAI_TAMU.has(t.kode) || (nama && TERIMA_NAMA.has(t.kode))) return <t.Komponen {...pakaiNama(propsDemoBoarding(), nama)} />;
 
   const p = contohProps({ tamu: false, lengkap: true });
   p.acara = {

@@ -65,7 +65,7 @@ drag-and-drop.
 | 26 | Order | **Lewat bot Telegram**, pembayaran manual (transfer/QRIS), verifikasi admin |
 | 27 | Syarat terbit | **Lunas + klien menyetujui versi draft yang sama** |
 | 28 | Revisi | Dari **halaman pratinjau**, catatan **per bagian** |
-| 29 | Katalog publik | Landing + **demo template bisa diklik** + harga + tombol order |
+| 29 | Katalog publik | Landing + **demo template bisa diklik** + harga + tombol order. Rincian landing: `docs/product/landing-nusa.md` |
 | 30 | Pengerjaan | **Bertahap per lapisan** (7 fase, lihat `docs/arsip/rencana-v2.md`) |
 
 ## Yang secara eksplisit TIDAK dibuat

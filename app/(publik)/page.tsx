@@ -1,114 +1,114 @@
 import Link from 'next/link';
+import QRCode from 'qrcode';
+import { rupiah } from '@/lib/jualan';
+import { HARGA } from '@/lib/undangan-admin';
+import { logoData } from '../_bersama/logo';
 import { TEMPLATE } from './katalog';
+import CobaProvider from './_landing/coba';
+import DaftarDesain from './_landing/desain';
+import { FITUR, LANGKAH, TANYA } from './_landing/isi';
+import Pembuka from './_landing/pembuka';
+import Peragaan from './_landing/peragaan';
+import { tautanPesan } from './_landing/pesan';
+import Peta from './_landing/peta';
+import './_landing/dasar.css';
+import './_landing/peta.css';
+import './_landing/bagian.css';
+
+const harga = rupiah(HARGA);
 
 export const metadata = {
-  title: 'Katalog template — Nusainvite',
-  description: 'Katalog undangan pernikahan digital Nusainvite: pilih desain, lihat contohnya langsung, lalu pesan lewat Telegram.',
+  title: { absolute: 'Nusainvite: undangan pernikahan yang bisa dimainkan tamu' },
+  description: `Undangan pernikahan digital interaktif dengan nama tiap tamu, RSVP, dan QR check-in. ${TEMPLATE.length} desain, ${harga} untuk semua fitur.`,
 };
 
-export default function Katalog() {
+/* Landing page "Jelajah Nusa": docs/product/landing-nusa.md. */
+export default async function Beranda() {
   const bot = process.env.NEXT_PUBLIC_TELEGRAM_BOT || 'NusaInviteBot';
+  const qr = await QRCode.toString('NUSAINVITE CONTOH', { type: 'svg', margin: 0, color: { dark: '#0E3B4A', light: '#ffffff' } });
+  const pesan = { href: tautanPesan(bot), target: '_blank', rel: 'noopener noreferrer' };
 
   return (
-    <main className="kt">
-      <style>{`
-        .kt { min-height: 100vh; color: #fff; padding: 34px 20px 56px;
-          background:
-            radial-gradient(circle at 12% 0%, rgba(242,169,59,.12), transparent 42%),
-            radial-gradient(circle at 92% 18%, rgba(64,120,255,.12), transparent 46%),
-            #0F1B2C; }
-        .kt-head { max-width: 1080px; margin: 0 auto 26px; display: flex; align-items: flex-start;
-          justify-content: space-between; gap: 22px; }
-        .kt-eyebrow { font-size: 11px; letter-spacing: .18em; color: #F2A93B; }
-        .kt-head h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.08; margin: 10px 0 10px; }
-        .kt-head p { color: #C9D0E0; max-width: 620px; line-height: 1.7; font-size: 15.5px; margin: 0; }
-        .kt-masuk { flex-shrink: 0; border: 1.5px solid #3A4A66; color: #fff; text-decoration: none;
-          padding: 9px 14px; border-radius: 10px; font-size: 13px; }
-        .kt-masuk:hover { border-color: #F2A93B; color: #F2A93B; }
-        .kt-grid { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px;
-          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-        .kt-card { background: #16253B; border: 1px solid #2E405C; border-radius: 18px;
-          overflow: hidden; display: flex; flex-direction: column; }
-        .kt-preview { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden;
-          background: #0E1A2B; }
-        .kt-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top;
-          display: block; transition: transform .35s ease; }
-        .kt-card:hover .kt-preview img { transform: scale(1.03); }
-        .kt-open { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 11.5px;
-          padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2);
-          background: rgba(10,17,28,.72); backdrop-filter: blur(6px); }
-        .kt-body { padding: 15px 16px 17px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-        .kt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .kt-top h2 { font-size: 19px; margin: 0; }
-        .kt-tag { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: #F2A93B;
-          border: 1px solid #3A4A66; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-        .kt-desc { margin: 0; color: #C9D0E0; font-size: 13px; line-height: 1.6; }
-        .kt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 2px; }
-        .kt-chip { font-size: 10.5px; color: #9FB0CA; background: #1E3049; border-radius: 999px;
-          padding: 4px 8px; }
-        .kt-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-          background: #F2A93B; color: #14233B; text-decoration: none; font-weight: 800;
-          font-size: 13.5px; padding: 10px 13px; border-radius: 11px; margin-top: 4px; }
-        .kt-btn:hover { background: #FFC15C; }
-        .kt-foot { max-width: 1080px; margin: 34px auto 0; display: flex; gap: 16px; flex-wrap: wrap;
-          color: #8B98B0; font-size: 12.5px; border-top: 1px solid #24344E; padding-top: 18px; }
-        .kt-foot a { color: #C9D0E0; text-decoration: none; }
-        .kt-foot a:hover { color: #F2A93B; }
-        @media (max-width: 560px) {
-          .kt { padding: 26px 14px 44px; }
-          .kt-head { flex-direction: column; }
-        }
-      `}</style>
-
-      <header className="kt-head">
-        <div>
-          <div className="kt-eyebrow">NUSAINVITE · KATALOG</div>
-          <h1>Pilih desain undanganmu.</h1>
-          <p>
-            Template siap pakai. Buka preview-nya langsung dari HP — setiap desain membawa
-            tautan tamu, RSVP per sesi, dan QR check-in yang sama.
-          </p>
-        </div>
-        <Link href="/masuk" className="kt-masuk">Masuk pengelola</Link>
-      </header>
-
-      <section className="kt-grid" aria-label="Daftar template undangan">
-        {TEMPLATE.map((t) => (
-          <article className="kt-card" key={t.kode}>
-            <a
-              className="kt-preview"
-              href={t.demo}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Buka preview template ${t.nama}`}
-            >
-              <img src={t.gambar} alt={`Preview template ${t.nama}`} loading="lazy" />
-              <span className="kt-open">Buka preview</span>
-            </a>
-            <div className="kt-body">
-              <div className="kt-top">
-                <h2>{t.nama}</h2>
-                <span className="kt-tag">{t.orientasi}</span>
+    <CobaProvider bot={bot}>
+      <div className="jn">
+        <header className="jn-kepala">
+          <div className="jn-wadah">
+            <Link href="/" className="jn-merek">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logoData()} alt="" width={34} height={34} /> Nusainvite
+            </Link>
+            <nav aria-label="Menu utama">
+              <a href="#hari-h">RSVP dan QR</a>
+              <a href="#katalog">Desain</a>
+              <a href="#harga">Harga</a>
+              <a href="#tanya">Tanya jawab</a>
+            </nav>
+            <a className="jn-tombol jn-tinta" {...pesan}>Pesan undangan</a>
+          </div>
+        </header>
+        <main>
+          <Pembuka harga={harga} />
+          <Peta />
+          <section className="jn-bagian jn-busa" id="hari-h" aria-labelledby="jn-j-hari">
+            <div className="jn-wadah jn-dua">
+              <div>
+                <h2 id="jn-j-hari">RSVP sampai pintu masuk</h2>
+                <p>Tiap tamu punya tautan dan QR sendiri. Coba kirim konfirmasi di HP tamu, lalu pindai QR-nya di HP petugas.</p>
+                <p className="jn-kecil">Ini simulasi. Tidak ada data yang dikirim.</p>
               </div>
-              <p className="kt-desc">{t.deskripsi}</p>
-              <div className="kt-chips">
-                {t.ciri.map((c) => <span className="kt-chip" key={c}>{c}</span>)}
-              </div>
-              <a className="kt-btn" href={t.demo} target="_blank" rel="noreferrer">
-                <span>Lihat template</span>
-                <span aria-hidden="true">→</span>
-              </a>
+              <Peragaan qr={qr} />
             </div>
-          </article>
-        ))}
-      </section>
-
-      <footer className="kt-foot">
-        <Link href="/template">Paket &amp; harga</Link>
-        <a href={`https://t.me/${bot}`}>Bot Telegram</a>
-        <Link href="/privasi">Kebijakan privasi</Link>
-        <Link href="/masuk">Masuk pengelola</Link>
-      </footer>
-    </main>
+          </section>
+          <section className="jn-bagian" id="katalog" aria-labelledby="jn-j-katalog">
+            <div className="jn-wadah">
+              <h2 id="jn-j-katalog">{TEMPLATE.length} desain undangan</h2>
+              <p>Ketuk gambarnya untuk mencoba undangan aslinya.</p>
+              <DaftarDesain daftar={TEMPLATE} />
+            </div>
+          </section>
+          <section className="jn-bagian jn-kuning" id="harga" aria-labelledby="jn-j-harga">
+            <div className="jn-wadah jn-dua">
+              <div>
+                <h2 id="jn-j-harga">Satu harga untuk semua desain</h2>
+                <p className="jn-harga">{harga}</p>
+                <p>Sekali bayar per undangan.</p>
+                <a className="jn-tombol jn-tinta" {...pesan}>Pesan undangan</a>
+              </div>
+              <ul className="jn-fitur">{FITUR.map((f) => <li key={f}>{f}</li>)}</ul>
+            </div>
+          </section>
+          <section className="jn-bagian" id="cara" aria-labelledby="jn-j-cara">
+            <div className="jn-wadah">
+              <h2 id="jn-j-cara">Cara pesan lewat Telegram</h2>
+              <ol className="jn-langkah">{LANGKAH.map((l) => <li key={l.judul}><h3>{l.judul}</h3><p>{l.teks}</p></li>)}</ol>
+            </div>
+          </section>
+          <section className="jn-bagian jn-busa" id="tanya" aria-labelledby="jn-j-tanya">
+            <div className="jn-wadah jn-dua">
+              <h2 id="jn-j-tanya">Pertanyaan yang sering muncul</h2>
+              <div className="jn-tanya">{TANYA.map((q) => <details key={q.t}><summary>{q.t}</summary><p>{q.j}</p></details>)}</div>
+            </div>
+          </section>
+          <section className="jn-akhir" aria-labelledby="jn-j-akhir">
+            <div className="jn-wadah">
+              <h2 id="jn-j-akhir">Undangan kalian berangkat dari sini.</h2>
+              <a className="jn-tombol" {...pesan}>Pesan undangan</a>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/landing/kapal.webp" alt="" width={420} height={376} loading="lazy" />
+          </section>
+        </main>
+        <footer className="jn-kaki">
+          <div className="jn-wadah">
+            <span>Nusainvite, undangan pernikahan digital</span>
+            <nav aria-label="Tautan kaki halaman">
+              <Link href="/privasi">Kebijakan privasi</Link>
+              <Link href="/syarat">Syarat layanan</Link>
+              <Link href="/masuk">Masuk pengelola</Link>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </CobaProvider>
   );
 }

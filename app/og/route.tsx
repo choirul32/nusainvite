@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { logoData, WARNA } from '../_bersama/logo';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -41,17 +42,16 @@ export function GET(req: Request) {
       </div>
     </div>
   ) : (
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#14233B', padding: 72 }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#BFEDE6', padding: 72 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <div style={{ width: 56, height: 56, borderRadius: 14, border: '3px solid #F2A93B', display: 'flex' }} />
-        <div style={{ color: '#F2A93B', fontSize: 22, letterSpacing: 6 }}>NUSAINVITE</div>
+        <img src={logoData()} width={72} height={72} alt="" />
+        <div style={{ color: WARNA.tinta, fontSize: 40, fontWeight: 700 }}>Nusainvite</div>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ color: '#fff', fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>Undangan pernikahan</div>
-        <div style={{ color: '#F2A93B', fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>yang tidak perlu dicetak.</div>
-        <div style={{ color: '#C9D0E0', fontSize: 26, marginTop: 22 }}>RSVP tamu · check-in QR · dikelola lewat Telegram</div>
+      <div style={{ display: 'flex', flexDirection: 'column', color: WARNA.tinta }}>
+        <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.08 }}>Undangan yang bisa</div>
+        <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.08 }}>dimainkan tamumu.</div>
       </div>
-      <div style={{ color: '#8B98B0', fontSize: 20 }}>Mulai Rp49.000 · satu tautan untuk semua tamu</div>
+      <div style={{ color: WARNA.tinta, fontSize: 28 }}>Rp49.000 · RSVP · check-in QR</div>
     </div>
   );
 

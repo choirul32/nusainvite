@@ -38,6 +38,7 @@ export default function configFase(phase: string): NextConfig {
         { source: '/sampul-majalah', destination: '/demo/sampul-majalah', permanent: false },
         { source: '/sampul-majalah/index.html', destination: '/demo/sampul-majalah', permanent: false },
         { source: '/pagelaran-wayang', destination: '/pagelaran-wayang/index.html', permanent: false },
+        { source: '/template', destination: '/#katalog', permanent: false },
         { source: '/taman-sari', destination: '/demo/taman-sari', permanent: false },
         { source: '/taman-sari/index.html', destination: '/demo/taman-sari', permanent: false },
         { source: '/rapor-cinta', destination: '/rapor-cinta/index.html', permanent: false },
@@ -84,6 +85,11 @@ export default function configFase(phase: string): NextConfig {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: csp("'self'") },
           { key: 'Cache-Control', value: 'private, no-store' },
+        ] },
+        /* Demo berjalan di mockup HP landing page (iframe situs sendiri). Harus SETELAH /:path*. */
+        { source: '/demo/:path*', headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp("'self'") },
         ] },
       ];
     },
