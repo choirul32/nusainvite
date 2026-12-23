@@ -1,0 +1,60 @@
+/* Template Bunga: font, palet, tombol, buket. Semua gaya di bawah akar .bk-akar. */
+@font-face { font-family: 'BK Yeseva'; font-display: swap; src: url(/bunga/font/yeseva-400.woff2) format('woff2'); }
+@font-face { font-family: 'BK Figtree'; font-weight: 400 700; font-display: swap; src: url(/bunga/font/figtree.woff2) format('woff2'); }
+.bk-akar {
+  --putih: #f7fbfc; --langit: #dcedf3; --daun: #17402d; --daun-muda: #2f7048;
+  --peoni: #c9145c; --merah-muda: #fbd9e4; --kertas: #f9bfd2; --kuning: #ffd95c; --ungu: #ecdcf3; --koral: #ffd3c2;
+  --keluar: cubic-bezier(.2,.8,.2,1);
+  position: relative; isolation: isolate; min-height: 100svh; overflow-x: hidden; overflow-x: clip; text-align: left;
+  background: var(--putih); color: var(--daun); font: 400 17px/1.6 'BK Figtree', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.bk-akar.bk-terkunci { height: 100svh; overflow: hidden; }
+.bk-akar *, .bk-akar *::before, .bk-akar *::after { box-sizing: border-box; }
+.bk-akar [hidden] { display: none !important; }
+.bk-akar :where(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset) { margin: 0; padding: 0; }
+.bk-akar :where(ul,ol) { list-style: none; }
+.bk-akar :where(h1,h2,h3) { font: 400 1em/1.12 'BK Yeseva', Georgia, serif; overflow-wrap: break-word; text-wrap: balance; }
+.bk-akar :where(button,select,textarea) { font: inherit; color: inherit; }
+.bk-akar :where(a) { color: inherit; }
+.bk-akar :focus-visible { outline: 3px solid var(--peoni); outline-offset: 3px; }
+.bk-kolom { position: relative; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 22px; }
+.bk-akar .bk-tombol {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
+  border: 1.5px solid currentColor; border-radius: 6px; background: none; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform .15s;
+}
+.bk-akar .bk-utama { background: var(--peoni); border-color: var(--peoni); color: #fff; }
+.bk-akar .bk-tombol:active { transform: scale(.97); }
+.bk-akar .bk-tombol:disabled { opacity: .6; cursor: default; }
+.bk-tautan { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.bk-baris { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Buket: bidang 400×540, tangkai diputar inline di titik ikat (50% 78.7%). */
+.bk-buket { position: relative; aspect-ratio: 400 / 540; }
+.bk-buket .bk-tangkai { position: absolute; max-width: none; }
+.bk-buket svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 80%; }
+.bk-b-belakang, .bk-b-depan, .bk-b-pita { opacity: 0; transition: opacity .25s, transform .7s var(--keluar); }
+.bk-b-belakang { transform: scale(.6); }
+.bk-b-depan-0 { transform: rotate(-28deg) scale(.7); transition-delay: .15s; }
+.bk-b-depan-1 { transform: rotate(28deg) scale(.7); transition-delay: .35s; }
+.bk-b-pita { transform: scale(.1, .5); transition-delay: .75s; }
+.bk-ikat :is(.bk-b-belakang, .bk-b-depan, .bk-b-pita) { opacity: 1; transform: none; }
+
+.bk-mini {
+  position: fixed; z-index: 20; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 78px; height: 78px;
+  border-radius: 50%; background: #fff; box-shadow: 0 4px 18px rgba(23,64,45,.22);
+}
+.bk-buket-mini { position: absolute; left: 1px; bottom: 5px; width: 76px; }
+.bk-buket-mini .bk-tangkai { animation: bk-petik .7s var(--keluar) backwards; }
+.bk-suara {
+  position: fixed; z-index: 20; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 46px; height: 46px; padding: 11px;
+  border: 0; border-radius: 50%; background: #fff; color: var(--daun); box-shadow: 0 4px 18px rgba(23,64,45,.22); cursor: pointer;
+}
+.bk-mini:not([hidden]) + .bk-suara { right: 30px; bottom: calc(116px + env(safe-area-inset-bottom)); }
+.bk-suara svg { display: block; width: 100%; height: 100%; }
+@keyframes bk-petik { from { opacity: 0; translate: 0 -40%; scale: .5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-akar *, .bk-akar *::before, .bk-akar *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}

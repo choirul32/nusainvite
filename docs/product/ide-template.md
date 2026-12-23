@@ -8,7 +8,7 @@ Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
 NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali grill konsep:
-1. `bunga`: kerusakan HP sudah dibetulkan (kartu terpotong, hitung mundur tanpa gaya); **desain ulang** konsepnya.
+1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. `jawa`: **desain ulang**; harus jelas beda dari `popup-jawa` dan `pagelaran-wayang`. 5 dari 8 layar hampir kosong.
 3. `cat-air`: isi dipertahankan, **tambah pembuka khas** (mis. sapuan kuas melukis bunga dan nama).
 4. **Port ke produksi**: `poster-tur`, `galeri-seni`, `sampul-majalah`, `taman-sari` (kini hanya demo di `public/`,
@@ -63,6 +63,23 @@ NEXT:
 - [ ] Isi `demo_url`/foto katalog untuk `jawa` (perintah admin bot).
 - [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
 - [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
+
+### `bunga` — desain ulang "Merangkai Buket" (keputusan grill 2026-12-23)
+
+- Konsep: toko bunga. Tiap bagian menambah satu jenis bunga ke buket; RSVP hadir mengikat pita dan memasang kartu nama tamu.
+- Bunga per bagian: dasar = eukaliptus, mempelai = peoni, acara = sedap malam, kisah = anggrek, galeri = krisan,
+  amplop = lili, RSVP = pita + baby's breath. Bagian kosong dilewati tanpa membuat buket terlihat bolong.
+- Buket kecil di pojok bawah selama gulir, buket penuh tampil besar di RSVP. Navigasi gulir ke bawah.
+- Pembuka: kertas bungkus terlipat berlabel "Untuk: <tamu>", diketuk lalu membuka; musik mulai di sini.
+- Tambahan: ucapan jadi kartu bunga, arti tiap bunga (teks tetap), bunyi kertas/gunting + tombol bisu, simpan buket jadi gambar.
+- Ilustrasi: AI (Astrocade), gouache modern, satu tangkai per berkas, WebP transparan. Kertas, pita, dan kartu = SVG/CSS.
+- Warna: segar pasar bunga (hijau daun, merah muda cerah, kuning, latar putih kebiruan), bukan krem.
+
+- Kode: `_template/bunga.tsx` + `_template/bunga/` (data dan form memakai modul `popup-jawa`), aset `public/bunga/` (set A, ±330 KB),
+  demo `/demo/bunga`, migrasi `0031_bunga_merangkai_buket.sql`. Letak tangkai dan pita ada di `rangkai.ts`, dipakai tampilan dan PNG unduhan.
+- Diuji headless 320, 360, 1280 px: nama panjang, tanpa foto, undangan umum, RSVP pratinjau, unduhan PNG, reduced-motion.
+
+NEXT: [ ] jalankan migrasi 0031 setelah deploy, [ ] uji RSVP bertoken ke Supabase dan simpan gambar di Android/iPhone, [x] kartu `bunga` di beranda (2026-12-23).
 
 ### `popup-jawa` — port dibuat (2026-12-22)
 

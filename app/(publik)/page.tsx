@@ -29,6 +29,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Tirai jendela kabin', 'Paspor mempelai', 'Cap & QR check-in'],
   },
   {
+    kode: 'bunga',
+    nama: 'Merangkai Buket',
+    deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
+    gambar: '/preview/bunga.png',
+    demo: '/demo/bunga',
+    orientasi: 'Portrait',
+    ciri: ['Buket bertumbuh', 'Pita RSVP', 'Simpan gambar buket'],
+  },
+  {
     kode: 'tiket-konser',
     nama: 'Tiket Konser',
     deskripsi: 'Sampul tiket VIP yang disobek, hitung mundur showtime, dan galeri bergaya panggung.',

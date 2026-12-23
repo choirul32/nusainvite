@@ -1,0 +1,28 @@
+/* Sampul (selalu ada) dan kertas bungkus yang menutupnya. Leher kertas memperlihatkan daun sampul. */
+.bk-sampul { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: 12px 22px 40px; background: var(--langit); text-align: center; }
+.bk-buket-sampul { flex: none; width: min(72vw, 38svh); }
+.bk-sampul-teks { margin: auto 0; padding-top: 10px; max-width: 620px; }
+.bk-sampul h1 { margin: 8px 0 14px; font-size: min(clamp(42px, 13vw, 76px), calc((100vw - 44px) / var(--kata) / .6)); line-height: 1; }
+.bk-sampul h1 span { color: var(--peoni); }
+.bk-tanggal { font-weight: 600; }
+.bk-sampul .bk-ajakan { max-width: 30ch; margin: 18px auto 0; }
+
+.bk-pintu { position: fixed; z-index: 50; inset: 0; overflow: hidden; }
+.bk-lipat { position: absolute; inset: 0; filter: drop-shadow(0 0 14px rgba(110,20,60,.28)); transition: transform 1.05s cubic-bezier(.6,0,.3,1); }
+.bk-lipat i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.5) 22px 24px), var(--kertas); }
+.bk-lipat-kiri { transform-origin: 0 100%; }
+.bk-lipat-kiri i { clip-path: polygon(0 14%, 100% 76%, 100% 100%, 0 100%); background-color: #f2a3bd; }
+.bk-lipat-kanan { transform-origin: 100% 100%; }
+.bk-lipat-kanan i { clip-path: polygon(100% 14%, 0 76%, 0 100%, 100% 100%); }
+.bk-label-pintu {
+  position: absolute; left: 50%; bottom: max(20px, 17%); width: min(300px, 80vw); padding: 24px 22px; transform: translateX(-50%) rotate(-2deg);
+  display: grid; gap: 4px; justify-items: center; background: #fff; border-radius: 4px; text-align: center; box-shadow: 0 8px 26px rgba(110,20,60,.22);
+  transition: transform .5s cubic-bezier(.5,0,.8,.4), opacity .45s;
+}
+.bk-label-pintu strong { font: 400 28px/1.15 'BK Yeseva', Georgia, serif; overflow-wrap: anywhere; }
+.bk-label-pintu .bk-nama-sedang { font-size: 24px; }
+.bk-label-pintu .bk-nama-panjang { font-size: 20px; }
+.bk-label-pintu .bk-tombol { margin-top: 14px; }
+.bk-pintu:not(.bk-pintu-diam) .bk-label-pintu { transform: translate(-50%, 60vh) rotate(9deg); opacity: 0; }
+.bk-pintu-buka .bk-lipat-kiri { transform: translateX(-108%) rotate(-24deg); }
+.bk-pintu-buka .bk-lipat-kanan { transform: translateX(108%) rotate(24deg); }
