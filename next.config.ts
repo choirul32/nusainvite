@@ -19,12 +19,13 @@ export default function configFase(phase: string): NextConfig {
     // Dua root layout (app/(publik), app/(admin)) tanpa layout puncak: 404 global di app/global-not-found.tsx.
     experimental: { globalNotFound: true },
     /* Berkas di public/ dilayani apa adanya; Next tidak menganggap index.html sebagai
-       halaman direktori, jadi /biru-senja/ jatuh ke /biru-senja (404). Redirect ini
+       halaman direktori, jadi /tiket-konser/ jatuh ke /tiket-konser (404). Redirect ini
        membuat tautan pendek tetap bisa dibagikan. |
        Undangan tamu (app/[slug]/to/[token]) tidak terpengaruh. */
     async redirects() {
       return [
-        { source: '/biru-senja', destination: '/biru-senja/index.html', permanent: false },
+        { source: '/biru-senja', destination: '/demo/boarding-pass', permanent: false },
+        { source: '/biru-senja/index.html', destination: '/demo/boarding-pass', permanent: false },
         { source: '/tiket-konser', destination: '/tiket-konser/index.html', permanent: false },
         { source: '/poster-tur', destination: '/poster-tur/index.html', permanent: false },
         { source: '/surat-cinta', destination: '/surat-cinta/index.html', permanent: false },

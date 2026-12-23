@@ -20,13 +20,13 @@ type Kartu = {
    halamannya tersedia. */
 const TEMPLATE: Kartu[] = [
   {
-    kode: 'biru-senja',
+    kode: 'boarding-pass',
     nama: 'Boarding Pass',
-    deskripsi: 'Nuansa boarding pass dengan langit biru bergerak, pintu masuk dua langkah, dan halaman yang menyesuaikan layar.',
-    gambar: '/preview/biru-senja.png',
-    demo: '/biru-senja',
+    deskripsi: 'Maskapai retro 60-an. Tirai jendela kabin ditarik, foto kalian muncul, lalu tiap tamu mendapat boarding pass atas namanya.',
+    gambar: '/preview/boarding-pass.png',
+    demo: '/demo/boarding-pass',
     orientasi: 'Landscape',
-    ciri: ['Auto-fit layar', 'Animasi awan', 'Tema terang'],
+    ciri: ['Tirai jendela kabin', 'Paspor mempelai', 'Cap & QR check-in'],
   },
   {
     kode: 'tiket-konser',

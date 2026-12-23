@@ -7,6 +7,11 @@ Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
+NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
+gaya maskapai retro 60-an "Love Airlines", tetap mendatar, maksimal 7 layar geser. Menggantikan desain Biru Senja untuk
+semua undangan, termasuk kode lama `biru`. Ukuran memakai em dari `.lv-layar`, jadi isi panjang dikecilkan `korsel.tsx`.
+Sisa: uji di HP Android (layar penuh + kunci mendatar) dan iPhone; uji RSVP sukses ke Supabase lalu QR asli muncul di tiket.
+
 NEXT `tiket-konser`: diuji 2026-12-23 di emulasi 360 px (foto, tamu bertoken, nama panjang, RSVP, `prefers-reduced-motion`);
 sisa: buka satu undangan asli di HP Android dan iPhone (termasuk suara Encore).
 

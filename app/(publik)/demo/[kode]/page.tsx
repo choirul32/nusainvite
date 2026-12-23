@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { contohProps } from '@/app/(publik)/u/_template/contoh';
 import { daftarTerdaftar } from '@/app/(publik)/u/_template/index';
+import { propsDemoBoarding } from '@/app/(publik)/u/_template/boarding-pass/demo';
 import '@/app/(publik)/u/_template/daftar';
 
 /* Demo publik template React dengan data contoh (tanpa DB), untuk tombol "Lihat template"
@@ -9,7 +10,10 @@ import '@/app/(publik)/u/_template/daftar';
 
    Foto contoh dikosongkan: placeholder ikon terlihat aneh di bingkai foto, sedangkan tiap
    template sudah punya tampilan cadangan yang rapi bila foto belum diunggah. Tanpa tamu,
-   form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun. */
+   form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun.
+
+   Boarding Pass punya data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
+   cap serta QR setelah RSVP bisa dicoba tanpa mengirim data. */
 
 type Params = { params: Promise<{ kode: string }> };
 
@@ -28,6 +32,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function HalamanDemo({ params }: Params) {
   const t = cari((await params).kode);
   if (!t) notFound();
+
+  if (t.kode === 'boarding-pass') return <t.Komponen {...propsDemoBoarding()} />;
 
   const p = contohProps({ tamu: false, lengkap: true });
   p.acara = {

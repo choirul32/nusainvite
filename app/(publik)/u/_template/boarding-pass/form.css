@@ -1,0 +1,46 @@
+/* Layar check-in dan ucapan. */
+.lv-checkin { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); overflow: hidden; border-radius: .6em; background: var(--serat), var(--krem); }
+.lv-formulir { display: flex; flex-direction: column; min-height: 0; }
+.lv-formulir > .lv-gulir { flex: 1; padding: .9em 1.3em; }
+.lv-formulir-kunci { background: linear-gradient(var(--krem) 35%, rgba(248, 237, 214, 0) 80%), url(/boarding-pass/gambar/senja.webp) 50% 100% / 100% auto no-repeat; }
+.lv-formulir form { display: grid; gap: .9em; }
+.lv-formulir legend { padding: 0; margin-bottom: .4em; font-weight: 750; font-size: 1.05em; }
+.lv-formulir legend small { margin-left: .4em; font: 400 max(11px, .76em) var(--ketik); color: var(--redup); }
+.lv-pilihan { display: grid; grid-template-columns: 1fr 1fr auto; gap: .5em; }
+.lv-pilihan label { position: relative; }
+.lv-pilihan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lv-pilihan input + span { display: grid; place-items: center; min-height: max(38px, 2.7em); border: 1.5px solid var(--navy); border-radius: .35em; font-size: max(12.5px, .92em); font-weight: 700; }
+.lv-pilihan input:checked + span { background: var(--navy); color: #fff7e6; }
+.lv-pilihan input:focus-visible + span { outline: 3px solid var(--jingga); outline-offset: 2px; }
+.lv-pilihan select { height: 100%; min-height: max(38px, 2.7em); padding: 0 .6em; border: 1.5px solid var(--garis); border-radius: .35em; background: #fffaf0; font-size: max(12.5px, .92em); }
+.lv-redup { opacity: .4; }
+.lv :is(.lv-pesan-ok, .lv-pesan-galat, .lv-pesan-info) { padding: .6em .9em; border-radius: .3em; font-size: max(12px, .88em); font-weight: 600; margin-bottom: .8em; }
+.lv-pesan-ok { background: #d9e8d5; color: #1e4b33; }
+.lv-pesan-galat { background: #f6d5cb; color: #7a1f10; }
+.lv-pesan-info { background: var(--krem-2); color: #57401a; }
+
+.lv-lepas { display: flex; flex-direction: column; justify-content: space-between; gap: 1em; padding: 5.4em 1.2em .9em; border-left: 2px dashed var(--garis); background: linear-gradient(rgba(248, 237, 214, 0), rgba(248, 237, 214, .95) 78%), url(/boarding-pass/gambar/awan.webp) 74% 0 / auto 100%; }
+.lv-lepas > div { display: flex; flex-wrap: wrap; gap: .6em; }
+.lv-lepas .lv-judul-kecil { width: 100%; padding: .7em .8em; font-size: 1.25em; background: var(--krem); border-radius: .25em; }
+.lv .lv-lepas .lv-tombol { background: var(--krem); }
+.lv-kaki { font-size: max(10.5px, .72em); line-height: 1.45; color: #453f31; }
+.lv-kaki a { color: var(--bata-tua); }
+
+/* Tepi bergaris seperti amplop pos udara. */
+.lv-ucapan { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: .55em; border-radius: .4em; background: linear-gradient(#fffaf0, #fffaf0) content-box, repeating-linear-gradient(-45deg, var(--bata) 0 1em, #fffaf0 1em 1.8em, var(--navy) 1.8em 2.8em, #fffaf0 2.8em 3.6em); }
+.lv-tulis { display: flex; flex-direction: column; gap: .7em; min-height: 0; padding: 1em 1.3em; overflow: hidden auto; }
+.lv-tulis-kunci { background: linear-gradient(#fffaf0 35%, rgba(255, 250, 240, 0) 75%), url(/boarding-pass/gambar/senja.webp) 50% 100% / 100% auto no-repeat; }
+.lv-tulis form { flex: 1; display: flex; flex-direction: column; gap: .4em; min-height: 0; }
+.lv-tulis textarea { flex: 1; min-height: 5em; width: 100%; padding: 0 .2em; resize: none; border: 0; background: repeating-linear-gradient(transparent 0 calc(1.8em - 1px), var(--garis) calc(1.8em - 1px) 1.8em) local; font-size: max(13px, 1em); line-height: 1.8em; }
+.lv-tulis-aksi { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.lv-terima { display: flex; flex-direction: column; gap: .5em; min-height: 0; padding: 1em 1.2em; border-left: 2px solid var(--garis); }
+.lv-terima > .lv-gulir { flex: 1; display: grid; align-content: start; gap: .7em; }
+.lv-terima article { padding: .6em .8em; background: var(--krem); border-radius: .25em; font-size: max(12px, .88em); }
+.lv-terima article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lv-terima footer { display: flex; justify-content: space-between; gap: 1em; margin-top: .3em; font-size: max(10.5px, .82em); color: var(--redup); }
+.lv-terima footer strong { color: var(--bata-tua); }
+
+/* Mencegah iOS memperbesar halaman saat kolom diketuk. */
+@supports (-webkit-touch-callout: none) {
+  .lv-tulis textarea, .lv-pilihan select { font-size: 16px; }
+}

@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useKonser } from './konteks';
-import { useRsvp } from '../tema-biru/pakai-rsvp';
+import { useRsvp } from '../boarding-pass/pakai-rsvp';
 import { kurangiGerak } from './pakai-efek';
 
 /* Check-in & fan chant: RSVP per sesi + ucapan (dikirim ke server), daftar ucapan dari database

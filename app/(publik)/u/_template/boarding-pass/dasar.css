@@ -1,0 +1,106 @@
+/* Boarding Pass "Love Airlines": palet, font, panggung, dan navigasi.
+   Panggung memakai container query: satu layar mendatar berskala seperti kanvas
+   (±52.75em × 24.4em), jadi komposisinya sama di HP kecil maupun desktop. */
+@font-face { font-family: 'LV Abril'; font-display: swap; src: url(/boarding-pass/font/abril-400.woff2) format('woff2'); }
+@font-face { font-family: 'LV Archivo'; font-weight: 100 900; font-display: swap; src: url(/boarding-pass/font/archivo.woff2) format('woff2'); }
+@font-face { font-family: 'LV Mono'; font-weight: 400; font-display: swap; src: url(/boarding-pass/font/space-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'LV Mono'; font-weight: 700; font-display: swap; src: url(/boarding-pass/font/space-mono-700.woff2) format('woff2'); }
+
+.lv, .lv *, .lv *::before, .lv *::after { box-sizing: border-box; }
+.lv {
+  --krem: #f8edd6; --krem-2: #efdfbf; --garis: #d3bd93;
+  --bata: #b23a24; --bata-tua: #8e2b19; --jingga: #e9a15b;
+  --navy: #1d3557; --navy-tua: #14263f; --tinta: #1f2b3d; --redup: #5b5648;
+  --judul: 'LV Abril', 'Didot', Georgia, serif;
+  --isi: 'LV Archivo', system-ui, sans-serif;
+  --ketik: 'LV Mono', ui-monospace, monospace;
+  --serat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: fixed; inset: 0; overflow: hidden; container-type: size;
+  color: var(--tinta); font-family: var(--isi); line-height: 1.4;
+  background: var(--navy);
+}
+/* Sinar matahari poster 60-an di belakang tiket. */
+.lv::before {
+  content: ''; position: absolute; inset: -40%;
+  background: repeating-conic-gradient(from 0deg at 50% 78%, #23406a 0 7deg, transparent 7deg 14deg);
+}
+.lv :where(p, h1, h2, h3, dl, dd, ol, ul, figure, blockquote, fieldset) { margin: 0; padding: 0; }
+.lv :where(h1, h2, h3) { font-size: 1em; }
+.lv :where(ol, ul) { list-style: none; }
+.lv fieldset { border: 0; min-width: 0; }
+.lv :where(img) { display: block; }
+.lv :where(button, select, textarea) { font: inherit; color: inherit; }
+.lv button { cursor: pointer; }
+.lv :focus-visible { outline: 3px solid var(--jingga); outline-offset: 2px; }
+
+.lv-layar, .lv-pintu { font-size: clamp(12px, min(100cqw / 52.75, 100cqh / 24.4), 23px); }
+.lv-layar { position: absolute; inset: 0; display: flex; flex-direction: column; animation: lv-masuk .5s ease-out both; }
+@keyframes lv-masuk { from { opacity: 0; } }
+.lv-trek { flex: 1; min-height: 0; display: flex; touch-action: pan-y; transition: transform .56s cubic-bezier(.22, 1, .36, 1); }
+.lv-trek:focus-visible { outline: none; }
+.lv-trek-tarik { transition: none; cursor: grabbing; }
+.lv-halaman { flex: 0 0 100%; min-width: 0; display: grid; place-items: center; padding: .8em max(1em, env(safe-area-inset-right)) .2em max(1em, env(safe-area-inset-left)); overflow: hidden; }
+.lv-isi { width: 100%; max-width: 1190px; height: 100%; max-height: 500px; overflow: hidden auto; display: grid; scrollbar-width: none; }
+.lv-isi > article { min-height: 0; height: 100%; }
+.lv-gulir { overflow: hidden auto; min-height: 0; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--garis) transparent; }
+
+.lv-label { display: block; font-size: max(9.5px, .66em); font-weight: 650; letter-spacing: .06em; color: var(--redup); }
+.lv-teks { font-size: max(11.5px, .84em); }
+.lv-ketik { font-family: var(--ketik); }
+.lv-judul-kecil { font: 400 1.5em/1.12 var(--judul); color: var(--navy); text-wrap: balance; }
+.lv-ikon { width: 1.25em; height: 1.25em; flex: none; }
+.lv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lv .lv-tombol {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: max(36px, 2.5em); padding: .4em 1.1em;
+  border: 1.5px solid var(--navy); border-radius: .35em; background: transparent; color: var(--navy);
+  font-size: max(12px, .86em); font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease, background .15s ease;
+}
+.lv .lv-tombol:hover { background: rgba(29, 53, 87, .08); }
+.lv .lv-tombol:active { transform: translateY(1px); }
+.lv .lv-tombol-isi { background: var(--bata); border-color: var(--bata); color: #fff; }
+.lv .lv-tombol-isi:hover { background: var(--bata-tua); }
+.lv .lv-tombol:disabled, .lv .lv-tombol[aria-disabled='true'] { opacity: .55; cursor: default; }
+.lv .lv-tombol-blok { width: 100%; }
+.lv-tautan { border: 0; background: none; padding: .3em 0; font-size: max(11.5px, .8em); font-weight: 700; text-decoration: underline; color: var(--bata); }
+
+/* Pita berjudul dengan tiga garis khas badan pesawat. */
+.lv-pita {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .5em 1em .85em; color: #fff7e6;
+  background: linear-gradient(to top, var(--navy) 0 .14em, var(--jingga) .14em .3em, var(--krem) .3em .38em, var(--bata) .38em);
+  font-weight: 700; font-size: .92em; white-space: nowrap;
+}
+.lv-pita span { display: inline-flex; align-items: center; gap: .5em; }
+
+/* Navigasi: rute terbang dengan titik singgah. */
+.lv-nav { flex: none; position: relative; display: flex; align-items: center; justify-content: center; gap: .7em; height: max(40px, 2.7em); padding-bottom: env(safe-area-inset-bottom); color: var(--krem); }
+.lv-panah { width: max(32px, 2em); height: max(32px, 2em); display: grid; place-items: center; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; line-height: 1; }
+.lv-panah:disabled { opacity: .3; cursor: default; }
+.lv-jalur { --lebar: max(30px, 2.3em); position: relative; display: flex; }
+.lv-jalur::before { content: ''; position: absolute; left: calc(var(--lebar) / 2); right: calc(var(--lebar) / 2); top: 50%; border-top: 2px dashed rgba(248, 237, 214, .45); }
+.lv-singgah { position: relative; width: var(--lebar); height: max(32px, 2em); padding: 0; border: 0; background: none; }
+.lv-singgah::before { content: ''; position: absolute; inset: 0; margin: auto; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); border: 2px solid var(--krem); }
+.lv-lewat::before { background: var(--krem); }
+.lv-singgah[aria-current='true']::before { opacity: 0; }
+.lv-jalur-pesawat { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: var(--lebar); display: grid; place-items: center; color: var(--jingga); pointer-events: none; transform: translateX(calc(var(--ke) * 100%)); transition: transform .56s cubic-bezier(.22, 1, .36, 1); }
+.lv-kendali { position: absolute; z-index: 3; bottom: calc(5px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: rgba(20, 38, 63, .85); color: var(--krem); font-size: 12px; font-weight: 650; }
+.lv-musik { left: max(10px, env(safe-area-inset-left)); }
+.lv-penuh { right: max(10px, env(safe-area-inset-right)); }
+.lv-bar { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.lv-bar i { width: 2px; height: 10px; background: currentColor; transform-origin: bottom; animation: lv-bar .8s ease-in-out infinite alternate; }
+.lv-bar i:nth-child(2) { animation-delay: -.3s; }
+.lv-bar i:nth-child(3) { animation-delay: -.55s; }
+@keyframes lv-bar { from { transform: scaleY(.3); } }
+.lv .lv-toast { position: absolute; z-index: 9; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 4px; background: var(--navy-tua); color: var(--krem); font-size: 13px; }
+
+/* Lightbox */
+.lv-lightbox { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; background: rgba(20, 38, 63, .93); }
+.lv-lightbox-foto { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--krem); font-size: 13px; }
+.lv-lightbox-foto img { max-width: 78vw; max-height: calc(100dvh - 70px); object-fit: contain; border: 6px solid #fffaf0; }
+.lv-lightbox-tutup, .lv-lightbox-panah { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--krem); border-radius: 50%; background: transparent; color: var(--krem); font-size: 20px; }
+.lv-lightbox-tutup { position: absolute; z-index: 1; top: 12px; right: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv *, .lv *::before, .lv *::after { animation: none !important; transition: none !important; }
+}

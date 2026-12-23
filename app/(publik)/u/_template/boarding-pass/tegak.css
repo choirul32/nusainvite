@@ -1,0 +1,52 @@
+/* Cadangan "Lanjut tegak saja": isi yang sama disusun ke bawah dan digulir. */
+@media (orientation: portrait) {
+  .lv-layar, .lv-pintu { font-size: clamp(14px, 100cqw / 25, 20px); }
+  .lv-halaman { overflow: hidden auto; place-items: start center; padding: 1em 1em .6em; }
+  .lv-isi { height: auto; max-height: none; max-width: 36em; min-height: 100%; overflow: visible; align-content: center; }
+  .lv-isi > article { height: auto; }
+  .lv-isi .lv-gulir:not([data-bebas]) { overflow: visible; }
+
+  /* Jendela mengecil mengikuti tinggi layar supaya tombol tidak pernah terdorong keluar. */
+  .lv-pintu { grid-template: auto auto / 1fr; align-content: space-evenly; padding-bottom: 1.6em; }
+  .lv-kabin { height: auto; padding: .6em 0 0; }
+  .lv-bingkai { font-size: min(1em, 2.35cqh); }
+  .lv-sambut { justify-items: center; text-align: center; padding: .4em 1.5em; }
+  .lv-judul { font-size: min(2.7em, 30em / var(--huruf, 8)); }
+  .lv .lv-penumpang { border-left: 0; padding: 0; }
+
+  .lv-tiket { grid-template-columns: minmax(0, 1fr); mask: none; }
+  .lv-poster { height: 11em; border-right: 0; }
+  .lv-badan-isi { gap: 1.1em; padding: 1.1em; }
+  .lv-rute b { font-size: 3em; }
+  .lv-rute-garis { min-width: 2em; }
+  .lv-jadwal-mini dl { grid-template-columns: 1fr 1fr; gap: .4em 1em; }
+  .lv-jadwal-mini dl + dl { padding-top: .6em; border-top: 1px solid var(--garis); }
+  .lv-jadwal-mini dl + dl .lv-label { position: static; width: auto; height: auto; clip-path: none; }
+  .lv-kaki-tiket { flex-wrap: wrap; gap: .3em 1.2em; }
+  .lv-kaki-tiket > span { white-space: normal; }
+  .lv-ada-cap .lv-kaki-tiket { padding: .6em 1.1em 3.4em; }
+  .lv-potongan { border-left: 0; border-top: 2px dashed var(--garis); }
+  .lv-potongan-isi { padding: 1.2em; }
+
+  .lv-paspor-buku { grid-auto-flow: row; }
+  .lv-paspor-buku .lv-paspor-lembar { border-radius: .5em; box-shadow: none; }
+  .lv-paspor-lembar + .lv-paspor-lembar { margin-top: .5em; }
+  .lv-paspor-foto { height: 12.5em; }
+  .lv-paspor-cap { display: none; }
+  .lv .lv-kutipan { flex-direction: column; align-items: center; gap: .3em; }
+
+  .lv-kisah, .lv-jadwal, .lv-checkin, .lv-ucapan { grid-template-columns: minmax(0, 1fr); }
+  .lv-pos-tumpukan { flex: none; height: 17em; }
+  .lv-papan header { flex-wrap: wrap; }
+  .lv-label-bagasi { padding-bottom: 1.4em; }
+  .lv-kado header { grid-template-columns: 1fr; gap: .4em; }
+  .lv-kado-daftar { grid-auto-flow: row; grid-auto-columns: auto; justify-content: stretch; }
+  .lv-koper img { max-height: 15em; }
+  .lv-lepas, .lv-terima { border-left: 0; border-top: 2px dashed var(--garis); }
+  .lv-lepas { min-height: 15em; }
+  .lv-tulis textarea { min-height: 9em; }
+  .lv-terima > .lv-gulir { max-height: 18em; }
+
+  .lv-nav { height: 92px; align-items: flex-start; }
+  .lv-kendali { bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
