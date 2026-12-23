@@ -55,7 +55,7 @@ lampu per karya, dinding hijau/merah/biru tua, tanpa foto = lukisan bunga berini
 **Lukisan tamu** disimpan sebagai teks goresan di `ucapan.lukisan` (`lib/lukisan.ts`, maks. 4.000 huruf), langsung tampil, dan bisa
 disembunyikan/dihapus bersama ucapannya di tab Ucapan dasbor. Paspor, pemandu audio, sertifikat, favorit, dan mode malam dibuang.
 Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, reduced-motion).
-Sisa: migrasi 0036 (otomatis saat deploy); cek di HP Android dan iPhone (senter, suara, kamera, lukisan dan RSVP bertoken).
+Sudah di produksi 2026-12-23 (migrasi 0036 jalan). Sisa: cek di HP Android dan iPhone (senter, suara, kamera, lukisan dan RSVP bertoken).
 
 NEXT `sampul-majalah` (konsep baru + port 2026-12-23, `app/(publik)/u/_template/sampul-majalah.tsx` + `sampul-majalah/`, demo `/demo/sampul-majalah`):
 hasil grill: majalah terbungkus plastik (tarik pita sobek), biru kobalt, halaman dibalik ke samping dengan lipatan kertas (isi panjang
@@ -65,7 +65,7 @@ MODNet di Web Worker (`public/potong/`, CSP WebAssembly hanya di folder itu). Me
 potongan, sampul memakai foto biasa, lalu inisial. Slot ini bisa dipakai template lain (mis. stiker `surat-cinta`).
 Diuji headless 320, 360, 390, 844x390, 1280 px (sentuhan, nama panjang, 3 acara, tanpa foto, undangan umum, reduced-motion) dan alat
 potong di build produksi dengan unggahan tiruan.
-Sisa: migrasi 0037 (otomatis saat deploy); simpan foto tanpa latar ke storage sungguhan; cek di HP Android dan iPhone (balik halaman,
+Sudah di produksi 2026-12-23 (migrasi 0037 jalan). Sisa: simpan foto tanpa latar ke storage sungguhan; cek di HP Android dan iPhone (balik halaman,
 suara, papan ketik TTS, RSVP dan ucapan bertoken).
 
 ## 1. Ide template
