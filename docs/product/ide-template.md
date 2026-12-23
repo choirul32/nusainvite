@@ -9,7 +9,7 @@ demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar ti
 
 NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali grill konsep:
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
-2. `jawa`: **desain ulang**; harus jelas beda dari `popup-jawa` dan `pagelaran-wayang`. 5 dari 8 layar hampir kosong.
+2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
 3. `cat-air`: isi dipertahankan, **tambah pembuka khas** (mis. sapuan kuas melukis bunga dan nama).
 4. **Port ke produksi**: `poster-tur`, `galeri-seni`, `sampul-majalah`, `taman-sari` (kini hanya demo di `public/`,
    tampil di beranda tetapi belum bisa dipesan).
@@ -47,22 +47,24 @@ di produksi **setelah** kode ter-deploy; cek dengan foto sampul/mempelai/galeri 
 | `bioskop` | Poster film: now showing, film strip | Galeri = film strip, RSVP = "pesan tiket" | Sedang |
 | `herbarium` | Bunga kering di kertas specimen | Foto galeri = kartu specimen, pita | Rendah |
 | `deco` | Art Deco: emas, geometri, simetris | Bingkai emas, ornamen kipas | Rendah |
-| `jawa` ✅ | Jawa klasik/keraton: marun, krem, emas; gunungan, joglo, kawung | Foto sampul di dalam gunungan, foto mempelai bingkai lengkung | Sedang |
+| `jawa` ✅ | Prosesi adat Jawa gaya cap batik, indigo dan sogan | Tirai janur, kendi menuang, lempar gantal, RSVP = beli dawet | Sedang |
 
-### `jawa` — sudah dibuat (2026-12-15)
+### `jawa` — desain ulang "Prosesi Jawa" (keputusan grill 2026-12-23)
 
-Komponen produksi: `app/u/_template/jawa.tsx` + `jawa.css`, katalog lewat migrasi
-`0022_template_jawa.sql`. Referensi pasar: tema "The Royal Javanese" di Satu Cerita
-(eventdigital.id) — dipakai 915 undangan / 20 rb tamu, bukti tema adat laku. Yang kita ambil:
-palet marun-krem-emas, gunungan/wayang, bingkai lengkung, kartu acara berbingkai emas.
-Yang sengaja dihindari dari referensi itu: video latar + 6 font Google (loader lambat),
-halaman ±15 layar scroll, kisah 10 momen, teks 10 px kontras rendah.
+- Konsep: tiap bagian undangan adalah satu prosesi adat. Gunungan, wayang, pendopo, dan kolam tidak dipakai (milik template lain).
+- Pemetaan: pembuka = tarub dan janur disibak; mempelai = siraman (kendi); hitung mundur = midodareni (bintang);
+  acara = ijab dan resepsi; kisah = panggih (dua gantal bertemu); galeri = dulangan (tampah);
+  RSVP = dodol dawet (bayar kreweng, terima dawet); kado = kacar-kucur; ucapan = sungkeman.
+- Teks prosesi hanya makna singkat, tidak menyatakan pasangan menjalankannya. Jadwal asli tetap dari dasbor.
+- Gulir ke bawah. Warna indigo tua, cokelat soga, putih mori. Musik dari dasbor, efek suara kecil + tombol bisu.
+- Ilustrasi: AI (Astrocade) gaya cap batik, datar dengan isen-isen, satu benda per berkas transparan. Tanpa sosok pengantin.
+- Undangan lama berkode `jawa` ikut desain baru; kode lama dihapus.
 
-NEXT:
-- [ ] Jalankan migrasi 0022 di Supabase (`npm run migrate`) supaya `jawa` muncul di bot & `/template`.
-- [ ] Isi `demo_url`/foto katalog untuk `jawa` (perintah admin bot).
-- [ ] Cek tampilan dengan foto sampul & foto mempelai asli (baru diuji tanpa foto).
-- [ ] Ide lanjutan: contoh palet warna (bulatan) di bagian dress code; varian adat lain (Sunda, Minang, Bali).
+- Kode: `_template/jawa.tsx` + `_template/jawa/` (data dan form memakai modul `popup-jawa`, kalender dari `bunga`),
+  aset `public/jawa/` (±680 KB, dimuat bertahap), demo `/demo/jawa`, migrasi `0032_jawa_prosesi.sql`.
+- Diuji headless 320, 360, 1280 px: nama panjang, tanpa foto, undangan umum, RSVP pratinjau, reduced-motion.
+
+NEXT: [ ] migrasi 0032 (otomatis saat deploy), [ ] uji RSVP dan doa bertoken ke Supabase, [ ] cek di HP Android dan iPhone.
 
 ### `bunga` — desain ulang "Merangkai Buket" (keputusan grill 2026-12-23)
 

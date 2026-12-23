@@ -1,0 +1,65 @@
+/* Adegan tiap prosesi. Keadaan awal = sebelum bagian terlihat; .pr-tampak menjalankannya sekali. */
+.pr-adegan { position: relative; margin-bottom: 26px; }
+.pr-adegan img { height: auto; }
+
+/* Siraman: kendi dimiringkan, air mengalir ke bokor. Bidang 360×320. */
+.pr-mempelai .pr-adegan { width: min(100%, 380px); margin: 0 auto 30px; aspect-ratio: 360 / 320; }
+.pr-kendi { position: absolute; left: 47%; top: 1%; width: 41.6%; rotate: 0deg; transition: rotate 1.1s .1s cubic-bezier(.5,0,.3,1); }
+.pr-bokor { position: absolute; left: 4%; bottom: 0; width: 66%; }
+.pr-air { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pr-air path { fill: none; stroke: #5f86bd; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 110; stroke-dashoffset: 110; opacity: 0; transition: stroke-dashoffset .6s 1.1s ease-in, opacity .1s 1.1s; }
+.pr-air path + path { stroke: #cfe0f0; stroke-width: 3; }
+.pr-tampak .pr-kendi { rotate: -55deg; }
+.pr-tampak .pr-air path { stroke-dashoffset: 0; opacity: 1; }
+
+/* Midodareni: truntum menyala satu per satu seperti bintang. */
+.pr-langit { position: absolute; inset: -128px 0 auto; height: 118px; pointer-events: none; }
+.pr-langit svg { position: absolute; fill: var(--janur); opacity: .12; scale: .4; transition: opacity .5s, scale .7s var(--keluar); transition-delay: calc(.2s + var(--i) * .22s); }
+.pr-tampak .pr-langit svg { opacity: 1; scale: 1; }
+.pr-menanti { display: grid; grid-template-columns: 74px 1fr 74px; align-items: end; gap: 14px; }
+.pr-mayang { width: 100%; height: auto; }
+.pr-mayang:last-child { scale: -1 1; }
+
+/* Ijab. */
+.pr-cincin { display: block; width: min(64%, 270px); margin: 0 auto; scale: .8; opacity: 0; transition: scale .9s var(--keluar), opacity .4s; }
+.pr-tampak .pr-cincin { scale: 1; opacity: 1; }
+
+/* Panggih: dua gantal melayang dari sisi berlawanan dan bertemu. */
+.pr-panggih { margin-bottom: 44px; }
+.pr-lempar { position: relative; height: 170px; }
+.pr-gantal { position: absolute; top: 44px; left: 50%; width: 164px; height: auto; margin-left: -146px; opacity: 0; }
+.pr-gantal-kanan { margin-left: -18px; scale: -1 1; }
+.pr-tampak .pr-gantal { opacity: 1; animation: pr-lempar-kiri 1s cubic-bezier(.35,0,.5,1) backwards; }
+.pr-tampak .pr-gantal-kanan { animation-name: pr-lempar-kanan; }
+@keyframes pr-lempar-kiri { 0% { transform: translate(-70vw, 60px) rotate(-260deg); } 38% { transform: translate(-34vw, -46px) rotate(-120deg); } 66% { transform: translate(14px, 0); } 82% { transform: translate(-7px, 5px) rotate(-7deg); } }
+/* Dicerminkan lewat scale, jadi arah putarnya ikut terbalik; geseran tetap dalam arah layar. */
+@keyframes pr-lempar-kanan { 0% { transform: translate(-70vw, 40px) rotate(-240deg); } 38% { transform: translate(-34vw, -60px) rotate(-110deg); } 66% { transform: translate(14px, 0); } 82% { transform: translate(-7px, 5px) rotate(-7deg); } }
+.pr-pelempar { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 6px 12px; }
+.pr-pelempar b { font: 400 min(21px, 4.9vw)/1.15 'PR Yatra', serif; overflow-wrap: break-word; min-width: 0; }
+.pr-pelempar b:last-of-type { text-align: right; }
+.pr-pelempar .pr-tombol { grid-column: 1 / -1; justify-self: center; margin-top: 12px; }
+
+/* Dulangan: tampah besar berputar masuk dari sisi kanan. */
+.pr-galeri .pr-adegan { height: 250px; }
+.pr-tampah { position: absolute; right: -96px; top: -60px; width: 350px; max-width: none; rotate: 110deg; translate: 60% 0; transition: rotate 1.4s var(--keluar), translate 1.4s var(--keluar); }
+.pr-tampak .pr-tampah { rotate: 0deg; translate: 0; }
+
+/* Dodol dawet: kreweng jatuh ke gentong, lalu mangkuk muncul. */
+.pr-warung { position: relative; width: min(100%, 360px); height: 330px; margin: 0 auto 24px; scroll-margin-top: 56px; }
+.pr-warung img { position: absolute; height: auto; }
+.pr-gentong { left: 0; bottom: 0; width: 220px; }
+.pr-kreweng { right: 26px; top: 86px; width: 84px; rotate: 14deg; }
+.pr-mangkuk { right: 0; bottom: 0; width: 168px; opacity: 0; translate: 0 24px; scale: .7; }
+.pr-terbeli .pr-kreweng { animation: pr-bayar 1s .15s cubic-bezier(.4,0,.7,1) forwards; }
+.pr-terbeli .pr-mangkuk { opacity: 1; translate: 0; scale: 1; transition: opacity .3s 1.2s, translate .7s 1.2s var(--keluar), scale .7s 1.2s var(--keluar); }
+@keyframes pr-bayar { 45% { translate: -76px -72px; rotate: -160deg; scale: .9; opacity: 1; } 92% { opacity: 1; } 100% { translate: -152px -14px; rotate: -330deg; scale: .45; opacity: 0; } }
+
+/* Kacar-kucur dan sungkeman. */
+.pr-kacar { display: block; width: min(78%, 300px); margin: 0 0 0 auto; transform-origin: 85% 20%; rotate: 58deg; transition: rotate 1.1s cubic-bezier(.4,0,.2,1.25); }
+.pr-tampak .pr-kacar { rotate: 0deg; }
+.pr-ucapan .pr-adegan { margin-top: -34px; }
+.pr-sungkem { display: block; width: min(52%, 210px); margin: 0 auto; translate: 0 60px; opacity: 0; transition: translate 1.1s var(--keluar), opacity .4s; }
+.pr-tampak .pr-sungkem { translate: 0; opacity: 1; }
+
+@media (max-width: 345px) { .pr-menanti { grid-template-columns: 56px 1fr 56px; gap: 10px; } .pr-gentong { width: 190px; } .pr-mangkuk { width: 142px; } }
+@media (prefers-reduced-motion: reduce) { .pr-terbeli .pr-kreweng { opacity: 0; } }

@@ -1,0 +1,42 @@
+/* Template Prosesi Jawa: font, palet, tombol. Semua gaya di bawah akar .pr-akar. */
+@font-face { font-family: 'PR Yatra'; font-display: swap; src: url(/jawa/font/yatra.woff2) format('woff2'); }
+@font-face { font-family: 'PR Mukta'; font-weight: 400; font-display: swap; src: url(/jawa/font/mukta-400.woff2) format('woff2'); }
+@font-face { font-family: 'PR Mukta'; font-weight: 600 700; font-display: swap; src: url(/jawa/font/mukta-600.woff2) format('woff2'); }
+.pr-akar {
+  --mori: #f6f1e6; --indigo: #16244a; --indigo-muda: #22356a; --soga: #7d4118; --soga-muda: #ecd6b4; --janur: #e2b33c; --daun: #4c632e;
+  --keluar: cubic-bezier(.2,.8,.2,1);
+  /* Truntum: bintang kecil berkelopak delapan, motif yang dipakai orang tua pengantin. */
+  --truntum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23f6f1e6' fill-opacity='.13'%3E%3Cg id='a'%3E%3Cpath id='b' d='M18 15.5C20 13 19.6 9.5 18 7C16.4 9.5 16 13 18 15.5ZM18 20.5C16 23 16.4 26.5 18 29C19.6 26.5 20 23 18 20.5ZM15.5 18C13 16 9.5 16.4 7 18C9.5 19.6 13 20 15.5 18ZM20.5 18C23 20 26.5 19.6 29 18C26.5 16.4 23 16 20.5 18Z'/%3E%3Cuse href='%23b' transform='rotate(45 18 18) translate(5 5) scale(.72)'/%3E%3C/g%3E%3Cuse href='%23a' x='36' y='36'/%3E%3Ccircle cx='54' cy='18' r='1.5'/%3E%3Ccircle cx='18' cy='54' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative; isolation: isolate; min-height: 100svh; overflow-x: hidden; overflow-x: clip; text-align: left;
+  background: var(--mori); color: var(--indigo); font: 400 18px/1.55 'PR Mukta', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.pr-akar.pr-terkunci { height: 100svh; overflow: hidden; }
+.pr-akar *, .pr-akar *::before, .pr-akar *::after { box-sizing: border-box; }
+.pr-akar [hidden] { display: none !important; }
+.pr-akar :where(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset) { margin: 0; padding: 0; }
+.pr-akar :where(ul,ol) { list-style: none; }
+.pr-akar :where(h1,h2,h3) { font: 400 1em/1.15 'PR Yatra', Georgia, serif; overflow-wrap: break-word; text-wrap: balance; }
+.pr-akar :where(button,select,textarea) { font: inherit; color: inherit; }
+.pr-akar :where(a) { color: inherit; }
+.pr-akar :focus-visible { outline: 3px solid var(--janur); outline-offset: 3px; box-shadow: 0 0 0 3px var(--indigo); }
+.pr-kolom { position: relative; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 22px; }
+.pr-akar .pr-tombol {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 9px 22px;
+  border: 1.5px solid currentColor; border-radius: 4px; background: none; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform .15s;
+}
+.pr-akar .pr-utama { background: var(--janur); border-color: var(--janur); color: var(--indigo); }
+.pr-akar .pr-tombol:active { transform: scale(.97); }
+.pr-akar .pr-tombol:disabled { opacity: .6; cursor: default; }
+.pr-tautan { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pr-baris { display: flex; flex-wrap: wrap; gap: 12px; }
+.pr-suara {
+  position: fixed; z-index: 20; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 46px; height: 46px; padding: 11px;
+  border: 2px solid var(--mori); border-radius: 50%; background: var(--indigo); color: var(--mori); cursor: pointer;
+}
+.pr-suara svg { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-akar *, .pr-akar *::before, .pr-akar *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}

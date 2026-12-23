@@ -12,8 +12,8 @@ import '@/app/(publik)/u/_template/daftar';
    template sudah punya tampilan cadangan yang rapi bila foto belum diunggah. Tanpa tamu,
    form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun.
 
-   Boarding Pass dan Bunga memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
-   hasil RSVP (cap, pita buket) bisa dicoba tanpa mengirim data. */
+   Boarding Pass, Bunga, dan Prosesi Jawa memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
+   hasil RSVP (cap, pita buket, dawet) bisa dicoba tanpa mengirim data. */
 
 type Params = { params: Promise<{ kode: string }> };
 
@@ -33,7 +33,7 @@ export default async function HalamanDemo({ params }: Params) {
   const t = cari((await params).kode);
   if (!t) notFound();
 
-  if (t.kode === 'boarding-pass' || t.kode === 'bunga') return <t.Komponen {...propsDemoBoarding()} />;
+  if (t.kode === 'boarding-pass' || t.kode === 'bunga' || t.kode === 'jawa') return <t.Komponen {...propsDemoBoarding()} />;
 
   const p = contohProps({ tamu: false, lengkap: true });
   p.acara = {

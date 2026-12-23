@@ -1,69 +1,51 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import LayarGeser, { type LayarIsi } from './LayarGeser';
-import HitungMundur from './HitungMundur';
-import { susunLayar, navigasi, sesiTerdekat } from './layar';
 import { daftarkanTemplate, type EntriTemplate } from './index';
-import { Kepala, Kartu } from './jawa/hias';
-import { Cover, Mempelai, Acara, Kisah } from './jawa/bagian-atas';
-import { Galeri, Amplop, Rsvp, Ucapan } from './jawa/bagian-bawah';
-import './jawa.css';
+import { sesiTerdekat } from './layar';
+import { susun } from './popup-jawa/susun';
+import Kerangka from './jawa/kerangka';
+import { Acara, AdeganSiraman, Bagian, Kisah, Kutipan, Mempelai, Midodareni, Penutup, Sampul } from './jawa/bagian';
+import { Gambar } from './jawa/gambar';
+import Panggih from './jawa/panggih';
+import Galeri from './jawa/galeri';
+import Kado from './jawa/kado';
+import Rsvp from './jawa/rsvp';
+import Ucapan from './jawa/ucapan';
+import './jawa/dasar.css';
+import './jawa/pintu.css';
+import './jawa/adegan.css';
+import './jawa/bagian.css';
+import './jawa/form.css';
 
-/* Template 4: Jawa Klasik.
+/* Template 4: Prosesi Jawa (desain ulang 2026-12-23).
 
-   Nuansa keraton: marun tua, krem, dan emas; gunungan wayang sebagai bingkai sampul,
-   siluet gunung dan joglo, pola kawung tipis di latar, foto mempelai dalam bingkai lengkung.
-   Terinspirasi tema adat Jawa yang laris di pasar, tetapi dibuat ringan: semua ornamen
-   SVG/CSS inline, tanpa video latar, tanpa font eksternal.
-
-   Perilaku (layar geser, layar kosong disembunyikan, form RSVP/ucapan) sama dengan
-   template lain lewat layar.ts — yang berbeda hanya rupa. */
-
-const ISI: Record<string, (p: UndanganProps) => React.ReactNode> = {
-  cover: (p) => <Cover p={p} />,
-  mempelai: (p) => <Mempelai p={p} />,
-  acara: (p) => <Acara p={p} />,
-  hitung: (p) => {
-    const depan = sesiTerdekat(p.sesi, new Date(p.sekarangIso));
-    if (!depan) return null;
-    return (
-      <Kartu gelap>
-        <Kepala judul="Ngantos Dinten Bahagia" sub="Menghitung hari menuju hari bahagia." />
-        <HitungMundur target={depan.mulai} label={depan.nama} />
-      </Kartu>
-    );
-  },
-  kisah: (p) => <Kisah p={p} />,
-  galeri: (p) => <Galeri p={p} />,
-  amplop: (p) => <Amplop p={p} />,
-  rsvp: (p) => <Rsvp p={p} />,
-  ucapan: (p) => <Ucapan p={p} />,
-};
+   Tirai janur disibak, lalu tiap bagian undangan memakai benda satu prosesi adat: siraman, midodareni,
+   ijab, panggih, dulangan, dodol dawet, kacar-kucur, sungkeman. Ilustrasi gaya cap batik di /jawa/.
+   Pemetaan data dan pengiriman form memakai modul Pop-up Jawa. Bagian kosong tidak dirender. */
 
 export default function TemplateJawa(props: UndanganProps) {
-  const semua = susunLayar(props, new Date(props.sekarangIso));
-  const layar: LayarIsi[] = semua.map((l) => ({
-    kunci: l.kunci,
-    nama: l.nama,
-    isi: ISI[l.kunci]?.(props) ?? null,
-  }));
-  const nav = navigasi(semua);
-
+  const d = susun(props);
+  const depan = sesiTerdekat(props.sesi, new Date(props.sekarangIso));
+  const panggilan: [string, string] = [d.judul.nama1, d.judul.nama2];
   return (
-    <div className="jw-akar">
-      {props.tautan.musik ? <audio src={props.tautan.musik} autoPlay loop preload="none" style={{ display: 'none' }} /> : null}
-      <LayarGeser layar={layar} label={`Undangan ${props.acara.nama1} & ${props.acara.nama2}`} />
-      <div className="bp-sr" aria-hidden>{nav.map((n) => n.nama).join(' · ')}</div>
-      <footer className="jw-kaki">
-        Nusainvite · <Link href="/privasi">Kebijakan privasi</Link>
-      </footer>
-    </div>
+    <Kerangka sampul={d.sampul} musik={props.tautan.musik}>
+      <main aria-label={`Undangan ${d.judul.nama1} & ${d.judul.nama2}`}>
+        <Sampul d={d.judul} />
+        {d.kutipan ? <Kutipan d={d.kutipan} /> : null}
+        <Bagian kunci="mempelai" judul="Kedua mempelai" adegan={<AdeganSiraman />}><Mempelai orang={d.mempelai} panggilan={panggilan} /></Bagian>
+        {depan ? <Bagian kunci="hitung" judul="Menanti harinya"><Midodareni target={depan.mulai} label={depan.nama} /></Bagian> : null}
+        {d.acara ? <Bagian kunci="acara" judul="Hari bahagia" adegan={<Gambar nama="cincin" kelas="pr-cincin" />}><Acara d={d.acara} /></Bagian> : null}
+        {d.kisah.length > 0 ? <Bagian kunci="kisah" judul="Kisah kami"><Panggih nama={panggilan} /><Kisah kisah={d.kisah} /></Bagian> : null}
+        {d.galeri.length > 0 ? <Bagian kunci="galeri" judul="Kenangan" adegan={<Gambar nama="tampah" kelas="pr-tampah" />}><Galeri foto={d.galeri} /></Bagian> : null}
+        {d.rsvp ? <Bagian kunci="rsvp" judul="Konfirmasi hadir"><Rsvp d={d.rsvp} /></Bagian> : null}
+        {d.kado ? <Bagian kunci="kado" judul="Tanda kasih" adegan={<Gambar nama="kacar" kelas="pr-kacar" />}><Kado d={d.kado} /></Bagian> : null}
+        {d.ucapan ? <Bagian kunci="ucapan" judul="Doa restu" adegan={<Gambar nama="sungkem" kelas="pr-sungkem" />}><Ucapan d={d.ucapan} /></Bagian> : null}
+        <Penutup d={d.penutup} />
+      </main>
+      <footer className="pr-kaki">Nusainvite · <Link href="/privasi">Kebijakan privasi</Link></footer>
+    </Kerangka>
   );
 }
 
-export const entriJawa: EntriTemplate = {
-  kode: 'jawa',
-  nama: 'Jawa Klasik',
-  Komponen: TemplateJawa,
-};
+export const entriJawa: EntriTemplate = { kode: 'jawa', nama: 'Prosesi Jawa', Komponen: TemplateJawa };
 daftarkanTemplate(entriJawa);

@@ -1,0 +1,38 @@
+/* Sampul dan tirai janur yang menutupnya. Sesudah dibuka, janur tersisa di kedua sisi sampul. */
+.pr-sampul { position: relative; display: grid; align-items: end; min-height: 100svh; padding: 38svh 22px 76px; overflow: hidden; background: var(--truntum), var(--indigo); color: var(--mori); text-align: center; }
+.pr-sampul::before, .pr-sampul::after {
+  content: ''; position: absolute; top: -6px; left: -14px; width: min(37vw, 24svh); aspect-ratio: 560 / 1137; background: url(/jawa/janur.webp) 0 0 / 100% 100%;
+  transform-origin: 0 0; rotate: 4deg;
+}
+.pr-sampul::after { left: auto; right: -14px; transform-origin: 100% 0; rotate: -4deg; }
+.pr-sampul-teks { position: relative; width: 100%; max-width: 620px; margin: auto; }
+.pr-sampul h1 { margin: 10px 0 16px; font-size: min(clamp(44px, 14vw, 84px), calc((100vw - 44px) / var(--kata) / .58)); line-height: 1.05; }
+.pr-sampul h1 span { color: var(--janur); }
+.pr-tanggal { font-weight: 600; }
+.pr-ajakan { max-width: 30ch; margin: 20px auto 0; }
+
+.pr-pintu { position: fixed; z-index: 50; inset: 0; overflow: hidden; }
+.pr-pintu::before { content: ''; position: absolute; inset: 0; background: var(--soga); transition: opacity .7s .25s; }
+.pr-tirai { position: absolute; top: -4px; width: 51%; height: 74svh; transition: transform 1.35s cubic-bezier(.6,0,.25,1); }
+.pr-tirai i { position: absolute; inset: 0; background: url(/jawa/janur.webp) 100% 0 / auto 100% repeat-x; transform-origin: 50% 0; animation: pr-ayun 5s ease-in-out infinite alternate; }
+.pr-tirai-kiri { left: 0; transform-origin: 0 0; }
+.pr-tirai-kanan { right: 0; transform-origin: 100% 0; }
+.pr-tirai-kanan i { background-position: 0 0; animation-delay: -2.5s; }
+@keyframes pr-ayun { from { transform: skewX(-.8deg); } to { transform: skewX(.8deg); } }
+.pr-sapa {
+  position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; padding: 26px 26px calc(34px + env(safe-area-inset-bottom));
+  background: var(--mori); text-align: center; transition: transform .8s cubic-bezier(.6,0,.4,1);
+}
+.pr-sapa::before, .pr-bagian::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; margin-bottom: -1px;
+  background: conic-gradient(from 155deg at 50% 0, var(--kain, var(--mori)) 50deg, transparent 0) 50% 0 / 26px 100% repeat-x;
+}
+.pr-sapa strong { max-width: 20ch; margin: 2px 0 10px; font: 400 34px/1.15 'PR Yatra', Georgia, serif; overflow-wrap: anywhere; }
+.pr-sapa .pr-nama-sedang { font-size: 28px; }
+.pr-sapa .pr-nama-panjang { font-size: 23px; }
+.pr-sapa p { max-width: 32ch; }
+.pr-sapa .pr-tombol { margin-top: 20px; }
+.pr-pintu-buka::before { opacity: 0; }
+.pr-pintu-buka .pr-sapa { transform: translateY(calc(100% + 40px)); }
+.pr-pintu-buka .pr-tirai-kiri { transform: translateX(-104%) skewX(14deg); }
+.pr-pintu-buka .pr-tirai-kanan { transform: translateX(104%) skewX(-14deg); }

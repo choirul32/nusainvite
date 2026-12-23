@@ -1,0 +1,39 @@
+/* RSVP, tanda kasih, dan doa restu. */
+.pr-bagian .pr-pengantar { max-width: 44ch; margin-bottom: 26px; }
+.pr-checkin { display: grid; justify-items: center; gap: 4px; margin-bottom: 44px; text-align: center; animation: pr-muncul .6s 1.4s var(--keluar) backwards; }
+.pr-checkin strong { margin-bottom: 8px; color: var(--janur); font: 400 34px/1.15 'PR Yatra', serif; overflow-wrap: anywhere; }
+.pr-checkin .pr-nama-sedang { font-size: 28px; }
+.pr-checkin .pr-nama-panjang { font-size: 23px; }
+.pr-checkin figure { margin-top: 18px; padding: 16px; background: #fff; color: var(--indigo); }
+.pr-checkin figure img { display: block; }
+.pr-checkin figcaption { max-width: 180px; margin-top: 10px; font-size: 15px; line-height: 1.4; }
+@keyframes pr-muncul { from { opacity: 0; translate: 0 18px; } }
+
+.pr-form { display: grid; gap: 20px; }
+.pr-bagian .pr-form .pr-pengantar { margin-bottom: 0; }
+.pr-form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; border: 0; }
+.pr-form legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.pr-form fieldset label { position: relative; }
+.pr-form fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pr-form fieldset span { display: grid; place-items: center; min-height: 50px; border: 1.5px solid currentColor; border-radius: 4px; font-weight: 600; }
+.pr-form input:checked + span { background: var(--mori); color: var(--indigo); border-color: var(--mori); }
+.pr-form input:focus-visible + span { outline: 3px solid var(--janur); outline-offset: 3px; }
+.pr-isian { display: grid; gap: 8px; font-weight: 600; }
+.pr-isian :is(select, textarea) { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid var(--indigo); border-radius: 4px; background: #fffdf8; color: var(--indigo); font-weight: 400; resize: vertical; }
+.pr-isian textarea::placeholder { color: #5c6480; opacity: 1; }
+.pr-status { font-weight: 600; }
+.pr-status:empty { display: none; }
+.pr-galat { color: #a3261c; }
+.pr-rsvp .pr-galat, .pr-acara .pr-galat { color: #ffc4b0; }
+
+.pr-kotak { margin-bottom: 14px; padding: 22px; background: var(--mori); }
+.pr-kotak h3 { font-size: 24px; }
+.pr-nomor { font-size: 27px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pr-kotak .pr-tombol { margin-top: 14px; }
+.pr-kotak img { width: 100%; max-width: 260px; margin-top: 10px; }
+
+.pr-bagian .pr-doa { margin: 44px 0 22px; }
+.pr-doa li { display: grid; gap: 2px; padding: 18px 0; border-top: 2px dashed rgba(125,65,24,.5); }
+.pr-doa p { overflow-wrap: anywhere; }
+.pr-doa b { margin-top: 6px; }
+.pr-doa small { font-size: 15px; }

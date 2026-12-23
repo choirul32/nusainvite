@@ -1,0 +1,61 @@
+/* Bagian isi. Tiap bagian satu warna kain; ujungnya bertepi tumpal (deret segitiga, lihat pintu.css). */
+.pr-kutipan { padding: 84px 26px 40px; }
+.pr-kutipan blockquote { max-width: 516px; margin: 0 auto; font: 400 24px/1.45 'PR Yatra', Georgia, serif; }
+.pr-kutipan cite { display: block; margin-top: 14px; font: 400 17px 'PR Mukta', sans-serif; }
+.pr-bagian { --kain: var(--mori); position: relative; padding: 72px 0 118px; background: var(--kain); }
+.pr-bagian h2 { font-size: clamp(34px, 10.4vw, 54px); }
+.pr-hitung, .pr-rsvp { --kain: var(--indigo); background: var(--truntum), var(--kain); color: var(--mori); }
+.pr-acara, .pr-penutup { --kain: var(--soga); color: #fdf6ea; }
+.pr-galeri, .pr-kado { --kain: var(--soga-muda); }
+.pr-galeri { overflow-x: clip; }
+.pr-kepala { margin-bottom: 38px; }
+.pr-kepala p { max-width: 40ch; margin-top: 12px; }
+
+.pr-pasangan { display: grid; gap: 52px; }
+.pr-orang { width: 84%; }
+.pr-orang:nth-child(2) { margin-left: auto; text-align: right; }
+.pr-orang > img, .pr-inisial { display: grid; width: 100%; aspect-ratio: 4 / 5; margin-bottom: 18px; object-fit: cover; border: 7px solid var(--indigo); outline: 2px dashed var(--mori); outline-offset: -5px; background: var(--soga-muda); }
+.pr-inisial { place-items: center; color: var(--soga); font: 400 150px/1 'PR Yatra', serif; }
+.pr-orang h3 { margin-bottom: 6px; font-size: 32px; }
+.pr-orang a { display: inline-block; padding: 8px 0; font-weight: 600; }
+
+.pr-hitung { padding-top: 160px; }
+.pr-hitung .pr-kepala { position: relative; }
+.pr-akar .bp-ket { font-weight: 600; line-height: 1.3; }
+.pr-akar .bp-hitung { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 6px; margin-top: 18px; text-align: center; }
+.pr-akar .bp-hitung-angka { color: var(--janur); font: 400 clamp(36px, 11vw, 54px)/1 'PR Yatra', serif; font-variant-numeric: tabular-nums; }
+.pr-akar .bp-hitung-label { margin-top: 4px; font-size: 15px; text-transform: lowercase; }
+
+.pr-bagian .pr-sesi { margin-bottom: 30px; }
+.pr-sesi li { padding: 24px 0 14px; border-top: 2px dashed rgba(246,241,230,.45); }
+.pr-sesi h3 { font-size: 31px; }
+.pr-sesi .pr-jam { margin: 4px 0 2px; color: #ffd77a; font-size: 22px; font-weight: 600; }
+.pr-bagian .pr-catatan { margin-top: 34px; }
+.pr-catatan dt { font-weight: 700; }
+.pr-catatan dd + dt { margin-top: 14px; }
+
+.pr-momen li { position: relative; padding: 0 0 34px 34px; border-left: 3px dotted var(--soga); }
+.pr-momen li:last-child { padding-bottom: 0; }
+.pr-momen li::before { content: ''; position: absolute; left: -10px; top: 5px; width: 17px; height: 17px; background: var(--soga); rotate: 45deg; box-shadow: inset 0 0 0 3px var(--soga), inset 0 0 0 5px var(--mori); }
+.pr-tahun { color: var(--soga); font-weight: 600; line-height: 1.4; }
+.pr-momen h3 { margin: 2px 0 4px; font-size: 27px; }
+
+.pr-foto { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.pr-foto button { display: flex; flex-direction: column; padding: 0; border: 0; background: var(--indigo); color: var(--mori); text-align: left; cursor: pointer; }
+.pr-foto button:nth-child(3n+1), .pr-foto button:nth-child(3n+2):last-child { grid-column: 1 / -1; }
+.pr-foto img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.pr-foto button:nth-child(3n+1) img, .pr-foto button:nth-child(3n+2):last-child img { aspect-ratio: 4 / 3; }
+.pr-foto span { padding: 8px 12px 10px; font-size: 16px; line-height: 1.35; }
+.pr-lihat { max-width: min(94vw, 720px); margin: auto; padding: 14px; border: 0; background: var(--mori); color: var(--indigo); }
+.pr-lihat::backdrop { background: rgba(10,16,36,.86); }
+.pr-lihat img { display: block; max-width: 100%; max-height: 70svh; margin: 0 auto; }
+.pr-lihat p { margin: 10px 0; }
+.pr-akar .pr-lihat .pr-tombol { flex: 1; padding: 9px 12px; }
+
+.pr-penutup { padding: 80px 0 64px; }
+.pr-kalimat { margin-top: 18px; font-size: 20px; }
+.pr-bagian .pr-tanda { margin-top: 26px; color: #ffd77a; font: 400 min(38px, calc((100vw - 44px) / var(--kata) / .58))/1.15 'PR Yatra', serif; }
+.pr-turut { margin-top: 44px; }
+.pr-turut h3 { margin-bottom: 10px; font-size: 24px; }
+.pr-kaki { padding: 22px 80px 32px; background: var(--soga); color: #f3dfc3; font-size: 15px; text-align: center; }
+@media (min-width: 700px) { .pr-bagian { padding: 96px 0 140px; } .pr-hitung { padding-top: 180px; } }

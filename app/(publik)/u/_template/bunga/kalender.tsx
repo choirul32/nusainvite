@@ -6,8 +6,8 @@ import { namaBerkas } from '../surat-cinta/format';
 import { unduhBerkas } from '../surat-cinta/bagikan';
 import type { DataSesi } from '../popup-jawa/tipe';
 
-/* Simpan satu sesi ke kalender (berkas .ics). */
-export default function TombolKalender({ s }: { s: DataSesi }) {
+/* Simpan satu sesi ke kalender (berkas .ics). Kelas CSS bisa diganti karena dipakai juga oleh template Jawa. */
+export default function TombolKalender({ s, kelas = 'bk-tautan', kelasGalat = 'bk-status bk-galat' }: { s: DataSesi; kelas?: string; kelasGalat?: string }) {
   const [galat, setGalat] = useState(false);
   const unduh = () => {
     const ics = buatIcs(s.judulKalender, s.mulaiIso, s.lokasi, s.deskripsiKalender);
@@ -19,8 +19,8 @@ export default function TombolKalender({ s }: { s: DataSesi }) {
   };
   return (
     <>
-      <button className="bk-tautan" type="button" onClick={unduh}>Simpan ke kalender</button>
-      {galat ? <p className="bk-status bk-galat" role="status">Tanggal sesi belum bisa dibaca.</p> : null}
+      <button className={kelas} type="button" onClick={unduh}>Simpan ke kalender</button>
+      {galat ? <p className={kelasGalat} role="status">Tanggal sesi belum bisa dibaca.</p> : null}
     </>
   );
 }

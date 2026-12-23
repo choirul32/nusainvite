@@ -120,12 +120,12 @@ const TEMPLATE: Kartu[] = [
   },
   {
     kode: 'jawa',
-    nama: 'Jawa Klasik',
-    deskripsi: 'Nuansa keraton: foto sampul di dalam gunungan, joglo dan pegunungan, foto mempelai berbingkai lengkung. Marun, krem, dan emas.',
+    nama: 'Prosesi Jawa',
+    deskripsi: 'Tirai janur disibak, lalu tamu mengikuti prosesi adat dari siraman sampai sungkeman dalam gaya cap batik.',
     gambar: '/preview/jawa.png',
     demo: '/demo/jawa',
-    orientasi: 'Geser',
-    ciri: ['Gunungan wayang', 'Pola kawung', 'Ringan dibuka'],
+    orientasi: 'Portrait',
+    ciri: ['Tirai janur', 'Lempar gantal', 'RSVP semangkuk dawet'],
   },
 ];
 
