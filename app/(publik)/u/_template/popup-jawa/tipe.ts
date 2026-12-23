@@ -57,7 +57,7 @@ export type DataKisah = { tahun: string; judul: string; teks: string };
 export type FotoGaleri = { src: string; ket: string; alt: string };
 
 export type DataUcapan = {
-  daftar: { id: string; nama: string; pesan: string; waktu: string }[];
+  daftar: { id: string; nama: string; pesan: string; waktu: string; lukisan?: string | null }[];
   namaTamu: string | null;
   tokenUcapan: string | null;
   slug: string | null;

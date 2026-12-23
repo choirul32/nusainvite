@@ -1,0 +1,80 @@
+/* Template Galeri Seni: font, palet, bingkai, plakat, tombol, dialog. Semua gaya di bawah akar .gs-akar. */
+@font-face { font-family: 'GS Fell'; font-display: swap; src: url(/galeri-seni/font/im-fell-400.woff2) format('woff2'); }
+@font-face { font-family: 'GS Fell'; font-style: italic; font-display: swap; src: url(/galeri-seni/font/im-fell-italic.woff2) format('woff2'); }
+@font-face { font-family: 'GS Instrument'; font-weight: 400 700; font-display: swap; src: url(/galeri-seni/font/instrument.woff2) format('woff2'); }
+.gs-akar {
+  --hijau: #1c4437; --hijau-tua: #0d2720; --kayu: #22130c; --kertas: #f1e9da; --tinta: #1b1510; --kuningan: #c9a557;
+  --damas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='160' viewBox='0 0 96 160'%3E%3Cg id='a' fill='%23fff' fill-opacity='.045'%3E%3Cpath d='M48 8c10 14 22 20 22 36S58 66 48 78C38 66 26 60 26 44S38 22 48 8zM48 24c-5 9-11 13-11 21s6 11 11 18c5-7 11-10 11-18S53 33 48 24z' fill-rule='evenodd'/%3E%3Cpath d='M48 34c5 7 6 11 0 20-6-9-5-13 0-20zM22 62c2 10 10 14 21 18-12 1-22-4-21-18zm52 0c-2 10-10 14-21 18 12 1 22-4 21-18z'/%3E%3Cpath d='M0 88c10 14 22 20 22 36S10 146 0 158zM96 88c-10 14-22 20-22 36s12 22 22 34zM0 104v39c5-7 11-10 11-18S5 113 0 104zm96 0v39c-5-7-11-10-11-18s6-12 11-21z' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative; isolation: isolate; min-height: 100svh; overflow-x: clip; text-align: left;
+  background: var(--hijau-tua); color: var(--kertas); font: 400 17px/1.6 'GS Instrument', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.gs-akar.gs-terkunci { height: 100svh; overflow: hidden; }
+.gs-akar *, .gs-akar *::before, .gs-akar *::after { box-sizing: border-box; }
+.gs-akar :where(h1,h2,h3,p,ul,ol,figure,blockquote,fieldset) { margin: 0; padding: 0; }
+.gs-akar :where(ul,ol) { list-style: none; }
+.gs-akar :where(fieldset) { border: 0; min-width: 0; }
+.gs-akar :where(h1,h2,h3) { font: 400 1em/1.1 'GS Fell', Georgia, serif; overflow-wrap: break-word; text-wrap: balance; }
+.gs-akar :where(p,li,b) { overflow-wrap: break-word; }
+.gs-akar :where(button,select,textarea) { font: inherit; color: inherit; }
+.gs-akar :where(a) { color: inherit; text-underline-offset: 4px; }
+.gs-akar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Bingkai ukir: gambar 9 irisan di atas lukisan. --b = tebal sudut; relnya 66% dari itu. */
+.gs-bingkai { --b: 44px; position: relative; aspect-ratio: 3 / 4; padding: calc(var(--b) * .66); filter: drop-shadow(0 16px 14px #0009); }
+.gs-bingkai::after { content: ''; position: absolute; inset: 0; border: var(--b) solid transparent; border-image: url(/galeri-seni/bingkai.webp) 17% / 1 round; pointer-events: none; }
+.gs-isi { position: relative; width: 100%; height: 100%; overflow: hidden; background: #17100a url(/galeri-seni/bunga.webp) center / cover; }
+.gs-isi > :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.gs-isi > canvas { opacity: 0; transition: opacity .8s; }
+.gs-isi > canvas.gs-jadi { opacity: 1; }
+/* Bayangan rel di atas kanvas dan kilap pernis dari lampu. */
+.gs-isi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(172deg, #ffe9b930, #ffe9b900 34%); box-shadow: inset 0 8px 12px #000a, inset 0 0 8px #0009; pointer-events: none; }
+.gs-inisial { display: grid; place-items: center; height: 100%; padding-bottom: 6%; container-type: size; color: #f3dfb0; font-family: 'GS Fell', Georgia, serif; }
+.gs-inisial span { font-size: 17cqw; line-height: 1; white-space: nowrap; text-shadow: 0 2px 10px #000; }
+
+/* Plakat kuningan dengan dua sekrup. */
+.gs-plakat { position: relative; padding: 14px 30px 15px; color: #1b1306; background: linear-gradient(168deg, #dcbc74, #bd984c 55%, #cbaa60); box-shadow: 0 3px 6px #0008, inset 0 1px 0 #f5e2ac, inset 0 -1px 0 #7d6026; }
+.gs-plakat::before, .gs-plakat::after { content: ''; position: absolute; top: calc(50% - 4px); left: 10px; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(40deg, #6d521d 44%, #3e2d0c 45% 55%, #8d6e2f 56%); }
+.gs-plakat::after { left: auto; right: 10px; }
+/* Label kertas museum. */
+.gs-label { padding: 24px 22px; color: var(--tinta); background: var(--kertas); box-shadow: 0 10px 18px #0006; }
+
+.gs-akar .gs-tombol {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 24px;
+  border: 1.5px solid transparent; border-radius: 3px; background: var(--kertas); color: var(--tinta);
+  font: 600 16px/1.2 'GS Instrument', system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: transform .15s;
+}
+.gs-akar .gs-tombol:active { transform: scale(.97); }
+.gs-akar .gs-tombol:disabled { opacity: .6; cursor: default; }
+.gs-akar .gs-gelapan { background: var(--hijau); color: #fff; }
+.gs-akar .gs-garis { background: none; color: inherit; border-color: currentColor; }
+.gs-aksi { display: flex; gap: 10px; flex-wrap: wrap; }
+.gs-tautan { min-height: 46px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.gs-tautan:disabled { opacity: .5; cursor: default; }
+
+.gs-suara { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; width: 48px; height: 48px; padding: 12px; border: 1px solid #f1e9da80; border-radius: 50%; background: var(--kayu); color: var(--kertas); cursor: pointer; }
+.gs-suara svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.gs-dialog { width: min(100%, 540px); max-width: 100%; max-height: 88svh; margin: auto auto 0; padding: 0; border: 0; overflow: auto; background: var(--kertas); color: var(--tinta); }
+.gs-dialog::backdrop { background: #050c0ad9; }
+.gs-dialog-isi { padding: 0 20px 30px; }
+.gs-dialog-kepala { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px; padding: 18px 20px 14px; background: var(--kertas); }
+.gs-ruang .gs-dialog-kepala h2 { margin: 0; font-size: 32px; }
+.gs-dialog-isi li { padding: 16px 0; border-top: 1px solid #1b151040; overflow-wrap: anywhere; }
+.gs-dialog-isi li p { white-space: pre-line; }
+.gs-dialog-isi .gs-kecil { max-width: 240px; margin: 12px 0; }
+.gs-dialog.gs-besar { width: 100%; height: 100%; max-height: none; margin: 0; background: #07130f; color: var(--kertas); }
+.gs-besar-isi { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; height: 100%; padding: 16px; }
+.gs-besar .gs-aksi { justify-content: center; }
+.gs-besar figure { display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; }
+.gs-besar figcaption { font-size: 15px; }
+.gs-besar figcaption b { display: block; font: 400 24px/1.2 'GS Fell', Georgia, serif; margin-bottom: 4px; }
+.gs-periksa { position: relative; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gs-periksa img { display: block; max-width: 100%; max-height: 66svh; }
+.gs-lensa { position: absolute; width: 170px; height: 170px; border-radius: 50%; border: 5px solid var(--kuningan); background-color: #07130f; background-repeat: no-repeat; background-origin: border-box; box-shadow: 0 8px 22px #000b, inset 0 0 16px #0008; pointer-events: none; }
+@media (min-width: 620px) { .gs-dialog:not(.gs-besar) { margin: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-akar *, .gs-akar *::before, .gs-akar *::after { animation: none !important; transition: none !important; }
+  .gs-terang .gs-gelap { display: none; }
+  .gs-akar .gs-masuk { opacity: 1; }
+}

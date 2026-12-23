@@ -82,6 +82,7 @@ export async function POST(req: Request) {
     pesan: String(f.get('pesan') || ''),
     ipHash: hashIp(kunciIp(req)),
     stiker: f.get('stiker'),
+    lukisan: f.get('lukisan'),
   });
 
   if (!h.ok) {

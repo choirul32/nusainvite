@@ -1,4 +1,5 @@
 import type { Ucapan } from '@/lib/ucapan';
+import Lukisan from '@/components/Lukisan';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/components/utils';
 import { ubahUcapan } from './aksi';
@@ -35,6 +36,7 @@ export default function TabUcapan({ id, ucapan }: { id: number; ucapan: Ucapan[]
                 ) : null}
               </div>
               <p className="mt-1.5 mb-3 text-sm leading-relaxed whitespace-pre-wrap">{u.pesan}</p>
+              {u.lukisan ? <Lukisan teks={u.lukisan} label={`Lukisan dari ${u.nama}`} className="mb-3 block w-48 max-w-full rounded border bg-white" /> : null}
               <div className="flex flex-wrap gap-2">
                 <form action={ubahUcapan.bind(null, id)}>
                   <input type="hidden" name="ucapanId" value={u.id} />

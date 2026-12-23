@@ -1,0 +1,46 @@
+/* Pembuka: balai museum gelap, senter, dan lampu yang menyala. */
+.gs-balai { --bl: min(62vw, 41svh, 380px); position: relative; height: 100svh; min-height: 560px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--damas), linear-gradient(#27594a, var(--hijau) 60%, #143529); }
+.gs-balai.gs-terang { touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+/* Lambris kayu dan lis di bawah dinding. */
+.gs-dinding::after { content: ''; position: absolute; inset: auto 0 0; height: 12%; background: linear-gradient(#6b4426, #3b2214 6px, #2a170d 7px, #331d11 40%, var(--kayu)); box-shadow: 0 -8px 18px #0006; }
+.gs-utama { position: absolute; left: 50%; top: 9%; width: var(--bl); translate: -50%; }
+.gs-utama .gs-bingkai { --b: clamp(34px, 11vw, 62px); }
+/* Lampu gambar kuningan di atas bingkai. */
+.gs-lampu { position: absolute; z-index: 2; left: 50%; top: -17px; width: 42%; height: 11px; translate: -50%; border-radius: 6px 6px 3px 3px; background: linear-gradient(#f0d592, #8f6d2b); box-shadow: 0 4px 5px #0007; }
+.gs-lampu::before { content: ''; position: absolute; left: calc(50% - 2px); top: 8px; width: 4px; height: 14px; background: #7a5b22; }
+.gs-hias { position: absolute; --b: 26px; }
+.gs-hias-1 { left: calc(50% - var(--bl) * .5 - 116px); top: 13%; width: 96px; }
+.gs-hias-1 .gs-isi { background-position: 0 0; background-size: 260%; }
+.gs-hias-2 { left: calc(50% + var(--bl) * .5 + 22px); top: 30%; width: 108px; }
+.gs-hias-2 .gs-isi { background-position: 100% 92%; background-size: 240%; }
+.gs-judul { position: absolute; left: 0; right: 0; top: calc(9% + var(--bl) * 1.333 + 26px); padding: 0 20px; text-align: center; }
+.gs-judul h1 { font-size: min(calc(150vw / var(--k)), 8.4svh, 72px); line-height: 1; }
+.gs-judul h1 em { font-size: .8em; color: #e8cd8c; }
+.gs-judul p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+.gs-judul p + p { margin-top: 0; }
+
+.gs-gelap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gs-gelap i { position: absolute; left: -150vmax; top: -150vmax; width: 300vmax; height: 300vmax; will-change: transform; background: radial-gradient(circle at center, #ffe2a022 0, #1a120640 min(17vw, 92px), #04080799 min(25vw, 140px), #030706f5 min(38vw, 210px), #030706fb 50%); }
+.gs-terang .gs-gelap { animation: gs-padam 1.5s both; }
+@keyframes gs-padam { 0% { opacity: 1; } 9% { opacity: .35; } 15% { opacity: .95; } 34% { opacity: .9; } 38% { opacity: .2; } 46% { opacity: .7; } 100% { opacity: 0; visibility: hidden; } }
+/* Cahaya hangat lampu di dinding, muncul setelah lampu utama. */
+.gs-utama::before { content: ''; position: absolute; left: -46%; right: -46%; top: -44%; bottom: -34%; background: radial-gradient(50% 50% at 50% 50%, #ffdf9a66, #ffdf9a00); opacity: 0; transition: opacity 1.2s .7s; }
+.gs-terang .gs-utama::before { opacity: 1; }
+.gs-ajak { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: 4px; padding: 60px 24px calc(22px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(#03070600, #030706e6 34%); }
+.gs-ajak p { max-width: 34ch; text-wrap: balance; }
+.gs-ajak b { font: 400 25px/1.2 'GS Fell', Georgia, serif; overflow-wrap: anywhere; }
+.gs-ajak .gs-tombol { margin-top: 14px; }
+.gs-masuk { position: absolute; left: 50%; bottom: max(8px, 6% - 25px); translate: -50%; white-space: nowrap; opacity: 0; animation: gs-muncul .6s 1.7s forwards; }
+@keyframes gs-muncul { to { opacity: 1; } }
+@media (orientation: landscape) and (max-height: 560px) {
+  .gs-balai { --bl: min(56svh, 260px); min-height: 0; }
+  .gs-utama { left: 30%; }
+  .gs-hias { display: none; }
+  .gs-judul { left: 50%; top: 14%; text-align: left; }
+  .gs-judul h1 { font-size: min(calc(70vw / var(--k)), 52px); }
+  .gs-ajak { left: 50%; justify-items: start; text-align: left; background: none; }
+}
+@media (min-width: 900px) and (min-height: 561px) {
+  .gs-hias-1 { left: calc(50% - 480px); top: 16%; width: 220px; --b: 42px; }
+  .gs-hias-2 { left: calc(50% + 280px); top: 22%; width: 190px; --b: 38px; }
+}

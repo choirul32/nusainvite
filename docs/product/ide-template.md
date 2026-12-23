@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`, `galeri-seni`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -11,7 +11,7 @@ NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
 3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
-4. **Port ke produksi**: ✅ `taman-sari` dan `poster-tur` 2026-12-23 (lihat NEXT di bawah). Berikutnya `galeri-seni`, `sampul-majalah`
+4. **Port ke produksi**: ✅ `taman-sari`, `poster-tur`, dan `galeri-seni` 2026-12-23 (lihat NEXT di bawah). Berikutnya `sampul-majalah`
    (kini hanya demo di `public/`, tampil di beranda tetapi belum bisa dipesan). `sampul-majalah` butuh foto tanpa latar,
    jadi perlu keputusan dulu: fitur hapus latar atau ubah desain sampul.
 5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
@@ -48,6 +48,15 @@ tinta merah saja. Foto diraster halftone di kanvas (`halftone.ts`), harus same-o
 karena `pt-` sudah dipakai `peta-petualangan`. Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto,
 foto terang, undangan umum, isi kosong, reduced-motion).
 Sudah di produksi 2026-12-23 (migrasi 0035 jalan). Sisa: cek di HP Android dan iPhone (kelancaran tarikan, suara, RSVP dan ucapan bertoken).
+
+NEXT `galeri-seni` (konsep baru + port 2026-12-23, `app/(publik)/u/_template/galeri-seni.tsx` + `galeri-seni/`, demo `/demo/galeri-seni`):
+hasil grill: pembuka senter di museum gelap (lampu menyala setelah 60% lukisan tersinari, atau lewat tombol), gulir biasa dengan
+lampu per karya, dinding hijau/merah/biru tua, tanpa foto = lukisan bunga berinisial. Foto sampul dan potret dilukis ulang di kanvas
+(`cat-minyak.ts`, Kuwahara), harus same-origin. Galeri punya kaca pembesar; tamu bisa membuat potret berbingkai (tidak diunggah).
+**Lukisan tamu** disimpan sebagai teks goresan di `ucapan.lukisan` (`lib/lukisan.ts`, maks. 4.000 huruf), langsung tampil, dan bisa
+disembunyikan/dihapus bersama ucapannya di tab Ucapan dasbor. Paspor, pemandu audio, sertifikat, favorit, dan mode malam dibuang.
+Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, reduced-motion).
+Sisa: migrasi 0036 (otomatis saat deploy); cek di HP Android dan iPhone (senter, suara, kamera, lukisan dan RSVP bertoken).
 
 ## 1. Ide template
 

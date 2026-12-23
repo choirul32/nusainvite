@@ -76,11 +76,11 @@ const TEMPLATE: Kartu[] = [
   {
     kode: 'galeri-seni',
     nama: 'Galeri Seni',
-    deskripsi: 'Tiket pameran dicap, lalu lampu galeri menyala satu per satu. Tiap karya disorot lampunya sendiri saat dilewati.',
+    deskripsi: 'Tamu menyusuri museum gelap dengan senter sampai menemukan lukisan kalian. Foto menjadi lukisan cat minyak, ucapan menjadi plakat.',
     gambar: '/preview/galeri-seni.png',
-    demo: '/galeri-seni',
+    demo: '/demo/galeri-seni',
     orientasi: 'Portrait',
-    ciri: ['Lampu galeri', 'Dinding geser', 'Mode malam'],
+    ciri: ['Senter di museum gelap', 'Foto jadi lukisan', 'Tamu ikut melukis'],
   },
   {
     kode: 'peta-petualangan',
