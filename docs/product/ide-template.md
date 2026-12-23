@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -11,7 +11,7 @@ NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
 3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
-4. **Port ke produksi**: ✅ `taman-sari` 2026-12-23 (lihat NEXT di bawah). Berikutnya `poster-tur`, `galeri-seni`, `sampul-majalah`
+4. **Port ke produksi**: ✅ `taman-sari` dan `poster-tur` 2026-12-23 (lihat NEXT di bawah). Berikutnya `galeri-seni`, `sampul-majalah`
    (kini hanya demo di `public/`, tampil di beranda tetapi belum bisa dipesan). `sampul-majalah` butuh foto tanpa latar,
    jadi perlu keputusan dulu: fitur hapus latar atau ubah desain sampul.
 5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
@@ -41,6 +41,13 @@ konsep sama dengan demo mandiri `public/taman-sari/`. Ucapan tamu = lilin (12 te
 mengisi kolam selama doa masih sedikit. Tanpa WebGL kolam digambar di kanvas 2D; resolusi turun sendiri di bawah 30 bingkai/detik.
 Diuji headless 320, 360, 390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, tanpa WebGL, reduced-motion).
 Sudah di produksi 2026-12-23. Sisa: cek di HP Android dan iPhone (kelancaran air, suara, RSVP dan doa bertoken ke Supabase).
+
+NEXT `poster-tur` (konsep baru + port 2026-12-23, `app/(publik)/u/_template/poster-tur.tsx` + `poster-tur/`, demo `/demo/poster-tur`):
+hasil grill: pembuka sablon (dua tarikan rakel: merah, lalu hitam), ucapan = stiker di dinding, tanpa foto = poster inisial,
+tinta merah saja. Foto diraster halftone di kanvas (`halftone.ts`), harus same-origin (`/api/gambar`). Kelas CSS berawalan `sn-`
+karena `pt-` sudah dipakai `peta-petualangan`. Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto,
+foto terang, undangan umum, isi kosong, reduced-motion).
+Sisa: migrasi 0035 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran tarikan, suara, RSVP dan ucapan bertoken).
 
 ## 1. Ide template
 

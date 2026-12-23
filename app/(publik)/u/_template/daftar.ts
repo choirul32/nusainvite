@@ -18,5 +18,6 @@ import './peta-petualangan.tsx';
 import './rapor-cinta.tsx';
 import './diorama-kertas.tsx';
 import './taman-sari.tsx';
+import './poster-tur.tsx';
 
 export {};

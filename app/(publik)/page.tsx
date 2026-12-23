@@ -49,11 +49,11 @@ const TEMPLATE: Kartu[] = [
   {
     kode: 'poster-tur',
     nama: 'Poster Tur',
-    deskripsi: 'Poster gig bergaya risograph dengan foto duotone. Gelang festival dipasang untuk masuk, acara ditulis seperti setlist tangan.',
+    deskripsi: 'Tamu menyablon poster kalian sendiri: satu tarikan untuk tinta merah, satu lagi untuk hitam. Tiap ucapan menjadi stiker di dinding.',
     gambar: '/preview/poster-tur.png',
-    demo: '/poster-tur',
+    demo: '/demo/poster-tur',
     orientasi: 'Portrait',
-    ciri: ['Foto duotone', 'Gelang festival', 'Setlist tulisan tangan'],
+    ciri: ['Tamu menyablon poster', 'Foto halftone', 'Dinding stiker ucapan'],
   },
   {
     kode: 'cat-air',

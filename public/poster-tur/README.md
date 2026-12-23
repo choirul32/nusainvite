@@ -1,56 +1,10 @@
-# Template Poster Tur — HTML mandiri
+# Aset template Poster Tur
 
-Undangan pernikahan bergaya **poster gig / merch tur**. Kertas krem bertekstur, tinta hitam,
-satu warna aksen merah risograph, dan foto yang diolah duotone + halftone. Penerus visual
-`tiket-konser` (template lama tetap ada dan tidak diubah).
+Font dan foto contoh untuk template produksi `app/(publik)/u/_template/poster-tur/` (demo: `/demo/poster-tur`).
+Demo HTML mandiri versi gelang festival dihapus 2026-12-23 karena konsepnya diganti; masih ada di riwayat git.
 
-Semua gaya dan skrip ada di `index.html`. Font di `font/`, foto di `foto/`.
-Tidak butuh build atau server. Dibuka di situs lewat `/poster-tur`.
-
-## Halaman
-
-0. **Gerbang**: gelang festival "All access" berisi nama tamu. Tamu menggeser pengait
-   (atau mengetuknya) untuk memasang gelang: bunyi klik + getar, kilat lampu, sorak penonton,
-   lalu musik mulai.
-1. **Poster**: foto pasangan duotone, nama besar menimpa foto, baris tanggal, billing
-   tempat/jam, stiker "Tiket atas nama" (dari `?to=`), dan hitung mundur.
-2. **Line-up**: salam pembuka dan dua potret mempelai (selang-seling, diberi selotip).
-3. **Setlist**: kertas setlist tulisan tangan berisi susunan acara, lalu tempat akad & resepsi
-   dengan tombol Maps dan `.ics`.
-4. **The Love Tour**: kisah ditulis seperti daftar tanggal di punggung kaos tur.
-5. **Galeri**: 4 foto hitam-putih bertitik halftone. Diketuk → lightbox versi berwarna
-   (geser/panah untuk pindah).
-6. **Dress code & amplop digital**: tiga swatch warna, dua rekening dengan tombol salin.
-7. **Check-in (RSVP)**: form, lalu stub tiket dengan barcode dicap "Checked in" / "Doa terkirim".
-   Daftar ucapan di bawahnya.
-8. **Penutup**: blok merah "Terima kasih".
-
-## Parameter URL
-
-| Parameter | Efek |
-| --- | --- |
-| `?to=Nama` (atau `?kepada=`) | Nama tamu di gelang, stiker poster, dan form RSVP. |
-| `?mode=umum` | Undangan umum: form RSVP & ucapan dikunci. |
-
-## Mengganti isi
-
-- **Foto**: timpa berkas di `foto/` dengan nama yang sama (`hero`, `wanita`, `pria`,
-  `galeri-1..4`, format `.webp`, sisi panjang ±1000 px). Olahan duotone dibuat oleh CSS
-  (`.duo`, `.duo.kertas`), jadi foto berwarna biasa langsung menyatu. Latar foto yang gelap
-  memberi hasil paling tegas.
-- **Warna aksen**: `--red` dan `--red-deep` di `:root`.
-- **Tanggal**: hitung mundur memakai `new Date('2027-06-20T08:00:00+07:00')`; data kalender di
-  objek `EVENTS` (waktu UTC). Teks tanggal di poster, setlist, dan gerbang diganti manual.
-
-## Catatan teknis
-
-- Font lokal karena CSP situs (`font-src 'self'`): Anton, Archivo (variable), Space Mono,
-  Permanent Marker (semuanya lisensi OFL).
-- Musik digubah lewat Web Audio (pad A–E–F#m–D 84 bpm + kick/hi-hat pelan), tanpa berkas mp3.
-  Berhenti saat tab disembunyikan.
-- Isi dari tamu selalu ditulis lewat `textContent`. RSVP & ucapan masih demo di browser
-  (`localStorage`, dibungkus try/catch).
-- `prefers-reduced-motion`: animasi dan efek muncul dimatikan.
+- `font/`: Anton, Archivo (variable), dan Permanent Marker. Semuanya OFL.
+- `foto/`: hanya untuk demo. Halftone dihitung di peramban (`halftone.ts`), jadi foto berwarna biasa langsung cocok.
 
 ## Foto demo
 
