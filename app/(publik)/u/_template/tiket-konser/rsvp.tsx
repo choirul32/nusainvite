@@ -40,7 +40,7 @@ function pilihanAwal(sesi: DataRsvp['sesi']): string {
 }
 
 export default function Rsvp({ d }: { d: DataRsvp }) {
-  const { toast, cek, setCek } = useKonser();
+  const { toast, cek, setCek, encore } = useKonser();
   const router = useRouter();
   const bisaUcapan = Boolean(d.tokenUcapan) && !d.pratinjau;
   const bolehForm = (d.bisaRsvp && Boolean(d.tokenRsvp)) || d.pratinjau;
@@ -62,6 +62,7 @@ export default function Rsvp({ d }: { d: DataRsvp }) {
     setStempel((k) => k + 1);
     navigator.vibrate?.(25);
     setTimeout(() => lencana.current?.scrollIntoView({ behavior: kurangiGerak() ? 'auto' : 'smooth', block: 'center' }), 150);
+    if (!absen) setTimeout(encore, 1100); // beri waktu stempel terlihat dulu
     toast(absen ? 'Doa restu Anda terkirim. Terima kasih!' : 'Check-in berhasil! Sampai jumpa di venue.');
   };
 
@@ -211,17 +212,20 @@ export default function Rsvp({ d }: { d: DataRsvp }) {
       <div className="tk-perforation"><div className="tk-perforation-line" /></div>
 
       <div className="tk-ticket-stub-footer">
-        <div key={stempel} ref={lencana} className={`tk-checkin-stamp${cek ? ' tk-stamped' : ''}`} aria-hidden="true">
-          {cek?.absen ? 'Doa Terkirim' : 'Checked In'}<small>{cek ? cek.nama.toUpperCase() : ''}</small>
-        </div>
         {d.qrUrl ? (
           <div className="tk-stub-qr">
             <img src={d.qrUrl} alt="Kode QR tamu" width={120} height={120} />
             <span>Tunjukkan saat masuk</span>
           </div>
         ) : null}
-        <div className="tk-barcode-bars" aria-hidden="true" />
-        <div className="tk-stub-code">{d.kodeStub}</div>
+        {/* Stempel hanya menimpa barcode hiasan, jangan sampai menutup QR tamu yang dipindai. */}
+        <div className="tk-stub-cap">
+          <div key={stempel} ref={lencana} className={`tk-checkin-stamp${cek ? ' tk-stamped' : ''}`} aria-hidden="true">
+            {cek?.absen ? 'Doa Terkirim' : 'Checked In'}<small>{cek ? cek.nama.toUpperCase() : ''}</small>
+          </div>
+          <div className="tk-barcode-bars" aria-hidden="true" />
+          <div className="tk-stub-code">{d.kodeStub}</div>
+        </div>
       </div>
     </section>
   );

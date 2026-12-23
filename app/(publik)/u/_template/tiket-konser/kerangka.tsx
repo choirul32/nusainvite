@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import Link from 'next/link';
 import Sampul, { type DataSampul } from './sampul';
 import { BarAtas, Dock, type ItemDock } from './dock';
+import Encore from './encore';
 import { KonserKonteks, type Konser, type StatusCek } from './konteks';
 import { ledakKonfeti, useBabak, useReveal } from './pakai-efek';
 import { efek } from './bunyi';
@@ -26,6 +27,7 @@ export default function Kerangka({ sampul, dock, musik, awalCek, children }: Pro
   const audio = useRef<HTMLAudioElement>(null);
   const [toast, setToast] = useState({ teks: '', tampil: false });
   const [cek, setCek] = useState<StatusCek>(awalCek);
+  const [encoreMain, setEncoreMain] = useState(false);
   const [stubTampil, setStubTampil] = useState(false);
   const [musikMain, setMusikMain] = useState(false);
   const timerToast = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -60,13 +62,18 @@ export default function Kerangka({ sampul, dock, musik, awalCek, children }: Pro
     }
   };
 
+  const konfeti = useCallback<Konser['konfeti']>((x, y, jumlah, sebar) => ledakKonfeti(akar.current, x, y, jumlah, sebar), []);
+  const encore = useCallback(() => setEncoreMain(true), []);
+  const encoreSelesai = useCallback(() => setEncoreMain(false), []);
+
   const nilai = useMemo<Konser>(() => ({
     toast: tampilToast,
-    konfeti: (x, y, jumlah, sebar) => ledakKonfeti(akar.current, x, y, jumlah, sebar),
+    konfeti,
+    encore,
     warnaLampu,
     cek,
     setCek,
-  }), [tampilToast, warnaLampu, cek]);
+  }), [tampilToast, konfeti, encore, warnaLampu, cek]);
 
   return (
     <KonserKonteks.Provider value={nilai}>
@@ -95,6 +102,8 @@ export default function Kerangka({ sampul, dock, musik, awalCek, children }: Pro
         </div>
 
         <div className={`tk-toast${toast.tampil ? ' tk-show' : ''}`} role="status">{toast.teks}</div>
+
+        {encoreMain ? <Encore konfeti={konfeti} onSelesai={encoreSelesai} /> : null}
 
         <Sampul d={sampul} onBuka={mulaiMusik} onSelesai={() => { setStubTampil(true); mulaiMusik(); }} />
 

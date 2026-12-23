@@ -1,0 +1,52 @@
+/* Encore: lampu panggung penuh + tulisan LED sesudah RSVP hadir. Hanya hiasan, tidak menahan ketukan. */
+.tk-akar .tk-encore-layar {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 9, 20, 0.72), rgba(7, 6, 12, 0.94));
+  animation: tk-encoreLayar 3.2s ease both;
+}
+.tk-akar .tk-encore-sorot {
+  position: absolute;
+  top: -8%;
+  left: calc(50% - 90px);
+  width: 180px;
+  height: 120%;
+  background: linear-gradient(180deg, var(--s), transparent 82%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  opacity: 0.4;
+  transform-origin: 50% 0;
+  animation: tk-encoreSapu 1.1s ease-in-out infinite alternate;
+}
+.tk-akar .tk-encore-teks {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 23vw, 150px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #ffc85a;
+  text-shadow: 0 0 14px rgba(255, 180, 58, 0.8), 0 0 44px rgba(255, 120, 40, 0.5);
+}
+.tk-akar .tk-encore-teks span {
+  display: inline-block;
+  animation: tk-encoreHuruf 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) calc(0.15s + var(--i) * 0.07s) both;
+}
+.tk-akar .tk-encore-sub {
+  position: relative;
+  margin: 10px 24px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbf7ef;
+  animation: tk-encoreHuruf 0.4s ease 0.75s both;
+}
+@keyframes tk-encoreLayar { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tk-encoreHuruf { from { opacity: 0; transform: translateY(26px) scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes tk-encoreSapu {
+  from { transform: translateX(var(--x)) rotate(calc(var(--r) - 9deg)); }
+  to { transform: translateX(var(--x)) rotate(calc(var(--r) + 9deg)); }
+}

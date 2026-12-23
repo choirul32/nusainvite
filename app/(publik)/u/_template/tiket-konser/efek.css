@@ -80,9 +80,10 @@
   font-size: 30px;
   line-height: 1;
   letter-spacing: 0.02em;
-  margin: 10px 0 4px;
+  margin: 18px 0 4px;
   text-transform: uppercase;
 }
+.tk-akar .tk-access-title.tk-panjang { font-size: 22px; }
 .tk-akar .tk-access-chip {
   position: absolute;
   top: 18px;
@@ -203,6 +204,7 @@
 /* --- Tambahan data dasbor (tidak ada di demo): foto kosong, QRIS, QR tamu, footer --- */
 .tk-akar .tk-inisial { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 96px; color: rgba(255, 255, 255, 0.5); background: linear-gradient(160deg, #2a1d3d, #0f0c1a); }
 .tk-akar .tk-qris { margin-top: 14px; text-align: center; padding: 16px; border-radius: 16px; background: var(--ticket-cream); color: var(--ticket-ink); }
+.tk-akar .tk-qris .tk-gift-bank { color: var(--ticket-ink); }
 .tk-akar .tk-qris img { width: min(220px, 100%); height: auto; margin-top: 10px; border-radius: 8px; }
 .tk-akar .tk-catatan-kado { margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.28); font-size: 13px; line-height: 1.5; }
 .tk-akar .tk-catatan-kado .tk-gift-bank { margin-bottom: 6px; color: var(--led); }
@@ -210,6 +212,8 @@
 .tk-akar .tk-aksi-tengah { justify-content: center; margin-top: 14px; }
 .tk-akar .tk-lihat-semua { display: block; margin: 12px auto 0; }
 .tk-akar .tk-penutup { margin-top: 16px; font-family: var(--font-serif); font-style: italic; font-size: 16px; text-align: center; }
+.tk-akar .tk-stub-cap { position: relative; }
+.tk-akar .tk-stub-qr + .tk-stub-cap { margin-top: 26px; }
 .tk-akar .tk-stub-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 auto 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
 .tk-akar .tk-stub-qr img { background: #fff; padding: 6px; border-radius: 8px; }
 .tk-akar .tk-kaki { position: relative; z-index: 1; padding: 8px 16px 110px; text-align: center; font-size: 11px; color: rgba(251, 247, 239, 0.6); }

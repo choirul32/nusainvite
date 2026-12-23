@@ -1306,8 +1306,8 @@
 
     .stub-code {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
       color: var(--ticket-muted);
     }
 
@@ -1772,6 +1772,7 @@
 
     .checkin-stamp {
       position: absolute;
+      z-index: 1;
       left: 50%;
       top: 50%;
       padding: 4px 14px 6px;
@@ -2220,6 +2221,59 @@
     @keyframes confettiFly {
       0% { transform: translate(0, 0) rotate(0); opacity: 1; }
       100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+    }
+
+    /* Encore: lampu panggung penuh + tulisan LED sesudah RSVP hadir. Hanya hiasan, tidak menahan ketukan. */
+    .encore-layar {
+      position: fixed;
+      inset: 0;
+      z-index: 1150;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(12, 9, 20, 0.72), rgba(7, 6, 12, 0.94));
+      animation: encoreLayar 3.2s ease both;
+    }
+    .encore-sorot {
+      position: absolute;
+      top: -8%;
+      left: calc(50% - 90px);
+      width: 180px;
+      height: 120%;
+      background: linear-gradient(180deg, var(--s), transparent 82%);
+      clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+      opacity: 0.4;
+      transform-origin: 50% 0;
+      animation: encoreSapu 1.1s ease-in-out infinite alternate;
+    }
+    .encore-teks {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(64px, 23vw, 150px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #ffc85a;
+      text-shadow: 0 0 14px rgba(255, 180, 58, 0.8), 0 0 44px rgba(255, 120, 40, 0.5);
+    }
+    .encore-teks span {
+      display: inline-block;
+      animation: encoreHuruf 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) calc(0.15s + var(--i) * 0.07s) both;
+    }
+    .encore-sub {
+      position: relative;
+      margin: 10px 24px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fbf7ef;
+      animation: encoreHuruf 0.4s ease 0.75s both;
+    }
+    @keyframes encoreLayar { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes encoreHuruf { from { opacity: 0; transform: translateY(26px) scale(0.7); } to { opacity: 1; transform: none; } }
+    @keyframes encoreSapu {
+      from { transform: translateX(var(--x)) rotate(calc(var(--r) - 9deg)); }
+      to { transform: translateX(var(--x)) rotate(calc(var(--r) + 9deg)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3260,6 +3314,7 @@
       document.getElementById('stubChipName').textContent = name;
       if (navigator.vibrate) navigator.vibrate(25);
       setTimeout(() => stamp.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 150);
+      if (!absent) setTimeout(playEncore, 1100); // beri waktu stempel terlihat dulu
       showToast(absent ? 'Doa restu Anda terkirim. Terima kasih!' : 'Check-in berhasil! Sampai jumpa di venue.');
     });
 
@@ -3454,6 +3509,27 @@
         setTimeout(() => c.remove(), 1700);
       }
     }
+    // Encore sesudah RSVP hadir: sorak + tepuk tangan, lampu penuh, konfeti, lalu hilang sendiri
+    function playEncore() {
+      playCrowd(3, 0.13);
+      playClap(3);
+      if (reduceMotion || document.querySelector('.encore-layar')) return;
+      const layar = el('div', 'encore-layar');
+      layar.setAttribute('aria-hidden', 'true');
+      [['-150px', '-16deg', '#ff5c86'], ['-50px', '-5deg', '#ffb43a'], ['50px', '5deg', '#5cc8ff'], ['150px', '16deg', '#ff5c86']].forEach(([x, r, s]) => {
+        const b = el('i', 'encore-sorot');
+        b.style.setProperty('--x', x); b.style.setProperty('--r', r); b.style.setProperty('--s', s);
+        layar.append(b);
+      });
+      const teks = el('div', 'encore-teks');
+      [...'ENCORE'].forEach((c, i) => { const h = el('span', '', c); h.style.setProperty('--i', i); teks.append(h); });
+      layar.append(teks, el('p', 'encore-sub', 'Sampai jumpa di hari bahagia kami!'));
+      document.body.append(layar);
+      [[250, 0.15], [600, 0.85], [1000, 0.5], [1500, 0.25], [1500, 0.75]].forEach(([t, x]) =>
+        setTimeout(() => confettiBurst(innerWidth * x, innerHeight * 0.62, 26, 260), t));
+      setTimeout(() => layar.remove(), 3200);
+    }
+
     document.addEventListener('click', (e) => {
       const b = e.target.closest('.btn-copy');
       if (!b) return;

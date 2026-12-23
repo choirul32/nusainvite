@@ -83,9 +83,9 @@ Arah: **meriah konser**, tetap ringan di HP; `prefers-reduced-motion` mematikan 
 - [x] **Galeri jumbotron**: layar panggung yang bisa di-swipe, ganti foto dengan kilatan flash kamera.
 - [x] **Merch booth**: swatch dress code menyala saat diketuk; kartu rekening seperti kartu
       akses yang membalik, plus konfeti kecil saat nomor disalin.
-- [ ] **Encore sesudah RSVP**: confetti, sorakan + tepuk tangan, lampu panggung menyala penuh,
+- [x] **Encore sesudah RSVP**: confetti, sorakan + tepuk tangan, lampu panggung menyala penuh,
       dan tulisan ENCORE.
-- [ ] **Suara** (Web Audio, tanpa MP3, ikut tombol musik): sorakan saat tirai, klik flash di galeri,
+- [x] **Suara** (Web Audio, tanpa MP3, ikut tombol musik): sorakan saat tirai, klik flash di galeri,
       sorakan + tepuk saat encore.
 
 ## Foto demo

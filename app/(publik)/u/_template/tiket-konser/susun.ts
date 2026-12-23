@@ -144,6 +144,6 @@ export function susun(p: UndanganProps): DataHalaman {
     orang, trek,
     catatan: [a.protokol, a.parkir].filter(Boolean),
     babak, galeri, merch, rsvp, dock, namaPasangan,
-    cekAwal: status ? { nama: tamu || 'Tamu', absen: status === 'tidak' } : null,
+    cekAwal: status && p.tamu ? { nama: tamu || 'Tamu', absen: status === 'tidak' } : null,
   };
 }

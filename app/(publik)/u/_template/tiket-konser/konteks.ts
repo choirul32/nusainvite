@@ -12,6 +12,8 @@ export type Konser = {
   konfeti: (x: number, y: number, jumlah?: number, sebar?: number) => void;
   /** Warnai lampu panggung (swatch). null = kembali ke warna babak. */
   warnaLampu: (warna: string | null) => void;
+  /** Pertunjukan penutup sesudah RSVP hadir. */
+  encore: () => void;
   cek: StatusCek;
   setCek: (c: StatusCek) => void;
 };

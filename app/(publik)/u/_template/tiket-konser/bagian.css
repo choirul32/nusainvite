@@ -271,8 +271,8 @@
 }
 .tk-akar .tk-stub-code {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
   color: var(--ticket-muted);
 }
 .tk-akar .tk-bottom-dock {

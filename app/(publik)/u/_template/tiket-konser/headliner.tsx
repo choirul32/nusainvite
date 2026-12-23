@@ -32,7 +32,7 @@ export function Headliner({ orang }: { orang: DataOrang[] }) {
                   <span className="tk-front-badge">{o.badge}</span>
                   <div className="tk-front-info">
                     <div className="tk-artist-role">{o.peran}</div>
-                    <h4 className="tk-artist-name">{o.nama}</h4>
+                    <h4 className={`tk-artist-name${o.nama.length > 32 ? ' tk-panjang' : ''}`}>{o.nama}</h4>
                     <span className="tk-flip-hint">&#8635; Ketuk untuk profil</span>
                   </div>
                 </div>

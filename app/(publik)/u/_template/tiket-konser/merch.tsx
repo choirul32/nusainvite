@@ -76,7 +76,7 @@ export default function Merch({ d }: { d: DataMerch }) {
               <div className="tk-flip-face tk-access-front">
                 <div className="tk-gift-bank">KADO DIGITAL</div>
                 <span className="tk-access-chip" aria-hidden="true" />
-                <div className="tk-access-title">{bank}</div>
+                <div className={`tk-access-title${bank.length > 16 ? ' tk-panjang' : ''}`}>{bank}</div>
                 <div className="tk-gift-owner">a.n. {r.atasNama || '—'}</div>
                 <span className="tk-flip-hint">&#8635; Ketuk untuk buka nomor</span>
               </div>

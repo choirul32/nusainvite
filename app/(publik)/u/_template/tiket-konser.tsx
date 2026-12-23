@@ -14,6 +14,7 @@ import './tiket-konser/bagian.css';
 import './tiket-konser/bagian-lanjut.css';
 import './tiket-konser/interaksi.css';
 import './tiket-konser/efek.css';
+import './tiket-konser/encore.css';
 
 /* Template 5: Tiket Konser.
 

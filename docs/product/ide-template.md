@@ -7,8 +7,8 @@ Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
-NEXT `tiket-konser`: migrasi 0023 sudah jalan (2026-12-18); sisa: cek visual dengan foto asli
-dan data dasbor lengkap (kisah, galeri, rekening, RSVP) di HP, termasuk `prefers-reduced-motion`.
+NEXT `tiket-konser`: diuji 2026-12-23 di emulasi 360 px (foto, tamu bertoken, nama panjang, RSVP, `prefers-reduced-motion`);
+sisa: buka satu undangan asli di HP Android dan iPhone (termasuk suara Encore).
 
 NEXT `surat-cinta` (port 2026-12-18, `app/(publik)/u/_template/surat-cinta/`, migrasi 0024 sudah jalan): teks dibuat netral
 (tanpa salam/ayat; isi kutipan dari dasbor). Stiker pembuka selalu foto kotak (belum ada hapus latar saat upload).
