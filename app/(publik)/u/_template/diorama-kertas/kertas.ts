@@ -1,10 +1,13 @@
 /* Pembuat lapisan kertas (teks SVG), diport dari demo. Koordinat 400 x 800; kertas dibuat jauh lebih
-   lebar dari layar supaya lapisan yang jauh (mengecil) tetap menutup tepi. Bayangan berupa salinan
+   lebar dari layar supaya lapisan yang jauh (mengecil) tetap menutup tepi. Luasnya dipas dengan jarak
+   pandang lorong (LUAS); lebih besar dari itu hanya memboroskan memori GPU di HP. Bayangan berupa salinan
    bentuk yang digeser, tanpa filter blur, supaya murah digambar ulang saat skalanya berubah.
    Semua masukan berasal dari kode ini, bukan dari isian pengguna. */
 
 type Luas = [number, number, number, number];
 type Bentuk = (bayang: string | null) => string;
+/** x0, y0, x1, y1: cukup untuk gerbang adegan berikutnya saat gerbang depan mulai memudar. */
+const LUAS: Luas = [-190, -330, 590, 1130];
 export type Palet = { daun: string; daunTua: string; bunga: string };
 export type Pohon = [string, string];
 
@@ -22,7 +25,7 @@ function busur(cx: number, w: number, atas: number, bawah: number): string {
 }
 
 /** Kertas besar berlubang pintu lengkung; tepi lubangnya bergerigi bulat. */
-export function bingkai(warna: string, w: number, atas: number, gerigi: number, jahit: string | null, luas: Luas = [-320, -620, 720, 1500]): string {
+export function bingkai(warna: string, w: number, atas: number, gerigi: number, jahit: string | null, luas: Luas = LUAS): string {
   const [x0, y0, x1, y1] = luas;
   const tepi = busur(200, w, atas, y1);
   const s = berbayang((o) => `<path fill-rule="evenodd" fill="${o ?? warna}" d="M${x0} ${y0}H${x1}V${y1}H${x0}Z${tepi}Z"/>`
@@ -33,7 +36,7 @@ export function bingkai(warna: string, w: number, atas: number, gerigi: number, 
 }
 
 /** Bukit bergelombang; pohon kecil berdiri tepat di puncaknya. */
-export function bukit(warna: string, y0: number, amp: number, langkah: number, fase: number, pohon?: Pohon | null, luas: [number, number, number] = [-320, 720, 1500]): string {
+export function bukit(warna: string, y0: number, amp: number, langkah: number, fase: number, pohon?: Pohon | null, luas: [number, number, number] = [LUAS[0], LUAS[2], LUAS[3]]): string {
   const tinggi = (i: number) => y0 - amp * (0.5 + 0.5 * Math.sin(i * 2.1 + fase));
   let x = luas[0];
   let y = tinggi(0);
@@ -71,26 +74,31 @@ function tangkai(x: number, y: number, sudut: number, pj: number, warna: string,
   return `${s}<g transform="translate(0 ${-pj}) rotate(-90)">${daun(warna)}</g>${bunga ? kembang(-pj - 10, bunga) : ''}</g>`;
 }
 
+/** Bagian yang berayun sendiri: pembungkus HTML supaya digerakkan compositor tanpa menggambar ulang SVG. */
+export function ayun(isi: string, kelas: string): string {
+  return `<div class="dk-ayun ${kelas}">${svg(isi)}</div>`;
+}
+
 /** Semak di kedua pojok bawah; sisi kanan dicerminkan dengan sudut sedikit berbeda. */
 export function semak(p: Palet): string {
   const satu = (sudut: number): Bentuk => (o) => {
     const d = o ?? p.daun;
     const b = o ? null : p.bunga;
-    return `<path fill="${o ?? p.daunTua}" d="M-260 1500V760Q-60 640 70 735Q140 785 175 1500Z"/>`
+    return `<path fill="${o ?? p.daunTua}" d="M-190 1130V745Q-50 645 70 735Q130 775 155 1130Z"/>`
       + tangkai(10, 760, sudut, 150, d, 6, b) + tangkai(55, 770, 12, 118, d, 5, null)
       + tangkai(-25, 780, -44, 130, d, 5, b) + tangkai(110, 800, 30, 92, d, 4, b);
   };
-  return `${berbayang(satu(-22))}<g transform="translate(400 0) scale(-1 1)">${berbayang(satu(-14))}</g>`;
+  return ayun(berbayang(satu(-22)), 'dk-semak-kiri')
+    + ayun(`<g transform="translate(400 0) scale(-1 1)">${berbayang(satu(-14))}</g>`, 'dk-semak-kanan');
 }
 
 /** Tangkai yang menggantung di lengkung gerbang dalam. */
 export function gantung(p: Palet): string {
-  return berbayang((o) => {
+  const sisi = (x1: number, s1: number, x2: number, s2: number) => berbayang((o) => {
     const w = o ?? p.daun;
-    const b = o ? null : p.bunga;
-    return tangkai(58, 300, 196, 86, w, 4, b) + tangkai(342, 300, 164, 86, w, 4, b)
-      + tangkai(78, 236, 214, 60, w, 3, null) + tangkai(322, 236, 146, 60, w, 3, null);
+    return tangkai(x1, 300, s1, 86, w, 4, o ? null : p.bunga) + tangkai(x2, 236, s2, 60, w, 3, null);
   });
+  return ayun(sisi(58, 196, 78, 214), 'dk-gantung-kiri') + ayun(sisi(342, 164, 322, 146), 'dk-gantung-kanan');
 }
 
 export function awan(cx: number, cy: number, sk: number, warna = '#fffaf2'): string {

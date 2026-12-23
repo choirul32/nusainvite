@@ -1,5 +1,5 @@
 /* Halaman setelah lorong: kepala, kisah, acara, galeri, penutup. */
-.dk-akar .dk-halaman { max-width: 560px; margin: 0 auto; background: var(--krem); outline: none; overflow: hidden; }
+.dk-akar .dk-halaman { max-width: 560px; margin: 0 auto; background: var(--krem); outline: none; overflow: hidden; overflow: clip; }
 .dk-akar .dk-kepala {
   position: relative; height: min(92vh, 720px); min-height: 540px; overflow: hidden;
   background: radial-gradient(120% 80% at 50% 30%, #fffaf1 0%, #f6e8d3 55%, #ead4b6 100%);
@@ -70,7 +70,7 @@
 .dk-akar .dk-foto:nth-child(3n+1) { rotate: -2deg; } .dk-akar .dk-foto:nth-child(3n+2) { rotate: 1.5deg; } .dk-akar .dk-foto:nth-child(3n) { rotate: -.8deg; }
 .dk-akar .dk-foto:hover { transform: translateY(-4px); }
 .dk-akar .dk-foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; background: var(--pasir); }
-.dk-akar .dk-foto span { position: absolute; left: 0; right: 0; bottom: 6px; font: italic 500 16px/1 var(--serif); color: var(--tinta-2); }
+.dk-akar .dk-foto span { position: absolute; left: 8px; right: 8px; bottom: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: italic 500 16px/1.3 var(--serif); color: var(--tinta-2); }
 .dk-akar .dk-foto::before { content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(201, 167, 127, .55); rotate: -3deg; }
 
 /* penutup */

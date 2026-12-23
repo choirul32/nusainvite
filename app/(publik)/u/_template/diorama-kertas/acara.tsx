@@ -11,7 +11,7 @@ export default function Acara({ info, d }: { info: InfoBab; d: DataAcara }) {
   return (
     <Bab info={info} label="Rangkaian Acara" judul="Waktu & Tempat">
       {d.sesi.map((s, i) => (
-        <article className="dk-kartu dk-muncul" key={s.id}>
+        <article className="dk-kartu dk-muncul dk-popup" key={s.id}>
           {d.sesi.length > 1 ? <p className="dk-label">Acara {URUTAN[i] ?? `ke-${i + 1}`}</p> : null}
           <h3>{s.nama}</h3>
           <p className="dk-baris"><Ikon id="kalender" /><span><b>{s.tanggal}</b></span></p>
@@ -25,15 +25,15 @@ export default function Acara({ info, d }: { info: InfoBab; d: DataAcara }) {
       ))}
       {d.dresscode || d.liveUrl || d.catatan.length > 0 ? (
         <div className="dk-info2">
-          {d.dresscode ? <div className="dk-kartu dk-muncul"><p className="dk-label">Busana</p><h4>Dress Code</h4><p>{d.dresscode}</p></div> : null}
+          {d.dresscode ? <div className="dk-kartu dk-muncul dk-popup"><p className="dk-label">Busana</p><h4>Dress Code</h4><p>{d.dresscode}</p></div> : null}
           {d.liveUrl ? (
-            <div className="dk-kartu dk-muncul">
+            <div className="dk-kartu dk-muncul dk-popup">
               <p className="dk-label">Siaran Langsung</p><h4>Ikut dari Jauh</h4>
               <a className="dk-tautan-kecil" href={d.liveUrl} target="_blank" rel="noopener noreferrer">Tonton siaran →</a>
             </div>
           ) : null}
           {d.catatan.length > 0 ? (
-            <div className="dk-kartu dk-muncul"><p className="dk-label">Catatan</p><h4>Untuk Tamu</h4>{d.catatan.map((c, i) => <p key={i}>{c}</p>)}</div>
+            <div className="dk-kartu dk-muncul dk-popup"><p className="dk-label">Catatan</p><h4>Untuk Tamu</h4>{d.catatan.map((c, i) => <p key={i}>{c}</p>)}</div>
           ) : null}
         </div>
       ) : null}

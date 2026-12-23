@@ -241,7 +241,16 @@ Keputusan port (grill 2026-12-23):
 
 Dicek headless di build produksi (320x568, 360x740, 390x844): undangan umum serta pratinjau dengan tamu, foto, galeri,
 nama dan kutipan panjang. Giroskop belum diuji (tidak ada sensor di headless).
-- [ ] NEXT: cek tamu ber-token di HP Android (giroskop, RSVP, doa) dan kelancaran lorong di iPhone.
+
+Perombakan gerak (grill 2026-12-23, keluhan "kaku dan lemot"):
+- Kamera berpegas (`kamera.ts`): kecepatan jari terbawa, jentikan pendek dihitung, sentuhan baru menyela penerbangan.
+- Lapis lorong memakai `will-change` dan kertasnya dipersempit; ayunan hanya di adegan yang dituju. Gerak baru di `gerak.css`.
+- Lorong 4 adegan: gerbang dilebur, tombol Masuk ada di adegan terakhir yang punya data.
+- iPhone bergoyang otomatis tanpa dialog izin sensor (menggantikan "cukup usapan" di atas).
+- Halaman: kartu pop-up mengikuti gulir (`animation-timeline`, ada cadangan), foto jatuh + lightbox seret, amplop bertahap, RSVP terlipat jadi tiket, kelopak.
+- `/diorama-kertas` dialihkan ke `/demo/diorama-kertas`; demo HTML dihapus.
+- Ukuran headless (Chrome desktop, build produksi, 390x844 DPR 3): teks tujuan terbaca ±850 → ±300 ms; median frame 19 → 6 ms (CPU 4x: 27 → 17 ms).
+- [ ] NEXT: coba di HP Android dan iPhone asli (kelancaran, goyang otomatis, RSVP dan doa tamu ber-token).
 
 ### Tiga rekomendasi
 

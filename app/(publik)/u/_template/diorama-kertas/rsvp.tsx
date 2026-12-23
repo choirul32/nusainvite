@@ -4,10 +4,11 @@ import { Fragment, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import type { DataRsvp } from '../popup-jawa/tipe';
 import KartuCheckin from '../popup-jawa/kartu-checkin';
-import { getar } from '../popup-jawa/gerak';
+import { getar, kurangiGerak } from '../popup-jawa/gerak';
 import { kirimRsvp } from '../popup-jawa/kirim';
 import { denting } from './bunyi';
 import type { InfoBab } from './data';
+import { tabur } from './kelopak';
 import { useDiorama } from './konteks';
 import { Bab } from './umum';
 
@@ -54,11 +55,21 @@ export default function Rsvp({ info, d }: { info: InfoBab; d: DataRsvp }) {
     setKirim(false);
     if (!hasil.ok) { setGalat(hasil.teks); return; }
     setGalat('');
+    const lama = form.current;
+    if (lama && !kurangiGerak()) {
+      await lama.animate(
+        [{ transform: 'perspective(900px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(900px) rotateX(-84deg)', opacity: 0.4 }],
+        { duration: 220, easing: 'ease-in', fill: 'forwards' },
+      ).finished.catch(() => {});
+    }
     setSelesai(true);
     denting();
     getar([10, 40, 20]);
     toast(d.pratinjau ? 'Pratinjau: konfirmasi tidak dikirim' : 'Konfirmasi tercatat. Terima kasih!');
-    requestAnimationFrame(() => hasilRef.current?.focus());
+    requestAnimationFrame(() => {
+      hasilRef.current?.focus();
+      if (adaHadir && hasilRef.current?.parentElement) tabur(hasilRef.current.parentElement, 16);
+    });
     if (!d.pratinjau) router.refresh();
   };
 

@@ -94,9 +94,9 @@ const TEMPLATE: Kartu[] = [
   {
     kode: 'diorama-kertas',
     nama: 'Diorama Kertas',
-    deskripsi: 'Lima diorama kertas berlapis yang dimasuki satu per satu lewat gerbang lengkung. Lapisannya bergeser mengikuti kemiringan HP.',
+    deskripsi: 'Diorama kertas berlapis yang dimasuki satu per satu lewat gerbang lengkung. Daunnya berayun dan lapisannya bergeser mengikuti kemiringan HP.',
     gambar: '/preview/diorama-kertas.png',
-    demo: '/diorama-kertas',
+    demo: '/demo/diorama-kertas',
     orientasi: 'Portrait',
     ciri: ['Lorong 3D', 'Paralaks giroskop', 'Amplop digital'],
   },

@@ -9,7 +9,8 @@ import type { InfoBab } from './data';
 import { useDiorama } from './konteks';
 import { Bab } from './umum';
 
-/* Amplop digital: diketuk untuk membuka rekening, QRIS, dan alamat kado. Bila clipboard diblokir,
+/* Amplop digital: diketuk, segelnya pecah, tutupnya terbuka, lalu surat naik beserta rekening, QRIS,
+   dan alamat kado. Ketukan kedua di tengah gerakan langsung membalikkannya. Bila clipboard diblokir,
    teks ditandai supaya bisa disalin manual. */
 
 export default function Amplop({ info, d }: { info: InfoBab; d: DataKado }) {
@@ -36,14 +37,24 @@ export default function Amplop({ info, d }: { info: InfoBab; d: DataKado }) {
       <button className="dk-amplop-tombol" type="button" aria-expanded={buka} aria-controls="dk-isi-amplop" onClick={ketuk}>
         <svg viewBox="0 0 300 200" aria-hidden="true">
           <rect x="10" y="40" width="280" height="150" rx="10" fill="#e2c9a6" />
+          <path d="M14 186H286L278 204H22Z" fill="rgba(84,54,30,.12)" />
+          <path className="dk-flap-belakang" d="M10 50 L150 -42 L290 50Z" fill="#cfae83" />
           <g className="dk-kertas-dalam"><rect x="34" y="52" width="232" height="120" rx="6" fill="#fffdf8" /><path d="M60 82h180M60 100h140M60 118h160" stroke="#e0cdb4" strokeWidth="5" strokeLinecap="round" /></g>
           <path d="M10 70 L150 150 L290 70 V180 Q290 190 280 190 H20 Q10 190 10 180Z" fill="#ead6b8" />
           <path d="M10 190 L130 120 M290 190 L170 120" stroke="#d4b791" strokeWidth="2" />
-          <path className="dk-flap" d="M10 50 Q10 40 20 40 H280 Q290 40 290 50 L150 132 Z" fill="#d9bc95" />
-          <g className="dk-segel">
-            <circle cx="150" cy="128" r="22" fill="#a4573e" /><circle cx="150" cy="128" r="16" fill="none" stroke="#c47a5f" strokeWidth="1.5" strokeDasharray="2 3" />
-            <text x="150" y="133" textAnchor="middle" fontWeight="700" fontSize="14" fill="#fbf6ee">{d.inisial.replace(/\s/g, '')}</text>
-          </g>
+          <path className="dk-flap" d="M10 50 Q10 40 20 40 H280 Q290 40 290 50 V72 L150 153 L10 72Z" fill="#d9bc95" stroke="#c9a77f" strokeWidth="1" />
+          {(['kiri', 'kanan'] as const).map((sisi) => (
+            <g className={`dk-segel dk-segel-${sisi}`} key={sisi}>
+              <g clipPath={`url(#dk-belah-${sisi})`}>
+                <circle cx="150" cy="128" r="22" fill="#a4573e" /><circle cx="150" cy="128" r="16" fill="none" stroke="#c47a5f" strokeWidth="1.5" strokeDasharray="2 3" />
+                <text x="150" y="133" textAnchor="middle" fontWeight="700" fontSize="14" fill="#fbf6ee">{d.inisial.replace(/\s/g, '')}</text>
+              </g>
+            </g>
+          ))}
+          <defs>
+            <clipPath id="dk-belah-kiri"><path d="M120 100H153L147 118L154 131L148 156H120Z" /></clipPath>
+            <clipPath id="dk-belah-kanan"><path d="M180 100H153L147 118L154 131L148 156H180Z" /></clipPath>
+          </defs>
         </svg>
         <span>{buka ? 'Tutup amplop' : 'Ketuk untuk membuka amplop'}</span>
       </button>

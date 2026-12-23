@@ -14,12 +14,14 @@ import './diorama-kertas/dasar.css';
 import './diorama-kertas/lorong.css';
 import './diorama-kertas/halaman.css';
 import './diorama-kertas/form.css';
+import './diorama-kertas/gerak.css';
 
 /* Template 12: Diorama Kertas.
 
    Lorong diorama kertas potong 3D: tiap usapan menerbangkan kamera menembus gerbang ke adegan
-   berikutnya (sampul, kutipan, mempelai, tanggal), lalu masuk ke halaman undangan berbab. Adegan dan
-   bab yang datanya kosong dilewati. Ilustrasi dan font dari /diorama-kertas/ (demo mandiri). Semua
+   berikutnya (sampul, kutipan, mempelai, tanggal), lalu masuk ke halaman undangan berbab lewat tombol
+   di adegan terakhir. Adegan dan
+   bab yang datanya kosong dilewati. Ilustrasi dan font dari /diorama-kertas/. Semua
    gaya di bawah akar `.dk-akar`. */
 
 export default function TemplateDioramaKertas(props: UndanganProps) {

@@ -1,0 +1,85 @@
+/* Gerak Diorama Kertas: ayunan di lorong, teks yang ditegakkan, kartu pop-up, foto jatuh, amplop,
+   tiket, dan kelopak. Hanya transform dan opacity, kecuali tinggi panel amplop. */
+
+/* Lapis lorong jadi tekstur tetap: tidak digambar ulang selama kamera terbang. */
+.dk-akar .dk-lapis { will-change: transform, opacity; transform-origin: 50% 100%; }
+.dk-akar .dk-butir { transform: translateZ(0); }
+.dk-akar button, .dk-akar a, .dk-akar label { touch-action: manipulation; }
+
+/* Ayunan hanya berjalan di adegan yang sedang dituju; adegan di depannya belum dianimasikan sama sekali
+   supaya tidak menambah lapisan compositor, yang sudah lewat dijeda di posisinya. */
+.dk-akar .dk-ayun { position: absolute; inset: 0; }
+.dk-akar .dk-hidup > .dk-ayun, .dk-akar .dk-lewat > .dk-ayun { animation: dk-ayun var(--lama, 4.6s) ease-in-out infinite alternate; }
+.dk-akar .dk-ayun > svg { width: 100%; height: 100%; overflow: visible; }
+.dk-akar .dk-lewat > .dk-ayun { animation-play-state: paused; }
+.dk-akar .dk-semak-kiri { transform-origin: 0 100%; --a: -.7deg; --b: 1.1deg; }
+.dk-akar .dk-semak-kanan { transform-origin: 100% 100%; --a: .8deg; --b: -1deg; --lama: 5.4s; }
+.dk-akar .dk-gantung-kiri { transform-origin: 14% 34%; --a: -2.6deg; --b: 3deg; --lama: 3.4s; }
+.dk-akar .dk-gantung-kanan { transform-origin: 86% 34%; --a: 3deg; --b: -2.4deg; --lama: 3.9s; }
+@keyframes dk-ayun { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+.dk-akar .dk-melayang { --lama: 9s; }
+.dk-akar .dk-hidup > .dk-melayang, .dk-akar .dk-lewat > .dk-melayang { animation-name: dk-melayang; }
+@keyframes dk-melayang { from { transform: translate3d(-12px, 3px, 0); } to { transform: translate3d(14px, -4px, 0); } }
+
+/* Tulisan adegan ditegakkan berurutan saat adegannya dituju */
+.dk-akar .dk-datang > * { transform-origin: 50% 100%; animation: dk-tegak .42s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: .1s; }
+.dk-akar .dk-datang > :nth-child(2) { animation-delay: .16s; }
+.dk-akar .dk-datang > :nth-child(3) { animation-delay: .22s; }
+.dk-akar .dk-datang > :nth-child(4) { animation-delay: .28s; }
+.dk-akar .dk-datang > :nth-child(n+5) { animation-delay: .34s; }
+@keyframes dk-tegak { from { opacity: 0; transform: perspective(700px) translateY(14px) rotateX(-62deg); } }
+.dk-akar .dk-masuk { margin-top: 18px; }
+
+/* Kartu kisah dan acara tegak dari lipatan mengikuti gulir; tanpa dukungan, muncul sekali seperti biasa */
+.dk-akar .dk-popup { transform: perspective(900px) rotateX(48deg); transform-origin: 50% 100%; transition: opacity .35s ease, transform .55s cubic-bezier(.2, .9, .3, 1.2); }
+@supports (animation-timeline: view()) {
+  .dk-akar .dk-popup { opacity: 1; transform: none; transition: none; animation: dk-berdiri linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+}
+@keyframes dk-berdiri {
+  from { opacity: .2; transform: perspective(900px) rotateX(58deg) scale(.95); }
+  72% { opacity: 1; transform: perspective(900px) rotateX(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Foto jatuh ke album satu per satu */
+.dk-akar .dk-jatuh { transform: translate3d(0, -54px, 0) rotate(11deg) scale(1.16); transform-origin: 50% 50%; transition: opacity .2s ease, transform .5s cubic-bezier(.3, 1.35, .5, 1); }
+.dk-akar .dk-jatuh:nth-child(even) { transform: translate3d(0, -54px, 0) rotate(-12deg) scale(1.16); transition-delay: .09s; }
+.dk-akar .dk-jatuh.dk-tampak { transform: none; }
+.dk-akar .dk-jatuh.dk-tampak:active { transform: scale(.97); transition-duration: .1s; transition-delay: 0s; }
+
+/* Lightbox: tumpukan kartu, yang teratas mengikuti jari */
+.dk-akar .dk-tumpuk { position: relative; }
+.dk-akar .dk-tumpuk::before, .dk-akar .dk-tumpuk::after { content: ''; position: absolute; inset: 0; border-radius: 10px; background: #f3e7d5; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); transform: rotate(2.4deg); }
+.dk-akar .dk-tumpuk::after { background: #f9f1e4; transform: rotate(-1.5deg); }
+.dk-akar .dk-foto-besar { position: relative; z-index: 1; padding: 12px 12px 14px; border-radius: 10px; background: #fffdf8; box-shadow: 0 8px 22px rgba(0, 0, 0, .2); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+
+/* Amplop: segel pecah, tutup terbuka, surat naik. Seluruhnya selesai di bawah 0,7 detik. */
+.dk-akar .dk-amplop-tombol { margin-top: 76px; }
+.dk-akar .dk-amplop-tombol .dk-flap, .dk-akar .dk-amplop-tombol .dk-flap-belakang { transform-box: fill-box; }
+.dk-akar .dk-flap { transform-origin: 50% 0; transition: transform .12s ease-out .2s; }
+.dk-akar .dk-flap-belakang { transform-origin: 50% 100%; transform: scaleY(0); transition: transform .12s ease-in .08s; }
+.dk-akar .dk-kertas-dalam { transition: transform .2s ease-in; }
+.dk-akar .dk-segel { transition: transform .2s cubic-bezier(.3, 1.5, .5, 1) .26s, opacity .1s ease .26s; }
+.dk-akar [aria-expanded="true"] .dk-segel { opacity: 0; transition: transform .22s ease-out, opacity .14s ease .08s; }
+.dk-akar [aria-expanded="true"] .dk-segel-kiri { transform: translate(-16px, 14px) rotate(-26deg); }
+.dk-akar [aria-expanded="true"] .dk-segel-kanan { transform: translate(16px, 18px) rotate(24deg); }
+.dk-akar .dk-segel { transform-box: fill-box; transform-origin: 50% 50%; }
+.dk-akar [aria-expanded="true"] .dk-flap { transform: scaleY(0); transition: transform .13s ease-in .12s; }
+.dk-akar [aria-expanded="true"] .dk-flap-belakang { transform: none; transition: transform .16s ease-out .25s; }
+.dk-akar [aria-expanded="true"] .dk-kertas-dalam { transform: translateY(-58px); transition: transform .32s cubic-bezier(.2, .9, .3, 1.2) .33s; }
+.dk-akar .dk-isi-amplop { transition: grid-template-rows .3s ease; }
+.dk-akar .dk-isi-amplop.dk-buka { transition: grid-template-rows .34s ease .3s; }
+
+/* Form RSVP terlipat, lalu tiketnya terbuka */
+.dk-akar .dk-form { transform-origin: 50% 0; }
+.dk-akar .dk-tiket.dk-baru { animation-duration: .45s; }
+
+/* Kelopak kertas sekali tabur */
+.dk-akar .dk-kelopak { position: fixed; inset: 0; z-index: 65; max-width: 560px; margin: 0 auto; overflow: hidden; pointer-events: none; }
+.dk-akar .dk-kelopak i { position: absolute; top: 12%; border-radius: 80% 10% 80% 10%; box-shadow: 1px 2px 0 rgba(84, 54, 30, .15); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-akar .dk-lapis > .dk-ayun, .dk-akar .dk-datang > *, .dk-akar .dk-popup { animation: none; }
+  .dk-akar .dk-popup, .dk-akar .dk-jatuh, .dk-akar .dk-jatuh:nth-child(even) { opacity: 1; transform: none; }
+  .dk-akar * { transition-delay: 0s !important; }
+}
