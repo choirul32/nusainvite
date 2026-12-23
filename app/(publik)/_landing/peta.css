@@ -1,0 +1,77 @@
+/* Pembuka dan peta kepulauan. Laut memakai satu warna supaya keduanya menyambung. */
+.jn-pembuka { position: relative; background: linear-gradient(#c9f0ea, var(--laut) 78%); }
+.jn-pembuka .jn-wadah { display: grid; gap: 34px; padding-block: 34px 60px; }
+.jn-janji { position: relative; z-index: 2; }
+.jn-janji h1 { font-size: clamp(42px, 6.1vw, 84px); line-height: .98; letter-spacing: -.035em; }
+.jn-janji > p { margin-top: 18px; max-width: 46ch; font-size: clamp(17px, 1.4vw, 19px); }
+.jn-nama { margin-top: 26px; }
+.jn-nama label { display: block; margin-bottom: 7px; font-weight: 600; }
+.jn-nama > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.jn-nama input { flex: 1 1 170px; max-width: 280px; min-width: 0; min-height: 52px; padding: 8px 16px; border: 2px solid var(--tinta); border-radius: 12px; background: #fff; font-size: 17px; }
+.jn-nama input::placeholder { color: #5a7a86; }
+.jn-nama .jn-tombol { min-height: 52px; }
+.jn-panggung { --hp: min(58vw, 250px); position: relative; display: grid; justify-items: center; gap: 14px; }
+.jn-panggung .jn-hp { position: relative; z-index: 1; }
+.jn-panggung > img { position: absolute; height: auto; }
+.jn-p1 { width: min(78vw, 360px); left: -14%; bottom: -22px; }
+.jn-p2 { z-index: 2; width: min(38vw, 180px); right: -3%; bottom: 4px; animation: jn-ayun 6s infinite alternate ease-in-out; }
+.jn-main .jn-p2 { opacity: 0; }
+.jn-janji .jn-aksi { margin-top: 14px; }
+@keyframes jn-ayun { from { transform: rotate(-2deg); } to { transform: translateY(-7px) rotate(2deg); } }
+@media (min-width: 900px) {
+  .jn-pembuka .jn-wadah { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; min-height: calc(100svh - 64px); padding-block: 28px; }
+  .jn-panggung { --hp: min(27vw, (100svh - 150px) * .478, 340px); }
+  .jn-p1 { width: min(38vw, 520px); left: -10%; bottom: -30px; }
+  .jn-p2 { width: min(17vw, 240px); right: -2%; bottom: 10px; }
+}
+
+.jn-peta { position: relative; height: 620svh; background: var(--laut); }
+.jn-peta-layar { position: sticky; top: 64px; height: calc(100svh - 64px); overflow: hidden; background: linear-gradient(var(--laut), #52c5be); }
+.jn-ombak { position: absolute; inset: -320px; will-change: transform; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.42'%3E%3Cpath d='M30 50q9-9 18 0t18 0 18 0M210 96q9-9 18 0t18 0M96 172q9-9 18 0t18 0 18 0M250 224q9-9 18 0t18 0M34 268q9-9 18 0t18 0'/%3E%3C/svg%3E"); }
+.jn-dunia { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.jn-rute { position: absolute; width: 1px; height: 1px; overflow: visible; }
+.jn-rute path { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 1 17; stroke-linecap: round; stroke-linejoin: round; }
+.jn-pulau { position: absolute; left: 0; top: 0; width: var(--pulau, 300px); padding: 0; border: 0; background: none; cursor: pointer; }
+.jn-pulau::before { content: ''; position: absolute; left: -5%; right: -5%; bottom: -5%; height: 46%; border-radius: 50%; background: #c6f3ec; opacity: .75; animation: jn-riak 4s infinite alternate ease-in-out; }
+.jn-pulau img { position: relative; display: block; width: 100%; height: auto; transition: transform .5s; -webkit-mask-image: linear-gradient(#000 88%, transparent 99%); mask-image: linear-gradient(#000 88%, transparent 99%); }
+.jn-aktif img { transform: scale(1.04); }
+@keyframes jn-riak { to { transform: scale(1.05, 1.1); opacity: .5; } }
+.jn .jn-kapal { position: absolute; left: 0; top: 0; width: clamp(96px, 13vw, 170px); max-width: none; height: auto; pointer-events: none; }
+
+.jn-peta-atas { position: absolute; inset: 0 0 auto; z-index: 1; padding: 14px 0 26px; background: linear-gradient(var(--laut) 55%, #63cfc800); pointer-events: none; }
+.jn-peta-atas h2 { font-size: clamp(22px, 2.6vw, 34px); }
+.jn-pilih-pulau { position: relative; display: flex; gap: 8px; margin: 10px calc(clamp(20px, 4vw, 48px) * -1) 0; padding: 2px clamp(20px, 4vw, 48px) 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+.jn-pilih-pulau button { flex: none; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 10px; background: #ffffffc4; font-weight: 600; font-size: 15px; cursor: pointer; }
+.jn-pilih-pulau [aria-current] { background: var(--tinta); color: #fff; }
+
+.jn-peta-isi { position: absolute; inset: auto 0 0; pointer-events: none; }
+.jn-peta-isi .jn-wadah { --hp: 124px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 18px; }
+.jn-teks-pulau { flex: 1; min-width: 0; opacity: var(--teks, 1); }
+.jn-kisah-pulau { animation: jn-naik .45s; }
+.jn-kisah-pulau h3 { font-size: clamp(26px, 3.4vw, 44px); }
+.jn-kisah-pulau p { margin: 8px 0 14px; max-width: 40ch; font-size: clamp(15.5px, 1.4vw, 19px); line-height: 1.42; }
+.jn-peta-isi :is(.jn-hp, button, a) { pointer-events: auto; }
+.jn-peta-isi .jn-hp { animation: jn-naik .5s; }
+@keyframes jn-naik { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 899px) {
+  .jn-peta-isi { padding-top: 34px; background: linear-gradient(transparent, #52c5be 26%); }
+  .jn-kisah-pulau .jn-tombol { padding-inline: 16px; }
+}
+@media (max-width: 350px), (max-width: 899px) and (max-height: 620px) {
+  .jn-peta-atas { padding-top: 8px; }
+  .jn-peta-atas h2 { font-size: 18px; }
+  .jn-pilih-pulau { margin-top: 5px; }
+  .jn-peta-isi .jn-wadah { --hp: 96px; gap: 12px; padding-bottom: 12px; }
+  .jn-kisah-pulau h3 { font-size: 21px; }
+  .jn-kisah-pulau p { margin: 5px 0 10px; font-size: 14.5px; line-height: 1.35; }
+  .jn-kisah-pulau .jn-tombol { padding-inline: 12px; font-size: 15px; }
+}
+@media (min-width: 900px) {
+  .jn-peta-isi { inset: 0; }
+  .jn-peta-isi::before { content: ''; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(#52c5be00, #52c5be 46%); }
+  .jn-peta-isi .jn-wadah { position: relative; }
+  .jn-peta-atas { z-index: 0; }
+  .jn-peta-isi .jn-wadah { --hp: min(29vw, (100svh - 124px) * .47, 350px); height: 100%; padding-bottom: 30px; }
+  .jn-peta-isi .jn-hp { align-self: center; }
+  .jn-pilih-pulau { flex-wrap: wrap; max-width: 62%; }
+}

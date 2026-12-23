@@ -1,0 +1,69 @@
+/* Landing page Nusainvite: huruf, warna, tombol, kepala, mockup HP. Semua kelas berawalan jn-. */
+@font-face { font-family: 'Bricolage'; font-weight: 400 800; font-display: swap; src: url(/landing/font/bricolage.woff2) format('woff2'); }
+.jn, .jn-layar {
+  --tinta: #0e3b4a; --redup: #3c6170; --laut: #63cfc8; --busa: #e4f6f2; --kuning: #f7b23b; --koral: #f2684a;
+  color: var(--tinta); font: 400 17px/1.55 'Bricolage', system-ui, sans-serif; -webkit-text-size-adjust: 100%;
+}
+.jn { background: #fff; overflow-x: clip; }
+.jn *, .jn *::before, .jn *::after, .jn-layar * { box-sizing: border-box; }
+.jn :where(h1,h2,h3,p,ul,ol,fieldset) { margin: 0; padding: 0; }
+.jn :where(ul,ol) { list-style: none; }
+.jn :where(fieldset) { border: 0; min-width: 0; }
+.jn :where(h1,h2,h3) { font-weight: 700; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+.jn :where(h2) { font-size: clamp(32px, 4.4vw, 56px); }
+.jn :where(h3) { font-size: 20px; letter-spacing: -.01em; }
+.jn :where(a) { color: inherit; text-underline-offset: 4px; }
+.jn :where(button,input) { font: inherit; color: inherit; }
+.jn :where(img) { max-width: 100%; }
+:is(.jn, .jn-layar) :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.jn-wadah { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.jn-tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid transparent; border-radius: 12px; background: var(--kuning); color: var(--tinta); font: 700 16px/1.2 'Bricolage', system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s, background-color .15s; }
+.jn-tombol:active { transform: scale(.97); }
+.jn-tombol:disabled { opacity: .45; cursor: default; }
+.jn-tinta { background: var(--tinta); color: #fff; }
+.jn-garis { background: #fff; border-color: var(--tinta); }
+@media (hover: hover) {
+  .jn-tombol:not(:disabled):hover { background: #ffc65f; }
+  .jn-tombol.jn-tinta:hover { background: #17566b; }
+  .jn-tombol.jn-garis:hover { background: var(--busa); }
+}
+.jn-aksi { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.jn-kepala { position: sticky; top: 0; z-index: 20; background: #fff; }
+.jn-kepala .jn-wadah { display: flex; align-items: center; gap: 28px; height: 64px; }
+.jn-merek { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font-size: 23px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.jn-kepala nav { display: none; gap: 26px; }
+.jn-kepala nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.jn-kepala nav a:hover { text-decoration: underline; }
+.jn-kepala .jn-tombol { min-height: 44px; padding-inline: 16px; }
+@media (max-width: 480px) { .jn-kepala .jn-wadah { gap: 10px; } .jn-merek { gap: 6px; font-size: 20px; } .jn-merek img { width: 28px; height: 28px; } .jn-kepala .jn-tombol { padding-inline: 12px; font-size: 14.5px; } }
+@media (max-width: 350px) { .jn-merek { font-size: 18px; } .jn-kepala .jn-tombol { padding-inline: 10px; font-size: 14px; } }
+@media (min-width: 900px) { .jn-kepala nav { display: flex; } }
+
+/* Mockup HP. Layarnya 375x780; iframe digambar seukuran asli lalu diperkecil lewat --skala. */
+.jn-hp { width: var(--hp, 280px); flex: none; padding: calc(var(--hp, 280px) * .03); border-radius: calc(var(--hp, 280px) * .14); background: #0b2a35; box-shadow: 0 30px 50px -22px #0b2a35a0, inset 0 0 0 2px #2b5666; }
+.jn-hp-layar { position: relative; aspect-ratio: 375/780; border-radius: calc(var(--hp, 280px) * .112); overflow: hidden; background: #0e3b4a; isolation: isolate; }
+.jn-hp-layar iframe { position: absolute; left: 0; top: 0; width: 375px; height: 780px; border: 0; transform-origin: 0 0; transform: scale(var(--skala, 1)); }
+.jn-cuplik img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jn-cuplik img + img { opacity: 0; animation: jn-ganti 9s infinite; }
+.jn-cuplik img + img + img { animation-delay: 3s; }
+@keyframes jn-ganti { 0%, 26% { opacity: 0; } 33%, 60% { opacity: 1; } 67%, 100% { opacity: 0; } }
+.jn-muat { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #fff; }
+
+/* Undangan memenuhi layar (HP) atau mockup di tengah (layar lebar, dari katalog). */
+.jn-terkunci { overflow: hidden; }
+.jn-layar { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--busa); }
+.jn-layar[open] { display: flex; flex-direction: column; }
+.jn-layar-bilah { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #fff; }
+.jn-layar-bilah .jn-tombol { min-height: 44px; }
+.jn-layar .jn-hp { width: 100%; flex: 1; min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
+.jn-layar .jn-hp-layar { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.jn-layar .jn-hp-layar iframe { width: 100%; height: 100%; transform: none; }
+@media (min-width: 900px) and (min-height: 600px) {
+  .jn-layar { background: var(--laut); }
+  .jn-layar-bilah { width: min(100%, 460px); margin: 14px auto 10px; border-radius: 16px; }
+  .jn-layar .jn-hp { --hp: min(420px, (100dvh - 110px) * .478); width: var(--hp); flex: none; margin: auto; padding: calc(var(--hp) * .03); border-radius: calc(var(--hp) * .14); }
+  .jn-layar .jn-hp-layar { height: auto; aspect-ratio: 375/780; border-radius: calc(var(--hp) * .112); }
+  .jn-layar .jn-hp-layar iframe { width: 375px; height: 780px; transform: scale(var(--skala, 1)); }
+}
+@media (prefers-reduced-motion: reduce) { .jn *, .jn *::before, .jn *::after { animation: none !important; transition: none !important; } }
