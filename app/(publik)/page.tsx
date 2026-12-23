@@ -56,6 +56,15 @@ const TEMPLATE: Kartu[] = [
     ciri: ['Foto duotone', 'Gelang festival', 'Setlist tulisan tangan'],
   },
   {
+    kode: 'cat-air',
+    nama: 'Cat Air',
+    deskripsi: 'Undangan datang sebagai sketsa pensil. Tamu mengusap layar seperti kuas sampai bunga, foto, dan nama kalian berwarna.',
+    gambar: '/preview/cat-air.png',
+    demo: '/demo/cat-air',
+    orientasi: 'Portrait',
+    ciri: ['Tamu melukis sampul', 'Bunga cat air', 'RSVP per sesi'],
+  },
+  {
     kode: 'surat-cinta',
     nama: 'Surat Cinta',
     deskripsi: 'Amplop dengan segel lilin yang dibuka menjadi lembaran surat. Krem, burgundy, dan emas.',

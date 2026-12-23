@@ -1,5 +1,5 @@
 /* Tema Cat Air: kertas krem, sapuan pastel (persik, sage, biru muda), bunga di pojok.
-   Semua ornamen SVG/CSS inline (lihat cat-air/hias.tsx), font sistem, tanpa aset eksternal. */
+   Font, pembuka, dan bunga sampul ada di cat-air/pintu.css; ilustrasi di /cat-air/. */
 
 .ca-akar {
   --ca-kertas: #fdf8f1;
@@ -7,15 +7,16 @@
   --ca-persik: #eaa592;
   --ca-persik-muda: #f7dcd0;
   --ca-sage: #8fa57f;
+  --ca-sage-tua: #587046;
   --ca-sage-muda: #dfe8d3;
   --ca-biru-muda: #dbe7ee;
   --ca-tinta: #4a3d38;
   --ca-tinta-2: #75655e;
-  --ca-aksen: #b8705c;
+  --ca-aksen: #a65a46;
   --ca-garis: #ead9cb;
   min-height: 100dvh;
   color: var(--ca-tinta);
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  font-family: 'CA Alegreya', system-ui, sans-serif;
   overflow-x: hidden;
   /* Latar: noda cat lebar yang saling tumpang di atas kertas. */
   background-color: var(--ca-krem);
@@ -32,8 +33,7 @@
 
 .ca-akar main { display: flex; flex-direction: column; gap: clamp(28px, 6vh, 56px); padding: 0 16px clamp(28px, 6vh, 56px); }
 .ca-bagian { width: 100%; max-width: 560px; margin: 0 auto; scroll-margin-top: 16px; }
-.ca-bagian-cover { max-width: none; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-.ca-bagian-cover .ca-cover { width: 100%; max-width: 560px; margin: 0 auto; }
+.ca-bagian-cover { width: auto; max-width: none; margin: 0 -16px; }
 
 /* Bagian muncul pelan saat masuk layar (hanya di peramban yang mendukung). */
 @supports (animation-timeline: view()) {
@@ -49,16 +49,18 @@
 .ca-rangkai { position: absolute; width: clamp(110px, 30vw, 160px); height: auto; pointer-events: none; z-index: 0; }
 .ca-rangkai-a { top: -14px; left: -14px; }
 .ca-rangkai-b { bottom: -14px; right: -14px; rotate: 180deg; width: clamp(90px, 24vw, 130px); }
-.ca-rangkai-cover-a { top: -16px; left: -16px; width: clamp(150px, 42vw, 230px); }
-.ca-rangkai-cover-b { bottom: -16px; right: -16px; width: clamp(150px, 42vw, 230px); rotate: 180deg; }
-.ca-pembatas { display: block; margin: 8px auto; color: var(--ca-sage); }
+.ca-pembatas { display: block; width: 170px; height: auto; margin: 8px auto; }
 
 /* ---------- sampul ---------- */
 
-.ca-cover { position: relative; text-align: center; padding: 56px 0; }
-.ca-cover > :not(.ca-rangkai) { position: relative; z-index: 1; }
+.ca-cover {
+  position: relative; overflow: hidden; min-height: 100svh; padding: min(32vw, 33svh) 24px min(26vw, 15svh); text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ca-kertas);
+}
+@media (min-aspect-ratio: 104 / 100) { .ca-cover { padding-top: 10svh; } }
+.ca-cover > :not(.ca-sisi) { position: relative; z-index: 1; }
 .ca-eyebrow { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ca-aksen); margin-bottom: 14px; }
-.ca-bingkai { position: relative; width: min(210px, 52vw, 32vh); margin: 0 auto; }
+.ca-bingkai { position: relative; width: min(210px, 50vw, 28svh); margin: 0 auto; }
 .ca-noda {
   position: absolute; inset: -14% -18%; z-index: -1;
   background:
@@ -76,13 +78,13 @@
 }
 .ca-lengkung-besar { width: 100%; margin: 0; }
 .ca-lengkung img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ca-monogram, .ca-inisial { font-style: italic; color: var(--ca-aksen); font-size: 44px; }
+.ca-monogram, .ca-inisial { font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; color: var(--ca-aksen); font-size: 44px; }
 .ca-monogram { font-size: 52px; letter-spacing: 0.04em; }
-.ca-nama { font-size: clamp(32px, 7.5vw, 54px); font-weight: 400; font-style: italic; line-height: 1.05; margin: 18px 0 8px; color: var(--ca-tinta); }
+.ca-nama { font-size: clamp(32px, 7.5vw, 54px); font-weight: 400; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; line-height: 1.05; margin: 18px 0 8px; color: var(--ca-tinta); }
 .ca-dan { display: block; font-size: 0.5em; color: var(--ca-persik); margin: 4px 0; }
 .ca-tanggal { font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ca-tinta-2); margin: 0; }
 .ca-kepada { font-size: 12px; line-height: 1.8; color: var(--ca-tinta-2); margin: 0; letter-spacing: 0.06em; }
-.ca-kepada strong { display: block; font-size: 19px; color: var(--ca-tinta); letter-spacing: 0.02em; font-weight: 600; }
+.ca-kepada strong { display: block; max-width: min(56vw, 320px); margin: 2px auto; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; font-size: 19px; color: var(--ca-tinta); letter-spacing: 0.02em; font-weight: 600; }
 .ca-kepada em { display: inline-block; font-style: normal; margin-top: 4px; color: var(--ca-aksen); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ---------- kartu ---------- */
@@ -104,18 +106,18 @@
 .ca-kartu-isi { position: relative; z-index: 1; }
 
 .ca-kepala { text-align: center; margin-bottom: 16px; }
-.ca-judul { font-size: clamp(24px, 4vw, 32px); font-weight: 400; font-style: italic; margin: 0; color: var(--ca-aksen); }
+.ca-judul { font-size: clamp(24px, 4vw, 32px); font-weight: 400; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; margin: 0; color: var(--ca-aksen); }
 .ca-sub { font-size: 13px; color: var(--ca-tinta-2); margin: 0 auto; line-height: 1.7; max-width: 44ch; }
-.ca-label { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ca-sage); font-weight: 600; }
+.ca-label { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ca-sage-tua); font-weight: 600; }
 .ca-teks { font-size: 14px; line-height: 1.75; color: var(--ca-tinta-2); margin: 4px 0 0; white-space: pre-wrap; }
 .ca-tengah { text-align: center; }
 
-.ca-kutipan { margin: 0 auto 18px; max-width: 46ch; text-align: center; font-style: italic; font-size: 14px; line-height: 1.75; color: var(--ca-tinta-2); }
-.ca-kutipan cite { display: block; margin-top: 4px; font-style: normal; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ca-sage); }
+.ca-kutipan { margin: 0 auto 18px; max-width: 46ch; text-align: center; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.75; color: var(--ca-tinta-2); }
+.ca-kutipan cite { display: block; margin-top: 4px; font-style: normal; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ca-sage-tua); }
 
 .ca-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: center; }
 .ca-dua .ca-teks { font-size: 12.5px; }
-.ca-nama-kecil { font-size: 21px; font-style: italic; color: var(--ca-tinta); }
+.ca-nama-kecil { font-size: 21px; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; color: var(--ca-tinta); }
 .ca-ig { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ca-aksen); text-decoration: none; border-bottom: 1px solid var(--ca-persik-muda); min-height: 24px; }
 @media (max-width: 520px) { .ca-dua { gap: 10px; } .ca-nama-kecil { font-size: 17px; } }
 .ca-turut { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--ca-garis); text-align: center; }
@@ -124,7 +126,7 @@
 .ca-acara { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .ca-acara-item { text-align: center; border-radius: 16px; padding: 16px 12px; background: rgba(255, 255, 255, 0.65); border: 1px solid var(--ca-garis); }
 .ca-acara-waktu { font-size: 17px; margin: 6px 0 2px; color: var(--ca-tinta); }
-.ca-hadir { color: var(--ca-sage); }
+.ca-hadir { color: var(--ca-sage-tua); }
 .ca-absen { color: var(--ca-aksen); }
 .ca-tombol-baris { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 .ca-tombol {
@@ -139,7 +141,7 @@
 .ca-catatan { margin-top: 14px; text-align: center; }
 
 /* hitung mundur (komponen bersama memakai kelas bp-*) */
-.ca-akar .bp-ket { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ca-sage); margin: 0; text-align: center; }
+.ca-akar .bp-ket { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ca-sage-tua); margin: 0; text-align: center; }
 .ca-akar .bp-hitung { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 360px; margin: 10px auto 0; }
 .ca-akar .bp-hitung-sel { border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; padding: 16px 4px 12px; text-align: center; background: rgba(234, 165, 146, 0.2); }
 .ca-akar .bp-hitung-sel:nth-child(2) { background: rgba(143, 165, 127, 0.22); }
@@ -155,8 +157,8 @@
   content: ''; position: absolute; left: -32px; top: 3px; width: 14px; height: 14px;
   border-radius: 60% 40% 55% 45%; background: var(--ca-persik-muda); border: 2px solid var(--ca-persik);
 }
-.ca-kisah-tahun { font-size: 11px; letter-spacing: 0.16em; color: var(--ca-sage); font-weight: 600; }
-.ca-kisah-judul { font-size: 18px; font-style: italic; color: var(--ca-tinta); }
+.ca-kisah-tahun { font-size: 11px; letter-spacing: 0.16em; color: var(--ca-sage-tua); font-weight: 600; }
+.ca-kisah-judul { font-size: 18px; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; color: var(--ca-tinta); }
 
 /* galeri */
 .ca-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -190,18 +192,9 @@
 .ca-ucapan { display: grid; gap: 10px; max-height: 36vh; overflow-y: auto; padding-right: 4px; }
 .ca-ucapan-item { border-bottom: 1px dashed var(--ca-garis); padding-bottom: 9px; }
 .ca-ucapan-kepala { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--ca-tinta); }
-.ca-penutup { text-align: center; font-style: italic; font-size: 14px; color: var(--ca-tinta-2); margin: 16px 0 0; }
-.ca-salam { text-align: center; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ca-sage); margin: 12px 0 0; font-weight: 600; }
-
-/* ---------- gerak halus ---------- */
-
-@keyframes ca-muncul { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes ca-mekar { from { opacity: 0; scale: 0.85; } to { opacity: 1; scale: 1; } }
-.ca-cover > :not(.ca-rangkai) { animation: ca-muncul 0.9s ease both; }
-.ca-cover > :nth-child(4) { animation-delay: 0.15s; }
-.ca-cover > :nth-child(n + 5) { animation-delay: 0.35s; }
-.ca-cover .ca-rangkai { animation: ca-mekar 1.2s ease both; }
+.ca-penutup { text-align: center; font-family: 'CA Rosarivo', Georgia, serif; font-style: italic; font-size: 14px; color: var(--ca-tinta-2); margin: 16px 0 0; }
+.ca-salam { text-align: center; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ca-sage-tua); margin: 12px 0 0; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ca-cover > *, .ca-cover .ca-rangkai, .ca-bagian { animation: none !important; }
+  .ca-bagian { animation: none !important; }
 }

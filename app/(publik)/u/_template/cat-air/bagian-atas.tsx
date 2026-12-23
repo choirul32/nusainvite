@@ -1,6 +1,6 @@
 import type { UndanganProps } from '../../../../../lib/undangan-props.ts';
 import { teksNomorMeja } from '../layar';
-import { Pembatas, Kepala, Kartu, Rangkai } from './hias';
+import { BungaSampul, Pembatas, Kepala, Kartu } from './hias';
 
 function Inisial({ nama }: { nama: string }) {
   return <span className="ca-inisial" aria-hidden>{(nama || '·').trim().charAt(0)}</span>;
@@ -12,12 +12,11 @@ export function Cover({ p }: { p: UndanganProps }) {
   const n2 = p.acara.nama2 || 'Mempelai';
   return (
     <div className="ca-cover">
-      <Rangkai className="ca-rangkai-cover-a" />
-      <Rangkai className="ca-rangkai-cover-b" />
+      <BungaSampul />
       <div className="ca-eyebrow">{p.acara.tagline || 'Undangan Pernikahan'}</div>
       <div className="ca-bingkai">
         <span className="ca-noda" aria-hidden />
-        <div className="ca-lengkung ca-lengkung-besar">
+        <div className="ca-lengkung ca-lengkung-besar" data-pensil="lengkung">
           {p.acara.fotoSampul ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={p.tautan.foto('sampul')} alt={`${n1} dan ${n2}`} />
@@ -26,7 +25,7 @@ export function Cover({ p }: { p: UndanganProps }) {
           )}
         </div>
       </div>
-      <h1 className="ca-nama">
+      <h1 className="ca-nama" data-pensil="tulisan">
         {n1}
         <span className="ca-dan">&amp;</span>
         {n2}

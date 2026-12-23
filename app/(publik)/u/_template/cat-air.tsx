@@ -6,13 +6,15 @@ import { daftarkanTemplate, type EntriTemplate } from './index';
 import { DefCatAir, Kepala, Kartu } from './cat-air/hias';
 import { Cover, Mempelai, Acara, Kisah } from './cat-air/bagian-atas';
 import { Galeri, Amplop, Rsvp, Ucapan } from './cat-air/bagian-bawah';
+import Kerangka from './cat-air/kerangka';
 import './cat-air.css';
+import './cat-air/pintu.css';
 
 /* Template 7: Cat Air.
 
-   Kertas krem dengan sapuan cat air pastel (persik, sage, biru muda) dan rangkaian bunga
-   di pojok kartu. Gayanya mengikuti tema "watercolor" yang laris di pasar undangan digital,
-   tetapi semua ornamen digambar sendiri (SVG + filter turbulensi), tanpa berkas gambar.
+   Kertas krem dengan sapuan cat air pastel (persik, sage, biru muda) dan rangkaian bunga.
+   Pembukanya kertas bersketsa pensil yang dilukis tamu dengan usapan jari sampai sampul berwarna
+   (cat-air/pintu.tsx). Ilustrasi bunga ada di /cat-air/.
 
    Bagian disusun ke bawah (gulir), bukan layar geser. Perilaku lain (bagian kosong
    disembunyikan, form RSVP/ucapan) sama dengan
@@ -47,9 +49,12 @@ export default function TemplateCatAir(props: UndanganProps) {
     .filter((b) => b.isi !== null);
 
   return (
-    <div className="ca-akar">
+    <Kerangka
+      tamu={props.tamu?.nama ?? 'Tamu Undangan'}
+      musik={props.tautan.musik}
+      langsung={props.statusRsvp ? 'rsvp' : props.statusUcapan ? 'ucapan' : null}
+    >
       <DefCatAir />
-      {props.tautan.musik ? <audio src={props.tautan.musik} autoPlay loop preload="none" style={{ display: 'none' }} /> : null}
       <main aria-label={`Undangan ${props.acara.nama1} & ${props.acara.nama2}`}>
         {bagian.map((b) => (
           <section key={b.kunci} id={b.kunci} aria-label={b.nama} className={`ca-bagian ca-bagian-${b.kunci}`}>
@@ -60,7 +65,7 @@ export default function TemplateCatAir(props: UndanganProps) {
       <footer className="ca-kaki">
         Nusainvite · <Link href="/privasi">Kebijakan privasi</Link>
       </footer>
-    </div>
+    </Kerangka>
   );
 }
 

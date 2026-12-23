@@ -1,5 +1,6 @@
 import type { UndanganProps } from '../../../../../lib/undangan-props.ts';
 import { Kepala, Kartu } from './hias';
+import Form from './form';
 import Salin from './salin';
 
 export function Galeri({ p }: { p: UndanganProps }) {
@@ -65,15 +66,15 @@ export function Rsvp({ p }: { p: UndanganProps }) {
         </p>
       ) : null}
 
-      {!p.bisaRsvp || !aksi ? (
+      {!(p.bisaRsvp && aksi) && !p.pratinjau ? (
         <p className="ca-teks ca-tengah">
           {p.tamu
             ? 'Batas perubahan jawaban sudah lewat. Hubungi tuan rumah untuk perubahan.'
             : 'Konfirmasi hanya bisa dikirim lewat tautan pribadi yang dikirim tuan rumah.'}
         </p>
       ) : (
-        <form action={aksi.aksi} method="post">
-          <input type="hidden" name="token" value={aksi.kunci} />
+        <Form aksi={aksi?.aksi ?? null}>
+          <input type="hidden" name="token" value={aksi?.kunci ?? ''} />
           {p.sesi.map((s) => (
             <fieldset key={s.id} className="ca-fieldset">
               <legend className="ca-label">{s.nama}</legend>
@@ -91,7 +92,7 @@ export function Rsvp({ p }: { p: UndanganProps }) {
             </fieldset>
           ))}
           <button type="submit" className="ca-tombol ca-tombol-utama">Kirim jawaban</button>
-        </form>
+        </Form>
       )}
 
       {p.tamu?.qrUrl ? (
@@ -120,9 +121,9 @@ export function Ucapan({ p }: { p: UndanganProps }) {
         </p>
       ) : null}
 
-      {aksi && p.tamu ? (
-        <form action={aksi.aksi} method="post" className="ca-form-ucapan">
-          <input type="hidden" name="token" value={aksi.kunci} />
+      {(aksi || p.pratinjau) && p.tamu ? (
+        <Form aksi={aksi?.aksi ?? null} kelas="ca-form-ucapan">
+          <input type="hidden" name="token" value={aksi?.kunci ?? ''} />
           {p.tautan.slug ? <input type="hidden" name="slug" value={p.tautan.slug} /> : null}
           <label htmlFor="pesan-ucapan" className="ca-label">Ucapan Anda</label>
           <textarea
@@ -138,7 +139,7 @@ export function Ucapan({ p }: { p: UndanganProps }) {
             <button type="submit" className="ca-tombol ca-tombol-utama ca-tombol-pas">Kirim ucapan</button>
             <span className="ca-sebagai">Sebagai {p.tamu.nama}</span>
           </div>
-        </form>
+        </Form>
       ) : (
         <p className="ca-teks ca-tengah">Ucapan hanya bisa dikirim lewat tautan pribadi yang dikirim tuan rumah.</p>
       )}

@@ -1,6 +1,5 @@
-/* Ornamen tema Cat Air. Semua digambar di sini (SVG), tanpa berkas gambar.
-   Filter "basah" (turbulensi + geser) dipasang sekali lewat <DefCatAir/> di akar,
-   lalu dirujuk lewat id oleh noda cat dan rangkaian bunga. */
+/* Ornamen tema Cat Air: ilustrasi bunga di /cat-air/ dan filter "basah" (turbulensi + geser)
+   yang dipasang sekali lewat <DefCatAir/> lalu dirujuk oleh noda cat di CSS. */
 
 export function DefCatAir() {
   return (
@@ -11,64 +10,27 @@ export function DefCatAir() {
           <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d" />
           <feGaussianBlur in="d" stdDeviation="1.4" />
         </filter>
-        <filter id="ca-tepi" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
       </defs>
     </svg>
   );
 }
 
-/* Satu kuntum: lima kelopak elips mengelilingi putik. */
-function Kuntum({ x, y, r, warna, putar = 0 }: { x: number; y: number; r: number; warna: string; putar?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${putar})`}>
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={a} cx="0" cy={-r * 0.55} rx={r * 0.42} ry={r * 0.6} fill={warna} opacity="0.78" transform={`rotate(${a})`} />
-      ))}
-      <circle r={r * 0.2} fill="#e9b872" />
-    </g>
-  );
+/* Bunga sampul, atas dan bawah. data-sketsa dibaca pembuka untuk menggambar versi pensilnya. */
+export function BungaSampul() {
+  return (['atas', 'bawah'] as const).flatMap((letak) => (['kiri', 'kanan'] as const).map((sisi) => (
+    <span key={letak + sisi} className={`ca-sisi ca-sisi-${letak}`} data-sisi={sisi} data-sketsa={`/cat-air/${letak}-sketsa.webp`} aria-hidden />
+  )));
 }
 
-function Daun({ d, warna }: { d: string; warna: string }) {
-  return <path d={d} fill={warna} opacity="0.7" />;
-}
-
-/* Rangkaian bunga sudut (viewBox 160×160, menghadap kanan-bawah). Diputar lewat CSS
-   untuk pojok lain, jadi satu gambar cukup. */
+/* Rangkaian bunga sudut kiri atas; diputar lewat CSS untuk pojok lain. */
 export function Rangkai({ className }: { className: string }) {
-  return (
-    <svg className={`ca-rangkai ${className}`} viewBox="0 0 160 160" aria-hidden focusable="false">
-      <g filter="url(#ca-basah)">
-        {/* Noda dijaga di dalam viewBox supaya tepi filter tidak terpotong jadi kotak. */}
-        <circle cx="44" cy="44" r="30" fill="#f6d6c8" opacity="0.55" />
-        <circle cx="80" cy="34" r="20" fill="#dfe8d3" opacity="0.6" />
-      </g>
-      <g filter="url(#ca-tepi)">
-        <Daun d="M20 30C50 40 80 70 110 120C80 100 50 80 20 30Z" warna="#9db08c" />
-        <Daun d="M30 18C70 14 110 26 150 50C110 46 70 40 30 18Z" warna="#b7c6a3" />
-        <Daun d="M16 40C14 80 26 110 48 150C40 110 30 80 16 40Z" warna="#8fa57f" />
-        <Kuntum x={38} y={36} r={22} warna="#eaa592" putar={10} />
-        <Kuntum x={72} y={30} r={14} warna="#f2c2b0" putar={40} />
-        <Kuntum x={30} y={74} r={13} warna="#f0b9a6" putar={-20} />
-        <Kuntum x={96} y={60} r={9} warna="#e7c6d6" />
-      </g>
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={`ca-rangkai ${className}`} src="/cat-air/pojok.webp" alt="" width={460} height={464} loading="lazy" />;
 }
 
-/* Pembatas: sapuan kuas tipis dengan daun kecil di tengah. */
 export function Pembatas() {
-  return (
-    <svg className="ca-pembatas" width="160" height="24" viewBox="0 0 160 24" aria-hidden focusable="false">
-      <path d="M4 13C40 8 60 16 72 12M88 12C100 16 120 8 156 13" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-      <path d="M80 4C86 8 86 16 80 20C74 16 74 8 80 4Z" fill="currentColor" opacity="0.75" />
-      <circle cx="70" cy="12" r="1.8" fill="currentColor" />
-      <circle cx="90" cy="12" r="1.8" fill="currentColor" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="ca-pembatas" src="/cat-air/ranting.webp" alt="" width={520} height={89} />;
 }
 
 export function Kepala({ judul, sub }: { judul: string; sub?: string }) {

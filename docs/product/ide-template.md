@@ -10,10 +10,10 @@ demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar ti
 NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali grill konsep:
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
-3. `cat-air`: isi dipertahankan, **tambah pembuka khas** (mis. sapuan kuas melukis bunga dan nama).
+3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
 4. **Port ke produksi**: `poster-tur`, `galeri-seni`, `sampul-majalah`, `taman-sari` (kini hanya demo di `public/`,
    tampil di beranda tetapi belum bisa dipesan).
-5. Belum diputuskan: `popup-jawa`, `rapor-cinta`, `cat-air` siap produksi tetapi tidak ada di beranda.
+5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
 
 NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
 gaya maskapai retro 60-an "Love Airlines", tetap mendatar, maksimal 7 layar geser. Menggantikan desain Biru Senja untuk
@@ -28,10 +28,12 @@ NEXT `surat-cinta` (port 2026-12-18, `app/(publik)/u/_template/surat-cinta/`, mi
 Sisa: uji POST RSVP/ucapan sukses ke Supabase, gyro iOS di perangkat asli, pembaca layar;
 musik belum merunduk saat efek suara (demo punya ducking).
 
-NEXT `cat-air` (2026-12-22, `app/(publik)/u/_template/cat-air.tsx` + `cat-air/`, demo `/demo/cat-air`):
-ornamen SVG + filter turbulensi, tanpa berkas gambar; bagian disusun ke bawah (gulir).
-Sudah dicek di 360px (bunga pojok tidak lagi menimpa teks). Sisa: jalankan migrasi 0025
-di produksi **setelah** kode ter-deploy; cek dengan foto sampul/mempelai/galeri asli.
+NEXT `cat-air` (pembuka baru 2026-12-23, `app/(publik)/u/_template/cat-air.tsx` + `cat-air/`, demo `/demo/cat-air`):
+kertas bersketsa pensil menutup sampul asli; tamu mengusap layar sampai 40% terusap, lalu sisanya terisi sendiri (atau tombol
+"Lukiskan untuk saya"). Sketsa digambar di kanvas dari letak elemen `data-sketsa`/`data-pensil`. Bunga = ilustrasi AI (Astrocade)
+di `public/cat-air/`, musik mulai di sentuhan pertama, pembuka dilewati saat kembali dari kirim RSVP/ucapan.
+Diuji headless 320, 360, 1280 px (sentuhan, nama panjang, tanpa foto, undangan umum, reduced-motion).
+Sisa: migrasi 0033 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran usapan, suara, RSVP bertoken).
 
 ## 1. Ide template
 
