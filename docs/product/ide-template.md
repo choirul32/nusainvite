@@ -79,7 +79,7 @@ NEXT:
   demo `/demo/bunga`, migrasi `0031_bunga_merangkai_buket.sql`. Letak tangkai dan pita ada di `rangkai.ts`, dipakai tampilan dan PNG unduhan.
 - Diuji headless 320, 360, 1280 px: nama panjang, tanpa foto, undangan umum, RSVP pratinjau, unduhan PNG, reduced-motion.
 
-NEXT: [ ] jalankan migrasi 0031 setelah deploy, [ ] uji RSVP bertoken ke Supabase dan simpan gambar di Android/iPhone, [x] kartu `bunga` di beranda (2026-12-23).
+NEXT: [x] migrasi 0031 (otomatis saat deploy, 2026-12-23), [ ] uji RSVP bertoken ke Supabase dan simpan gambar di Android/iPhone, [x] kartu `bunga` di beranda (2026-12-23).
 
 ### `popup-jawa` — port dibuat (2026-12-22)
 
