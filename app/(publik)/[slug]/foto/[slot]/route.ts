@@ -14,7 +14,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
 
   const saya = decodeURIComponent(slot || '');
   const indeks = Number(saya);
-  const namaSlot = { sampul: 'fotoSampul', m1: 'fotoMempelai1', m2: 'fotoMempelai2', qris: 'qrisPath' } as const;
+  const namaSlot = { sampul: 'fotoSampul', m1: 'fotoMempelai1', m2: 'fotoMempelai2', p1: 'potongMempelai1', p2: 'potongMempelai2', qris: 'qrisPath' } as const;
   const dikenal = Object.hasOwn(namaSlot, saya);
   if (!dikenal && (!Number.isInteger(indeks) || indeks < 0)) return new Response('', { status: 404 });
 

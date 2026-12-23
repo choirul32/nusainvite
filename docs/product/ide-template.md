@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`, `galeri-seni`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`, `galeri-seni`, `sampul-majalah`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -11,9 +11,8 @@ NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
 3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
-4. **Port ke produksi**: ✅ `taman-sari`, `poster-tur`, dan `galeri-seni` 2026-12-23 (lihat NEXT di bawah). Berikutnya `sampul-majalah`
-   (kini hanya demo di `public/`, tampil di beranda tetapi belum bisa dipesan). `sampul-majalah` butuh foto tanpa latar,
-   jadi perlu keputusan dulu: fitur hapus latar atau ubah desain sampul.
+4. **Port ke produksi**: ✅ `taman-sari`, `poster-tur`, `galeri-seni`, dan `sampul-majalah` 2026-12-23 (lihat NEXT di bawah). Semua template di
+   beranda kini bisa dipesan.
 5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
 
 NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
@@ -57,6 +56,17 @@ lampu per karya, dinding hijau/merah/biru tua, tanpa foto = lukisan bunga berini
 disembunyikan/dihapus bersama ucapannya di tab Ucapan dasbor. Paspor, pemandu audio, sertifikat, favorit, dan mode malam dibuang.
 Diuji headless 320, 360, 390, 844x390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, reduced-motion).
 Sisa: migrasi 0036 (otomatis saat deploy); cek di HP Android dan iPhone (senter, suara, kamera, lukisan dan RSVP bertoken).
+
+NEXT `sampul-majalah` (konsep baru + port 2026-12-23, `app/(publik)/u/_template/sampul-majalah.tsx` + `sampul-majalah/`, demo `/demo/sampul-majalah`):
+hasil grill: majalah terbungkus plastik (tarik pita sobek), biru kobalt, halaman dibalik ke samping dengan lipatan kertas (isi panjang
+digulir di dalam halaman), tamu jadi sampul (tidak diunggah), teka-teki silang dari data undangan, surat utama dipilih otomatis.
+**Foto tanpa latar**: slot baru `p1`/`p2` (`potong_mempelai1/2` di config), dibuat di dasbor tab Mempelai (`PotongLatar.tsx`) dengan
+MODNet di Web Worker (`public/potong/`, CSP WebAssembly hanya di folder itu). Mengganti foto mempelai membuang potongannya. Tanpa dua
+potongan, sampul memakai foto biasa, lalu inisial. Slot ini bisa dipakai template lain (mis. stiker `surat-cinta`).
+Diuji headless 320, 360, 390, 844x390, 1280 px (sentuhan, nama panjang, 3 acara, tanpa foto, undangan umum, reduced-motion) dan alat
+potong di build produksi dengan unggahan tiruan.
+Sisa: migrasi 0037 (otomatis saat deploy); simpan foto tanpa latar ke storage sungguhan; cek di HP Android dan iPhone (balik halaman,
+suara, papan ketik TTS, RSVP dan ucapan bertoken).
 
 ## 1. Ide template
 

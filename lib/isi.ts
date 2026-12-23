@@ -8,9 +8,9 @@ export type HasilIsi =
   | { ok: true; set: Record<string, unknown>; hapus: string[]; dibuang: string[] }
   | { ok: false; alasan: string };
 
-/* Foto tunggal: sampul, satu foto per mempelai, dan QRIS amplop digital.
+/* Foto tunggal: sampul, satu foto per mempelai, potongan tanpa latarnya (p1/p2), dan QRIS amplop digital.
    Kunci config -> slot di URL (/{slug}/to/{token}/foto/<slot>). */
-export const SLOT_FOTO = { sampul: 'foto_sampul', m1: 'foto_mempelai1', m2: 'foto_mempelai2', qris: 'qris_path' } as const;
+export const SLOT_FOTO = { sampul: 'foto_sampul', m1: 'foto_mempelai1', m2: 'foto_mempelai2', p1: 'potong_mempelai1', p2: 'potong_mempelai2', qris: 'qris_path' } as const;
 export type SlotFoto = keyof typeof SLOT_FOTO;
 export const DAFTAR_SLOT = Object.keys(SLOT_FOTO) as SlotFoto[];
 export type FotoTunggal = { lama: Partial<Record<SlotFoto, string>>; baru: Partial<Record<SlotFoto, string>> };
@@ -171,6 +171,13 @@ export function rakitIsi(
       hapus.push(kunci);
       if (lama) dibuang.push(lama);
     }
+  }
+
+  /* Potongan tanpa latar dibuat dari foto mempelai; begitu fotonya diganti atau dihapus, potongan lama ikut dibuang. */
+  for (const [foto, potong] of [['m1', 'p1'], ['m2', 'p2']] as const) {
+    const lama = tunggal.lama[potong];
+    if (!lama || tunggal.baru[potong] || hapus.includes(SLOT_FOTO[potong])) continue;
+    if (tunggal.baru[foto] || hapus.includes(SLOT_FOTO[foto])) { hapus.push(SLOT_FOTO[potong]); dibuang.push(lama); }
   }
 
   return { ok: true, set, hapus, dibuang };

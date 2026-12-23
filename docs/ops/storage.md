@@ -32,7 +32,7 @@ Bucket ini tidak menyimpan bukti transfer. Bukti transfer adalah berkas Telegram
 
 ## Foto undangan
 
-Foto galeri (maks 6), sampul, dan satu foto per mempelai memakai pola path yang sama (`<project_id>/0/<uuid>.<jpg\|png\|webp>`), maksimal 3,5 MB, jenis dicek dari isi berkas. Dashboard mengecilkan foto di browser dulu (sampul 1200 px, mempelai 800 px, galeri 1600 px). Dialirkan lewat `/u/<token>/foto/<indeks\|sampul\|m1\|m2>` (tamu) dan `/api/foto?n=…` (pratinjau draft). Penyapuan objek yatim berlaku seperti musik.
+Foto galeri (maks 6), sampul, dan satu foto per mempelai memakai pola path yang sama (`<project_id>/0/<uuid>.<jpg\|png\|webp>`), maksimal 3,5 MB, jenis dicek dari isi berkas. Dashboard mengecilkan foto di browser dulu (sampul 1200 px, mempelai 800 px, galeri 1600 px). Dialirkan lewat `/u/<token>/foto/<indeks\|sampul\|m1\|m2>` (tamu) dan `/api/foto?n=…` (pratinjau draft). Penyapuan objek yatim berlaku seperti musik. Potongan tanpa latar mempelai (`p1`, `p2`) memakai aturan yang sama dan ikut dibuang saat foto mempelainya diganti.
 
 ## Struktur path
 

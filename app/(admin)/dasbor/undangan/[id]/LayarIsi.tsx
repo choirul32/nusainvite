@@ -49,7 +49,7 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
           id={projectId}
           draft={draft}
           galeriLama={draft.galeri ?? []}
-          fotoTunggal={{ sampul: draft.foto_sampul || '', m1: draft.foto_mempelai1 || '', m2: draft.foto_mempelai2 || '' }}
+          fotoTunggal={{ sampul: draft.foto_sampul || '', m1: draft.foto_mempelai1 || '', m2: draft.foto_mempelai2 || '', p1: draft.potong_mempelai1 || '', p2: draft.potong_mempelai2 || '' }}
         />
       );
     case 'acara':

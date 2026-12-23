@@ -2,6 +2,7 @@ import type { KonfigurasiAcara } from '@/lib/acara';
 import { simpanMempelai, simpanDetailAcara } from './aksi';
 import { FormSimpan } from '../../_ui/klien';
 import FotoMempelai from './FotoMempelai';
+import PotongLatar from './PotongLatar';
 import { INPUT, TEXTAREA, LABEL, FORM, GRID2, Kotak, Judul } from './ui';
 import { teks, nilaiMempelai } from './format';
 
@@ -14,7 +15,7 @@ export default function TabMempelai({
 }: {
   id: number;
   draft: KonfigurasiAcara;
-  fotoTunggal: { sampul: string; m1: string; m2: string };
+  fotoTunggal: { sampul: string; m1: string; m2: string; p1: string; p2: string };
   galeriLama: string[];
 }) {
   const m1 = nilaiMempelai(draft, 1);
@@ -168,6 +169,7 @@ export default function TabMempelai({
       </Kotak>
 
       <FotoMempelai id={id} fotoTunggal={fotoTunggal} jumlahGaleri={galeriLama.length} />
+      <PotongLatar id={id} foto={fotoTunggal} />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { pathBerkasSah } from './unggah.ts';
 /* Berkas storage (musik, foto tunggal termasuk QRIS, dan galeri) yang dipakai sebuah konfigurasi. */
 const berkasDipakai = (k?: KonfigurasiAcara | null): Set<string> =>
   new Set(
-    [k?.musik_path, k?.foto_sampul, k?.foto_mempelai1, k?.foto_mempelai2, k?.qris_path, ...(k?.galeri ?? [])]
+    [k?.musik_path, k?.foto_sampul, k?.foto_mempelai1, k?.foto_mempelai2, k?.potong_mempelai1, k?.potong_mempelai2, k?.qris_path, ...(k?.galeri ?? [])]
       .filter(pathBerkasSah),
   );
 

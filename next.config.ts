@@ -34,7 +34,8 @@ export default function configFase(phase: string): NextConfig {
         { source: '/galeri-seni/index.html', destination: '/demo/galeri-seni', permanent: false },
         { source: '/peta-petualangan', destination: '/peta-petualangan/index.html', permanent: false },
         { source: '/diorama-kertas', destination: '/diorama-kertas/index.html', permanent: false },
-        { source: '/sampul-majalah', destination: '/sampul-majalah/index.html', permanent: false },
+        { source: '/sampul-majalah', destination: '/demo/sampul-majalah', permanent: false },
+        { source: '/sampul-majalah/index.html', destination: '/demo/sampul-majalah', permanent: false },
         { source: '/pagelaran-wayang', destination: '/pagelaran-wayang/index.html', permanent: false },
         { source: '/taman-sari', destination: '/taman-sari/index.html', permanent: false },
         { source: '/rapor-cinta', destination: '/rapor-cinta/index.html', permanent: false },
@@ -68,6 +69,12 @@ export default function configFase(phase: string): NextConfig {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
           { key: 'Content-Security-Policy', value: csp("'none'") },
+        ] },
+        /* Web Worker alat hapus latar di dasbor. Worker memakai CSP berkasnya sendiri, jadi izin
+           WebAssembly cukup di folder ini. Harus SETELAH /:path*. */
+        { source: '/potong/:path*', headers: [
+          { key: 'Content-Security-Policy', value: csp("'none'").replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") },
+          { key: 'Cache-Control', value: 'public, max-age=604800' },
         ] },
         /* Pratinjau draf admin dimuat di iframe editor dashboard (situs sendiri saja).
            Harus SETELAH /:path*: kunci kepala yang sama, entri terakhir yang berlaku. */

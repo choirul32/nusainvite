@@ -14,7 +14,7 @@ export type KonfigurasiAcara = {
   turut?: string[]; kisah?: { tahun: string; judul: string; teks: string }[];
   rekening?: { bank: string; nomor: string; atasNama: string };
   galeri?: string[]; galeri_keterangan?: string[]; tema?: string;
-  foto_sampul?: string; foto_mempelai1?: string; foto_mempelai2?: string; qris_path?: string;
+  foto_sampul?: string; foto_mempelai1?: string; foto_mempelai2?: string; potong_mempelai1?: string; potong_mempelai2?: string; qris_path?: string;
 };
 export type Acara = {
   projectId: number;

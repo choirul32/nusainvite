@@ -34,6 +34,9 @@ export type Acara = {
   fotoSampul: string;
   fotoMempelai1: string;
   fotoMempelai2: string;
+  /** Foto mempelai tanpa latar (template Sampul Majalah); '' bila belum dibuat. */
+  potongMempelai1: string;
+  potongMempelai2: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;
   kadoAlamat: string;
   qrisPath: string;
@@ -94,6 +97,8 @@ export function susunAcara(konfig: Record<string, unknown>): Acara {
     fotoSampul: String(konfig.foto_sampul || ''),
     fotoMempelai1: String(konfig.foto_mempelai1 || ''),
     fotoMempelai2: String(konfig.foto_mempelai2 || ''),
+    potongMempelai1: String(konfig.potong_mempelai1 || ''),
+    potongMempelai2: String(konfig.potong_mempelai2 || ''),
     rekening: konfig.rekening && typeof konfig.rekening === 'object' ? {
       bank: String((konfig.rekening as Record<string, unknown>).bank || ''),
       nomor: String((konfig.rekening as Record<string, unknown>).nomor || ''),

@@ -103,11 +103,11 @@ const TEMPLATE: Kartu[] = [
   {
     kode: 'sampul-majalah',
     nama: 'Sampul Majalah',
-    deskripsi: 'Nama mempelai setebal judul majalah, sebagian tertutup foto mereka. Sampul dibalik, lalu kisah cinta tampil sebagai wawancara.',
+    deskripsi: 'Majalah datang terbungkus plastik. Tamu menyobeknya, membalik halaman demi halaman, lalu membuat sampul atas namanya sendiri.',
     gambar: '/preview/sampul-majalah.png',
-    demo: '/sampul-majalah',
+    demo: '/demo/sampul-majalah',
     orientasi: 'Portrait',
-    ciri: ['Judul di belakang foto', 'Sampul dibalik', 'RSVP per sesi'],
+    ciri: ['Plastik yang disobek', 'Halaman dibalik', 'Tamu jadi sampul'],
   },
   {
     kode: 'pagelaran-wayang',

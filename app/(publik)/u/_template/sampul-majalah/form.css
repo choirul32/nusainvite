@@ -1,0 +1,62 @@
+/* Kartu langganan (RSVP), surat pembaca, teka-teki silang, sampul tamu, tanda kasih. */
+.mj-kartu { margin: 32px -6px 0; padding: 24px 20px 26px; background: #fff; color: var(--tinta); outline: 2px dashed #fff; outline-offset: 7px; }
+.mj-form { display: grid; gap: 22px; }
+.mj-form .mj-tombol, .mj-form .mj-tautan { justify-self: start; }
+.mj-akar legend, .mj-isian { font-weight: 600; }
+.mj-isian :is(textarea, select) { display: block; width: 100%; min-height: 50px; margin-top: 4px; padding: 11px 2px; border: 0; border-bottom: 2px solid var(--tinta); border-radius: 0; background: transparent; color: var(--tinta); font: 400 17px/1.45 'MJ Instrument', system-ui, sans-serif; }
+.mj-isian textarea { min-height: 104px; resize: vertical; }
+.mj-tulis { padding: 20px; background: #e4eaff; }
+.mj-pilih { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.mj-pilih label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 18px 0 14px; border: 2px solid var(--tinta); cursor: pointer; }
+.mj-pilih label:has(:checked) { background: var(--biru); border-color: var(--biru); color: #fff; }
+.mj-pilih label:has(:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.mj-pilih input { width: 19px; height: 19px; margin: 0; accent-color: #fff; }
+.mj-akar .mj-pilih input:focus-visible { outline: none; }
+.mj-akar :is(.mj-galat, .mj-status) { font-weight: 600; }
+.mj-galat { color: #a51d2d; }
+.mj-acara .mj-galat { color: #ffd0d0; }
+.mj-akar :is(.mj-galat, .mj-status):empty { display: none; }
+.mj-aksi + .mj-status, .mj-kado + .mj-status { margin-top: 16px; }
+.mj-bukti { display: grid; gap: 10px; }
+.mj-akar .mj-bukti { outline: none; }
+.mj-bukti h3 { font-size: clamp(34px, 10cqw, 50px); }
+.mj-bukti h3.mj-panjang { font-size: 28px; }
+.mj-bukti figure { margin: 10px 0; }
+.mj-bukti img { display: block; }
+.mj-bukti figcaption { margin-top: 8px; font-size: 15px; }
+.mj-bukti .mj-aksi { margin-top: 8px; }
+.mj-cap { justify-self: start; margin: 6px 0; padding: 5px 16px 7px; border: 3px solid var(--biru); color: var(--biru); font: 400 28px/1.1 'MJ Abril', Georgia, serif; transform: rotate(-4deg); animation: mj-cap .3s cubic-bezier(.2, .8, .3, 1.2) both; }
+@keyframes mj-cap { from { opacity: 0; transform: rotate(-12deg) scale(1.7); } }
+
+.mj-kisi { display: grid; grid-template-columns: repeat(var(--kolom), minmax(0, 1fr)); grid-template-rows: repeat(var(--baris), minmax(0, 1fr)); width: min(100%, calc(var(--kolom) * 44px)); aspect-ratio: var(--kolom) / var(--baris); margin: 24px 0 14px; }
+.mj-kisi label { position: relative; margin: 0 -1px -1px 0; border: 1.5px solid var(--tinta); background: #fff; }
+.mj-kisi small { position: absolute; top: 1px; left: 3px; font-size: 10px; line-height: 1.1; pointer-events: none; }
+.mj-kisi input { display: block; width: 100%; height: 100%; padding: 5px 0 0; border: 0; border-radius: 0; background: none; text-align: center; text-transform: uppercase; font: 600 18px/1 'MJ Instrument', system-ui, sans-serif; caret-color: var(--biru); }
+.mj-akar .mj-kisi input:focus { outline: 3px solid var(--biru); outline-offset: -3px; }
+.mj-kisi input::selection { background: none; }
+.mj-kisi .mj-aktif { background: #d3dcff; }
+.mj-kisi .mj-benar { background: var(--biru); color: #fff; }
+.mj-akar .mj-kisi .mj-benar input:focus { outline-color: var(--tinta); }
+.mj-petunjuk { display: grid; gap: 24px; margin-top: 22px; }
+.mj-petunjuk button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 46px; padding: 9px 8px; border: 0; background: none; text-align: left; line-height: 1.4; cursor: pointer; }
+.mj-petunjuk button b { min-width: 1.2em; }
+.mj-petunjuk button[aria-pressed='true'] { background: #d3dcff; }
+.mj-petunjuk .mj-beres span { text-decoration: line-through; }
+
+.mj-hasil { max-width: 420px; margin-top: 24px; }
+.mj-hasil img { display: block; width: 100%; height: auto; box-shadow: 0 12px 26px -6px #1a245a80; }
+.mj-contoh { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: min(100%, 290px); aspect-ratio: 3 / 4; margin-top: 24px; padding: 18px 12px; background: radial-gradient(circle at 50% 40%, #4f70ff, var(--biru) 65%); color: #fff; text-align: center; box-shadow: 0 12px 26px -6px #1a245a80; container-type: inline-size; }
+.mj-contoh b { font: 400 var(--u)/.95 'MJ Abril', Georgia, serif; }
+.mj-contoh b span { display: block; white-space: nowrap; }
+.mj-contoh svg { width: 46%; fill: #4060ee; }
+.mj-contoh + .mj-aksi { margin-top: 20px; }
+.mj-centang { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 10px; cursor: pointer; }
+.mj-centang input { width: 22px; height: 22px; margin: 0; accent-color: var(--biru); }
+.mj-berkas { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mj-tombol:has(.mj-berkas:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.mj-kado { display: grid; gap: 28px; margin-top: 28px; }
+.mj-kado article { min-width: 0; padding-top: 14px; border-top: 3px solid; }
+.mj-kado img { display: block; width: min(100%, 240px); margin-top: 10px; background: #fff; }
+.mj-no { margin-top: 6px; font: 400 30px/1.2 'MJ Abril', Georgia, serif; overflow-wrap: anywhere; }
+.mj-kado .mj-tombol { margin-top: 14px; }

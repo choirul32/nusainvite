@@ -1,0 +1,63 @@
+/* Sampul depan dan plastik pembungkusnya. Ukuran memakai cqw/cqh dari .mj-buku. */
+.mj-sampul { --b: max(24cqh, 182px); --t: min(58cqh, 108cqw, 100cqh - var(--b) - 130px); position: relative; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 36%, #4f70ff, var(--biru) 62%); color: #fff; }
+.mj-edisi { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 12px; padding: 16px 5cqw 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.mj-sampul h1 { font-size: 1px; line-height: 0; }
+.mj-nama { position: absolute; left: 0; right: 0; font: 400 var(--u)/.8 'MJ Abril', Georgia, serif; text-align: center; white-space: nowrap; }
+.mj-nama > span { display: block; padding-bottom: .1em; }
+/* Kaki huruf nama pertama jatuh di sekitar dahi. */
+.mj-satu { z-index: 1; bottom: calc(var(--b) + var(--t) - var(--u) * .42); font-size: min(var(--u), 22cqh); }
+.mj-dua { z-index: 4; bottom: calc(var(--b) - 6px); font-size: min(var(--u), 17cqh); text-shadow: 0 0 34px #142cb0; }
+.mj-orang { position: absolute; z-index: 2; inset: auto 0 var(--b); height: var(--t); -webkit-mask-image: linear-gradient(#000 62%, transparent 97%); mask-image: linear-gradient(#000 62%, transparent 97%); }
+.mj-orang img { position: absolute; bottom: 0; width: 72cqw; height: 100%; object-fit: contain; object-position: 50% 0; filter: grayscale(1) contrast(1.08); }
+.mj-orang img:first-child { right: -17cqw; }
+.mj-orang img:last-child { left: -13cqw; }
+.mj-alamat { position: absolute; z-index: 5; left: 5cqw; bottom: 2.6cqh; max-width: 45cqw; padding: 10px 14px 12px; background: #fff; color: var(--tinta); transform: rotate(-1.6deg); box-shadow: 0 5px 12px #0a154f73; font-size: 14px; line-height: 1.35; }
+.mj-alamat b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 17px; }
+.mj-alamat .mj-kode { max-width: 100%; height: 20px; margin-top: 7px; }
+.mj-akar .mj-buka { position: absolute; z-index: 5; right: 5cqw; bottom: 3.4cqh; padding-inline: 20px; transition: transform .15s, opacity .4s .5s; }
+/* Selama plastik utuh, hanya pita yang bisa dipakai. */
+.mj-kertas[inert] .mj-buka { opacity: 0; }
+
+.mj-latar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.06); }
+.mj-polos:has(> .mj-latar)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#1f3fd8f2, #1f3fd800 36%, #1f3fd800 50%, #1f3fd8f2 80%); pointer-events: none; }
+.mj-polos .mj-satu { bottom: auto; top: 58px; }
+.mj-inisial { position: absolute; inset: 0; color: #4767f5; font: 400 74cqw/.8 'MJ Abril', Georgia, serif; }
+.mj-inisial span { position: absolute; }
+.mj-inisial span:first-child { left: 2cqw; top: 25cqh; }
+.mj-inisial span:last-child { right: 2cqw; top: 41cqh; color: #3654e6; }
+
+/* HP mendatar: nama di kiri, foto di kanan. */
+@container (max-height: 420px) {
+  .mj-sampul { --b: 0px; --t: 88cqh; }
+  .mj-nama { right: 46cqw; font-size: min(var(--u), 21cqh); }
+  .mj-sampul :is(.mj-satu, .mj-dua) { bottom: auto; top: 42px; }
+  .mj-sampul .mj-dua { top: calc(42px + 21cqh); }
+  .mj-orang { left: 50cqw; }
+  .mj-orang img { width: 30cqw; }
+  .mj-orang img:first-child { right: -3cqw; }
+  .mj-orang img:last-child { left: -1cqw; }
+  .mj-alamat { max-width: 40cqw; padding-block: 6px; }
+  .mj-alamat b { -webkit-line-clamp: 1; }
+  .mj-buku .mj-segel { --garis: 98px; }
+}
+
+/* Plastik: dua lembar film dengan garis sobek di antaranya. --s = seberapa jauh pita sudah ditarik (0..1). */
+.mj-segel { --s: 0; --pita: 48px; --garis: 122px; position: absolute; inset: 0; z-index: 6; overflow: hidden; }
+.mj-film { position: absolute; left: 0; right: 0; overflow: hidden; transition: transform .8s cubic-bezier(.5, 0, .8, .6), opacity .3s .5s; }
+.mj-film i { position: absolute; left: 0; right: 0; height: 100cqh; background: url(/sampul-majalah/plastik.webp) center / 100% 100%; }
+.mj-film-atas { top: 0; bottom: calc(var(--garis) + var(--pita)); transform-origin: 100% 100%; }
+.mj-film-atas i { top: 0; }
+.mj-film-bawah { bottom: 0; height: var(--garis); transform-origin: 100% 0; }
+.mj-film-bawah i { bottom: 0; }
+.mj-lepas .mj-film-atas { transform: translate(8%, -104%) rotate(-7deg); opacity: 0; }
+.mj-lepas .mj-film-bawah { transform: translate(6%, 130%) rotate(8deg); opacity: 0; }
+.mj-akar .mj-pita { position: absolute; left: 0; bottom: var(--garis); width: 100%; height: var(--pita); padding: 0; border: 0; background: none; color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mj-akar .mj-pita:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.mj-pita-badan { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#2b2f40, var(--tinta) 30%, #1c2030 82%, #373c50); clip-path: inset(0 0 0 calc(var(--s) * 100%)); font-size: 17px; font-weight: 600; }
+.mj-pita-badan::before, .mj-pita-badan::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: repeating-linear-gradient(90deg, #fff 0 7px, transparent 7px 13px); opacity: .75; }
+.mj-pita-badan::before { top: 4px; }
+.mj-pita-badan::after { bottom: 4px; }
+.mj-pita-badan i { width: 34px; height: 12px; background: currentColor; clip-path: polygon(0 42%, 72% 42%, 60% 0, 72% 0, 100% 50%, 72% 100%, 60% 100%, 72% 58%, 0 58%); animation: mj-ajak 1.5s ease-in-out infinite; }
+.mj-gulung { position: absolute; top: -4px; bottom: -4px; left: calc(var(--s) * 100%); width: 30px; margin-left: -10px; border-radius: 9px / 50%; background: linear-gradient(90deg, #0a0c14, #4d546e 34%, #171a28 62%, #05060b); box-shadow: 5px 0 12px #0008; }
+.mj-lepas .mj-gulung { opacity: 0; transform: translateX(60px); transition: opacity .2s, transform .3s; }
+@keyframes mj-ajak { 50% { transform: translateX(9px); } }
