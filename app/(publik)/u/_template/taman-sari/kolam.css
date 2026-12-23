@@ -1,0 +1,37 @@
+/* Adegan kolam: menempel di layar selama 480svh. Posisi teks dan kanvas diatur panggung.ts. */
+.ts-taman { height: 480svh; }
+.ts-kolam { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: size; background: linear-gradient(#134a5c, #e9a27c 58%, #0d4452 60%, #062530); }
+.ts-kolam > * { position: absolute; }
+.ts-kolam canvas { inset: 0; width: 100%; height: 100%; }
+.ts-lilin { touch-action: pan-y; cursor: pointer; }
+.ts-teks { left: 0; right: 0; padding: 0 22px; text-align: center; opacity: 0; visibility: hidden; text-shadow: 0 1px 14px #062530cc; pointer-events: none; }
+.ts-teks > * { max-width: 34rem; margin-inline: auto; }
+.ts-teks :is(a, button) { pointer-events: auto; text-shadow: none; }
+.ts-akar .ts-teks .ts-aksi { margin-top: clamp(12px, 2.2cqh, 22px); }
+.ts-nama { top: 7cqh; }
+.ts-nama > * { transition: opacity 1s .9s; }
+.ts-terkunci .ts-nama > * { opacity: 0; }
+.ts-nama h1 { font-size: min(19cqw, 12cqh, 155cqw / var(--kata)); line-height: .92; }
+.ts-nama h1.ts-panjang { font-size: min(13cqw, 7.4cqh, 155cqw / var(--kata)); line-height: .98; }
+.ts-nama h1 span { display: block; }
+.ts-jadwal { top: 6cqh; }
+.ts-teks h2 { font-size: clamp(32px, min(12.5cqw, 8cqh), 78px); }
+.ts-jam { display: flex; justify-content: center; gap: clamp(18px, 7cqw, 76px); margin: clamp(12px, 2.4cqh, 24px) auto clamp(8px, 1.6cqh, 16px); }
+.ts-jam > div { flex: 0 1 auto; min-width: 0; font-size: clamp(14px, 4cqw, 17px); line-height: 1.35; }
+.ts-jam b { display: block; white-space: nowrap; font: 400 clamp(32px, min(12cqw, 7cqh), 66px)/1.05 'TS Bellefair', serif; }
+.ts-jam.ts-tiga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 2px 10px; }
+.ts-jam.ts-tiga > div { font-size: clamp(13px, 3.8cqw, 16px); display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.ts-jam.ts-tiga b { font-size: clamp(28px, min(9cqw, 6cqh), 56px); }
+.ts-doa { top: 9cqh; }
+.ts-doa p { margin-top: 8px; }
+.ts-pesan { left: 50%; top: 0; z-index: 3; width: min(290px, 78cqw); max-height: 60cqh; margin-left: calc(min(290px, 78cqw) / -2); padding: 14px 18px; border-radius: 14px; overflow: auto; background: var(--gading); color: var(--tinta); font-size: 16px; line-height: 1.45; opacity: 0; visibility: hidden; transition: opacity .25s; }
+.ts-pesan.ts-ada { opacity: 1; visibility: visible; }
+.ts-pesan :is(p, b) { overflow-wrap: anywhere; }
+.ts-pesan b { display: block; margin-top: 4px; }
+.ts-isyarat { left: 0; right: 0; bottom: 3.4cqh; text-align: center; font-weight: 700; text-shadow: 0 1px 10px #062530; pointer-events: none; animation: ts-turun 1.6s infinite alternate ease-in-out; }
+@keyframes ts-turun { to { transform: translateY(7px); } }
+@container (max-width: 350px) { .ts-akar .ts-teks .ts-tombol { padding-inline: 14px; } }
+@container (min-aspect-ratio: 1/1) {
+  .ts-nama h1, .ts-nama h1.ts-panjang { max-width: none; font-size: min(11cqw, 16cqh, 155cqw / var(--kata)); }
+  .ts-nama h1 span { display: inline; }
+}

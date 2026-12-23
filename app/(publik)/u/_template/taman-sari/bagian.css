@@ -1,0 +1,61 @@
+/* Bagian setelah kolam. */
+.ts-lanjut { position: relative; z-index: 5; background: var(--malam); }
+.ts-ruang { padding: clamp(64px, 9vw, 116px) max(5vw, 20px); }
+.ts-ruang > div { max-width: 1100px; margin: auto; }
+.ts-ruang h2 { font-size: clamp(42px, 7.4vw, 78px); }
+.ts-terang { background: var(--gading); color: var(--tinta); }
+.ts-tegel { height: 72px; background: url(/taman-sari/tegel.svg) center / 72px 72px repeat-x; }
+.ts-pengantar { margin-top: 14px; max-width: 54ch; }
+.ts-kutipan { margin: 26px 0 30px; max-width: 34ch; }
+.ts-kutipan p { font: 400 clamp(25px, 3.6vw, 34px)/1.25 'TS Bellefair', serif; color: var(--lilin); }
+.ts-kutipan cite { display: block; margin-top: 10px; font-style: normal; }
+.ts-duo { display: grid; gap: 56px; margin-top: 40px; }
+.ts-duo article { text-align: center; min-width: 0; }
+.ts-duo svg { display: block; width: min(100%, 380px); margin: auto; overflow: hidden; }
+.ts-bingkai { fill: none; stroke: #f3d3ab; }
+.ts-inisial { fill: var(--gading); font: 400 190px 'TS Bellefair', serif; }
+.ts-duo h3 { font-size: clamp(34px, 4.6vw, 46px); margin: 22px 0 8px; }
+.ts-duo p { max-width: 30ch; margin: auto; }
+.ts-duo a { display: inline-flex; align-items: center; min-height: 46px; color: var(--lilin); font-weight: 700; text-underline-offset: 5px; }
+
+/* Hitung mundur memakai komponen bersama (kelas bp-). */
+.ts-akar .bp-ket { margin: 14px 0 0 !important; text-align: left !important; }
+.ts-akar .bp-hitung { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 44px; text-align: center; }
+.ts-akar .bp-hitung-angka { color: var(--bata); font: 400 clamp(46px, 13vw, 116px)/1 'TS Bellefair', serif; }
+.ts-akar .bp-hitung-label { text-transform: lowercase; }
+.ts-sesi { display: grid; gap: 28px; margin: 28px 0; }
+.ts-sesi li { padding-top: 20px; border-top: 1.5px solid #2c172060; }
+.ts-sesi h3, .ts-catatan h3 { font-size: 36px; margin-bottom: 8px; }
+.ts-sesi p + p { margin-top: 6px; }
+.ts-catatan { display: grid; gap: 28px; margin-top: 48px; }
+.ts-catatan p { max-width: 54ch; }
+.ts-catatan p + p { margin-top: 8px; }
+
+.ts-kisah { display: grid; gap: 34px; margin-top: 38px; }
+.ts-kisah b { display: block; color: var(--lilin); font: 400 clamp(64px, 9vw, 96px)/.9 'TS Bellefair', serif; }
+.ts-kisah b.ts-panjang { font-size: clamp(34px, 4vw, 46px); line-height: 1; }
+.ts-kisah h3 { font-size: 32px; margin: 8px 0; }
+
+.ts-bata { background: linear-gradient(#b4573f, #8f3f33); }
+.ts-geser { display: flex; gap: 16px; margin: 32px calc(50% - 50vw) 14px; padding: 4px max(5vw, 20px, 50vw - 550px) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ts-geser button { flex: none; width: min(74vw, 330px); aspect-ratio: 3/4; padding: 0; border: 0; border-radius: 200px 200px 0 0; overflow: hidden; background: #5d2c28; scroll-snap-align: center; cursor: pointer; }
+.ts-geser img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ts-besar { width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; background: var(--malam); color: var(--gading); }
+.ts-besar-isi { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; height: 100%; padding: 16px; }
+.ts-besar figure { display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+.ts-besar img { max-width: 100%; max-height: 76svh; }
+
+.ts-tutup { padding-bottom: 0; overflow: hidden; text-align: center; background: linear-gradient(#0b3647, #1d6272 38%, #c97868 74%, #f2a983); }
+.ts-tutup h2 { font-size: clamp(28px, min(13vw, 150vw / var(--kata)), 92px); margin-bottom: 18px; }
+.ts-tutup p { max-width: 46ch; margin-inline: auto; }
+.ts-turut { margin-top: 34px; }
+.ts-turut h3 { font-size: 30px; margin-bottom: 10px; }
+.ts-tutup .ts-aksi { margin-top: 28px; }
+.ts-istana { display: block; width: max(100vw, 1200px); max-width: none; height: auto; margin: 30px 0 0 50%; transform: translateX(-50%); }
+.ts-kaki { padding: 24px 20px calc(80px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; background: #0d4452; }
+@media (min-width: 760px) {
+  .ts-duo { grid-template-columns: 1fr 1fr; }
+  .ts-sesi { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .ts-catatan { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .ts-kisah { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 44px; }
+}

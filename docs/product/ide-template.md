@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
@@ -11,8 +11,9 @@ NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali
 1. ✅ `bunga`: desain ulang "Merangkai Buket" selesai 2026-12-23 (lihat bagian `bunga` di bawah).
 2. ✅ `jawa`: desain ulang "Prosesi Jawa" selesai 2026-12-23 (lihat bagian `jawa` di bawah).
 3. ✅ `cat-air`: pembuka "tamu melukis" selesai 2026-12-23 (lihat NEXT `cat-air` di bawah).
-4. **Port ke produksi**: `poster-tur`, `galeri-seni`, `sampul-majalah`, `taman-sari` (kini hanya demo di `public/`,
-   tampil di beranda tetapi belum bisa dipesan).
+4. **Port ke produksi**: ✅ `taman-sari` 2026-12-23 (lihat NEXT di bawah). Berikutnya `poster-tur`, `galeri-seni`, `sampul-majalah`
+   (kini hanya demo di `public/`, tampil di beranda tetapi belum bisa dipesan). `sampul-majalah` butuh foto tanpa latar,
+   jadi perlu keputusan dulu: fitur hapus latar atau ubah desain sampul.
 5. Belum diputuskan: `popup-jawa`, `rapor-cinta` siap produksi tetapi tidak ada di beranda.
 
 NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
@@ -34,6 +35,12 @@ kertas bersketsa pensil menutup sampul asli; tamu mengusap layar sampai 40% teru
 di `public/cat-air/`, musik mulai di sentuhan pertama, pembuka dilewati saat kembali dari kirim RSVP/ucapan.
 Diuji headless 320, 360, 1280 px (sentuhan, nama panjang, tanpa foto, undangan umum, reduced-motion).
 Sisa: migrasi 0033 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran usapan, suara, RSVP bertoken).
+
+NEXT `taman-sari` (port + poles 2026-12-23, `app/(publik)/u/_template/taman-sari.tsx` + `taman-sari/`, demo `/demo/taman-sari`):
+konsep sama dengan demo mandiri `public/taman-sari/`. Ucapan tamu = lilin (12 terbaru, sisanya di "Baca semua doa"); lilin hiasan
+mengisi kolam selama doa masih sedikit. Tanpa WebGL kolam digambar di kanvas 2D; resolusi turun sendiri di bawah 30 bingkai/detik.
+Diuji headless 320, 360, 390, 1280 px (nama panjang, 3 acara, tanpa foto, undangan umum, tanpa WebGL, reduced-motion).
+Sisa: migrasi 0034 (otomatis saat deploy); cek di HP Android dan iPhone (kelancaran air, suara, RSVP dan doa bertoken ke Supabase).
 
 ## 1. Ide template
 

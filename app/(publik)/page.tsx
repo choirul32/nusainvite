@@ -123,7 +123,7 @@ const TEMPLATE: Kartu[] = [
     nama: 'Taman Sari',
     deskripsi: 'Masuk lewat gapura ke kolam keraton saat senja. Setiap doa tamu menjadi lilin yang mengapung di air.',
     gambar: '/preview/taman-sari.png',
-    demo: '/taman-sari',
+    demo: '/demo/taman-sari',
     orientasi: 'Portrait',
     ciri: ['Pantulan air', 'Lilin doa', 'Senja ke malam'],
   },

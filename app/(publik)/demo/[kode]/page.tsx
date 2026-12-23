@@ -12,10 +12,10 @@ import '@/app/(publik)/u/_template/daftar';
    template sudah punya tampilan cadangan yang rapi bila foto belum diunggah. Tanpa tamu,
    form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun.
 
-   Boarding Pass, Bunga, Prosesi Jawa, dan Cat Air memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
+   Boarding Pass, Bunga, Prosesi Jawa, Cat Air, dan Taman Sari memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
    hasil RSVP (cap, pita buket, dawet) bisa dicoba tanpa mengirim data. */
 
-const PAKAI_TAMU = new Set(['boarding-pass', 'bunga', 'jawa', 'cat-air']);
+const PAKAI_TAMU = new Set(['boarding-pass', 'bunga', 'jawa', 'cat-air', 'taman-sari']);
 
 type Params = { params: Promise<{ kode: string }> };
 

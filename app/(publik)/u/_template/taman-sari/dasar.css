@@ -1,0 +1,61 @@
+/* Template Taman Sari: font, palet, tombol, dialog. Semua gaya di bawah akar .ts-akar.
+   overflow-x memakai clip, bukan hidden, supaya kolam tetap bisa position: sticky. */
+@font-face { font-family: 'TS Bellefair'; font-display: swap; src: url(/taman-sari/font/bellefair-400.woff2) format('woff2'); }
+@font-face { font-family: 'TS Mulish'; font-weight: 300 800; font-display: swap; src: url(/taman-sari/font/mulish.woff2) format('woff2'); }
+.ts-akar {
+  --malam: #062530; --gading: #fff1d8; --lilin: #ffc766; --tinta: #2c1720; --kolam: #0d5a68; --bata: #9c4a3c;
+  position: relative; isolation: isolate; min-height: 100svh; overflow-x: clip; text-align: left;
+  background: var(--malam); color: var(--gading); font: 500 17px/1.55 'TS Mulish', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.ts-akar.ts-terkunci { height: 100svh; overflow: hidden; }
+.ts-akar *, .ts-akar *::before, .ts-akar *::after { box-sizing: border-box; }
+.ts-akar :where(h1,h2,h3,p,ul,ol,figure,blockquote,fieldset) { margin: 0; padding: 0; }
+.ts-akar :where(ul,ol) { list-style: none; }
+.ts-akar :where(fieldset) { border: 0; min-width: 0; }
+.ts-akar :where(h1,h2,h3) { font: 400 1em/1 'TS Bellefair', Georgia, serif; overflow-wrap: break-word; text-wrap: balance; }
+.ts-akar :where(p,li,b) { overflow-wrap: break-word; }
+.ts-akar :where(button,select,textarea) { font: inherit; color: inherit; }
+.ts-akar :where(a) { color: inherit; }
+.ts-akar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.ts-akar .ts-tombol {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 24px;
+  border: 1.5px solid transparent; border-radius: 99px; background: var(--lilin); color: var(--tinta);
+  font: 700 16px/1.2 'TS Mulish', system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer;
+}
+.ts-akar .ts-tombol:active { transform: scale(.97); }
+.ts-akar .ts-tombol:disabled { opacity: .6; cursor: default; }
+.ts-akar .ts-gelap { background: var(--tinta); color: var(--gading); }
+.ts-akar .ts-tipis { background: #062530b0; color: var(--gading); border-color: #fff1d899; }
+.ts-akar .ts-garis { background: none; color: inherit; border-color: currentColor; }
+.ts-aksi { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.ts-aksi.ts-kiri { justify-content: flex-start; }
+.ts-tautan { min-height: 46px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+.ts-suara { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; width: 48px; height: 48px; padding: 11px; border: 1.5px solid #fff1d899; border-radius: 50%; background: #062530d0; color: var(--gading); cursor: pointer; }
+.ts-suara svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.ts-gapura { position: fixed; inset: 0; z-index: 10; overflow: hidden; color: var(--tinta); }
+.ts-gapura > svg { position: absolute; left: 50%; bottom: 0; height: max(100svh, 600px); width: auto; transform-origin: 50% 60%; transform: translateX(-50%); overflow: visible; transition: transform 2.7s cubic-bezier(.65,0,.35,1), opacity .7s 2s; }
+.ts-gapura.ts-masuk { pointer-events: none; }
+.ts-gapura.ts-masuk > svg { transform: translateX(-50%) scale(7); opacity: 0; }
+.ts-gapura > div { position: absolute; left: 0; right: 0; padding: 0 24px; text-align: center; transition: opacity .5s; }
+.ts-gapura.ts-masuk > div { opacity: 0; }
+.ts-kepada { top: 4.5svh; }
+.ts-kepada:has(.ts-panjang) { top: 1.6svh; line-height: 1.3; }
+.ts-kepada h2 { margin-top: 2px; font-size: clamp(24px, min(11vw, 7svh, 150vw / var(--kata)), 64px); }
+.ts-kepada .ts-panjang { font-size: clamp(19px, min(7vw, 3.2svh, 150vw / var(--kata)), 44px); }
+.ts-pintu { bottom: max(22px, 3.2svh); }
+
+.ts-dialog { width: min(100%, 520px); max-width: 100%; max-height: 88svh; margin: auto auto 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; overflow: auto; background: var(--gading); color: var(--tinta); }
+.ts-dialog::backdrop { background: #021319b8; }
+.ts-dialog-isi { display: grid; gap: 18px; padding: 28px 24px 30px; }
+.ts-dialog-isi h2 { font-size: 42px; }
+.ts-dialog-kepala { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -28px -24px 0; padding: 20px 24px 14px; background: var(--gading); }
+.ts-dialog-kepala h2 { font-size: clamp(30px, 9vw, 42px); }
+.ts-dialog-isi .ts-aksi { justify-content: flex-start; }
+.ts-dialog-isi li { padding: 14px 0; border-top: 1px solid #2c172030; overflow-wrap: anywhere; }
+@media (min-width: 620px) { .ts-dialog { margin: auto; border-radius: 22px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ts-akar *, .ts-akar *::before, .ts-akar *::after { animation: none !important; transition: none !important; }
+}
