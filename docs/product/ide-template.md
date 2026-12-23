@@ -7,6 +7,14 @@ Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 
+NEXT audit template (keputusan user 2026-12-23), satu template per sesi, diawali grill konsep:
+1. `bunga`: kerusakan HP sudah dibetulkan (kartu terpotong, hitung mundur tanpa gaya); **desain ulang** konsepnya.
+2. `jawa`: **desain ulang**; harus jelas beda dari `popup-jawa` dan `pagelaran-wayang`. 5 dari 8 layar hampir kosong.
+3. `cat-air`: isi dipertahankan, **tambah pembuka khas** (mis. sapuan kuas melukis bunga dan nama).
+4. **Port ke produksi**: `poster-tur`, `galeri-seni`, `sampul-majalah`, `taman-sari` (kini hanya demo di `public/`,
+   tampil di beranda tetapi belum bisa dipesan).
+5. Belum diputuskan: `popup-jawa`, `rapor-cinta`, `cat-air` siap produksi tetapi tidak ada di beranda.
+
 NEXT `boarding-pass` (desain ulang 2026-12-23, `app/(publik)/u/_template/boarding-pass/`, demo `/demo/boarding-pass`):
 gaya maskapai retro 60-an "Love Airlines", tetap mendatar, maksimal 7 layar geser. Menggantikan desain Biru Senja untuk
 semua undangan, termasuk kode lama `biru`. Ukuran memakai em dari `.lv-layar`, jadi isi panjang dikecilkan `korsel.tsx`.

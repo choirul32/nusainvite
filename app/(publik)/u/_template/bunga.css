@@ -11,7 +11,7 @@
   --bg-terakota: #a9563f;
   --bg-hijau: #4a6b4f;
   --bg-aksen: #c98d6b;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg-krem);
@@ -20,13 +20,15 @@
   overflow: hidden;
 }
 
+.bg-akar *, .bg-akar *::before, .bg-akar *::after { box-sizing: border-box; }
+
 .bg-akar .bp-geser { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .bg-akar .bp-rel { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; min-height: 0; }
 .bg-akar .bp-rel::-webkit-scrollbar { display: none; }
 .bg-akar .bp-layar {
   min-width: 100%; flex: 0 0 100%; height: 100%;
   scroll-snap-align: start; scroll-snap-stop: always;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: safe center;
   padding: clamp(14px, 3vh, 30px) clamp(16px, 4vw, 60px); box-sizing: border-box; overflow-y: auto;
 }
 .bg-akar .bp-layar > * { max-width: 800px; width: 100%; margin: 0 auto; }
@@ -38,8 +40,8 @@
   font-size: 18px; line-height: 1;
 }
 .bg-akar .bp-panah:disabled { opacity: 0.3; cursor: default; }
-.bg-akar .bp-titik { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.bg-akar .bp-titik-btn { width: 30px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; padding: 0; }
+.bg-akar .bp-titik { display: flex; gap: 0; justify-content: center; min-width: 0; }
+.bg-akar .bp-titik-btn { width: 28px; flex: 0 1 28px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; padding: 0; }
 .bg-akar .bp-titik-btn::after {
   content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   width: 6px; height: 6px; border-radius: 999px; background: var(--bg-garis); transition: background 0.2s;
@@ -81,6 +83,13 @@
 .bg-kepada { font-size: 12px; line-height: 1.9; color: var(--bg-tinta-2); margin: 8px 0 0; }
 .bg-kepada strong { display: block; font-size: 17px; color: var(--bg-tinta); letter-spacing: 0.02em; }
 .bg-kepada em { display: inline-block; font-style: normal; margin-top: 4px; color: var(--bg-terakota); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* hitung mundur (komponen bersama memakai kelas bp-*) */
+.bg-akar .bp-ket { font-size: 12px; color: var(--bg-tinta-2); }
+.bg-akar .bp-hitung { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
+.bg-akar .bp-hitung-sel { border: 1px solid var(--bg-garis); border-radius: 4px; padding: 14px 4px 10px; text-align: center; }
+.bg-akar .bp-hitung-angka { font-size: clamp(24px, 7vw, 34px); color: var(--bg-terakota); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.bg-akar .bp-hitung-label { font-size: 10px; letter-spacing: 0.08em; color: var(--bg-tinta-2); margin-top: 4px; }
 
 /* ---------- kartu isi ---------- */
 
