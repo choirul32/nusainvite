@@ -17,3 +17,7 @@ marketing/sumber-template/*.zip
 
 # Kandidat gambar template (puluhan MB, hanya disimpan lokal)
 marketing/sumber-template/*/kandidat/
+
+# konfigurasi agen lokal
+.mcp.json
+.commandcode/
