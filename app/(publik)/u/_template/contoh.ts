@@ -9,6 +9,9 @@ import { susunProps, type TautanProps, type UndanganProps } from '../../../../li
 const ISO_DEPAN = () => new Date(Date.now() + 45 * 86_400_000).toISOString();
 const ISO_DEPAN_2 = () => new Date(Date.now() + 45 * 86_400_000 + 9 * 3_600_000).toISOString();
 
+/* Lagu semua demo publik (/demo/<kode> dan undangan mandiri di public/). Pratinjau dasbor tetap tanpa lagu. */
+export const MUSIK_DEMO = '/musik/demo.mp3';
+
 export const tautanContoh: TautanProps = {
   slug: 'contoh',
   musik: null,

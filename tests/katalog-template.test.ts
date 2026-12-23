@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { daftarTemplate } from '../lib/pesanan.ts';
+import { TEMPLATE } from '../app/(publik)/katalog.ts';
 
 /* Fase 2.3: katalog template harus sejalan dengan komponen yang benar-benar ada.
    Migrasi 0013 mendaftarkan biru + bunga; migrasi 0020 memensiunkan biru karena
@@ -22,6 +23,14 @@ test('katalog berisi template yang komponennya ada', async () => {
   for (const k of kode) {
     const ada = fs.existsSync(new URL(`../app/(publik)/u/_template/${k}.tsx`, import.meta.url));
     assert.ok(ada, `komponen template ${k} tidak ditemukan`);
+  }
+});
+
+test('beranda memuat semua template aktif, lengkap dengan gambar preview', async () => {
+  const kode = (await daftarTemplate(db)).map((t) => t.kode).sort();
+  assert.deepEqual(TEMPLATE.map((t) => t.kode).sort(), kode);
+  for (const t of TEMPLATE) {
+    assert.ok(fs.existsSync(new URL(`../public${t.gambar}`, import.meta.url)), `gambar ${t.gambar} tidak ditemukan`);
   }
 });
 

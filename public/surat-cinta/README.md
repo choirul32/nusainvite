@@ -65,7 +65,7 @@ Cari teks contoh lalu ganti langsung di `index.html`:
 
 - **RSVP, ucapan, perangko, dan tanda tangan** disimpan di `localStorage` browser tamu
   (kunci `surat-cinta:*`), belum tersambung ke server.
-- **Musik** kotak musik + pad senar dengan gema, disintesis lewat Web Audio (tanpa MP3),
+- **Musik**: lagu demo `/musik/demo.mp3` (lewat `/musik/demo.js`),
   merunduk saat efek suara, mulai otomatis saat amplop dibuka, dan berhenti saat tab ditinggalkan. Tombol segel di pojok kanan bawah
   untuk jeda/putar.
 - **Gerak & performa**: hanya transform/opacity; kelopak dan kedip lilin dikurangi otomatis
@@ -105,7 +105,7 @@ vertikal. Data tamu (RSVP, ucapan, tanda tangan) disimpan **lokal di browser**
   "Tersalin".
 - [x] **Ucapan: kartu di papan**: kiriman baru ditempel dengan selotip (animasi).
 - [x] **Penutup: tanda tangan tamu**: kanvas jari, unduh PNG kartu kenangan.
-- [x] **Musik digubah ulang**: kotak musik + pad senar (Web Audio), merunduk saat efek.
+- [x] **Musik**: lagu demo bersama, merunduk saat efek.
 - [x] **Performa adaptif**: hanya transform/opacity, kelopak & cahaya dikurangi bila fps
   turun, reduced-motion mematikan efek berat, ≤ 400 KB di luar foto.
 - [x] **Gerbang uji**: 360px, keyboard & pembaca layar, reduced-motion, tanpa error console.

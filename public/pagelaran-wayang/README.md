@@ -40,7 +40,7 @@ Tidak butuh build atau server. Dibuka di situs lewat `/pagelaran-wayang`.
   Tokoh Damar/Laras, lentera, kober, dan api blencong tetap SVG. Lentera digantung dari y 286 (tepi tritisan pendopo baru).
 
 - Font lokal karena CSP situs: Grenze, Alegreya Sans, Noto Sans Javanese (lisensi OFL).
-- Gamelan laras slendro dibuat lewat Web Audio, tanpa berkas mp3. Berhenti saat tab disembunyikan.
+- Musik: lagu demo `/musik/demo.mp3` (lewat `/musik/demo.js`). Berhenti saat tab disembunyikan.
 - Isi dari tamu selalu ditulis lewat `textContent`. RSVP dan ucapan masih demo di browser
   (`localStorage`, kunci `pagelaran-wayang:*`), belum tersambung ke server.
 - `prefers-reduced-motion`: kedip, hujan, dan melati dimatikan; panggung tetap mengikuti scroll.

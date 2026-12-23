@@ -563,6 +563,7 @@ footer{text-align:center;font-size:.76rem;color:var(--tinta2);padding:0 16px cal
   </div>
 </dialog>
 
+<script src="/musik/demo.js"></script>
 <script>
 (() => {
 'use strict';
@@ -602,8 +603,8 @@ const getar = ms => { if (!kurangGerak && navigator.vibrate) try { navigator.vib
 $$('[data-tamu]').forEach(e => { e.textContent = tamu || 'Tamu Undangan'; });
 $$('input[name="nama"]').forEach(i => { i.value = tamu; });
 
-/* ---------- SUARA (Web Audio: gamelan pelog + SFX kertas) ---------- */
-let ctx, master, sfx, derau, bisu = false, penjadwal = null, langkah = 0, waktuNext = 0;
+/* ---------- SUARA (lagu demo dari /musik/demo.js + SFX kertas Web Audio) ---------- */
+let ctx, master, sfx, derau, lagu, bisu = false;
 function suara() {
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -611,7 +612,8 @@ function suara() {
     ctx = new AC();
     const kompres = ctx.createDynamicsCompressor();
     kompres.connect(ctx.destination);
-    master = ctx.createGain(); master.gain.value = 0; master.connect(kompres);
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    lagu = window.laguDemo(ctx, master);
     sfx = ctx.createGain(); sfx.gain.value = 0.55; sfx.connect(kompres);
     derau = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate);
     const d = derau.getChannelData(0);
@@ -636,38 +638,12 @@ function dentum(frek, dur, vol) {
 }
 const kertas = () => { desis(0.28, 2600, 0.22); setTimeout(() => desis(0.18, 4200, 0.12), 90); };
 
-// nada logam: sinus dengan parsial tak-harmonis, peluruhan eksponensial
-function bilah(t, f, vol, dur, parsial) {
-  for (const [k, a] of parsial) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.value = f * k;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0005, t + dur / Math.sqrt(k));
-    o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.1);
-  }
-}
-const PELOG = [0, 120, 270, 540, 675, 785, 950].map(c => 293.66 * 2 ** (c / 1200));
-const nadaPelog = (n, okt = 0) => PELOG[(n - 1) % 7] * 2 ** okt;
-const BALUNGAN = [3, 5, 6, 5, 3, 2, 1, 2, 3, 5, 6, 7, 6, 5, 3, 2];
-const KETUK = 0.82;
-function mainkan(i, t) {
-  const b = BALUNGAN[i % 16], b2 = BALUNGAN[(i + 1) % 16];
-  bilah(t, nadaPelog(b), 0.32, 2.2, [[1, 1], [2.76, 0.3], [5.4, 0.08]]);                // saron
-  bilah(t, nadaPelog(b, 1), 0.1, 1.2, [[1, 1], [2.02, 0.2]]);                          // bonang imbal
-  bilah(t + KETUK / 2, nadaPelog(b2, 1), 0.08, 1.1, [[1, 1], [2.02, 0.2]]);
-  if (i % 16 === 7) bilah(t, nadaPelog(b, -1), 0.3, 3.5, [[1, 1], [1.5, 0.15]]);       // kempul
-  if (i % 16 === 15) { bilah(t + 0.05, 64, 0.55, 7, [[1, 1], [1.012, 0.7], [2.04, 0.2]]); } // gong ageng
-}
-function jadwal() {
-  while (waktuNext < ctx.currentTime + 0.7) { mainkan(langkah++, waktuNext); waktuNext += KETUK; }
-}
 function musik(nyala) {
   if (!suara()) return;
   const t = ctx.currentTime;
   master.gain.cancelScheduledValues(t);
-  master.gain.setTargetAtTime(nyala ? 0.2 : 0, t, nyala ? 0.8 : 0.15);
-  if (nyala && !penjadwal) { waktuNext = ctx.currentTime + 0.15; penjadwal = setInterval(jadwal, 150); }
-  if (!nyala && penjadwal) setTimeout(() => { if (bisu) { clearInterval(penjadwal); penjadwal = null; } }, 600);
+  master.gain.setTargetAtTime(nyala ? 0.9 : 0, t, nyala ? 0.8 : 0.15);
+  if (nyala) lagu.main(); else lagu.jeda(600);
 }
 const tombolMusik = $('#musik');
 function aturBisu(b) {
@@ -679,7 +655,7 @@ function aturBisu(b) {
 tombolMusik.addEventListener('click', () => aturBisu(!bisu));
 document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
-  if (document.hidden) ctx.suspend(); else if (!bisu) ctx.resume();
+  if (document.hidden) { lagu.jeda(); ctx.suspend(); } else if (!bisu) { ctx.resume(); if (terbuka) lagu.main(); }
 });
 
 /* ---------- MEMBUKA AMPLOP ---------- */
