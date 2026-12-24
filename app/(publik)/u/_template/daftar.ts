@@ -37,5 +37,6 @@ import './gerbang-cahaya.tsx';
 import './kain-sutra.tsx';
 import './kebun-senja.tsx';
 import './malam-perdana.tsx';
+import './rasi-kita.tsx';
 
 export {};

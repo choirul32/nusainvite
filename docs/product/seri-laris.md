@@ -68,9 +68,11 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 - [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), belum di-merge
 - [x] L3 `kebun-senja` (migrasi 0052, urutan 29, branch `feat/kebun-senja`), belum di-merge
 - [x] L4 `malam-perdana` (migrasi 0053, urutan 30, branch `feat/malam-perdana`), belum di-merge
-- [ ] L5 `rasi-kita` **NEXT**
+- [x] L5 `rasi-kita` (migrasi 0054, urutan 31, branch `feat/rasi-kita`), belum di-merge
 
-Nomor migrasi berikutnya 0054, urutan 31. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Seri ini selesai. **NEXT**: A1 di `seri-abstrak.md`.
+
+Nomor migrasi berikutnya 0055, urutan 32. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
 Merge dan deploy tiap tema menunggu izin user.
 
 ### Catatan teknis `gerbang-cahaya`
@@ -110,3 +112,13 @@ Merge dan deploy tiap tema menunggu izin user.
 - Tombol yang ditahan lalu berganti: abaikan ketukan 350 ms setelah jari diangkat (`popcorn.tsx`); `key` berbeda saja tidak cukup.
 - Build produksi: axe bersih, kontras bersih, muatan awal 865 KB, 4G lambat + CPU 4x tampil 2,3 dtk dan siap ditekan 4,6 dtk.
 - Sisa: HP Android dan iPhone sungguhan (sobek karcis, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan teknis `rasi-kita`
+
+- Atas arahan "kurangi lingkaran", fase bulan dan teropong di rancangan diganti: hitung mundur dari angka bintang, galeri di prisma kristal.
+- `rasi.ts` menyimpan sosok, gambar kisah, dan jaring acak; `huruf.ts` abjad dari garis patah untuk nama tamu dan angka. Tiga garis yang
+  bertemu otomatis menjadi bidang prisma (`segitiga`). Rasinya rekaan, tidak mengklaim letak bintang nyata.
+- Langit pembuka (`faset.ts`) adalah segitiga dari lukisan yang sama, datanya dibuat `alat/proses_rk.py`; kanvasnya diam bila tidak disentuh.
+  Detik pecahnya (1,9 dtk) ditulis di `pintu.tsx` dan `--pecah` di `pintu.css`; ubah keduanya.
+- Build produksi: axe bersih, kontras bersih, muatan awal 947 KB, 4G lambat + CPU 4x tampil 1,7 dtk dan siap ditekan 5,2 dtk.
+- Sisa: HP Android dan iPhone sungguhan (usap bintang, suara), RSVP dan doa bertoken ke Supabase.

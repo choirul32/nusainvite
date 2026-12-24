@@ -167,6 +167,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Sobek karcisnya', 'Trailer kalian berdua', 'Pilih kursi dan popcorn'],
   },
   {
+    kode: 'rasi-kita',
+    nama: 'Rasi Kita',
+    deskripsi: 'Tamu mengusap bintang sampai garisnya membentuk kalian berdua, lalu langit pecah menjadi prisma dan kalian muncul di baliknya.',
+    gambar: '/preview/rasi-kita.png',
+    demo: '/demo/rasi-kita',
+    orientasi: 'Portrait',
+    ciri: ['Sambungkan bintangnya', 'Foto di prisma kristal', 'Bintang bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
