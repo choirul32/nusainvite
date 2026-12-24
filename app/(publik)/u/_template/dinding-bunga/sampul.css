@@ -1,0 +1,52 @@
+/* Pembuka dan sampul Dinding Bunga. Jadwalnya mengikuti PENUH dan SINGKAT di pintu.tsx. */
+.db-pintu { background: var(--d-sepatu); cursor: grab; }
+.db-pintu[data-siap] { background: none; }
+.db-pintu[data-tarik] { cursor: grabbing; }
+.db-akar :is(.db-dasar, .db-sisa canvas, .db-sobekan canvas, .db-lembar canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.db-lembar { position: absolute; inset: 0; pointer-events: none; }
+.db-ajak { position: absolute; left: 92px; top: 104px; width: 46px; color: #fff3d8; filter: drop-shadow(0 2px 3px #0009); opacity: 0; pointer-events: none; }
+[data-siap]:not([data-tarik]) .db-ajak { animation: db-ajak 2.3s ease-in-out infinite; }
+@keyframes db-ajak { 0%, 12% { opacity: 0; transform: none; } 30% { opacity: 1; } 60% { opacity: 1; transform: translate(34px, 40px); } 80%, 100% { opacity: 0; transform: translate(46px, 54px); } }
+.db-sapa { position: absolute; z-index: 2; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); width: min(calc(100% - 34px), 400px); translate: -50% 0; padding: 4px 0; }
+.db-sapa .tm-sapa { padding: 0 2px; }
+.db-sapa .tm-sapa strong { color: var(--merah); font-size: 32px; }
+.db-sapa .tm-sapa .tm-panjang { font-size: 22px; }
+.db-akar .db-sapa .ad-tombol { margin-top: 12px; }
+.ad-main .db-sapa { animation: db-turun .75s cubic-bezier(.5,0,.8,.4) .05s forwards; }
+@keyframes db-turun { to { transform: translateY(130%) rotate(5deg); } }
+.ad-main .db-ajak { display: none; }
+/* Sisa sobekan di pembuka sama dengan yang di sampul; menghilang tepat sebelum kalian masuk. */
+.ad-main .db-dasar { animation: db-hilang .3s linear 2.15s forwards; }
+.ad-singkat.ad-main .db-dasar { animation-delay: .95s; }
+@keyframes db-hilang { to { opacity: 0; } }
+
+/* Sampul */
+.db-akar .tm-panggung { --mempelai: 60svh; }
+.db-akar .tm-gelap { display: none; }
+.db-akar .tm-latar { transform: none; }
+.db-sisa { position: absolute; inset: 0; pointer-events: none; }
+.db-akar .tm-mempelai { bottom: calc(var(--papan-px) - 14px); }
+.db-akar .tm-relung { bottom: calc(var(--papan-px) + 10svh); border-radius: 0; border: 12px solid var(--kayu); border-color: #79834a #4c5527 #3d451d #69733d; outline: 5px solid var(--krem); outline-offset: -17px; rotate: -2deg; box-shadow: 0 16px 20px #1d120780; }
+.db-papan { position: absolute; left: 0; right: 0; bottom: 0; height: var(--papan-px); background: var(--krem); filter: drop-shadow(0 -6px 8px #1d120766); }
+.db-papan::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 8px; background: conic-gradient(from 135deg at top, var(--krem) 90deg, #0000 0) 50% 0 / 16px 9px; }
+.db-papan i { position: absolute; inset: 5px 0 auto; height: 44px; background: url(/dinding-bunga/pita-1.webp) 50% 0 / auto 44px repeat-x; }
+.db-akar .tm-nama { bottom: 0; height: calc(var(--papan-px) - 49px); padding: 0 16px 30px; display: flex; flex-direction: column; justify-content: center; color: var(--merah); text-shadow: none; }
+.db-akar .tm-nama h1 { font-size: min(calc((100vw - 34px) / (var(--panjang) + 3) / .56), calc((var(--papan-px) - 104px) * .9), 62px); white-space: nowrap; }
+.db-akar.db-dua .tm-nama h1 { white-space: normal; font-size: min(calc((100vw - 34px) / var(--sisi) / .6), calc((var(--papan-px) - 104px) * .44), 54px); }
+.db-akar .tm-nama p { color: var(--tinta); font-size: 16px; }
+.db-akar .tm-dan { color: #a86f12; }
+.db-akar .tm-gulir { background: none; color: var(--merah); bottom: calc(4px + env(safe-area-inset-bottom)); }
+.db-akar.ad-main .tm-latar { animation: none; }
+
+@media (max-height: 620px) { .db-akar { --papan-px: 152px; } .db-akar.db-dua { --papan-px: 186px; } .db-sapa .tm-sapa strong { font-size: 26px; } .db-sapa .tm-sapa .tm-panjang { font-size: 18px; } .db-sapa .tm-sapa p { font-size: 16px; line-height: 1.35; } .db-papan i { height: 34px; background-size: auto 34px; } .db-akar .tm-nama { height: calc(var(--papan-px) - 38px); padding-bottom: 26px; } .db-akar .tm-nama h1 { font-size: min(calc((100vw - 34px) / (var(--panjang) + 3) / .56), 40px); } .db-akar.db-dua .tm-nama h1 { font-size: min(calc((100vw - 34px) / var(--sisi) / .6), 34px); } .db-akar .db-sapa .ad-tombol { margin-top: 8px; min-height: 46px; } .db-sapa.db-contoh { border-width: 24px; border-image-width: 24px; } }
+@media (min-width: 700px) { .db-ajak { left: calc(max(14px, (100vw - max(560px, 94svh)) / 2) + 118px); top: 130px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .db-akar, .db-akar.db-dua { --papan-px: 34px; }
+  .db-akar .tm-panggung { --mempelai: 88svh; }
+  .db-akar .tm-mempelai { bottom: 26px; }
+  .db-papan { left: 54%; right: 5%; bottom: 0; top: 74px; height: auto; }
+  .db-akar .tm-relung { bottom: 17svh; }
+  .db-akar .tm-nama { left: 54%; right: 5%; top: 120px; height: auto; bottom: 0; }
+  .db-akar .tm-nama h1, .db-akar.db-dua .tm-nama h1 { white-space: normal; font-size: min(40px, calc(37vw / var(--sisi) / .6)); }
+  .db-sapa.db-contoh { left: auto; right: 16px; bottom: 12px; width: 380px; translate: none; padding: 0; }
+}

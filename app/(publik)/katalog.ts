@@ -221,6 +221,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Pahat pintunya sendiri', 'Ukiran dalam bersepuh emas', 'Nama tamu dipahat di kayu'],
   },
   {
+    kode: 'dinding-bunga',
+    nama: 'Dinding Bunga',
+    deskripsi: 'Tamu menarik sudut kertas dinding bermotif bunga. Tiga lapis motif terkelupas satu per satu sampai kalian terlihat di balik sobekannya.',
+    gambar: '/preview/dinding-bunga.png',
+    demo: '/demo/dinding-bunga',
+    orientasi: 'Portrait',
+    ciri: ['Kelupas kertas dindingnya', 'Bunga timbul dari motifnya', 'Cetak kertas sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

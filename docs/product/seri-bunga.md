@@ -46,8 +46,18 @@ Hewan tenun bereaksi saat diketuk. RSVP = nama tamu ditenun; ucapan = tiap doa s
 
 Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
-- [ ] F1 `dinding-bunga`
-- [ ] F2 `batik-buketan`
+- [x] F1 `dinding-bunga`
+- [ ] F2 `batik-buketan` **NEXT**
 - [ ] F3 `herbarium`
 - [ ] F4 `lukisan-lama`
 - [ ] F5 `permadani-bunga`
+
+### Catatan `dinding-bunga`
+
+- `sobek.ts` menghitung sobekan (benih sama = hasil sama). Pembuka, sampul, dan bingkai foto memakainya, jadi sisa kertasnya tidak bergeser.
+  `kupas.ts` mengelupas lembarnya di WebGL; tanpa WebGL lapisannya berganti satu per satu.
+- Ubin motif dijahit mulus oleh `alat/ubin.py`. `alat/mekar_db.py` memotong bunga dari ubin itu; `mekar.tsx` menaruhnya tepat di atas cetakan
+  yang sama lalu mengangkatnya. `motif.ts` dibuat `alat/proses_db.py`, jangan disunting tangan.
+- Kertas tiap bagian baru diunduh saat hampir terlihat (`data-dekat`). Muatan awal 961 KB.
+- Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan `sampul.css`; ubah semuanya.
+- Sisa: HP sungguhan (tarik kertas, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
