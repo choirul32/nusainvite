@@ -1,6 +1,8 @@
 /* Template Lampung (Pepadun, nanti Saibatin): huruf, palet, dan susunan panggung. Semua di bawah .lp-akar. */
 @font-face { font-family: 'LP Elsie'; font-weight: 400; font-display: swap; src: url(/lampung/font/elsie-400.woff2) format('woff2'); }
 @font-face { font-family: 'LP Elsie'; font-weight: 900; font-display: swap; src: url(/lampung/font/elsie-900.woff2) format('woff2'); }
+/* I dan E dari Elsie biasa: versi hiasnya terbaca "İbu" dan "εka". Harus sesudah aturan di atas supaya menang. */
+@font-face { font-family: 'LP Elsie'; font-weight: 900; font-display: swap; src: url(/lampung/font/elsie-tegak-900.woff2) format('woff2'); unicode-range: U+45, U+49; }
 @font-face { font-family: 'LP Alegreya'; font-weight: 400; font-display: swap; src: url(/lampung/font/alegreya-400.woff2) format('woff2'); }
 @font-face { font-family: 'LP Alegreya'; font-weight: 700; font-display: swap; src: url(/lampung/font/alegreya-700.woff2) format('woff2'); }
 .lp-pepadun { --kain: #2a0a10; --kain-muda: #5b1420; --kertas: #fffdf8; --tinta: #3a0d15; --emas: #d9a441; --emas-terang: #ffe7a3; --emas-tua: #8a5a17; --merah: #b3262e; --perak: #a59c90; }
