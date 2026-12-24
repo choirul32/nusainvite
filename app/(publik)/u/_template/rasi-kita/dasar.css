@@ -1,0 +1,54 @@
+/* Rasi Kita: huruf, warna, garis rasi, lembar peta, tombol, dan latar tiap bagian. */
+@font-face { font-family: 'RK Texturina'; font-weight: 400; font-display: swap; src: url(/rasi-kita/font/texturina.woff2) format('woff2'); }
+@font-face { font-family: 'RK Gudea'; font-weight: 400; font-display: swap; src: url(/rasi-kita/font/gudea-400.woff2) format('woff2'); }
+@font-face { font-family: 'RK Gudea'; font-weight: 700; font-display: swap; src: url(/rasi-kita/font/gudea-700.woff2) format('woff2'); }
+.rk-akar {
+  --malam: #0d0b2c; --nila: #1b1854; --ungu: #7f69c4; --lila: #c9b4ea; --es: #8fd3e0; --perak: #e6ebfa; --tembaga: #e0a070; --tinta: #231d5c; --garis-rasi: #aebcff;
+  --tm-krem: var(--perak); --tm-malam: #0b0926; --tm-inti: var(--tembaga); --tm-tinta: var(--tinta); --tm-h: 60px; --t-hadir: 2.3s; --t-nama: 3.3s; --ar-kiri: 533 / 860; --ar-kanan: 519 / 820;
+  --ad-hias: 'RK Texturina', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'RK Gudea', system-ui, sans-serif; --ad-latar: var(--malam); --ad-teks: var(--perak); --ad-warna-judul: #f3f1ff;
+  --ad-utama: #dfe3fb; --ad-utama-teks: #1a1550; --ad-garis: #9aa8dc; --ad-sudut: 0; --ad-isian: #fbfbff; --ad-isian-teks: var(--tinta); --ad-fokus: #ffc79a; --ad-galat: #ffc4b8; --ad-kendali: #15123f; --ad-lihat: #15123f;
+}
+.rk-akar.ad-singkat { --t-hadir: .8s; --t-nama: 1.3s; }
+/* Permukaan kertas peta: isian, rekening, doa, dan bagian acara. */
+.rk-lembar, .rk-sapa, .rk-acara li, .rk-akar .ad-b-acara {
+  --ad-teks: var(--tinta); --ad-warna-judul: #2a2468; --ad-utama: #2a2468; --ad-utama-teks: #f3f4ff; --ad-garis: #7f7bb8; --ad-fokus: #a4562a; --ad-galat: #a01c3c; color: var(--tinta);
+}
+.rk-lembar { position: relative; margin-top: 26px; padding: 8px 4px; border: 28px solid; border-image: url(/rasi-kita/bingkai-tinta.svg) 50 / 28px; background: url(/rasi-kita/kisi-tinta.svg) 50% 0 / 150px, #eceefb; background-clip: border-box; }
+.rk-akar .ad-judul { position: relative; padding-bottom: 42px; font-size: clamp(35px, 10vw, 56px); line-height: 1.16; }
+.rk-akar .ad-judul::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 280px; height: 30px; margin-left: -140px; background: url(/rasi-kita/garis.svg) 50% / 100% 100%; }
+.rk-akar .ad-b-acara .ad-judul::after { background-image: url(/rasi-kita/garis-tinta.svg); }
+.rk-akar .ad-tombol { min-height: 50px; padding: 10px 28px; border: 0; background: #aebcff2e; clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%); line-height: 1.2; }
+.rk-akar .ad-tombol.ad-utama { background: var(--ad-utama); }
+.rk-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--ad-fokus); }
+.rk-lembar .ad-tombol:not(.ad-utama), .rk-akar .ad-b-acara .ad-tombol:not(.ad-utama) { background: #cdcff0; }
+.rk-tengahkan { justify-content: center; margin-top: 20px; }
+.rk-ket { min-height: 2.9em; max-width: 34ch; margin: 18px auto 0; text-align: center; text-wrap: balance; }
+.rk-tiba { margin-bottom: 22px; }
+
+/* Rasi: garis, bintang, bidang prisma */
+.rk-akar .rk-rasi { display: block; width: 100%; height: auto; overflow: visible; }
+.rk-garis, .rk-tali { fill: none; stroke: var(--garis-rasi); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.rk-garis { stroke-dasharray: 1; }
+.rk-tali { stroke-width: 2; stroke-dasharray: 2 7; }
+.rk-bt { fill: #fff; }
+.rk-bidang { opacity: .5; stroke: none; }
+.rk-w0 { fill: #7f69c4; } .rk-w1 { fill: #5fb9d0; } .rk-w2 { fill: #c9b4ea; } .rk-w3 { fill: #e0a070; } .rk-w4 { fill: #4468bc; }
+@keyframes rk-tarik { from { stroke-dashoffset: 1; } }
+@keyframes rk-pijar { from { transform: scale(0) rotate(-90deg); } 60% { transform: scale(1.5); } }
+@keyframes rk-timbul { from { opacity: 0; } }
+
+/* Latar bagian: tepi berskala di atas tiap bagian, langit bersegi atau kertas peta di bawahnya. */
+.rk-akar .ad-bagian { overflow-x: clip; }
+.rk-akar .ad-bagian::before { bottom: auto; top: 0; height: 28px; background: url(/rasi-kita/skala.svg) 50% 0 / 80px 28px; -webkit-mask: none; mask: none; }
+.rk-akar .ad-kolom { padding: 96px 20px 82px; }
+.rk-akar :is(.ad-b-kutipan, .ad-b-galeri, .ad-b-rsvp) { --w: linear-gradient(#0d0b2c2e, #0d0b2c66), url(/rasi-kita/langit-ungu.webp) 50% 0 / cover, #1b1854; }
+.rk-akar :is(.ad-b-mempelai, .ad-b-ucapan) { --w: linear-gradient(#0b10332e, #0b103366), url(/rasi-kita/langit-toska.webp) 50% 0 / cover, #0f2146; }
+.rk-akar :is(.ad-b-kisah, .ad-b-kado) { --w: linear-gradient(#170a2a2e, #170a2a66), url(/rasi-kita/langit-plum.webp) 50% 0 / cover, #2b1236; }
+.rk-akar :is(.ad-b-hitung, .ad-b-main) { --w: url(/rasi-kita/kisi.svg) 50% 0 / 150px, linear-gradient(#0d0b2c, #1b1854); }
+.rk-akar .ad-b-acara { --w: url(/rasi-kita/kisi-tinta.svg) 50% 0 / 150px, linear-gradient(#e9ebfa, #d9dbf3); }
+.rk-akar .ad-b-penutup { --w: #1c1850; }
+.rk-akar .ad-kaki { background: #0b0926; color: #c5c9ea; }
+.rk-akar .tm-ketuk .tm-daun { left: 34%; width: 32%; height: 74%; }
+.rk-akar .ad-lihat { border: 0; }
+@media (max-width: 345px) { .rk-akar .ad-tombol { padding-inline: 20px; } .rk-akar .ad-form fieldset span { font-size: 16px; } .rk-akar .rk-lembar { border-width: 24px; } }
+@media (min-width: 700px) { .rk-akar .ad-kolom { padding-top: 126px; padding-bottom: 114px; } }

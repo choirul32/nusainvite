@@ -52,7 +52,7 @@ Foto di relung ukir bersudut; kisah = panel relief; RSVP = nama tamu dipahat; uc
 
 Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
-- [ ] A1 `tinta-pualam`
+- [ ] A1 `tinta-pualam` **NEXT**
 - [ ] A2 `retak-emas`
 - [ ] A3 `taman-kubis`
 - [ ] A4 `menara-emas`
