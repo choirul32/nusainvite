@@ -1,0 +1,64 @@
+/* Tinta Pualam: huruf, warna, kertas marmer, label buku, dan tepi antar bagian. */
+@font-face { font-family: 'TP Young'; font-weight: 400; font-display: swap; src: url(/tinta-pualam/font/young.woff2) format('woff2'); }
+@font-face { font-family: 'TP Manuale'; font-weight: 400; font-display: swap; src: url(/tinta-pualam/font/manuale-400.woff2) format('woff2'); }
+@font-face { font-family: 'TP Manuale'; font-weight: 700; font-display: swap; src: url(/tinta-pualam/font/manuale-700.woff2) format('woff2'); }
+.tp-akar {
+  --nila: #1b2448; --biru: #2f5077; --bata: #8f3423; --lumut: #4c5629; --krem: #f5ecdb; --kertas: #fbf5e9; --emas: #a8762a; --kuningan: #e8c06a;
+  --tm-krem: var(--nila); --tm-malam: var(--krem); --tm-inti: var(--bata); --tm-tinta: var(--nila); --tm-h: 60px; --t-hadir: 3.1s; --t-nama: 3.7s;
+  --ad-hias: 'TP Young', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'TP Manuale', Georgia, serif; --ad-latar: var(--krem); --ad-teks: #2a2636; --ad-warna-judul: var(--nila);
+  --ad-utama: var(--nila); --ad-utama-teks: #fdf6e6; --ad-garis: #b08a4e; --ad-sudut: 0; --ad-isian: #fffdf8; --ad-isian-teks: #2a2636; --ad-fokus: #9b3b28; --ad-galat: #a3221a; --ad-kendali: var(--kertas); --ad-lihat: var(--kertas);
+}
+.tp-akar.ad-singkat { --t-hadir: 1.2s; --t-nama: 1.5s; }
+
+/* Kertas marmer: memenuhi induknya. Sebelum tercetak warnanya polos; tanpa WebGL memakai gambar cadangan. */
+.tp-kertas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.tp-tercetak { opacity: 1; }
+.tp-kertas.tp-cadang { opacity: 1; background: url(/tinta-pualam/cadangan.webp) 50% 0 / max(100%, 420px); }
+
+/* Halaman polos di atas marmer: bingkai cetak emas penjilid buku. */
+.tp-lembar { position: relative; margin-top: 26px; padding: 8px 2px; border: 30px solid; border-image: url(/tinta-pualam/bingkai.svg) 60 / 34px round; background: var(--kertas); background-clip: border-box; color: var(--ad-teks); box-shadow: 0 2px 0 #cdb88d, 0 16px 34px -12px #1a100688; }
+.tp-akar .ad-judul { position: relative; padding-bottom: 46px; font-size: clamp(32px, 9vw, 48px); }
+.tp-akar .ad-judul::after { content: ''; position: absolute; left: 50%; bottom: 0; width: min(300px, 88%); height: 42px; translate: -50% 0; background: url(/tinta-pualam/garis.svg) 50% 50% / contain no-repeat; }
+/* Di atas marmer, judul duduk di label kertas berujung runcing. */
+.tp-akar :is(.ad-b-acara, .ad-b-galeri, .ad-b-rsvp, .ad-b-kado) > .ad-kolom > .ad-judul { width: fit-content; max-width: 100%; margin-inline: auto; padding: 18px 40px 54px; background: var(--kertas); clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%); }
+.tp-akar :is(.ad-b-acara, .ad-b-galeri, .ad-b-rsvp, .ad-b-kado) > .ad-kolom > .ad-judul::after { bottom: 12px; width: min(260px, 74%); }
+.tp-kulit > .ad-kolom > .ad-judul { color: var(--krem); }
+.tp-kulit > .ad-kolom > .ad-judul::after { background-image: url(/tinta-pualam/garis-emas.svg); }
+
+.tp-akar .ad-tombol { min-height: 50px; padding: 10px 24px; border: 0; background: #ead9b4; color: var(--nila); clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); line-height: 1.2; }
+.tp-akar .ad-tombol.ad-utama { background: linear-gradient(var(--nila), var(--nila)) 50% / calc(100% - 8px) calc(100% - 8px) no-repeat, linear-gradient(100deg, #a8762a, #f0d592 40%, #a8762a 70%, #e8c06a); color: #fdf6e6; }
+.tp-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--ad-fokus); }
+.tp-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 4px var(--kuningan); }
+.tp-akar .ad-tombol:disabled { opacity: .7; }
+.tp-tengahkan { justify-content: center; margin-top: 18px; }
+.tp-ket { min-height: 2.8em; max-width: 34ch; margin: 14px auto 0; text-align: center; text-wrap: balance; }
+.tp-tiba { margin-bottom: 22px; }
+
+/* Bagian: marmer penuh, kulit nila bercetak emas, atau kertas krem berpola samar. */
+.tp-akar .ad-bagian { --w: var(--biru); overflow-x: clip; }
+.tp-akar .ad-bagian::before { bottom: auto; top: 0; height: 26px; background: url(/tinta-pualam/lipit.svg) 50% 0 / 34px 26px; -webkit-mask: none; mask: none; box-shadow: 0 5px 9px -3px #1a100677; }
+.tp-akar .ad-b-galeri { --w: #ebe0cb; }
+.tp-akar .ad-b-rsvp { --w: #8f3a28; } .tp-akar .ad-b-kado { --w: #5f6a37; } .tp-akar .ad-b-acara { --w: #2f6d6b; }
+.tp-akar .tp-kulit { --w: url(/tinta-pualam/kisi-emas.svg) 50% 0 / 72px 108px, linear-gradient(#1b2448, #141a36); color: var(--krem); }
+.tp-akar .tp-polos { --w: linear-gradient(var(--emas) 0 0) 7px 0 / 1.5px 100% no-repeat, linear-gradient(var(--emas) 0 0) calc(100% - 7px) 0 / 1.5px 100% no-repeat, linear-gradient(#c79a4c 0 0) 11px 0 / .8px 100% no-repeat, linear-gradient(#c79a4c 0 0) calc(100% - 11px) 0 / .8px 100% no-repeat, url(/tinta-pualam/kisi.svg) 50% 0 / 72px 108px, var(--krem); }
+.tp-akar .ad-b-penutup.tp-polos { --w: url(/tinta-pualam/kisi.svg) 50% 0 / 72px 108px, var(--krem); }
+.tp-akar .tp-polos + .ad-bagian::before { display: none; }
+/* Kertas krem selalu tersobek di atas marmer tetangganya. */
+.tp-akar .tp-polos::before { top: auto; bottom: calc(100% - 2px); height: 74px; background: url(/tinta-pualam/sobek.webp) 50% 100% / 1200px 74px repeat-x; box-shadow: none; }
+.tp-akar .tp-polos::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% - 2px); height: 74px; background: url(/tinta-pualam/sobek.webp) 30% 100% / 1200px 74px repeat-x; transform: scaleY(-1); pointer-events: none; }
+.tp-akar .ad-b-penutup::after { display: none; }
+.tp-akar .ad-kolom { padding: 112px 20px 104px; }
+.tp-akar .tp-polos > .ad-kolom { padding-block: 64px 58px; }
+.tp-akar .ad-pengantar { max-width: 40ch; }
+.tp-akar .ad-kaki { background: var(--nila); color: #e9dfca; }
+.tp-akar .ad-lihat { border: 34px solid; border-image: url(/tinta-pualam/bingkai.svg) 60 / 34px round; padding: 0; }
+.tp-akar .tm-ketuk .tm-daun { left: 34%; width: 32%; height: 74%; }
+.tp-akar .tm-ketuk .tm-serpih { width: 11px; height: 15px; }
+
+/* Lipatan kertas yang bisa disentil */
+.tp-akar .tp-lipatan { position: absolute; z-index: 2; width: 78px; padding: 0; border: 0; background: none; filter: drop-shadow(0 6px 5px #1a10064d); }
+.tp-akar .tp-lipatan img { width: 100%; }
+.tp-akar .ad-bagian > .tp-lipatan { z-index: 3; }
+.tp-akar .ad-b-mempelai > .tp-lipatan { right: 6%; top: -26px; } .tp-akar .ad-b-kisah > .tp-lipatan { left: 6%; top: -4px; width: 92px; } .tp-akar .ad-b-ucapan > .tp-lipatan { right: 7%; top: -20px; width: 66px; rotate: 9deg; }
+@media (max-width: 345px) { .tp-akar .ad-kolom { padding-inline: 14px; } .tp-lembar { border-width: 26px; } .tp-akar .ad-tombol { padding-inline: 16px; } .tp-akar .ad-form fieldset span { font-size: 16px; } }
+@media (min-width: 700px) { .tp-akar .ad-kolom { padding-block: 140px 130px; } .tp-akar .tp-polos > .ad-kolom { padding-block: 84px 78px; } }

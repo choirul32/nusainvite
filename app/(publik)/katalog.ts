@@ -176,6 +176,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Sambungkan bintangnya', 'Foto di prisma kristal', 'Bintang bernama tamu'],
   },
   {
+    kode: 'tinta-pualam',
+    nama: 'Tinta Pualam',
+    deskripsi: 'Tamu menarik tinta yang mengapung di air. Uratnya disisir menjadi kertas marmer, dan nama kalian terkumpul dari alirannya.',
+    gambar: '/preview/tinta-pualam.png',
+    demo: '/demo/tinta-pualam',
+    orientasi: 'Portrait',
+    ciri: ['Tarik tintanya', 'Nama ditulis tinta', 'Buat lembar marmer sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

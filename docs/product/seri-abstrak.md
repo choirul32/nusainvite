@@ -52,8 +52,18 @@ Foto di relung ukir bersudut; kisah = panel relief; RSVP = nama tamu dipahat; uc
 
 Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
-- [ ] A1 `tinta-pualam` **NEXT**
-- [ ] A2 `retak-emas`
+- [x] A1 `tinta-pualam`. Commit di `feat/tinta-pualam`, belum di-merge
+- [ ] A2 `retak-emas` **NEXT**
 - [ ] A3 `taman-kubis`
 - [ ] A4 `menara-emas`
 - [ ] A5 `ukir-jati`
+
+### Catatan teknis `tinta-pualam`
+
+- `arsir.ts` + `marmer.ts` = mesin kertas marmer (WebGL 2, tanpa pustaka). Tiap piksel ditarik mundur melewati sisir dan jari ke letak tinta
+  semula, lalu warnanya dihitung, jadi uratnya tajam di semua ukuran. Tarikan jari disimpan sebagai peta pergeseran 16 bit.
+- `resep.ts` memisahkan palet dan pola; `<Kertas pola palet>` mencetak lembar saat hampir terlihat lewat satu konteks (`percetakan.ts`),
+  jadi puluhan pola tidak menambah unduhan. Tanpa WebGL semuanya memakai `cadangan.webp`.
+- Kanvas WebGL dibuat di dalam efek, bukan di JSX: konteks yang sudah dilepas tidak bisa dipakai lagi oleh elemen yang sama.
+- Jadwal pembuka ada di `PENUH` (`pintu.tsx`) dan `--t-hadir` (`sampul.css`); ubah keduanya. Pola dirender ke berkas lewat `alat/bak.mjs`.
+- Sisa: HP Android dan iPhone sungguhan (beban GPU, tarik tinta, suara), RSVP dan doa bertoken ke Supabase.
