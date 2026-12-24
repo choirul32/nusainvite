@@ -9,8 +9,8 @@ import type { DataJudul } from '../popup-jawa/tipe';
    nama. Gaya dasar = keadaan akhir; `--awal` di CSS = letak sebelum taman dibuka. */
 
 export type FotoPanggung = { potong: [string, string] | null; biasa: string | null; inisial: string };
-/** `atas` dan `hampar` boleh kosong: tidak semua tema punya dahan di atas atau petak bunga di kaki. */
-export type GambarPanggung = { latar: Gambar; kiri: Gambar; kanan: Gambar; atas?: Gambar; hampar?: string; jatuh: Butir[] };
+/** Selain `latar`, semua boleh kosong: tidak semua tema punya dahan, rumpun sudut, atau petak bunga di kaki. */
+export type GambarPanggung = { latar: Gambar; kiri?: Gambar; kanan?: Gambar; atas?: Gambar; hampar?: string; jatuh: Butir[] };
 
 export const Lapis = ({ g, kelas }: { g: Gambar; kelas: string }) => (
   <i className={`tm-lapis ${kelas}`} aria-hidden="true"><img src={g.src} alt="" width={g.w} height={g.h} draggable={false} /></i>
@@ -50,7 +50,7 @@ export default function Panggung({ judul, foto, g, Hampar, HujanBunga, belakang,
       <i className="tm-gelap" aria-hidden="true" />
       {depan}
       {g.atas ? <><Lapis g={g.atas} kelas="tm-atas tm-atas-kanan" /><Lapis g={g.atas} kelas="tm-atas" /></> : null}
-      <Lapis g={g.kiri} kelas="tm-sudut-kiri" /><Lapis g={g.kanan} kelas="tm-sudut-kanan" />
+      {g.kiri ? <Lapis g={g.kiri} kelas="tm-sudut-kiri" /> : null}{g.kanan ? <Lapis g={g.kanan} kelas="tm-sudut-kanan" /> : null}
       {g.hampar ? <Hampar src={g.hampar} kelas="tm-kaki" geser={0.2} /> : null}
       <HujanBunga butir={g.jatuh} jumlah={14} turun={[26, 54]} angin={7} mulai="main" />
       <div className="tm-nama">

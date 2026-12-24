@@ -67,10 +67,10 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 - [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
 - [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), belum di-merge
 - [x] L3 `kebun-senja` (migrasi 0052, urutan 29, branch `feat/kebun-senja`), belum di-merge
-- [ ] L4 `malam-perdana` **NEXT**
-- [ ] L5 `rasi-kita`
+- [x] L4 `malam-perdana` (migrasi 0053, urutan 30, branch `feat/malam-perdana`), belum di-merge
+- [ ] L5 `rasi-kita` **NEXT**
 
-Nomor migrasi berikutnya 0053, urutan 30. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Nomor migrasi berikutnya 0054, urutan 31. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
 Merge dan deploy tiap tema menunggu izin user.
 
 ### Catatan teknis `gerbang-cahaya`
@@ -100,3 +100,13 @@ Merge dan deploy tiap tema menunggu izin user.
 - Pintunya berat: posisi menyusul jari lewat pegas, meluncur setelah dilepas, dan terbuka sendiri setelah 40%.
 - Build produksi: axe bersih, kontras bersih, muatan awal 1.272 KB, 4G lambat + CPU 4x tampil 1,7 sampai 2 dtk dan siap ditekan 6,8 dtk.
 - Sisa: HP Android dan iPhone sungguhan (geser pintu, seret barang, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan teknis `malam-perdana`
+
+- `bidang.ts` menghitung semua komposisi abstrak (berkas, panah, pecahan, undakan, sabetan) dari nomor benih; dipakai trailer, poster, papan
+  cerita, dan jadwal. Ornamen lain SVG kecil dari `alat/svg-mp.mjs`. Tanpa foto, trailernya tetap penuh gambar.
+- Jadwal trailer ditulis dua kali: detik bunyi di `JADWAL` (`pintu.tsx`) dan detik gambar di `trailer.css`. Ubah keduanya. Pergantian gambar
+  paling cepat 0,75 dtk, tanpa kilat putih.
+- Tombol yang ditahan lalu berganti: abaikan ketukan 350 ms setelah jari diangkat (`popcorn.tsx`); `key` berbeda saja tidak cukup.
+- Build produksi: axe bersih, kontras bersih, muatan awal 865 KB, 4G lambat + CPU 4x tampil 2,3 dtk dan siap ditekan 4,6 dtk.
+- Sisa: HP Android dan iPhone sungguhan (sobek karcis, suara), RSVP dan doa bertoken ke Supabase.

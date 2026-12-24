@@ -158,6 +158,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Geser pintu lumbungnya', 'Tuang limun, panggang roti', 'Kartu nama tamu di meja'],
   },
   {
+    kode: 'malam-perdana',
+    nama: 'Malam Perdana',
+    deskripsi: 'Tamu menyobek karcis, lampu gedung padam, tirai terbuka, lalu kisah kalian diputar sebagai trailer film.',
+    gambar: '/preview/malam-perdana.png',
+    demo: '/demo/malam-perdana',
+    orientasi: 'Portrait',
+    ciri: ['Sobek karcisnya', 'Trailer kalian berdua', 'Pilih kursi dan popcorn'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
