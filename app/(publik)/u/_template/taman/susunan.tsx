@@ -28,7 +28,7 @@ export type PulauTaman = {
   Ucapan: ComponentType<{ d: DataUcapan }>;
   Kado: ComponentType<{ d: DataKado }>;
 };
-export type GambarTaman = GambarPanggung & { bunga: Gambar[]; daun: Gambar };
+export type GambarTaman = GambarPanggung & { hampar: string; bunga: Gambar[]; daun: Gambar };
 type Props = {
   props: UndanganProps; kelas: string; P: PulauTaman; g: GambarTaman; waktu: Waktu; waktuSingkat: Waktu;
   belakang?: ReactNode; depan?: ReactNode;

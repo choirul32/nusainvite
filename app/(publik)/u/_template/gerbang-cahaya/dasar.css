@@ -1,0 +1,53 @@
+/* Gerbang Cahaya: huruf, warna, tepi bagian, cahaya, dan aturan bersama. */
+@font-face { font-family: 'GC Ruqaa'; font-weight: 700; font-display: swap; src: url(/gerbang-cahaya/font/ruqaa.woff2) format('woff2'); }
+@font-face { font-family: 'GC Sans'; font-weight: 400; font-display: swap; src: url(/gerbang-cahaya/font/sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'GC Sans'; font-weight: 700; font-display: swap; src: url(/gerbang-cahaya/font/sans-700.woff2) format('woff2'); }
+@property --s { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.gc-akar {
+  --gading: #f8f2e4; --kertas: #fffaf0; --zamrud: #0e5a46; --tua: #0b4032; --lazuardi: #1f4f9a; --emas: #b98a34; --plum: #3d1d44;
+  --bintang: polygon(50.00% 0.00%,64.65% 14.64%,85.36% 14.64%,85.36% 35.35%,100.00% 50.00%,85.36% 64.65%,85.36% 85.36%,64.65% 85.36%,50.00% 100.00%,35.35% 85.36%,14.64% 85.36%,14.64% 64.65%,0.00% 50.00%,14.64% 35.35%,14.64% 14.64%,35.35% 14.64%);
+  --topi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C0 22 20 13.2 50 0 80 13.2 100 22 100 44Z'/%3E%3C/svg%3E");
+  --intan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.9 2.9h4.2v4.2L20 10l-2.9 2.9v4.2h-4.2L10 20l-2.9-2.9H2.9v-4.2L0 10l2.9-2.9V2.9h4.2z'/%3E%3C/svg%3E");
+  --tm-krem: var(--tua); --tm-malam: #fbf6ea; --tm-inti: #96661a; --tm-tinta: var(--tua); --tm-batang: #4f7f63; --tm-h: 104px;
+  --ar-kiri: 608 / 700; --ar-kanan: 579 / 760; --t-hadir: 2.3s; --t-nama: 3.3s;
+  --tm-tepi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 15'%3E%3Cpath d='M0 15V13C9 11 19 7 23 0 27 7 37 11 46 13v2Z'/%3E%3C/svg%3E");
+  --ad-hias: 'GC Ruqaa', Georgia, serif; --ad-tebal: 700; --ad-huruf: 'GC Sans', system-ui, sans-serif; --ad-latar: var(--gading); --ad-teks: #17382e;
+  --ad-warna-judul: var(--zamrud); --ad-utama: var(--zamrud); --ad-utama-teks: #fffaf0; --ad-garis: #c9a35a; --ad-sudut: 10px; --ad-isian: #fffdf8; --ad-isian-teks: #17382e; --ad-fokus: #1f4f9a; --ad-galat: #a3142f; --ad-kendali: #fffaf0;
+  font-size: 19px;
+}
+.gc-akar :is(h1, h2, h3, .ad-tanda) { word-spacing: .16em; }
+/* Isi disembunyikan selama pembuka supaya gambar di bawahnya tidak ikut terunduh. */
+.gc-akar:not(.ad-selesai) .ad-isi main { display: none; }
+.gc-akar .ad-bagian { overflow-x: clip; }
+.gc-akar .ad-judul { font-size: clamp(36px, 10vw, 54px); }
+.gc-akar .ad-judul::after {
+  content: ''; display: block; width: 116px; height: 19px; margin: 12px auto 0; background: var(--emas);
+  -webkit-mask: linear-gradient(#000 0 0) 0 50% / 42px 2px no-repeat, linear-gradient(#000 0 0) 100% 50% / 42px 2px no-repeat, var(--intan) 50% 50% / 19px 19px no-repeat;
+  mask: linear-gradient(#000 0 0) 0 50% / 42px 2px no-repeat, linear-gradient(#000 0 0) 100% 50% / 42px 2px no-repeat, var(--intan) 50% 50% / 19px 19px no-repeat;
+}
+.gc-akar .ad-tombol { background: #fffaf0b3; }
+.gc-akar .ad-tombol.ad-utama { background: var(--zamrud); box-shadow: inset 0 0 0 2px var(--zamrud), inset 0 0 0 3px #e9c57999; }
+.gc-tengahkan { justify-content: center; margin: 22px 0; }
+.gc-kartu { position: relative; padding: 24px 22px; border: 1.5px solid #dcc48d; border-radius: 14px; background: #fffaf0ed; box-shadow: 0 10px 30px #6b4a1426; }
+.gc-tiba { margin: 0 0 26px; text-align: center; font-size: 20px; }
+.gc-irisan { position: absolute; }
+
+/* Bercak cahaya */
+.gc-cahaya { --l: min(var(--u), 96vw); position: absolute; width: var(--l); aspect-ratio: 1; margin: calc(var(--l) / -2) 0 0 calc(var(--l) / -2); opacity: var(--kuat); pointer-events: none; will-change: transform; }
+.gc-akar .gc-cahaya img { width: 100%; height: 100%; }
+.ad-selesai .gc-cahaya img { opacity: 0; transition: opacity 1.8s ease-out .2s; }
+.ad-selesai .ad-tampak .gc-cahaya img { opacity: 1; }
+
+/* Hanya bagian yang bertaman yang memberi ruang untuk petak bunga. */
+.gc-akar :is(.ad-b-kutipan, .ad-b-galeri, .ad-b-rsvp) > .ad-kolom { padding-bottom: 92px; }
+.gc-akar .ad-b-kutipan { --w: linear-gradient(#fbf6ea, #f8f2e4); --wt: #fbf6ea; }
+.gc-akar .ad-b-mempelai { --w: linear-gradient(#f3ead3, #f8f2e4); --wt: #f3ead3; }
+.gc-akar .ad-b-hitung { --w: #fffaf0; }
+.gc-akar .ad-b-acara { --w: linear-gradient(#e6efe6, #f3efdf); --wt: #e6efe6; }
+.gc-akar .ad-b-kisah { --w: linear-gradient(#0b4032d9, #0b4032d9), url(/gerbang-cahaya/ubin-zamrud.svg) 50% 0 / 92px; --wt: #0b4335; --ad-warna-judul: #f6dc98; --ad-fokus: #f6dc98; color: #fbf3df; }
+.gc-akar .ad-b-kisah .ad-judul::after { background: #e9c579; }
+.gc-akar .ad-b-galeri { --w: linear-gradient(#f8f2e4, #f6ecd8); --wt: #f8f2e4; }
+.gc-akar .ad-b-rsvp { --w: linear-gradient(#f3e8d0, #f8f0df); --wt: #f3e8d0; }
+.gc-akar .ad-b-ucapan { --w: linear-gradient(#e4ebf3, #f7ecdc); --wt: #e4ebf3; }
+.gc-akar .ad-b-kado { --w: linear-gradient(#fbeedb, #f9dcc0); --wt: #fbeedb; }
+.gc-akar .ad-kaki { background: var(--plum); color: #f7dfcf; }

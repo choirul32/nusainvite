@@ -33,5 +33,6 @@ import './ladang-matahari.tsx';
 import './rimba-anggrek.tsx';
 import './taman-wijayakusuma.tsx';
 import './pasar-malam.tsx';
+import './gerbang-cahaya.tsx';
 
 export {};

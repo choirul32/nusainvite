@@ -1,0 +1,83 @@
+# Seri laris (5 tema pasar luas, dikerjakan satu per satu)
+
+Permintaan user 2026-12-24: "5 lagi, yang paling laris temanya". Tidak ada data penjualan per tema, baik di sumber publik maupun di
+database kita (baru 1 undangan). Pilihan didasarkan pada gaya yang umum ditawarkan penyedia undangan dan belum ada di katalog.
+
+Keputusan grill (user hanya mau ditanya konsep; rancangan rinci di bawah usulan agen, boleh disesuaikan saat dikerjakan):
+
+- Urutan: **Islami**, Putih elegan, Rustic, Bioskop, Langit bintang. Satu tema per sesi, satu branch per tema.
+- Keramaian mengikuti watak tema: Bioskop dan Rustic ramai dengan permainan; Islami dan Langit sedang; Putih elegan tenang.
+- Info penting (tanggal, tempat, RSVP, rekening) selalu terbaca tanpa bermain. Hadiah permainan hanya di layar.
+- Muatan awal ≤ 1,5 MB, gambar ≤ 200 KB. Teknik bersama: `adat/`, `taman/`, `pulau.ts`; lihat "Catatan teknis" di `seri-taman.md`
+  dan `seri-pesta.md`.
+- Antrean sesudahnya: Karnaval Bunga, Taman Bawah Laut, Festival Balon Udara (`seri-pesta.md`), lalu Pantai senja, Piringan hitam,
+  Koran pernikahan, Obrolan HP, Kastil dongeng, Pesta Art Deco, Empat musim. Konsep rincinya belum digrill.
+
+## 1. `gerbang-cahaya` (Islami, template 29)
+
+Konsep: tamu memutar ukiran geometris sampai polanya pas, pintu masjid terbuka, cahaya masuk lewat kaca patri dan mewarnai undangan.
+Gaya: ubin dan ukiran geometris, marmer gading, hijau zamrud, biru lazuardi, emas tipis. Terang, bukan malam (beda dari `pasar-malam`).
+
+| Bagian | Yang terjadi |
+| --- | --- |
+| Pembuka | Tiga cincin ukiran di pintu diputar jari; tiap cincin mengunci saat pas. Tombol "Bukakan pintunya" selalu ada |
+| Sampul | Pintu terbuka, cahaya warna jatuh di lantai, nama kalian di bawah lengkung |
+| Kutipan | Lembar berhias tepi emas; teks dari dasbor |
+| Mempelai | Dua lengkung berdampingan; tanpa foto = inisial dalam bintang geometris |
+| Hitung mundur | Ubin bintang yang terisi |
+| Acara | Akad dan resepsi, tiap sesi satu pintu lengkung |
+| Kisah, galeri | Kaca patri yang menyala saat digulir; foto di jendela lengkung |
+| RSVP | Lentera bernama tamu digantung di serambi |
+| Ucapan | Tiap doa satu ubin; dinding doa makin penuh |
+| Kado, penutup | Rekening di kotak berukir; cahaya berubah ke senja |
+
+Adab: tanpa sosok di ilustrasi, tanpa foto tetap utuh. Tulisan Arab **tidak pernah** dari gambar AI; hanya teks asli dengan font Arab dari
+sumber tepercaya, dicek huruf dan harakatnya. Tidak menambah ayat atau hadis sendiri. Jangan meniru satu masjid tertentu.
+
+## 2. `kain-sutra` (Putih elegan, template 30)
+
+Konsep: tamu menarik selubung sutra yang jatuh berlipat; di baliknya nama kalian dan bunga putih. Kain mengalir menyambung tiap bagian.
+Gaya: putih, gading, sampanye, mutiara; huruf serif tipis, ruang lapang, kontras teks tetap ≥ 4,5. Tenang: tanpa tokoh dan permainan.
+Kunci: kain harus terasa nyata (lipatan, bayangan, jatuh). Uji dulu satu purwarupa kain di HP sebelum membuat aset lain.
+RSVP = nama tamu disulam putih di ujung kain; ucapan = kartu bersegel mutiara; foto muncul saat kain tersingkap.
+
+## 3. `kebun-senja` (Rustic, template 31)
+
+Konsep: tamu membuka pintu lumbung kayu; di dalamnya meja panjang, lampu gantung, dan bunga kering.
+Gaya: kayu hangat, goni, eukaliptus, cahaya sore. Beda dari `ladang-matahari`: ini pesta di meja makan, bukan ladang.
+Ramai: menata meja, menuang limun, memanggang roti, ayam dan anjing kebun yang bereaksi, lagu akustik. RSVP = kartu nama tamu diletakkan
+di meja; ucapan = label goni di pohon; jadwal = papan tulis kayu; galeri = foto dijepit di tali.
+
+## 4. `malam-perdana` (Bioskop, template 32)
+
+Konsep: tamu menerima karcis, lampu ruang padam, hitungan 3-2-1, lalu foto kalian diputar sebagai trailer.
+Gaya: beludru merah, lampu kanopi, butiran film. Beda dari `tiket-konser` (panggung) dan layar tancap `pasar-malam`.
+Ramai: sobek karcis, popcorn beterbangan, papan klaket, poster film dari foto. Kisah = papan cerita; galeri = pita film; RSVP = memilih kursi
+(hiasan saja, bukan nomor duduk); ucapan = ulasan film; penutup = daftar pemeran yang memuat nama tamu. Tanpa meniru merek layanan film.
+
+## 5. `rasi-kita` (Langit bintang, template 33)
+
+Konsep: tamu menarik garis antarbintang sampai membentuk kalian berdua.
+Gaya: langit biru tua ke ungu, garis peta langit tipis, perak. Beda dari `taman-wijayakusuma` (taman bulan, kunang-kunang).
+Kisah = satu rasi per momen; hitung mundur = fase bulan; galeri = foto di teropong; RSVP = tamu memberi nama satu bintang; ucapan = bintang
+jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung benar; kalau tidak, jangan diklaim.
+
+## Task
+
+- [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
+- [ ] L2 `kain-sutra` **NEXT**
+- [ ] L3 `kebun-senja`
+- [ ] L4 `malam-perdana`
+- [ ] L5 `rasi-kita`
+
+Nomor migrasi berikutnya 0051, urutan 28. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Merge dan deploy tiap tema menunggu izin user.
+
+### Catatan teknis `gerbang-cahaya`
+
+- `pola.ts` menghitung semua ukiran. Pintu, jendela, dan ubin memakai pola yang sama; berkas SVG dan bercak cahaya dibuat `alat/svg-gc.mjs`.
+- Untuk tema berikutnya: `laris/gulir.ts` (gerak mengikuti guliran) dan `laris/ayun.ts` (benda gantung yang bisa ditarik).
+- `Panggung` menerima `atas` dan `hampar` kosong; `Akar` punya `pintuUtama` supaya pembuka tetap punya landmark `main`.
+- Diuji headless di build produksi, 320 sampai 1920 px dan semua varian data: axe bersih, muatan awal 1.020 KB, 4G lambat + CPU 4x
+  tampil 2,0 dtk dan siap ditekan 5,6 dtk.
+- Sisa: HP Android dan iPhone sungguhan (putar cincin, suara), RSVP dan doa bertoken ke Supabase.
