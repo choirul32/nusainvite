@@ -185,6 +185,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tarik tintanya', 'Nama ditulis tinta', 'Buat lembar marmer sendiri'],
   },
   {
+    kode: 'retak-emas',
+    nama: 'Retak Emas',
+    deskripsi: 'Tamu menyatukan keping porselen yang berserakan. Emas cair mengisi tiap sambungannya, lalu bidangnya menjadi sampul kalian.',
+    gambar: '/preview/retak-emas.png',
+    demo: '/demo/retak-emas',
+    orientasi: 'Portrait',
+    ciri: ['Satukan kepingnya', 'Nama terisi emas', 'Foto di pecahan porselen'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

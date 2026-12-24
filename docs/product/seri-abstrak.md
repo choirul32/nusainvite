@@ -53,8 +53,8 @@ Foto di relung ukir bersudut; kisah = panel relief; RSVP = nama tamu dipahat; uc
 Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
 - [x] A1 `tinta-pualam`. Commit di `feat/tinta-pualam`, belum di-merge
-- [ ] A2 `retak-emas` **NEXT**
-- [ ] A3 `taman-kubis`
+- [x] A2 `retak-emas`. Commit di `feat/retak-emas`, belum di-merge
+- [ ] A3 `taman-kubis` **NEXT**
 - [ ] A4 `menara-emas`
 - [ ] A5 `ukir-jati`
 
@@ -67,3 +67,12 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - Kanvas WebGL dibuat di dalam efek, bukan di JSX: konteks yang sudah dilepas tidak bisa dipakai lagi oleh elemen yang sama.
 - Jadwal pembuka ada di `PENUH` (`pintu.tsx`) dan `--t-hadir` (`sampul.css`); ubah keduanya. Pola dirender ke berkas lewat `alat/bak.mjs`.
 - Sisa: HP Android dan iPhone sungguhan (beban GPU, tarik tinta, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `retak-emas`
+
+- `retak.ts` menghitung pecahan (belahan garis berulang, benih = hasil tetap), `glasir.ts` melukis porselen dan emas di kanvas 2D. Unduhannya
+  hanya tujuh motif 640 px; semua bingkai, latar, dan papan tulisan dilukis dari situ. Muatan awal 793 KB.
+- `cetak.ts`: kanvas dicetak dicicil saat hampir terlihat, emasnya mengalir sekali, lalu diam. `rakit.ts`: keping yang diseret dan menempel.
+- Pembuka dan sampul memakai `bidangSampul()` yang sama, jadi retaknya tidak bergeser saat pembuka memudar.
+- Minta motif "key fret" ke AI menghasilkan bentuk mirip swastika. Larang eksplisit dan periksa tiap motif kisi.
+- Sisa: HP sungguhan (seret keping, suara, panas), RSVP dan doa bertoken ke Supabase.
