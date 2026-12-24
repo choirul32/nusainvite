@@ -38,5 +38,6 @@ import './kain-sutra.tsx';
 import './kebun-senja.tsx';
 import './malam-perdana.tsx';
 import './rasi-kita.tsx';
+import './tinta-pualam.tsx';
 
 export {};
