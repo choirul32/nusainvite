@@ -88,7 +88,7 @@ test('palang pintu: pantun bersajak a-b-a-b, balasan bersajak a-a', async () => 
 
 test('layar pinisi: tujuh layar berporos di dalam bidangnya, nama panji terbagi rata', async () => {
   const { LAYAR } = await import('../app/(publik)/u/_template/layar-pinisi/aset.ts');
-  const { barisNama } = await import('../app/(publik)/u/_template/layar-pinisi/kain.ts');
+  const { barisNama } = await import('../app/(publik)/u/_template/taman/baris-nama.ts');
   assert.equal(LAYAR.length, 7);
   for (const { poros: [x, y] } of LAYAR) assert.ok(x >= 0 && x <= 1501 && y >= 0 && y <= 920);
   assert.deepEqual(barisNama('Budi Santoso'), ['Budi Santoso']);

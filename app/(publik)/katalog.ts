@@ -113,6 +113,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Sibak tirai daun', 'Lorong foto di hutan', 'Kupu-kupu pembawa doa'],
   },
   {
+    kode: 'taman-wijayakusuma',
+    nama: 'Taman Wijayakusuma',
+    deskripsi: 'Malam bulan purnama. Tamu mengumpulkan kunang-kunang dengan jari sampai wijayakusuma mekar, lalu taman menyala untuk kalian.',
+    gambar: '/preview/taman-wijayakusuma.png',
+    demo: '/demo/taman-wijayakusuma',
+    orientasi: 'Portrait',
+    ciri: ['Kumpulkan kunang-kunang', 'Nama tamu dari cahaya', 'Lampion berisi foto'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

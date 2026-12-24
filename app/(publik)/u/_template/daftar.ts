@@ -31,5 +31,6 @@ import './rumah-mawar.tsx';
 import './telaga-teratai.tsx';
 import './ladang-matahari.tsx';
 import './rimba-anggrek.tsx';
+import './taman-wijayakusuma.tsx';
 
 export {};
