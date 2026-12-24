@@ -12,14 +12,14 @@ export default function Hitung({ target, label }: { target: string; label: strin
   return (
     <>
       <h2 className="ad-judul ad-m">Menuju {label}</h2>
-      <ul className="tt-lentera" role="timer" aria-live="off" aria-label={sisa ? `${sisa.hari} hari lagi` : undefined}>
+      <div role="timer" aria-live="off" aria-label={sisa ? `${sisa.hari} hari lagi` : undefined}><ul className="tt-lentera">
         {isi.map(([angka, nama]) => (
           <li key={nama}>
             <div><img src={LENTERA.src} alt="" width={LENTERA.w} height={LENTERA.h} loading="lazy" draggable={false} /><p><b>{angka}</b><span>{nama}</span></p></div>
             <img className="tt-pantul" src={LENTERA.src} alt="" width={LENTERA.w} height={LENTERA.h} loading="lazy" draggable={false} aria-hidden="true" />
           </li>
         ))}
-      </ul>
+      </ul></div>
     </>
   );
 }

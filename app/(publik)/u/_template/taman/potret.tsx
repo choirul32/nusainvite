@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import HujanBunga, { type KendaliHujan } from '../adat/hujan-bunga';
 import Rumpun, { type Helai } from '../adat/rumpun';
 import type { Butir } from '../adat/taburan';
@@ -10,6 +10,12 @@ export default function Potret({ helai, butir, bunyi, nama, children }: { helai:
   const kotak = useRef<HTMLButtonElement>(null);
   const hujan = useRef<KendaliHujan>(null);
   const [ulang, setUlang] = useState(0);
+  useEffect(() => {
+    if (!kotak.current) return;
+    const io = new IntersectionObserver(([e]) => e.target.classList.toggle('tm-lihat', e.isIntersecting));
+    io.observe(kotak.current);
+    return () => io.disconnect();
+  }, []);
   const mekar = () => {
     const k = kotak.current;
     setUlang((n) => n + 1);

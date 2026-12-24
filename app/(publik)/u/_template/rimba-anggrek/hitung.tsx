@@ -14,7 +14,7 @@ export default function Hitung({ target, label }: { target: string; label: strin
   return (
     <>
       <h2 className="ad-judul ad-m">Menuju {label}</h2>
-      <ul className="ra-tetes" role="timer" aria-live="off" aria-label={sisa ? `${sisa.hari} hari lagi` : undefined}>
+      <div role="timer" aria-live="off" aria-label={sisa ? `${sisa.hari} hari lagi` : undefined}><ul className="ra-tetes">
         {isi.map(([angka, nama], i) => (
           <li key={nama}>
             <img src={HIAS[i].src} alt="" loading="lazy" draggable={false} />
@@ -22,7 +22,7 @@ export default function Hitung({ target, label }: { target: string; label: strin
             <p><b>{angka}</b><span>{nama}</span></p>
           </li>
         ))}
-      </ul>
+      </ul></div>
     </>
   );
 }

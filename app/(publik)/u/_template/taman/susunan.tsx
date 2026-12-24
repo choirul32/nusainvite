@@ -43,7 +43,7 @@ function Mempelai({ orang, P, g, rasio }: { orang: [DataOrang, DataOrang]; P: Pu
     <div className="tm-pasangan">
       {orang.map((o, i) => (
         <article key={i} className="ad-muncul">
-          <P.PotretKita helai={cincin(i ? [...g.bunga].reverse() : g.bunga, g.daun, { n: 22, rasio, rx: 47, ry: 47 })} nama={o.nama}><FotoOrang o={o} /></P.PotretKita>
+          <P.PotretKita helai={cincin(i ? [...g.bunga].reverse() : g.bunga, g.daun, { n: 20, rasio, rx: 47, ry: 47 })} nama={o.nama}><FotoOrang o={o} /></P.PotretKita>
           <TeksOrang o={o} />
         </article>
       ))}
@@ -59,7 +59,7 @@ function Kisah({ kisah, g }: { kisah: DataKisah[]; g: GambarTaman }) {
         <li key={i} className="ad-muncul">
           <svg viewBox="0 0 80 300" preserveAspectRatio="none" aria-hidden="true">{[0, 1].map((x) => <path key={x} d="M40 0C70 60 74 90 40 150S6 240 40 300" pathLength={1} vectorEffect="non-scaling-stroke" />)}</svg>
           <Rumpun kelas="tm-buku" jeda={110} mulai={450} helai={[
-            { g: g.daun, x: 16, y: 44, t: 46, r: -70, poros: '50% 50%' }, { g: g.daun, x: 90, y: 60, t: 44, r: 74, poros: '50% 50%' }, { g: g.daun, x: 40, y: 104, t: 42, r: 190, poros: '50% 50%' },
+            { g: g.daun, x: 16, y: 44, t: 46, r: -70, poros: '50% 50%', ayun: 0 }, { g: g.daun, x: 90, y: 60, t: 44, r: 74, poros: '50% 50%', ayun: 0 }, { g: g.daun, x: 40, y: 104, t: 42, r: 190, poros: '50% 50%', ayun: 0 },
             { g: g.bunga[i % g.bunga.length], x: 50, y: 84, t: 68, r: i * 40, poros: '50% 50%', ayun: 5 }, { g: g.bunga[(i + 2) % g.bunga.length], x: 92, y: 98, t: 42, r: 20, poros: '50% 50%', ayun: 6 }, { g: g.bunga[(i + 3) % g.bunga.length], x: 12, y: 96, t: 38, r: -30, poros: '50% 50%', ayun: 6 },
           ]} />
           <div>

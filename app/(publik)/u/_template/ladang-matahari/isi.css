@@ -1,5 +1,5 @@
 /* Isi Ladang Matahari. */
-.lm-akar .ad-b-kutipan { --w: linear-gradient(#33360f, #6d7a22 45%, #d79a1e); --wt: #33360f; color: var(--krem); text-shadow: 0 1px 6px #33360f; }
+.lm-akar .ad-b-kutipan { --w: linear-gradient(#33360f, #56621a 50%, #a87410); --wt: #33360f; color: var(--krem); text-shadow: 0 1px 6px #33360f; }
 .lm-akar .ad-b-mempelai { --w: linear-gradient(var(--langit), var(--krem) 60%); --wt: var(--langit); }
 .lm-akar .ad-b-hitung { --w: linear-gradient(#ffd35c, #ffe9a6); --wt: #ffd35c; --ad-warna-judul: #8a3207; overflow-x: clip; }
 .lm-akar .ad-b-acara { --w: linear-gradient(#e8f2f8, var(--langit)); --wt: #e8f2f8; }
@@ -9,7 +9,7 @@
 .lm-akar .ad-b-ucapan { --w: linear-gradient(#a9cfe6, #dcecf5); --wt: #a9cfe6; --ad-warna-judul: #1f4270; }
 .lm-akar .ad-b-kebun { --w: linear-gradient(#cfe4f2, #fff3cc 62%); --wt: #cfe4f2; }
 .lm-akar .ad-b-kado { --w: var(--krem); }
-.lm-akar .ad-b-penutup { --w: linear-gradient(#f4a13a, #c4501c 45%, #5a2a16); --wt: #f4a13a; --ad-warna-judul: var(--krem); color: var(--krem); }
+.lm-akar .ad-b-penutup { --w: linear-gradient(#f4a13a, #a63f12 40%, #5a2a16); --wt: #f4a13a; --ad-warna-judul: var(--krem); color: var(--krem); }
 .lm-akar .ad-b-penutup .ad-kalimat { color: #3a1a08; font-weight: 700; }
 .lm-akar .ad-kaki { background: #33180c; color: #f6dcae; }
 .lm-akar .tm-tahun { color: #b8480f; }

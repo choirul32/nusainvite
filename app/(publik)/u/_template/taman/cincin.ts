@@ -15,9 +15,11 @@ export function cincin(bunga: Gambar[], daun: Gambar, { n, rasio, rx = 50, ry = 
   };
   const busur = ((sampai - dari) * Math.PI) / 180;
   const penuh = sampai - dari >= 360;
-  for (let i = 0; i < n; i++) {
-    const s = (dari * Math.PI) / 180 + (busur * (i + 0.5)) / n;
-    letak(daun, s, besar[1] * 0.95, 6 + ((i * 7) % 5), (s * 180) / Math.PI + 90 + ((i * 53) % 40) - 20, 3);
+  /* Daun lebih sedikit dan diam (ayun 0): puluhan lapisan yang bergerak bersama memberatkan HP. */
+  const m = Math.round(n * 0.75);
+  for (let i = 0; i < m; i++) {
+    const s = (dari * Math.PI) / 180 + (busur * (i + 0.5)) / m;
+    letak(daun, s, besar[1] * 1.12, 6 + ((i * 7) % 5), (s * 180) / Math.PI + 90 + ((i * 53) % 40) - 20, 0);
   }
   for (let i = 0; i < n; i++) {
     const s = (dari * Math.PI) / 180 + (busur * i) / (penuh ? n : n - 1);

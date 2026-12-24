@@ -43,7 +43,7 @@ export default function Galeri({ foto }: { foto: FotoGaleri[] }) {
             <svg viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q140 46 280 4" fill="none" stroke="#8a5a2b" strokeWidth="3" vectorEffect="non-scaling-stroke" /></svg>
             <button type="button" onClick={() => setBesar(i)} aria-label={`Perbesar: ${f.alt}`}>
               <img className="lm-jepit" src={JEPIT[i % 3].src} alt="" loading="lazy" draggable={false} />
-              <img src={f.src} alt={f.alt} loading="lazy" draggable={false} />
+              <img src={f.src} alt={f.ket ? '' : f.alt} loading="lazy" draggable={false} />
               {f.ket ? <span>{f.ket}</span> : null}
             </button>
           </li>

@@ -68,6 +68,9 @@
 .tm-foto { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: var(--ad-isian, #fff); color: var(--ad-warna-judul); }
 .tm-akar .tm-foto img { width: 100%; height: 100%; object-fit: cover; }
 .tm-cincin { inset: 0; }
+/* Hanya bunga yang berayun, dan hanya selama potretnya di layar. */
+.tm-akar .ad-rumpun i[style*='--ayun:0deg'] b { animation: none; }
+.tm-potret:not(.tm-lihat) .ad-rumpun b { animation: none; }
 .tm-akar .tm-semburan { inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); }
 .tm-akar .ad-orang h3 { color: var(--ad-warna-judul); }
 

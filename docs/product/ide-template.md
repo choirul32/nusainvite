@@ -3,7 +3,7 @@
 Dokumen kerja untuk merancang template undangan berikutnya. Bagian 1 berisi ide konsep,
 bagian 2–4 adalah bahan siap copy (checklist isi, skema data, dan syarat teknis).
 
-Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`, `galeri-seni`, `sampul-majalah`, `lampung-pepadun`, seri adat `payung-geulis`, `taman-jepun`, `suntiang`, `palang-pintu`, `layar-pinisi` (`seri-adat.md`)
+Template yang sudah ada: `boarding-pass`, `biru`, `bunga`, `jawa`, `tiket-konser`, `surat-cinta`, `cat-air`, `popup-jawa`, `pagelaran-wayang`, `peta-petualangan`, `rapor-cinta`, `diorama-kertas`, `taman-sari`, `poster-tur`, `galeri-seni`, `sampul-majalah`, `lampung-pepadun`, seri adat `payung-geulis`, `taman-jepun`, `suntiang`, `palang-pintu`, `layar-pinisi` (`seri-adat.md`), seri taman `rumah-mawar`, `telaga-teratai`, `ladang-matahari`, `rimba-anggrek`, `taman-wijayakusuma` (`seri-taman.md`)
 (komponen produksi di `app/(publik)/u/_template/tiket-konser.tsx`, dipasang ke data dasbor;
 demo mandiri lama tetap di `public/tiket-konser/`). Ide di bawah dipilih agar tidak mengulang konsep tersebut.
 

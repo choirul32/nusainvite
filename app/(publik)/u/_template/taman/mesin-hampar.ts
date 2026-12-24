@@ -47,17 +47,20 @@ export class Hampar {
   private jari = { x: 0, ada: false };
   private gulir = 0;
   private io: IntersectionObserver;
+  private siap: IntersectionObserver;
   private ro: ResizeObserver;
 
   constructor(private kanvas: HTMLCanvasElement, private src: string, private geser: number, private diam: boolean) {
     this.ctx = kanvas.getContext('2d');
-    this.io = new IntersectionObserver((e) => {
-      this.terlihat = e[e.length - 1].isIntersecting;
-      if (this.terlihat && !this.im) void muatGambar(src).then((im) => { this.im = im; this.ukur(); });
-      this.jalan();
-    }, { rootMargin: '300px 0px' });
+    this.io = new IntersectionObserver((e) => { this.terlihat = e[e.length - 1].isIntersecting; this.jalan(); });
+    /* Gambar disiapkan sebelum terlihat, geraknya baru berjalan saat benar-benar di layar. */
+    this.siap = new IntersectionObserver((e) => {
+      if (!e[e.length - 1].isIntersecting) return;
+      this.siap.disconnect();
+      void muatGambar(src).then((im) => { this.im = im; this.ukur(); });
+    }, { rootMargin: '700px 0px' });
     this.ro = new ResizeObserver(() => this.ukur());
-    this.io.observe(kanvas);
+    this.io.observe(kanvas); this.siap.observe(kanvas);
     this.ro.observe(kanvas);
     if (diam) return;
     this.gulir = window.scrollY;
@@ -75,7 +78,8 @@ export class Hampar {
     this.petak = siapkanUbin(this.im, this.src, Math.round(t * 0.94));
     const n = Math.ceil(this.kanvas.clientWidth / LEBAR_IRIS) + 9;
     if (this.d.length !== n) { this.d = new Float32Array(n); this.v = new Float32Array(n); }
-    if (this.diam) this.gambarkan(0); else this.jalan();
+    this.gambarkan(this.diam ? 0 : 1);
+    this.jalan();
   }
 
   private saatGerak = (e: PointerEvent) => { if (e.pointerType !== 'touch') this.sentuh(e.clientX, e.clientY); };
@@ -155,7 +159,7 @@ export class Hampar {
   lepas() {
     this.lepasan = true;
     cancelAnimationFrame(this.bingkai);
-    this.io.disconnect(); this.ro.disconnect();
+    this.io.disconnect(); this.siap.disconnect(); this.ro.disconnect();
     window.removeEventListener('pointermove', this.saatGerak);
     window.removeEventListener('touchmove', this.saatSentuh);
     window.removeEventListener('scroll', this.saatGulir);
