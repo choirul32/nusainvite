@@ -1,0 +1,61 @@
+/* Taman Seribu Sudut: huruf, warna, kanvas lukisan, kertas tulisan, dan aliran bidang antarbagian. */
+@font-face { font-family: 'TK Cantora'; font-weight: 400; font-display: swap; src: url(/taman-kubis/font/cantora.woff2) format('woff2'); }
+@font-face { font-family: 'TK Averia'; font-weight: 400; font-display: swap; src: url(/taman-kubis/font/averia-400.woff2) format('woff2'); }
+@font-face { font-family: 'TK Averia'; font-weight: 700; font-display: swap; src: url(/taman-kubis/font/averia-700.woff2) format('woff2'); }
+.tk-akar {
+  --nila: #1d2c4d; --bata: #a24527; --mustar: #c9912e; --krem: #f8efdd; --tinta: #1a141f;
+  --tm-krem: var(--tinta); --tm-malam: var(--krem); --tm-inti: var(--bata); --tm-tinta: var(--tinta); --tm-h: 60px; --t-hadir: 2.75s; --t-nama: 3.3s;
+  --ad-hias: 'TK Cantora', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'TK Averia', Georgia, serif; --ad-latar: var(--krem); --ad-teks: #2a2130; --ad-warna-judul: var(--nila);
+  --ad-utama: var(--nila); --ad-utama-teks: #fff6e4; --ad-garis: #8a7458; --ad-sudut: 0; --ad-isian: #fffaf0; --ad-isian-teks: #2a2130; --ad-fokus: #b4512f; --ad-galat: #9d2417; --ad-kendali: var(--krem); --ad-lihat: var(--krem);
+}
+.tk-akar.ad-akar { font-size: 17.5px; }
+.tk-akar.ad-singkat { --t-hadir: 1.1s; --t-nama: 1.5s; }
+
+/* Kanvas menutupi induknya; muncul setelah tercetak. */
+.tk-kanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.tk-tercetak > .tk-kanvas { opacity: 1; }
+.tk-latar { position: absolute; left: 0; right: 0; top: -36px; bottom: 0; pointer-events: none; }
+.tk-latar:not(.tk-tercetak)::before { content: ''; position: absolute; inset: 36px 0 0; background: var(--dasar); }
+.tk-petak { position: relative; }
+
+/* Aliran bidang: di atas latar bagian, di bawah isinya. */
+.tk-arus { position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+.tk-arus canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; }
+.tk-akar .ad-kolom { z-index: 1; padding: 78px 14px 74px; }
+
+/* Lukisan di halaman: sketsa dulu, utuh setelah bidangnya tiba. */
+.tk-akar .tk-jangkar { position: relative; display: block; width: min(92%, 380px); margin: 0 auto 6px; padding: 0; border: 0; background: none; }
+.tk-akar .tk-jangkar.tk-tinggi { width: min(62%, 270px); }
+.tk-akar .tk-jangkar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tk-akar .tk-utuh { filter: drop-shadow(0 4px 2px #100814a6) drop-shadow(0 14px 16px #10081480); }
+.tk-akar .tk-sketsa { opacity: 0; }
+.tk-mengalir .tk-sketsa { opacity: .13; filter: brightness(0); }
+.tk-mengalir .tk-jangkar:not(.tk-ada) .tk-utuh { visibility: hidden; }
+
+/* Kertas polos untuk tulisan */
+.tk-kertas { position: relative; padding: 46px 34px 48px; color: var(--ad-teks); }
+.tk-kertas:not(.tk-tercetak)::before { content: ''; position: absolute; inset: 15px; background: var(--krem); }
+.tk-kertas > :not(.tk-kanvas) { position: relative; }
+.tk-formulir { margin-top: 14px; }
+
+.tk-akar .ad-judul { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 14px; padding: 18px 40px 46px; background: linear-gradient(103deg, #fff7e8 10%, #f1e3c8 52%, #faf1df 56%, #eddcbc); color: var(--nila); font-size: clamp(31px, 8.8vw, 47px); line-height: 1.1; clip-path: polygon(4% 9%, 42% 0, 98% 7%, 100% 44%, 94% 100%, 47% 93%, 2% 98%, 0 38%); }
+.tk-akar .ad-judul::after { content: ''; position: absolute; left: 50%; bottom: 13px; width: min(232px, 76%); height: 24px; translate: -50% 0; background: url(/taman-kubis/hias.svg) 50% / contain no-repeat; }
+
+.tk-akar .ad-tombol { min-height: 50px; padding: 10px 26px; border: 0; background: #e8c98d; color: var(--tinta); clip-path: polygon(0 12%, 34% 0, 98% 6%, 100% 74%, 93% 100%, 40% 93%, 3% 100%); line-height: 1.2; }
+.tk-akar .ad-tombol.ad-utama { background: linear-gradient(100deg, #2a3d68, #1a2745 58%, #263760); color: #fff6e4; }
+.tk-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 5px var(--ad-fokus); }
+.tk-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 5px #ffd36b; }
+.tk-akar .ad-tombol:disabled { opacity: .75; }
+.tk-tengahkan { justify-content: center; margin-top: 16px; }
+.tk-tiba { margin-bottom: 22px; }
+
+.tk-akar .ad-bagian { --w: none; overflow-x: clip; }
+.tk-akar .ad-bagian::before { display: none; }
+.tk-akar .ad-pengantar { max-width: 40ch; }
+.tk-akar .ad-kaki { background: #17121c; color: #f0dfc2; }
+.tk-akar .ad-lihat { border: 0; padding: 22px; clip-path: polygon(0 3%, 40% 0, 97% 2%, 100% 60%, 97% 100%, 45% 98%, 2% 100%); }
+.tk-akar .tm-ketuk .tm-daun { left: 42%; width: 16%; height: 66%; }
+.tk-akar .tm-ketuk .tm-serpih { width: 12px; height: 18px; }
+
+@media (max-width: 345px) { .tk-akar .ad-kolom { padding-inline: 6px; } .tk-kertas { padding-inline: 28px; } .tk-akar .ad-tombol { padding-inline: 16px; } .tk-akar .ad-judul { padding-inline: 28px; font-size: 28px; } .tk-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .tk-akar .ad-kolom { padding-block: 116px 110px; } .tk-kertas { padding: 54px 50px 58px; } .tk-akar .tk-jangkar { width: 440px; } }

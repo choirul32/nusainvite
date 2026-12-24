@@ -194,6 +194,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Satukan kepingnya', 'Nama terisi emas', 'Foto di pecahan porselen'],
   },
   {
+    kode: 'taman-kubis',
+    nama: 'Taman Seribu Sudut',
+    deskripsi: 'Tamu menyapu bidang warna yang berserakan sampai menjadi lukisan dua wajah, lalu bidang yang sama terus berubah di tiap bagian.',
+    gambar: '/preview/taman-kubis.png',
+    demo: '/demo/taman-kubis',
+    orientasi: 'Portrait',
+    ciri: ['Susun lukisannya', 'Bidang yang terus berubah', 'Lukisan buatan tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
