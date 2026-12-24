@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { TEMPLATE } from '../app/(publik)/katalog.ts';
+import { KODE_ADAT, propsDemoAdat } from '../app/(publik)/u/_template/adat/demo.ts';
+import { tangga } from '../app/(publik)/u/_template/adat/bunyi.ts';
+import { MUSIK_DEMO } from '../app/(publik)/u/_template/contoh.ts';
+import { rasioPotong } from '../lib/potong-foto.ts';
+
+/* Seri adat berbunga (docs/product/seri-adat.md): aset, demo, dan batas ukuran tiap template. */
+
+const DASAR = 'app/(publik)/u/_template';
+
+/** Semua path /<kode>/... yang disebut di kode dan CSS template. */
+function asetDipakai(kode: string): string[] {
+  const berkas = [`${DASAR}/${kode}.tsx`, ...readdirSync(`${DASAR}/${kode}`).map((f) => `${DASAR}/${kode}/${f}`)];
+  const teks = berkas.map((f) => readFileSync(f, 'utf8')).join('\n');
+  return [...new Set(teks.match(new RegExp(`/${kode}/[a-z0-9/-]+\\.(?:webp|woff2)`, 'g')) ?? [])];
+}
+
+for (const kode of KODE_ADAT) {
+  test(`${kode}: foto demo, kartu katalog, dan aset yang disebut di kode tersedia`, () => {
+    const { tautan, acara, pratinjau } = propsDemoAdat(kode);
+    const foto = [...['p1', 'p2', 'm1', 'm2', 'sampul'].map((s) => tautan.foto(s)), ...acara.galeri.map((_, i) => tautan.foto('galeri', i))];
+    for (const f of [...foto, ...asetDipakai(kode)]) assert.ok(existsSync(`public${f}`), f);
+    assert.equal(tautan.musik, MUSIK_DEMO);
+    assert.equal(pratinjau, true);
+    assert.equal(TEMPLATE.find((t) => t.kode === kode)?.demo, `/demo/${kode}`);
+    assert.equal(rasioPotong(kode), 2.3);
+  });
+
+  test(`${kode}: gambar tidak lebih dari 200 KB per berkas dan 3 MB seluruhnya`, () => {
+    const ukuran = readdirSync(`public/${kode}`).filter((f) => f.endsWith('.webp')).map((f) => [f, statSync(`public/${kode}/${f}`).size] as const);
+    for (const [f, n] of ukuran) assert.ok(n <= 200 * 1024, `${f} ${Math.round(n / 1024)} KB`);
+    assert.ok(ukuran.reduce((a, [, n]) => a + n, 0) <= 3 * 1024 * 1024);
+  });
+}
+
+test('tangga nada: oktaf naik dan turun, nada negatif tetap terdefinisi', () => {
+  const n = tangga(200, [0, 400, 700]);
+  assert.equal(n(0), 200);
+  assert.equal(n(3), 400);
+  assert.equal(n(-3), 100);
+  assert.ok(n(-1) < n(0) && n(1) > n(0));
+});

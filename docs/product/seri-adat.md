@@ -1,0 +1,66 @@
+# Seri adat berbunga (5 template)
+
+Permintaan user 2026-12-24: 5 template baru bernuansa adat, banyak gerak dan bunga. Semua keputusan desain di Claude,
+dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per template. Belum di-merge dan belum di-deploy.
+
+## Dasar pilihan
+
+- Adat dipilih dari katalog kompetitor (`kompetitor.md`): Minang, Bali, Sunda, Betawi ada di 5 dari 5 katalog, Bugis 4 dari 5.
+  Batak juga 5 dari 5, tetapi paling sulit dibuat berbunga; jadi calon berikutnya.
+- Yang laku di pasar: bangunan adat, lapisan bunga yang tumbuh dan berayun, burung, potret berbingkai. Yang tidak mereka punya:
+  pembuka khas (semuanya tombol "Buka Undangan") dan halaman ringan (mereka 4-46 MB).
+
+| Kode | Adat | Gaya gambar | Gestur pembuka | RSVP | Ucapan |
+| --- | --- | --- | --- | --- | --- |
+| `payung-geulis` | Sunda | lukisan kuas di payung kertas | putar payung sampai mekar | nama tamu melingkar di payung pilihannya | payung kecil di langit |
+| `taman-jepun` | Bali | lukisan flora Pengosekan | tahan kuncup sampai mekar, gerbang membuka | jepun jatuh ke air, nama di daun lontar | bunga disusun melingkar di bokor air |
+| `suntiang` | Minang | sulam suji cair di beludru hitam, emas | usap melengkung, bunga emas tersusun | satu bunga emas berinisial tamu | daun sirih di carano |
+| `palang-pintu` | Betawi | litografi label petasan | balas pantun jawara, petasan, pintu terbuka | roti buaya berpita nama tamu | kembang kelapa |
+| `layar-pinisi` | Bugis | sutra tembus pandang, ombak bugenvil | tarik tali, tujuh layar naik | panji bernama tamu naik ke tiang | umbul-umbul |
+
+## Aturan bersama
+
+- Kode bersama di `app/(publik)/u/_template/adat/` (pembuka, suara, RSVP, ucapan, kado, galeri, hitung mundur, kelopak). Template hanya
+  berisi tampilan dan gerak khasnya. Data tetap lewat `popup-jawa/susun.ts`.
+- Setiap gestur pembuka punya tombol biasa sebagai cadangan, tombol Lewati, dan versi singkat untuk kunjungan berikutnya.
+- Gerak hanya `transform` dan `opacity` (atau kanvas), berhenti saat bagiannya tidak terlihat, mati bila `prefers-reduced-motion`.
+- Muatan awal ≤ 1,5 MB, total ≤ 3 MB, gambar ≤ 200 KB per berkas.
+- Tanpa foto pun harus bagus: tampil inisial atau ilustrasi khas template.
+- Pasangan demo tetap Rani dan Dimas (orang fiktif buatan AI, wajah sama dengan demo Lampung) dalam busana tiap adat.
+
+## Fakta adat yang sudah dicek (2026-12-24, sumber di riwayat riset)
+
+- Sunda: "Wilujeng sumping" dan "Hatur nuhun" benar. Yang menabur saat sawer disebut penyawer. Jangan tulis tahun jaya payung geulis.
+- Bali: "Matur suksma" benar; "rahajeng rauh" tidak dipakai. Canang sari, padmasana, dan kain poleng tidak dijadikan hiasan atau mainan.
+  Jalak Bali: putih, kulit biru di sekitar mata, ujung sayap dan ekor hitam.
+- Minang: suntiang bertingkat ganjil (bungo sarunai, bungo gadang, kambang goyang, kote-kote). Suji cair dari Koto Gadang.
+  Arti dan urutan warna marawa berbeda antar luhak: jangan dijelaskan.
+- Betawi: palang pintu = pantun dan silat sebelum rombongan masuk. Roti buaya = kesetiaan; jangan tulis "cepat dapat jodoh".
+  Ondel-ondel digambar hormat, bukan lelucon.
+- Bugis: walasuji = anyaman belah ketupat di gerbang pernikahan. Pinisi diakui UNESCO 2017. Makna tujuh layar tidak bersumber: jangan ditulis.
+  "Kurru sumange'" = terima kasih (Bugis). Jangan dicampur dengan bahasa Makassar.
+
+## Task
+
+- [x] T0 riset kompetitor, cek fakta adat, arah gaya, 8 gambar acuan
+- [x] T1 aset gambar 5 template (61 gambar Astrocade; kandidat di `marketing/sumber-template/<kode>/kandidat/`, tidak di-commit)
+- [x] T2 kode bersama `adat/`
+- [x] T3 `payung-geulis` (migrasi 0039, demo `/demo/payung-geulis`)
+- [ ] T4 `taman-jepun`
+- [ ] T5 `suntiang`
+- [ ] T6 `palang-pintu`
+- [ ] T7 `layar-pinisi`
+- [ ] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas) dan ringkasan untuk user
+
+Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog + preview ada, tes lulus, dan sudah dilihat di 320, 390,
+844x390, dan 1280 px dengan nama panjang, tanpa foto, undangan umum, dan reduced-motion.
+
+## Catatan per template
+
+### `payung-geulis`
+
+- `mekar.ts` = shader payung terlipat ke mekar, dipakai di pembuka dan RSVP; pada p = 1 hasilnya sama dengan gambar biasa, jadi bisa ditukar.
+- Payung yang sama menahan sawer (pantulan di kubah), menghitung mundur, menggelinding di jalan kisah, dan menjadi roda galeri.
+- Konteks WebGL jangan dilepas paksa saat bersih-bersih: kanvas yang dipakai lagi tampil putih.
+- Total gambar 1 MB. Diuji headless 320, 390, 844x390, 1280 px.
+- Sisa: HP Android dan iPhone sungguhan (putaran jari, suara), RSVP dan doa bertoken ke Supabase.

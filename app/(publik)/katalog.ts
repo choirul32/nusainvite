@@ -32,6 +32,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Pembuka penari Cangget', 'Nama tamu disulam', 'Ucapan jadi motif'],
   },
   {
+    kode: 'payung-geulis',
+    nama: 'Sunda Payung Geulis',
+    deskripsi: 'Payung lukis Tasikmalaya diputar tamu sampai mekar, lalu kalian berdiri di depannya sementara sawer jatuh dari langit Priangan.',
+    gambar: '/preview/payung-geulis.png',
+    demo: '/demo/payung-geulis',
+    orientasi: 'Portrait',
+    ciri: ['Payung diputar sampai mekar', 'Sawer memantul', 'Payung bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
