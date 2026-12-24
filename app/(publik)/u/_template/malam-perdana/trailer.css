@@ -1,0 +1,46 @@
+/* Hitungan 3-2-1 dan trailer. Angka tiap 0,75 dtk, adegan tiap 1,05 dtk; tidak ada kilat putih. */
+.mp-trailer { position: absolute; z-index: 6; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.ad-main .mp-trailer { visibility: visible; animation: mp-buka 0.7s cubic-bezier(.7,0,.2,1) 9.55s forwards; }
+@keyframes mp-buka { from { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); } to { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); } }
+
+.mp-angka { position: absolute; inset: 0; opacity: 0; background: var(--a); color: var(--b); }
+.mp-angka-0 { --a: #f8e7c6; --b: #8a1a1c; --c: #ee7424; } .mp-angka-1 { --a: #8a1a1c; --b: #f5ad48; --c: #0d1531; } .mp-angka-2 { --a: #0d1531; --b: #ee7424; --c: #f8e7c6; }
+.mp-angka b { position: absolute; left: 50%; top: 50%; font: 400 min(92vw, 62svh)/1 var(--ad-hias); translate: -50% -52%; }
+.mp-angka > i, .mp-angka > div > i { position: absolute; left: 50%; top: 50%; width: 200vmax; height: 200vmax; translate: -50% -50%; rotate: 45deg; background: linear-gradient(var(--g1) 0 0) 50% 0 / 3px 100% no-repeat, linear-gradient(var(--g1) 0 0) 0 50% / 100% 3px no-repeat, repeating-linear-gradient(90deg, #0000 0 68px, var(--g2) 68px 71px); --g1: color-mix(in srgb, var(--b) 60%, transparent); --g2: color-mix(in srgb, var(--b) 13%, transparent); }
+.mp-angka > div { position: absolute; inset: 0; background: var(--b); color: var(--a); clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+.mp-angka > div > i { --g1: color-mix(in srgb, var(--a) 60%, transparent); --g2: color-mix(in srgb, var(--a) 13%, transparent); }
+.ad-main .mp-angka { animation: mp-tampil 4s step-end calc(2.05s + var(--t) * .75s) forwards; }
+@keyframes mp-tampil { from { opacity: 1; } to { opacity: 1; } }
+.ad-main .mp-angka > div { animation: mp-sapuan .75s linear calc(2.05s + var(--t) * .75s) forwards; }
+@keyframes mp-sapuan { from { clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%); } to { clip-path: polygon(0 0, 162% 0, 102% 100%, -60% 100%); } }
+
+.mp-adegan { position: absolute; inset: 0; overflow: hidden; opacity: 0; --mulai: calc(4.3s + var(--t) * 1.05s); }
+.ad-main .mp-adegan { animation: mp-tampil 6s step-end var(--mulai) forwards, mp-iris .26s cubic-bezier(.3,0,.2,1) var(--mulai) backwards; }
+.mp-adegan:nth-child(even) { --dari: polygon(100% 0, 100% 0, 130% 100%, 130% 100%); }
+@keyframes mp-iris { from { clip-path: var(--dari, polygon(-30% 0, -30% 0, 0 100%, 0 100%)); } to { clip-path: polygon(-30% 0, 130% 0, 130% 100%, 0 100%); } }
+.mp-adegan .mp-bidang { position: absolute; inset: 0; }
+.ad-main .mp-adegan .mp-bidang { animation: mp-dorong 1.5s linear var(--mulai) both; }
+@keyframes mp-dorong { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+.mp-akar .mp-adegan > img { position: absolute; max-width: none; }
+.mp-akar .mp-penuh > img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; filter: contrast(1.08) saturate(.85) sepia(.14); }
+.ad-main .mp-penuh > img { animation: mp-dorong 1.5s linear var(--mulai) both; }
+.mp-letak-bawah::after, .mp-letak-atas::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#1c060c00 42%, #1c060ce6 80%); }
+.mp-letak-atas::after { background: linear-gradient(#1c060ce6 20%, #1c060c00 58%); }
+.mp-akar .mp-orang > img { left: 50%; bottom: 8svh; width: min(92vw, 52svh); height: 68svh; margin-left: calc(min(92vw, 52svh) / -2); object-fit: cover; object-position: 50% 0; clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); }
+.mp-akar .mp-orang.mp-potongan > img { width: auto; height: 84svh; margin-left: 0; translate: -50% 0; clip-path: none; object-fit: contain; }
+.ad-main .mp-orang > img { animation: mp-geser-masuk 1.3s cubic-bezier(.1,.7,.3,1) var(--mulai) both; }
+@keyframes mp-geser-masuk { from { transform: translateX(16%); } to { transform: translateX(-2%); } }
+.mp-adegan p { position: absolute; z-index: 2; left: 0; right: 0; padding: 0 14px; color: var(--krem); font: 400 min(150px, 26svh, calc((100vw - 40px) / var(--n) / .51))/.86 var(--ad-hias); text-align: center; text-shadow: 0 .035em 0 #1c060c, 0 0 .22em #1c060ccc; }
+.mp-adegan p span { display: block; }
+.mp-letak-bawah p { bottom: 13svh; } .mp-letak-atas p { top: 13svh; } .mp-letak-tengah p { top: 50%; translate: 0 -54%; }
+.mp-letak-tengah::after { content: ''; position: absolute; left: -10%; right: -10%; top: 50%; height: 46svh; translate: 0 -50%; rotate: -5deg; background: linear-gradient(var(--jingga) 0 8px, #0000 8px calc(100% - 8px), var(--jingga) calc(100% - 8px)), #1c060ce6; }
+.mp-letak-tengah p { rotate: -5deg; }
+.mp-adegan small { display: block; margin-top: 12px; font: 700 min(28px, 5svh)/1 var(--ad-huruf); }
+.ad-main .mp-adegan p span { animation: mp-kata .4s cubic-bezier(.12,.9,.3,1) calc(var(--mulai) + .12s + var(--j) * .12s) backwards; }
+@keyframes mp-kata { from { opacity: 0; transform: translateX(-26%) skewX(16deg); } }
+.mp-trailer .mp-butiran { opacity: .42; z-index: 3; }
+.mp-bilah { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 7svh; background: #0a0206; }
+.mp-bilah + .mp-bilah { top: auto; bottom: 0; }
+.ad-main .mp-bilah { animation: mp-tutup-atas .5s cubic-bezier(.3,0,.2,1) 4.1s backwards; }
+.ad-main .mp-bilah + .mp-bilah { animation-name: mp-tutup-bawah; }
+@keyframes mp-tutup-atas { from { transform: translateY(-100%); } } @keyframes mp-tutup-bawah { from { transform: translateY(100%); } }
