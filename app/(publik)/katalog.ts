@@ -131,6 +131,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Nyalakan lampunya', 'Bianglala berisi foto', 'Main lempar gelang'],
   },
   {
+    kode: 'gerbang-cahaya',
+    nama: 'Gerbang Cahaya',
+    deskripsi: 'Tamu memutar ukiran di pintu sampai polanya menyatu, pintunya terbuka, dan cahaya kaca patri mewarnai undangan.',
+    gambar: '/preview/gerbang-cahaya.png',
+    demo: '/demo/gerbang-cahaya',
+    orientasi: 'Portrait',
+    ciri: ['Putar ukiran pintunya', 'Cahaya kaca patri', 'Lentera bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

@@ -1,0 +1,77 @@
+/* Serambi RSVP, dinding doa, kotak berukir, dan penutup senja. */
+.gc-serambi { position: relative; width: 100vw; height: 668px; margin: 0 calc(50% - 50vw) -54px; overflow: hidden; background: linear-gradient(#a9cfe4, #dcebea 46%, #fdf0d6 88%); }
+.gc-serambi-dinding { position: absolute; inset: 0; background: url(/gerbang-cahaya/fasad.webp) 50% -84px / 1060px repeat-x; }
+.gc-serambi::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #f5ebd6); pointer-events: none; }
+.gc-akar .gc-tumpah { position: absolute; left: 50%; top: 300px; width: 520px; max-width: none; margin-left: -260px; opacity: 0; transform: rotateX(50deg) scale(.8); transition: opacity 1.8s ease-out .8s, transform 2.4s cubic-bezier(.16,1,.3,1) .8s; pointer-events: none; }
+.gc-akar .gc-hadir .gc-tumpah { opacity: .62; transform: rotateX(50deg) rotate(24deg); }
+.gc-lentera { position: absolute; left: 50%; top: 98px; width: 205px; height: 468px; margin-left: -102.5px; touch-action: pan-y; cursor: grab; transform-origin: 50% -98px; transform: rotate(var(--ayun, 0rad)); transition: translate 1.5s cubic-bezier(.3,0,.1,1); user-select: none; -webkit-user-select: none; }
+.gc-serambi:not(.gc-hadir) .gc-lentera { translate: 0 34px; }
+.gc-rantai { position: absolute; left: 50%; bottom: 99%; width: 5px; height: 220px; margin-left: -2.5px; background: repeating-linear-gradient(#8a5f1c 0 3px, #f0d28a 3px 8px, #8a5f1c 8px 10px); border-radius: 3px; }
+.gc-lentera::before { content: ''; position: absolute; left: 50%; top: 54%; width: 480px; height: 480px; margin: -240px; border-radius: 50%; background: radial-gradient(closest-side, #ffe7a0f2, #ffdf8a73 45%, transparent); opacity: 0; transition: opacity 1.4s ease-out .5s; pointer-events: none; }
+.gc-hadir .gc-lentera::before { opacity: 1; animation: gc-napas 3.4s ease-in-out 2s infinite alternate paused; }
+.ad-hidup .gc-hadir .gc-lentera::before { animation-play-state: running; }
+@keyframes gc-napas { from { opacity: 1; } to { opacity: .74; } }
+.gc-akar .gc-lentera img { position: relative; width: 100%; height: 100%; filter: brightness(.8) saturate(.62); transition: filter 1.2s ease-out .5s; }
+.gc-akar .gc-hadir .gc-lentera img { filter: none; }
+.gc-lentera span { position: absolute; left: 23%; right: 20%; top: 37%; height: 33%; display: grid; place-items: center; padding: 0 3px; color: #4a2f08; font: 700 min(25px, calc(112px / var(--kata) / .56))/1.18 var(--ad-hias); text-align: center; text-wrap: balance; }
+.gc-lentera .gc-padat { font-size: min(16px, calc(112px / var(--kata) / .56)); line-height: 1.12; }
+.gc-akar .gc-kecil { position: absolute; top: -40px; left: calc(50% - 188px); width: auto; padding: 0; border: 0; background: none; transform-origin: 50% 0; transform: rotate(var(--ayun, 0rad)); }
+.gc-akar .gc-kecil-1 { left: auto; right: calc(50% - 172px); top: -96px; }
+.gc-akar .gc-kecil img { width: auto; height: 330px; filter: brightness(.78) saturate(.6); transition: filter 1.4s ease-out 1.1s; }
+.gc-akar .gc-nyalakan img { filter: none; }
+.gc-akar .ad-b-rsvp > .ad-kolom { padding-inline: 0; }
+.gc-akar .ad-b-rsvp > .ad-kolom > :not(.gc-serambi) { margin-inline: 22px; }
+.gc-tiba { position: relative; padding: 20px; border-radius: 14px; background: #fffaf0; }
+
+.gc-dinding { display: grid; grid-template-columns: repeat(5, 1fr); border: 14px solid var(--lazuardi); border-image: url(/gerbang-cahaya/bingkai.svg) 36 / 16px round; background: #cdbb8c; box-shadow: 0 14px 34px #6b4a1430; }
+.gc-dinding li { position: relative; aspect-ratio: 1; background: linear-gradient(135deg, #dfe8f0, #cfdbe8); box-shadow: inset 0 0 0 .5px #b7a271; }
+.gc-akar .gc-ubin { position: absolute; inset: 1px; display: grid; place-items: center; width: calc(100% - 2px); height: calc(100% - 2px); padding: 0; border: 0; clip-path: var(--bintang); background: linear-gradient(140deg, #fffdf6, #f0e6cd); color: #fffaf0; font: 700 26px/1 var(--ad-hias); }
+.gc-akar .gc-rona-0 { background: linear-gradient(140deg, #1a8a6c, #0b5a45); }
+.gc-akar .gc-rona-1 { background: linear-gradient(140deg, #3a6fc4, #1a4386); }
+.gc-akar .gc-rona-2 { background: linear-gradient(140deg, #b4641a, #8a4508); }
+.gc-akar .gc-rona-3 { background: linear-gradient(140deg, #c9506b, #98284a); }
+.gc-akar .gc-rona-4 { background: linear-gradient(140deg, #2a8198, #125a70); }
+.gc-akar .gc-rona-5 { background: linear-gradient(140deg, #855099, #5c2f70); }
+.gc-akar .gc-ubin[aria-pressed='true'] { background: linear-gradient(140deg, #ffe7a8, #f0c25a); color: #4a2f08; }
+.gc-akar .gc-ubin:focus-visible { outline: none; background: #17382e; color: #ffe7a8; }
+.ad-selesai .gc-dinding button { scale: 0; }
+.ad-selesai .ad-tampak .gc-dinding button { scale: 1; animation: gc-pasang .7s cubic-bezier(.2,1.3,.4,1) calc(var(--i) * 45ms) backwards; }
+@keyframes gc-pasang { from { scale: 0; rotate: -90deg; } }
+.ad-selesai .ad-tampak .gc-dinding .gc-ubin-baru button { animation: gc-baru 1.4s cubic-bezier(.3,0,.2,1) .4s backwards; }
+@keyframes gc-baru { from { scale: 3.4; rotate: 180deg; opacity: 0; } 70% { scale: .92; rotate: 0deg; opacity: 1; } }
+.gc-baca { min-height: 150px; margin: 24px 0 26px; padding: 22px; border-radius: 14px; background: #fffaf0eb; text-align: center; }
+.gc-baca footer b { color: var(--zamrud); }
+
+.gc-akar .gc-kotak { position: relative; display: block; width: min(84%, 310px); height: 330px; margin: -6px auto 24px; padding: 0; border: 0; background: none; }
+.gc-akar .gc-kotak > img { position: absolute; left: 0; bottom: 0; width: 100%; filter: drop-shadow(0 14px 14px #6b3a1459); transition: opacity .35s; }
+.gc-akar .gc-kotak > .gc-kotak-1 { left: 2.3%; width: 95.4%; opacity: 0; }
+.gc-akar .gc-buka > .gc-kotak-1 { opacity: 1; }
+.gc-akar .gc-buka > .gc-kotak-0 { opacity: 0; }
+.gc-buka { animation: gc-lompat .6s cubic-bezier(.3,1.5,.5,1); }
+@keyframes gc-lompat { 30% { transform: scale(1.05, .93); } }
+.gc-sinar { position: absolute; left: -30%; right: -30%; top: -26%; bottom: 20%; background: conic-gradient(from -50deg at 50% 88%, transparent, #ffe7a0b3 12deg, transparent 22deg, #ffe7a0cc 40deg, transparent 52deg, #fff3cacc 66deg, transparent 80deg, transparent); -webkit-mask: radial-gradient(70% 88% at 50% 88%, #000, transparent); mask: radial-gradient(70% 88% at 50% 88%, #000, transparent); opacity: 0; transition: opacity .7s; }
+.gc-buka .gc-sinar { opacity: 1; }
+.gc-kotak svg { position: absolute; left: 0; bottom: 22%; width: 100%; overflow: visible; pointer-events: none; }
+.gc-kotak path { fill: #f0c25a; stroke: #a8741c; stroke-width: 1; opacity: 0; }
+.gc-kotak path:nth-child(3n) { fill: #1a8a6c; }
+.gc-kotak path:nth-child(3n + 1) { fill: #3a6fc4; }
+.gc-buka path { animation: gc-terbang 2.4s cubic-bezier(.1,.7,.3,1) calc(var(--i) * 70ms) both; }
+@keyframes gc-terbang { from { transform: translate(0, 40px) scale(.2); opacity: 0; } 25% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(200deg); opacity: 0; } }
+.gc-kartu-kado { text-align: center; }
+.gc-kartu-kado img { margin-inline: auto; }
+
+.gc-akar .ad-b-penutup { --w: #f6c39c; --wt: #fbdcbb; --ad-warna-judul: #6b1f3f; --ad-fokus: #42204a; min-height: max(118svh, 900px); color: #42204a; }
+.gc-akar .gc-senja { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.gc-senja-atas { position: absolute; inset: 0; background: linear-gradient(#fbdcbb, #ffd9b5f0 22%, #ffcfa6c7 46%, #ffc79a52 60%, transparent 72%); }
+.gc-akar .ad-b-penutup > .ad-kolom { padding-top: 96px; padding-bottom: max(56svh, 420px); }
+.gc-akar .ad-b-penutup .ad-tanda { color: #6b1f3f; font-size: min(50px, calc((100vw - 44px) / var(--kata) / .6)); }
+.gc-akar .ad-b-penutup .ad-tombol { border-color: #6b1f3f; background: #6b1f3f; color: #fff3e2; }
+.gc-akar .ad-b-penutup .tm-hampar { height: 128px; }
+
+@media (min-width: 700px) {
+  .gc-serambi { height: 700px; }
+  .gc-serambi-dinding { background-position: 50% -50px; }
+  .gc-akar .gc-kecil { left: calc(50% - 330px); }
+  .gc-akar .gc-kecil-1 { left: auto; right: calc(50% - 330px); }
+}
+@media (min-aspect-ratio: 1 / 1) { .gc-akar .gc-senja { object-position: 50% 47%; } }

@@ -50,7 +50,7 @@ export type Kotak = { x: number; y: number; l: number; t: number };
 export const RASIO_POTONG = 1.35;
 
 /** Template yang mempelainya berdiri memakai potongan sampai paha. */
-const RASIO_TEMPLATE: Record<string, number> = { 'lampung-pepadun': 2.3, 'payung-geulis': 2.3, 'taman-jepun': 2.3, 'suntiang': 2.3, 'palang-pintu': 2.3, 'layar-pinisi': 2.3, 'rumah-mawar': 2.3, 'telaga-teratai': 2.3, 'ladang-matahari': 2.3, 'rimba-anggrek': 2.3, 'taman-wijayakusuma': 2.3, 'pasar-malam': 2.3 };
+const RASIO_TEMPLATE: Record<string, number> = { 'lampung-pepadun': 2.3, 'payung-geulis': 2.3, 'taman-jepun': 2.3, 'suntiang': 2.3, 'palang-pintu': 2.3, 'layar-pinisi': 2.3, 'rumah-mawar': 2.3, 'telaga-teratai': 2.3, 'ladang-matahari': 2.3, 'rimba-anggrek': 2.3, 'taman-wijayakusuma': 2.3, 'pasar-malam': 2.3, 'gerbang-cahaya': 2.3 };
 export const rasioPotong = (kode: string): number => RASIO_TEMPLATE[kode] ?? RASIO_POTONG;
 
 /** Kotak yang memuat orangnya, dipangkas bawahnya supaya ukuran kepala di sampul seragam. null = kosong. */

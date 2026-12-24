@@ -28,6 +28,8 @@ type Props = {
   selaluPenuh: boolean;
   gaya?: CSSProperties;
   pintu: ReactNode;
+  /** Pembuka memakai <main>. Pasang bila <main> isi disembunyikan (display: none) selama pembuka. */
+  pintuUtama?: boolean;
   panggung: ReactNode;
   children: ReactNode;
 };
@@ -40,7 +42,7 @@ function tandaiLihat(): void {
   try { localStorage.setItem(kunciLihat(), '1'); } catch { /* penyimpanan diblokir: pembuka penuh diputar lagi */ }
 }
 
-export default function Akar({ kelas, musik, waktu, waktuSingkat, selaluPenuh, gaya, pintu, panggung, children }: Props) {
+export default function Akar({ kelas, musik, waktu, waktuSingkat, selaluPenuh, gaya, pintu, pintuUtama, panggung, children }: Props) {
   const akar = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const jamPasir = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -133,12 +135,13 @@ export default function Akar({ kelas, musik, waktu, waktuSingkat, selaluPenuh, g
     if (a && fase !== 'diam') { a.muted = !lagu.current.terdengar; a.play().catch(() => setNyala(false)); }
   };
 
+  const Pintu = pintuUtama ? 'main' : 'section';
   return (
     <Konteks.Provider value={nilai}>
       <div ref={akar} className={`ad-akar ${kelas} ad-${fase}${singkat ? ' ad-singkat' : ''}`} style={gaya}>
         {musik ? <audio ref={audio} src={musik} loop preload="none" /> : null}
         <div className="ad-isi" inert={fase !== 'selesai'}>{panggung}{children}</div>
-        {fase === 'selesai' ? null : <section className="ad-pintu" aria-label="Pembuka undangan">{pintu}</section>}
+        {fase === 'selesai' ? null : <Pintu className="ad-pintu" aria-label="Pembuka undangan">{pintu}</Pintu>}
         <div className="ad-kendali">
           {fase === 'main' ? <button type="button" className="ad-lewati" onClick={() => { hentikan(); bunyikanLagu(); tuntas(); }}>Lewati</button> : null}
           <button className="ad-suara" type="button" aria-pressed={nyala} aria-label={nyala ? 'Bisukan suara' : 'Nyalakan suara'} onClick={suara}>

@@ -64,11 +64,20 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 
 ## Task
 
-- [ ] L1 `gerbang-cahaya`: gambar, pembuka, semua bagian, periksa, daftarkan, video. **NEXT**
-- [ ] L2 `kain-sutra`
+- [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
+- [ ] L2 `kain-sutra` **NEXT**
 - [ ] L3 `kebun-senja`
 - [ ] L4 `malam-perdana`
 - [ ] L5 `rasi-kita`
 
-Nomor migrasi mulai 0050, urutan mulai 27. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Nomor migrasi berikutnya 0051, urutan 28. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
 Merge dan deploy tiap tema menunggu izin user.
+
+### Catatan teknis `gerbang-cahaya`
+
+- `pola.ts` menghitung semua ukiran. Pintu, jendela, dan ubin memakai pola yang sama; berkas SVG dan bercak cahaya dibuat `alat/svg-gc.mjs`.
+- Untuk tema berikutnya: `laris/gulir.ts` (gerak mengikuti guliran) dan `laris/ayun.ts` (benda gantung yang bisa ditarik).
+- `Panggung` menerima `atas` dan `hampar` kosong; `Akar` punya `pintuUtama` supaya pembuka tetap punya landmark `main`.
+- Diuji headless di build produksi, 320 sampai 1920 px dan semua varian data: axe bersih, muatan awal 1.020 KB, 4G lambat + CPU 4x
+  tampil 2,0 dtk dan siap ditekan 5,6 dtk.
+- Sisa: HP Android dan iPhone sungguhan (putar cincin, suara), RSVP dan doa bertoken ke Supabase.
