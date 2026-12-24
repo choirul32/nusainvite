@@ -47,6 +47,7 @@ export default async function LayarIsi({ layar, projectId, kodeBaru, dasarUrl, u
       return (
         <TabMempelai
           id={projectId}
+          kodeTemplate={draft.tema || u.templateKode}
           draft={draft}
           galeriLama={draft.galeri ?? []}
           fotoTunggal={{ sampul: draft.foto_sampul || '', m1: draft.foto_mempelai1 || '', m2: draft.foto_mempelai2 || '', p1: draft.potong_mempelai1 || '', p2: draft.potong_mempelai2 || '' }}

@@ -21,5 +21,6 @@ import './taman-sari.tsx';
 import './poster-tur.tsx';
 import './galeri-seni.tsx';
 import './sampul-majalah.tsx';
+import './lampung-pepadun.tsx';
 
 export {};

@@ -23,6 +23,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tirai jendela kabin', 'Paspor mempelai', 'Cap & QR check-in'],
   },
   {
+    kode: 'lampung-pepadun',
+    nama: 'Lampung Pepadun',
+    deskripsi: 'Siger diketuk, kain tapis tersulam lalu tersibak ke penari dan payung adat, sampai kalian berdiri di bawah siger sembilan lekuk.',
+    gambar: '/preview/lampung-pepadun.png',
+    demo: '/demo/lampung-pepadun',
+    orientasi: 'Portrait',
+    ciri: ['Pembuka penari Cangget', 'Nama tamu disulam', 'Ucapan jadi motif'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

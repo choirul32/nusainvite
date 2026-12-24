@@ -6,14 +6,15 @@ import { Loader2 } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { tampilkanToast } from '../../_ui/klien';
 import { TOMBOL } from '../../_beranda/gaya';
+import { rasioPotong } from '@/lib/potong-foto';
 import { siapkanPotongan, simpanPotongan, type Potongan } from './potong-latar';
 import { GRID2, ITEM, KET, Kotak, Judul } from './ui';
 
-/* Kotak "Foto tanpa latar" (template Sampul Majalah). Latar dihapus di peramban admin, hasilnya bisa
+/* Kotak "Foto tanpa latar" (template Sampul Majalah dan Lampung Pepadun). Latar dihapus di peramban admin, hasilnya bisa
    dirapikan dengan kuas, lalu disimpan ke slot p1/p2 lewat route unggah yang sama dengan foto lain. */
 
 type Kunci = 'p1' | 'p2';
-type Props = { id: number; foto: { m1: string; m2: string; p1: string; p2: string } };
+type Props = { id: number; /** Template yang sedang dipakai; menentukan panjang potongan badan. */ kodeTemplate: string; foto: { m1: string; m2: string; p1: string; p2: string } };
 
 const KEDIP = 'bg-[repeating-conic-gradient(#d9dce3_0_25%,#f4f5f8_0_50%)] bg-[length:18px_18px]';
 const garis = buttonVariants({ variant: 'outline', className: `${TOMBOL} bg-card` });
@@ -87,7 +88,7 @@ function Editor({ asal, onSimpan, onBatal, sibuk }: { asal: Potongan; onSimpan: 
   );
 }
 
-function Satu({ id, kunci, label, sumber, versi }: { id: number; kunci: Kunci; label: string; sumber: string; versi: string }) {
+function Satu({ id, kunci, label, sumber, versi, rasio }: { id: number; rasio: number; kunci: Kunci; label: string; sumber: string; versi: string }) {
   const router = useRouter();
   const [potongan, setPotongan] = useState<Potongan | null>(null);
   const [sibuk, setSibuk] = useState(false);
@@ -116,7 +117,7 @@ function Satu({ id, kunci, label, sumber, versi }: { id: number; kunci: Kunci; l
             <div className="flex flex-wrap gap-2">
               <button
                 type="button" disabled={sibuk} className={garis} aria-busy={sibuk || undefined}
-                onClick={() => jalankan(async () => setPotongan(await siapkanPotongan(`${dasar}/${kunci === 'p1' ? 'm1' : 'm2'}?v=${encodeURIComponent(sumber)}`)))}
+                onClick={() => jalankan(async () => setPotongan(await siapkanPotongan(`${dasar}/${kunci === 'p1' ? 'm1' : 'm2'}?v=${encodeURIComponent(sumber)}`, rasio)))}
               >
                 {sibuk ? <><Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />Memproses…</> : versi ? 'Hapus latar ulang' : 'Hapus latar'}
               </button>
@@ -130,15 +131,16 @@ function Satu({ id, kunci, label, sumber, versi }: { id: number; kunci: Kunci; l
   );
 }
 
-export default function PotongLatar({ id, foto }: Props) {
+export default function PotongLatar({ id, kodeTemplate, foto }: Props) {
+  const rasio = rasioPotong(kodeTemplate);
   return (
     <Kotak>
-      <Judul sub="Dipakai template Sampul Majalah supaya nama mempelai tampil di belakang kepala. Latar dihapus di peramban ini; pemakaian pertama mengunduh alatnya, sekitar 28 MB. Hasil terbaik dari foto studio dengan kepala dan bahu yang tidak terpotong.">
+      <Judul sub="Dipakai template Sampul Majalah (nama tampil di belakang kepala) dan Lampung Pepadun (mempelai berdiri di bawah siger). Latar dihapus di peramban ini; pemakaian pertama mengunduh alatnya, sekitar 28 MB. Hasil terbaik dari foto studio dengan kepala dan bahu yang tidak terpotong; untuk Lampung Pepadun, foto sampai paha. Setelah ganti template, hapus latar ulang.">
         Foto tanpa latar
       </Judul>
       <div className={GRID2}>
-        <Satu key={`p1-${foto.m1}`} id={id} kunci="p1" label="Mempelai 1" sumber={foto.m1} versi={foto.p1} />
-        <Satu key={`p2-${foto.m2}`} id={id} kunci="p2" label="Mempelai 2" sumber={foto.m2} versi={foto.p2} />
+        <Satu key={`p1-${foto.m1}`} id={id} rasio={rasio} kunci="p1" label="Mempelai 1" sumber={foto.m1} versi={foto.p1} />
+        <Satu key={`p2-${foto.m2}`} id={id} rasio={rasio} kunci="p2" label="Mempelai 2" sumber={foto.m2} versi={foto.p2} />
       </div>
     </Kotak>
   );

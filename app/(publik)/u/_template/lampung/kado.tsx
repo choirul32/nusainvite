@@ -1,0 +1,45 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import type { DataKado } from '../popup-jawa/tipe';
+import { pilihTeks, salin } from '../popup-jawa/salin';
+
+/* Tanda kasih: rekening, QRIS, alamat kado. Bila papan klip diblokir, teks ditandai untuk disalin manual. */
+export default function Kado({ d }: { d: DataKado }) {
+  const [status, setStatus] = useState('');
+  const nomor = useRef<HTMLParagraphElement>(null);
+  const alamat = useRef<HTMLParagraphElement>(null);
+  const saatSalin = async (teks: string, el: HTMLElement | null, apa: string) => {
+    if (await salin(teks)) { setStatus(`${apa} tersalin.`); return; }
+    pilihTeks(el);
+    setStatus('Penyalinan diblokir peramban. Teks sudah ditandai, salin secara manual.');
+  };
+  return (
+    <>
+      <p className="lp-pengantar">Doa dan kehadiran Anda sudah cukup bagi kami. Bila ingin mengirim tanda kasih, silakan lewat sini.</p>
+      {d.rekening ? (
+        <div className="lp-kotak">
+          {d.rekening.bank ? <h3>{d.rekening.bank}</h3> : null}
+          <p className="lp-nomor" ref={nomor}>{d.rekening.nomor}</p>
+          {d.rekening.atasNama ? <p>a.n. {d.rekening.atasNama}</p> : null}
+          <button className="lp-tombol" type="button" onClick={() => saatSalin(d.rekening?.nomor.replace(/\s+/g, '') ?? '', nomor.current, 'Nomor rekening')}>Salin nomor</button>
+        </div>
+      ) : null}
+      {d.qris ? (
+        <div className="lp-kotak">
+          <h3>QRIS</h3>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={d.qris} alt="Kode QRIS" loading="lazy" />
+        </div>
+      ) : null}
+      {d.alamat ? (
+        <div className="lp-kotak">
+          <h3>Alamat kado</h3>
+          <p ref={alamat}>{d.alamat}</p>
+          <button className="lp-tombol" type="button" onClick={() => saatSalin(d.alamat, alamat.current, 'Alamat')}>Salin alamat</button>
+        </div>
+      ) : null}
+      <p className="lp-status" role="status">{status}</p>
+    </>
+  );
+}

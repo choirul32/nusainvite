@@ -9,11 +9,13 @@ import { teks, nilaiMempelai } from './format';
 /* Tab "Mempelai & teks": semua kolom teks undangan + foto tunggal (lihat FotoMempelai). */
 export default function TabMempelai({
   id,
+  kodeTemplate,
   draft,
   fotoTunggal,
   galeriLama,
 }: {
   id: number;
+  kodeTemplate: string;
   draft: KonfigurasiAcara;
   fotoTunggal: { sampul: string; m1: string; m2: string; p1: string; p2: string };
   galeriLama: string[];
@@ -169,7 +171,7 @@ export default function TabMempelai({
       </Kotak>
 
       <FotoMempelai id={id} fotoTunggal={fotoTunggal} jumlahGaleri={galeriLama.length} />
-      <PotongLatar id={id} foto={fotoTunggal} />
+      <PotongLatar id={id} kodeTemplate={kodeTemplate} foto={fotoTunggal} />
     </>
   );
 }

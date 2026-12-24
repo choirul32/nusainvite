@@ -49,8 +49,12 @@ export type Kotak = { x: number; y: number; l: number; t: number };
 /** Perbandingan tinggi/lebar terbesar hasil potongan: foto seluruh badan dipangkas sampai pinggang. */
 export const RASIO_POTONG = 1.35;
 
+/** Template yang mempelainya berdiri memakai potongan sampai paha. */
+const RASIO_TEMPLATE: Record<string, number> = { 'lampung-pepadun': 2.3 };
+export const rasioPotong = (kode: string): number => RASIO_TEMPLATE[kode] ?? RASIO_POTONG;
+
 /** Kotak yang memuat orangnya, dipangkas bawahnya supaya ukuran kepala di sampul seragam. null = kosong. */
-export function kotakOrang(alfa: ArrayLike<number>, l: number, t: number, ambang: number): Kotak | null {
+export function kotakOrang(alfa: ArrayLike<number>, l: number, t: number, ambang: number, rasio = RASIO_POTONG): Kotak | null {
   let x0 = l, x1 = -1, y0 = t, y1 = -1;
   const batas = (dari: number, sampai: number) => {
     x0 = l; x1 = -1; y0 = t; y1 = -1;
@@ -66,7 +70,7 @@ export function kotakOrang(alfa: ArrayLike<number>, l: number, t: number, ambang
   };
   batas(0, t);
   if (x1 < 0) return null;
-  const tinggi = Math.min(y1 - y0 + 1, Math.round((x1 - x0 + 1) * RASIO_POTONG));
+  const tinggi = Math.min(y1 - y0 + 1, Math.round((x1 - x0 + 1) * rasio));
   batas(y0, y0 + tinggi);
   return { x: x0, y: y0, l: x1 - x0 + 1, t: y1 - y0 + 1 };
 }

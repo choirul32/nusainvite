@@ -6,6 +6,7 @@ import { contohProps, MUSIK_DEMO } from '../app/(publik)/u/_template/contoh.ts';
 import { propsDemoDiorama } from '../app/(publik)/u/_template/diorama-kertas/demo.ts';
 import { propsDemoGaleri } from '../app/(publik)/u/_template/galeri-seni/demo.ts';
 import { propsDemoPoster } from '../app/(publik)/u/_template/poster-tur/demo.ts';
+import { propsDemoPepadun } from '../app/(publik)/u/_template/lampung/demo.ts';
 import { propsDemoMajalah } from '../app/(publik)/u/_template/sampul-majalah/demo.ts';
 import { susunLayar } from '../app/(publik)/u/_template/layar.ts';
 
@@ -54,7 +55,7 @@ test('foto contoh memakai slot yang berbeda per kebutuhan', () => {
 });
 
 test('semua demo memakai lagu demo yang sama, pratinjau dasbor tetap tanpa lagu', () => {
-  for (const buat of [propsDemoBoarding, propsDemoDiorama, propsDemoGaleri, propsDemoPoster, propsDemoMajalah]) {
+  for (const buat of [propsDemoBoarding, propsDemoDiorama, propsDemoGaleri, propsDemoPoster, propsDemoMajalah, propsDemoPepadun]) {
     assert.equal(buat().tautan.musik, MUSIK_DEMO);
   }
   assert.ok(existsSync(`public${MUSIK_DEMO}`));

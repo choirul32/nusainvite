@@ -1,0 +1,77 @@
+/* Urutan pembuka. Waktu mulai (--t-*) berasal dari linimasa.ts. Keyframe hanya menulis keadaan awal dan
+   tengah; keadaan akhirnya adalah gaya dasar di dasar.css. Hanya transform dan opacity yang bergerak. */
+.lp-diam .lp-sapa img { animation: lp-ajak 2.4s ease-in-out infinite; }
+@keyframes lp-ajak { 50% { transform: translateY(-7px) scale(1.04); } }
+
+.lp-main .lp-sapa { animation: lp-pudar .45s ease-out forwards; }
+.lp-main .lp-sapa img { animation: lp-terbang .6s cubic-bezier(.5,0,.9,.5) forwards; }
+@keyframes lp-pudar { to { opacity: 0; } }
+@keyframes lp-terbang { 30% { transform: scale(.86); } to { transform: scale(2.6); } }
+
+.lp-main .lp-tirai-kiri { --arah: -1; }
+.lp-main .lp-tirai-kanan { --arah: 1; }
+.lp-main .lp-tirai { animation: lp-sibak 1.15s cubic-bezier(.65,0,.3,1) var(--t-buka) forwards; }
+.lp-main .lp-tirai::after { animation: lp-lipit .7s ease-in var(--t-buka) forwards; }
+@keyframes lp-sibak { 60% { transform: scaleX(.3) skewX(calc(var(--arah) * -5deg)); } to { transform: translateX(calc(var(--arah) * 60%)) scaleX(.2); } }
+@keyframes lp-lipit { to { opacity: 1; } }
+
+.lp-main .lp-payung { animation: lp-payung-masuk 1s cubic-bezier(.2,1.3,.4,1) calc(var(--t-pesta) + 150ms) backwards; }
+.lp-main .lp-payung-2 { animation-delay: calc(var(--t-pesta) + 320ms); }
+@keyframes lp-payung-masuk { from { transform: translateY(105%) rotate(20deg) scale(.7); } }
+.lp-payung img { transform-origin: 50% 100%; animation: lp-ayun 3.6s ease-in-out infinite alternate; }
+.lp-payung-2 img { animation-delay: -1.8s; }
+.lp-main .lp-payung img { animation-duration: .62s; }
+@keyframes lp-ayun { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+
+/* Penari: masuk dari sisi, menari berjajar, lalu keluar memberi tempat kepada mempelai. */
+.lp-main .lp-penari { animation: lp-tari calc(var(--t-mempelai) - var(--t-pesta) + 500ms) linear var(--t-pesta) both; }
+.lp-main .lp-penari-1 { --sisi: -1; --di: -23cqw; --naik: 0cqh; --besar: 1; }
+.lp-main .lp-penari-2 { --sisi: 1; --di: 23cqw; --naik: 0cqh; --besar: 1; }
+.lp-main .lp-penari-3 { --sisi: -1; --di: -11cqw; --naik: -29cqh; --besar: .74; animation-delay: calc(var(--t-pesta) + 260ms); }
+.lp-main .lp-penari-4 { --sisi: 1; --di: 11cqw; --naik: -29cqh; --besar: .74; animation-delay: calc(var(--t-pesta) + 260ms); }
+@keyframes lp-tari {
+  0% { opacity: 1; transform: translate(calc(var(--sisi) * 110cqw), var(--naik)) scale(var(--besar)); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+  22%, 76% { opacity: 1; transform: translate(var(--di), var(--naik)) scale(var(--besar)); animation-timing-function: cubic-bezier(.6,0,.7,.4); }
+  100% { opacity: 1; transform: translate(calc(var(--sisi) * 110cqw), var(--naik)) scale(var(--besar)); }
+}
+.lp-main .lp-penari > div { animation: lp-goyang .62s ease-in-out infinite alternate; }
+@keyframes lp-goyang { from { transform: rotate(-3deg); } 50% { transform: translateY(-2.5%); } to { transform: rotate(3deg); } }
+.lp-main .lp-penari img { animation: lp-pose 1.24s step-end infinite; }
+.lp-main .lp-penari img + img { animation-name: lp-pose-dua; }
+@keyframes lp-pose { 50% { opacity: 0; } }
+@keyframes lp-pose-dua { 50% { opacity: 1; } }
+
+.lp-main .lp-siger { animation: lp-siger .9s cubic-bezier(.2,1.5,.4,1) var(--t-puncak) backwards; }
+@keyframes lp-siger { from { opacity: 0; transform: translateY(22cqh) scale(.2); } 35% { opacity: 1; } }
+.lp-main .lp-terang { animation: lp-kilap 1.6s ease-out calc(var(--t-puncak) + 300ms) both; }
+.lp-selesai .lp-terang { animation: lp-kilap 7s ease-out 2.5s infinite; }
+@keyframes lp-kilap { 0% { opacity: 0; } 7% { opacity: .85; } 28%, 100% { opacity: 0; } }
+.lp-main .lp-kilat { animation: lp-kilat 1.2s ease-out var(--t-puncak) backwards; }
+@keyframes lp-kilat { from { opacity: 0; } 16% { opacity: 1; } to { opacity: 0; } }
+.lp-main .lp-sinar, .lp-selesai .lp-sinar { animation: lp-putar 90s linear infinite; }
+@keyframes lp-putar { to { transform: rotate(360deg); } }
+
+.lp-main .lp-serpihan i { animation: lp-jatuh var(--lama) linear calc(var(--t-pesta) + var(--tunda)) infinite; }
+@keyframes lp-jatuh {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--geser), 100svh) rotate(900deg) rotateX(720deg); }
+}
+
+.lp-main .lp-mempelai img, .lp-main .lp-bingkai { animation: lp-naik 1.1s cubic-bezier(.16,1,.3,1) var(--t-mempelai) backwards; }
+.lp-main .lp-mempelai img:first-child { animation-delay: calc(var(--t-mempelai) + 160ms); }
+@keyframes lp-naik { from { opacity: 0; transform: translateY(45%) scale(.9); } 30% { opacity: 1; } }
+
+.lp-main .lp-papan { animation: lp-papan-naik .9s cubic-bezier(.2,.9,.3,1) calc(var(--t-mempelai) + 250ms) backwards; }
+@keyframes lp-papan-naik { from { transform: translateY(calc(100% + 50px)); } }
+.lp-main .lp-papan h1 > span { animation: lp-sulam-nama .7s ease-in-out var(--t-nama) backwards; }
+.lp-main .lp-papan h1 > .lp-dan { animation-delay: calc(var(--t-nama) + 350ms); }
+.lp-main .lp-papan h1 > .lp-dan ~ .lp-nama { animation-delay: calc(var(--t-nama) + 450ms); }
+@keyframes lp-sulam-nama { from { clip-path: inset(-15% 100% -25% -5%); } to { clip-path: inset(-15% -5% -25% -5%); } }
+
+.lp-selesai .lp-gulir { animation: lp-turun 1.6s ease-in-out infinite; }
+@keyframes lp-turun { 50% { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-akar *, .lp-akar *::before, .lp-akar *::after { animation: none !important; transition: none !important; }
+}
