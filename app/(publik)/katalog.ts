@@ -50,6 +50,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Kuncup ditahan sampai mekar', 'Menara terbelah', 'Doa jadi mandala bunga'],
   },
   {
+    kode: 'suntiang',
+    nama: 'Minang Suntiang',
+    deskripsi: 'Tamu mengusap layar untuk menanam bunga emas suntiang di beludru hitam. Rumah gadang, bukit, dan bendi seluruhnya tersulam sutra.',
+    gambar: '/preview/suntiang.png',
+    demo: '/demo/suntiang',
+    orientasi: 'Portrait',
+    ciri: ['Suntiang disusun jari tamu', 'Bendi berjalan di kisah', 'Doa jadi daun sirih'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

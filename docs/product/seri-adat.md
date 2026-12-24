@@ -47,7 +47,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T2 kode bersama `adat/`
 - [x] T3 `payung-geulis` (migrasi 0039, demo `/demo/payung-geulis`)
 - [x] T4 `taman-jepun` (migrasi 0040, demo `/demo/taman-jepun`)
-- [ ] T5 `suntiang`
+- [x] T5 `suntiang` (migrasi 0041, demo `/demo/suntiang`)
 - [ ] T6 `palang-pintu`
 - [ ] T7 `layar-pinisi`
 - [ ] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas) dan ringkasan untuk user
@@ -73,6 +73,17 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Di layar sentuh, suara baru diizinkan saat jari diangkat; `laguBuka()` dicoba lagi di `pointerup`.
 - Total gambar 1 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
 - Sisa: HP Android dan iPhone sungguhan (tahan jari, suara), RSVP dan doa bertoken ke Supabase.
+
+### `suntiang`
+
+- `mesin.ts` menggambar ±120 bunga emas di satu kanvas dengan pegas teredam (kambang goyang terus bergetar); `susunan.ts` = letak tujuh
+  tingkat (murni, diuji). Mesin yang sama dipakai di RSVP: tamu yang hadir menjadi bunga di puncak.
+- Kisah = adegan `position: sticky`; bukit, jalan, dan roda bendi mengikuti jarak gulir. Teks panjang atau layar pendek otomatis jadi daftar biasa.
+- Pengolah CSS Next menggabungkan `translate` dan `transform` dalam satu aturan; `transform: none` lalu ikut membatalkan `translate`.
+  Jangan taruh keduanya di aturan yang sama bila salah satunya diubah di tempat lain.
+- Istilah anak daro, marapulai, carano, bendi, dan "tarimo kasih" sudah dicek (2026-12-24). Arti warna marawa tidak dijelaskan.
+- Total gambar 1,2 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
+- Sisa: HP Android dan iPhone sungguhan (usapan, suara), RSVP dan doa bertoken ke Supabase.
 
 ### Bekal T5 sampai T7
 

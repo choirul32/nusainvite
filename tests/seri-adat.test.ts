@@ -43,3 +43,15 @@ test('tangga nada: oktaf naik dan turun, nada negatif tetap terdefinisi', () => 
   assert.equal(n(-3), 100);
   assert.ok(n(-1) < n(0) && n(1) > n(0));
 });
+
+test('suntiang: tujuh tingkat, setangkup kiri-kanan, semua bunga di dalam kanvas', async () => {
+  const { RASIO, susunSuntiang, TINGKAT } = await import('../app/(publik)/u/_template/suntiang/susunan.ts');
+  const s = susunSuntiang();
+  assert.equal(TINGKAT.length, 7);
+  assert.equal(s.length, TINGKAT.reduce((a, t) => a + t.n, 0));
+  for (const t of TINGKAT) assert.equal(t.n % 2, 1, 'jumlah ganjil supaya ada bunga di tengah');
+  for (const b of s) {
+    assert.ok(b.x > 0 && b.x < 1 && b.y > 0 && b.y < RASIO);
+    assert.ok(s.some((l) => l.baris === b.baris && Math.abs(l.x - (1 - b.x)) < 1e-9 && Math.abs(l.y - b.y) < 1e-9));
+  }
+});
