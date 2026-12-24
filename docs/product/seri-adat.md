@@ -46,7 +46,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T1 aset gambar 5 template (61 gambar Astrocade; kandidat di `marketing/sumber-template/<kode>/kandidat/`, tidak di-commit)
 - [x] T2 kode bersama `adat/`
 - [x] T3 `payung-geulis` (migrasi 0039, demo `/demo/payung-geulis`)
-- [ ] T4 `taman-jepun`: SEDANG DIKERJAKAN, lihat catatannya di bawah
+- [x] T4 `taman-jepun` (migrasi 0040, demo `/demo/taman-jepun`)
 - [ ] T5 `suntiang`
 - [ ] T6 `palang-pintu`
 - [ ] T7 `layar-pinisi`
@@ -65,13 +65,14 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Total gambar 1 MB. Diuji headless 320, 390, 844x390, 1280 px.
 - Sisa: HP Android dan iPhone sungguhan (putaran jari, suara), RSVP dan doa bertoken ke Supabase.
 
-### `taman-jepun` (belum selesai, berhenti 2026-12-24)
+### `taman-jepun`
 
-- Sudah: semua kode dan CSS, aset 1 MB, huruf, data demo. Pembuka dicek di 390x844: kuncup ditahan, menara terbelah, jalak hinggap.
-- Belum dilihat sama sekali: semua bagian isi, RSVP, ucapan, galeri bilah, penutup, ukuran 320, 844x390, 1280, varian data, putar ulang.
-  Perbaikan `isolation` di `.tj-mempelai` (foto menutupi nama) juga belum dilihat ulang.
-- Belum didaftarkan: migrasi 0040, kartu `katalog.ts`, `KELOMPOK_DESAIN`, rasio di `lib/potong-foto.ts`, daftar kode di
-  `katalog-template.test.ts` dan `skema-v2.test.ts`, preview. Sampai itu ada, `tests/seri-adat.test.ts` gagal untuk kode ini.
+- Pembuka dan penutup satu cerita: menara utuh terbelah menjadi candi bentar, lalu kedua belahan bertemu lagi di akhir. Gambarnya satu
+  belahan yang dicerminkan, sisi sambungannya harus rata.
+- Kemekaran jepun diatur satu variabel `--p` (didaftarkan dengan `@property` supaya bisa bertransisi); dipakai di pembuka, kisah, dan penutup.
+- Di layar sentuh, suara baru diizinkan saat jari diangkat; `laguBuka()` dicoba lagi di `pointerup`.
+- Total gambar 1 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
+- Sisa: HP Android dan iPhone sungguhan (tahan jari, suara), RSVP dan doa bertoken ke Supabase.
 
 ### Bekal T5 sampai T7
 

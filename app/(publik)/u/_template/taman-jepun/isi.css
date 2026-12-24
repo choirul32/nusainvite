@@ -4,18 +4,20 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 20'%3E%3Cpath d='M0 20C1 9 13 8 19 0c6 8 18 9 19 20Z'/%3E%3C/svg%3E") 50% 0 / 38px 20px repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 20'%3E%3Cpath d='M0 20C1 9 13 8 19 0c6 8 18 9 19 20Z'/%3E%3C/svg%3E") 50% 0 / 38px 20px repeat-x; }
 .tj-akar .ad-b-kutipan { --w: linear-gradient(var(--hutan), #6ea39d 30%, var(--embun) 62%); }
-.tj-akar .ad-b-kutipan::before, .tj-akar .ad-b-penutup::before { display: none; }
+.tj-akar .ad-b-kutipan::before { display: none; }
 .tj-akar :is(.ad-b-mempelai, .ad-b-rsvp, .ad-b-kado) { --w: var(--gading); }
 .tj-akar .ad-b-hitung { --w: linear-gradient(#24706b, var(--hutan)); --wt: #24706b; --ad-warna-judul: var(--krem); color: var(--krem); overflow-x: clip; }
 .tj-akar .ad-b-kisah { --w: var(--hutan); --ad-warna-judul: var(--inti); color: var(--krem); }
 .tj-akar .ad-b-galeri { --w: var(--bata); --ad-warna-judul: var(--krem); color: var(--krem); }
 .tj-akar .ad-b-ucapan { --w: linear-gradient(#cfe7e1, #a4d0c8); --wt: #cfe7e1; }
-.tj-akar .ad-b-penutup { --w: linear-gradient(var(--gading), #8dbdb5 24%, var(--hutan) 62%, #0b2627); text-align: center; }
+/* Teks penutup selalu di latar terang; senja baru turun di adegan gerbang (.tj-temu). */
+.tj-akar .ad-b-penutup { --w: var(--gading); text-align: center; }
 .tj-akar .ad-kaki { background: #0b2627; color: #c9ded8; }
 .tj-akar .ad-judul { text-align: center; }
 .tj-akar :is(.ad-b-kutipan, .ad-b-mempelai, .ad-b-acara, .ad-b-galeri, .ad-b-rsvp, .ad-b-kado) > .ad-kolom { padding-bottom: 236px; }
 
-.tj-semak { position: absolute; z-index: 2; left: 0; right: 0; bottom: -54px; height: 0; pointer-events: none; overflow: visible; }
+/* Semak tumbuh dari balik tepi kelopak bagian berikutnya, jadi potongan bawah gambarnya tidak terlihat. */
+.tj-semak { position: absolute; left: 0; right: 0; bottom: -3px; height: 0; pointer-events: none; }
 .tj-semak i { position: absolute; bottom: 0; }
 .tj-semak-kiri { left: -34px; width: min(47vw, 250px); }
 .tj-semak-kanan { right: -44px; width: min(50vw, 270px); }
@@ -91,7 +93,7 @@
 .tj-tahun { color: var(--inti); font: 400 38px/1 var(--ad-hias); }
 .tj-kisah h3 { margin: 5px 0 4px; font-size: 25px; }
 .tj-tiang { position: relative; }
-.tj-akar .tj-tiang img { position: sticky; top: 7svh; right: 0; width: auto; max-width: none; height: min(80svh, 700px); margin: -128px 0 -40px; float: right; margin-right: -52px; transform-origin: 92% 100%; animation: tj-ayun 5s ease-in-out infinite alternate paused; }
+.tj-akar .tj-tiang img { position: sticky; top: 7svh; right: 0; width: auto; max-width: none; height: min(80svh, 700px); margin: -128px 0 -40px; float: right; margin-right: -96px; transform-origin: 92% 100%; animation: tj-ayun 5s ease-in-out infinite alternate paused; }
 .ad-hidup .tj-tiang img { animation-play-state: running; }
 .ad-selesai .tj-kisah li > :not(.tj-kuncup) { opacity: 0; transform: translateX(-16px); transition: opacity .6s .2s, transform .9s cubic-bezier(.16,1,.3,1) .2s; }
 .ad-selesai .tj-kisah .ad-tampak > :not(.tj-kuncup) { opacity: 1; transform: none; }
@@ -132,6 +134,7 @@
 .ad-hidup .tj-mandala { animation-play-state: running; }
 @keyframes tj-putar { to { transform: rotate(360deg); } }
 .tj-akar .tj-bunga { position: absolute; left: var(--x); top: var(--y); width: var(--besar); translate: -50% -50%; rotate: var(--r); }
+.tj-akar .tj-isi { opacity: .82; }
 .tj-bunga button { display: block; width: 100%; padding: 0; border: 0; border-radius: 50%; background: none; transition: transform .5s cubic-bezier(.2,1.6,.4,1); }
 .tj-bunga button[aria-pressed=true] { transform: scale(1.34) rotate(36deg); }
 .ad-selesai .tj-bokor .tj-bunga { scale: 0; }
@@ -145,7 +148,7 @@
 .tj-akar .tj-lagi { margin-bottom: 28px; }
 
 /* Kado: jalak melintas */
-.tj-lintas { position: absolute; left: 0; right: 0; top: 30px; height: 0; pointer-events: none; }
+.tj-lintas { position: absolute; left: 0; right: 0; top: -12px; height: 0; pointer-events: none; }
 .tj-lintas i { position: absolute; left: 50%; width: 84px; opacity: 0; }
 .ad-tampak .tj-lintas i { animation: tj-lintas 3.4s linear .2s; }
 @keyframes tj-lintas { 0% { opacity: 1; transform: translate(-70vw, 60px) rotate(-6deg); } 50% { transform: translate(0, -10px) rotate(-10deg); } 100% { opacity: 1; transform: translate(70vw, -70px) rotate(-14deg); } }
@@ -154,17 +157,16 @@
 .tj-akar .ad-b-penutup .ad-kolom { padding-bottom: 0; }
 .tj-akar .ad-b-penutup :is(.ad-tanda, .ad-kalimat) { color: var(--hutan); }
 .tj-akar .ad-terima { color: var(--bata); font: 400 30px/1.2 var(--ad-hias); }
-.tj-temu { position: relative; left: 50%; width: 100vw; height: min(86svh, 720px); margin-top: 20px; translate: -50% 0; overflow: hidden; }
-.tj-akar .tj-temu > img { position: absolute; bottom: 0; width: auto; height: 92%; max-width: none; transition: transform 3s cubic-bezier(.5,0,.15,1) .2s; }
+.tj-temu { position: relative; left: 50%; width: 100vw; height: min(92svh, 780px); margin-top: 30px; translate: -50% 0; overflow: hidden; background: linear-gradient(var(--gading), #a9cfc7 15%, #3f7773 34%, var(--hutan) 56%, #0b2627); }
+.tj-akar .tj-temu > img { position: absolute; bottom: 0; width: auto; height: 84%; max-width: none; transition: transform 3s cubic-bezier(.5,0,.15,1) .2s; }
 .tj-akar .tj-temu-kiri { right: 50%; }
 .tj-akar .tj-temu-kanan { left: 50%; scale: -1 1; }
 .ad-selesai .tj-temu:not(.ad-tampak) .tj-temu-kiri { transform: translateX(-46vw); }
 .ad-selesai .tj-temu:not(.ad-tampak) .tj-temu-kanan { transform: translateX(-46vw); }
-.tj-temu .tj-kuncup { position: absolute; left: 50%; top: 50%; width: 118px; translate: -50% -50%; transition: --p 1.8s cubic-bezier(.3,0,.2,1) 2.9s, opacity .5s 2.7s; }
+.tj-temu .tj-kuncup { position: absolute; left: 50%; top: 54%; width: 118px; translate: -50% -50%; transition: --p 1.8s cubic-bezier(.3,0,.2,1) 2.9s, opacity .5s 2.7s; }
 .ad-selesai .tj-temu:not(.ad-tampak) .tj-kuncup { --p: 0; opacity: 0; }
 .tj-kunang { position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; border-radius: 50%; background: #ffe9a0; box-shadow: 0 0 10px 3px #ffdc7c; opacity: 0; animation: tj-kunang var(--lama) ease-in-out var(--tunda) infinite alternate paused; }
 .ad-hidup .tj-kunang { animation-play-state: running; }
 @keyframes tj-kunang { from { opacity: 0; transform: translate(-14px, 10px); } to { opacity: .95; transform: translate(16px, -20px); } }
 
-@media (min-width: 700px) { .tj-semak { bottom: -70px; } }
 @media (max-width: 350px) { .tj-kisah { grid-template-columns: 1fr 62px; } .tj-telaga { height: 370px; } .tj-daunan-2 { top: 176px; } .tj-daunan-3 { top: 156px; } .tj-daunan-4 { top: 250px; } .tj-daunan b { font-size: 34px; } .tj-daunan-1 b { font-size: 66px; } }

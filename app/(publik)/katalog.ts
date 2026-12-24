@@ -41,6 +41,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Payung diputar sampai mekar', 'Sawer memantul', 'Payung bernama tamu'],
   },
   {
+    kode: 'taman-jepun',
+    nama: 'Bali Taman Jepun',
+    deskripsi: 'Kuncup jepun ditahan sampai mekar, menara terbelah menjadi candi bentar, lalu kalian menyambut tamu di taman bergaya lukisan Ubud.',
+    gambar: '/preview/taman-jepun.png',
+    demo: '/demo/taman-jepun',
+    orientasi: 'Portrait',
+    ciri: ['Kuncup ditahan sampai mekar', 'Menara terbelah', 'Doa jadi mandala bunga'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

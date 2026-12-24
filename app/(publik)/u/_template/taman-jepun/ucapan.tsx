@@ -51,6 +51,12 @@ export default function Ucapan({ d }: { d: DataUcapan }) {
           {TEPI.map((t, i) => <img key={`t${i}`} className="tj-bunga" style={gaya(t.x, t.y, 5.6, i)} src={t.g.src} alt="" width={t.g.w} height={t.g.h} loading="lazy" draggable={false} />)}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="tj-bunga" style={gaya(50, 50, 12.5, 0)} src={PADMA.src} alt="" width={PADMA.w} height={PADMA.h} loading="lazy" draggable={false} />
+          {/* Tempat yang belum terisi ditutup bunga kecil supaya lingkarannya utuh. */}
+          {Array.from({ length: MUAT - tampil.length }, (_, i) => {
+            const l = letak(i + tampil.length);
+            // eslint-disable-next-line @next/next/no-img-element
+            return l ? <img key={`k${i}`} className="tj-bunga tj-isi" style={gaya(l.x, l.y, 6, i + 6, l.putar)} src={(i % 2 ? JEPUN : JEPUN_MERAH).src} alt="" width={200} height={190} loading="lazy" draggable={false} /> : null;
+          })}
           <ul>
             {tampil.map((x, i) => {
               const l = letak(i);

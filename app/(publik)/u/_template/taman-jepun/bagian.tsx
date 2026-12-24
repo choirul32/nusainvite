@@ -75,7 +75,7 @@ export function Kisah({ kisah }: { kisah: DataKisah[] }) {
   );
 }
 
-const KUNANG = Array.from({ length: 14 }, (_, i) => ({ '--x': `${(i * 37 + 9) % 96}%`, '--y': `${(i * 53 + 12) % 88}%`, '--lama': `${3.2 + ((i * 7) % 24) / 10}s`, '--tunda': `${-((i * 11) % 40) / 10}s` }) as CSSProperties);
+const KUNANG = Array.from({ length: 14 }, (_, i) => ({ '--x': `${(i * 37 + 9) % 96}%`, '--y': `${26 + ((i * 53) % 66)}%`, '--lama': `${3.2 + ((i * 7) % 24) / 10}s`, '--tunda': `${-((i * 11) % 40) / 10}s` }) as CSSProperties);
 
 /** Dua belahan menara bertemu kembali, lalu jepun mekar di sambungannya. */
 export function GerbangBertemu() {
