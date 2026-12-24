@@ -1,23 +1,12 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import Akar, { TombolUlang } from './adat/akar';
 import { Bagian, TeksPenutup } from './adat/umum';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import { sesiTerdekat } from './layar';
-import Arak from './palang-pintu/arak';
 import { Acara, Komik, Label, Mempelai, Pamit, Semak } from './palang-pintu/bagian';
-import Hitung from './palang-pintu/hitung';
-import Jendela from './palang-pintu/jendela';
-import Kado from './palang-pintu/kado';
 import Panggung from './palang-pintu/panggung';
-import Pintu from './palang-pintu/pintu';
-import Rsvp from './palang-pintu/rsvp';
-import Ucapan from './palang-pintu/ucapan';
+import { Akar, Arak, Hitung, Jendela, Kado, Pintu, Rsvp, TombolUlang, Ucapan } from './palang-pintu/pulau';
 import { susun } from './popup-jawa/susun';
-import './adat/dasar.css';
-import './palang-pintu/dasar.css';
-import './palang-pintu/gerak.css';
-import './palang-pintu/isi.css';
 
 /* Template 21: Betawi "Palang Pintu" (2026-12-24, docs/product/seri-adat.md).
 

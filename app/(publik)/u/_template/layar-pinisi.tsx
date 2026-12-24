@@ -1,22 +1,12 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import Akar, { TombolUlang } from './adat/akar';
 import { Bagian, TeksPenutup } from './adat/umum';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import { sesiTerdekat } from './layar';
 import { Acara, Berlayar, Dahan, Kisah, Kutipan, Mempelai } from './layar-pinisi/bagian';
-import BenderaGaleri from './layar-pinisi/bendera-galeri';
-import Hitung from './layar-pinisi/hitung';
-import Kado from './layar-pinisi/kado';
 import Panggung from './layar-pinisi/panggung';
-import Pintu from './layar-pinisi/pintu';
-import Rsvp from './layar-pinisi/rsvp';
-import Ucapan from './layar-pinisi/ucapan';
+import { Akar, BenderaGaleri, Hitung, Kado, Pintu, Rsvp, TombolUlang, Ucapan } from './layar-pinisi/pulau';
 import { susun } from './popup-jawa/susun';
-import './adat/dasar.css';
-import './layar-pinisi/dasar.css';
-import './layar-pinisi/gerak.css';
-import './layar-pinisi/isi.css';
 
 /* Template 22: Bugis "Layar Pinisi" (2026-12-24, docs/product/seri-adat.md).
 

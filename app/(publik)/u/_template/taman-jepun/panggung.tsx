@@ -1,11 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment, type CSSProperties } from 'react';
-import HujanBunga from '../adat/hujan-bunga';
 import type { Gambar } from '../adat/rumpun';
 import { ukur } from '../adat/umum';
 import type { DataJudul } from '../popup-jawa/tipe';
 import { CANDI, DAHAN, DAUN_KANAN, DAUN_KIRI, JATUH, LATAR, PENJOR } from './aset';
-import Burung from './burung';
+import { Burung, HujanBunga } from './pulau';
 
 /* Panggung pembuka sekaligus sampul. Tiap lapis punya --awal (letak sebelum gerbang dibuka); gaya dasarnya
    adalah letak setelah tamu "masuk", jadi tombol Lewati cukup melepas kelas animasi. */

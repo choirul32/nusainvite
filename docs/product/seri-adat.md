@@ -24,6 +24,9 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
   berisi tampilan dan gerak khasnya. Data tetap lewat `popup-jawa/susun.ts`.
 - Setiap gestur pembuka punya tombol biasa sebagai cadangan, tombol Lewati, dan versi singkat untuk kunjungan berikutnya.
 - Gerak hanya `transform` dan `opacity` (atau kanvas), berhenti saat bagiannya tidak terlihat, mati bila `prefers-reduced-motion`.
+- CSS dan bagian klien tiap template ada di `<kode>/klien.ts` dan hanya boleh dipakai lewat `<kode>/pulau.ts` (`next/dynamic` dari dalam
+  modul klien). Diimpor langsung, keduanya ikut terunduh di undangan semua template; `import()` atau `dynamic()` di `daftar.ts` tidak
+  memisahkannya (sudah dicoba di Turbopack). Dijaga `tests/seri-adat.test.ts`.
 - Muatan awal ≤ 1,5 MB, total ≤ 3 MB, gambar ≤ 200 KB per berkas.
 - Tanpa foto pun harus bagus: tampil inisial atau ilustrasi khas template.
 - Pasangan demo tetap Rani dan Dimas (orang fiktif buatan AI, wajah sama dengan demo Lampung) dalam busana tiap adat.
@@ -50,7 +53,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T5 `suntiang` (migrasi 0041, demo `/demo/suntiang`)
 - [x] T6 `palang-pintu` (migrasi 0042, demo `/demo/palang-pintu`)
 - [x] T7 `layar-pinisi` (migrasi 0043, demo `/demo/layar-pinisi`)
-- [ ] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas) dan ringkasan untuk user
+- [x] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas, jaringan lambat)
 
 Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog + preview ada, tes lulus, dan sudah dilihat di 320, 390,
 844x390, dan 1280 px dengan nama panjang, tanpa foto, undangan umum, dan reduced-motion.
@@ -106,6 +109,19 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Lebar kapal dan matahari ikut tinggi layar dan panjang nama (`.pn-dua-baris`), supaya tiang tidak menyentuh tanggal.
 - Total gambar 0,7 MB. Diuji headless 320 sampai 1920 px dengan semua varian.
 - Sisa: HP Android dan iPhone sungguhan (tarikan tali, suara), RSVP dan doa bertoken ke Supabase.
+
+### Hasil pemeriksaan akhir (2026-12-24, build produksi, Chrome headless)
+
+| Kode | Muatan awal | 4G lambat + CPU 4x: tampil / siap ditekan | Bingkai saat digulir, CPU 4x (tengah) |
+| --- | --- | --- | --- |
+| `payung-geulis` | 1,45 MB | 1,9 / 7,6 dtk | 12 ms |
+| `taman-jepun` | 1,34 MB | 1,7 / 7,3 dtk | 12 ms |
+| `suntiang` | 1,47 MB | 1,9 / 7,4 dtk | 18 ms (paling berat) |
+| `palang-pintu` | 1,37 MB | 2,1 / 7,5 dtk | 6 ms |
+| `layar-pinisi` | 1,14 MB | 1,9 / 6,0 dtk | 6 ms |
+
+- Pembanding `lampung-pepadun`: 1,22 MB, 1,8 / 6,5 dtk. axe-core 0 pelanggaran; kontras diukur dari piksel latar (`alat/kontras.mjs`).
+- Peluang berikutnya: 16 template lama masih saling memuat (90 KB CSS + 360 KB JS gzip di tiap undangan). Pola `pulau.ts` bisa dipakai di sana.
 
 ### Alat uji
 

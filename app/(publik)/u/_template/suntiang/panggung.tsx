@@ -1,11 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from 'react';
-import HujanBunga from '../adat/hujan-bunga';
 import Rumpun from '../adat/rumpun';
 import { ukur } from '../adat/umum';
 import type { DataJudul } from '../popup-jawa/tipe';
 import { BUKIT, DEPAN, KUPU, RUMAH, SUDUT, TABUR, UNTAIAN } from './aset';
-import Mahkota from './mahkota';
+import { HujanBunga, Mahkota } from './pulau';
 
 /* Panggung pembuka sekaligus sampul: suntiang mengembang di belakang kedua mempelai, rumah gadang dan
    marawa naik di belakangnya. Gaya dasar = keadaan akhir; gerak.css mengatur keadaan sebelumnya. */

@@ -29,7 +29,7 @@
 .pn-ombak-3 { z-index: 2; bottom: -3svh; height: max(25svh, 13vw); }
 .pn-alun, .pn-alun i { position: relative; height: 100%; }
 /* Warna dasar di bawah gambar, supaya langit tidak terlihat di sela dua lapis ombak yang mengalun. */
-.pn-alun::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 24svh; background: var(--dasar, #2b1537); }
+.pn-alun::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 45svh; background: var(--dasar, #2b1537); }
 .pn-ombak-2 { --dasar: #321832; } .pn-ombak-3 { --dasar: #47202f; }
 .pn-alun i { display: flex; width: max-content; }
 .pn-akar .pn-alun img { flex: none; width: auto; max-width: none; height: 100%; }

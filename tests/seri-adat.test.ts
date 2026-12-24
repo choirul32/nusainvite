@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { basename, dirname, join, relative, sep } from 'node:path';
 import { TEMPLATE } from '../app/(publik)/katalog.ts';
 import { KODE_ADAT, propsDemoAdat } from '../app/(publik)/u/_template/adat/demo.ts';
 import { tangga } from '../app/(publik)/u/_template/adat/bunyi.ts';
@@ -27,6 +28,23 @@ for (const kode of KODE_ADAT) {
     assert.equal(pratinjau, true);
     assert.equal(TEMPLATE.find((t) => t.kode === kode)?.demo, `/demo/${kode}`);
     assert.equal(rasioPotong(kode), 2.3);
+  });
+
+  /* Impor langsung membuat CSS dan JS-nya terunduh di undangan semua template (Turbopack menautkan semua
+     bagian klien sebuah rute). Berkas server hanya boleh memakai bagian klien lewat pulau.ts. */
+  test(`${kode}: CSS dan bagian klien hanya dimuat lewat pulau.ts`, () => {
+    const klien = (f: string) => /^\s*'use client'/.test(readFileSync(f, 'utf8'));
+    const cari = (dari: string, ke: string) => [`${ke}.tsx`, `${ke}.ts`, ke].map((x) => join(dirname(dari), x)).find((x) => existsSync(x));
+    const server = [`${DASAR}/${kode}.tsx`, ...readdirSync(`${DASAR}/${kode}`).filter((f) => f.endsWith('.tsx')).map((f) => `${DASAR}/${kode}/${f}`)].filter((f) => !klien(f));
+    for (const f of server) {
+      const teks = readFileSync(f, 'utf8');
+      assert.doesNotMatch(teks, /^import '[^']+\.css'/m, f);
+      for (const [, modul] of teks.matchAll(/^import (?!type )[^;]*? from '(\.[^']+)'/gm)) {
+        const tujuan = cari(f, modul);
+        const milikSeri = tujuan && ['adat', ...KODE_ADAT].includes(relative(DASAR, tujuan).split(sep)[0]);
+        if (milikSeri && basename(tujuan) !== 'pulau.ts') assert.ok(!klien(tujuan), `${f} mengimpor ${modul} langsung`);
+      }
+    }
   });
 
   test(`${kode}: gambar tidak lebih dari 200 KB per berkas dan 3 MB seluruhnya`, () => {

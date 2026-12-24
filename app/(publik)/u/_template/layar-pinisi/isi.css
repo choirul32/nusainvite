@@ -122,11 +122,11 @@
 .pn-temali li { width: 29%; padding-top: 17px; }
 .pn-temali li:nth-child(2) { padding-top: 24px; }
 .pn-temali li:first-child:last-child { padding-top: 24px; }
-.pn-temali button { display: grid; place-items: center; width: 100%; height: 88px; padding: 6px 7px 20px; border: 0; background: linear-gradient(90deg, #0002, #0000 22%, #fff4 46%, #0000 70%, #0002), linear-gradient(#ffffff75 0 5px, #0000 5px 9px, #ffffff59 9px 11px, #0000 11px), var(--kain, var(--fusia)); color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); font-size: 16px; font-weight: 700; line-height: 1.16; transform-origin: 50% 0; animation: pn-kelepak 1.9s ease-in-out calc(var(--i) * -.37s) infinite alternate paused; transition: scale .4s cubic-bezier(.2,1.5,.4,1); }
+.pn-temali button { display: grid; place-items: center; width: 100%; height: 88px; padding: 6px 7px 20px; border: 0; background: linear-gradient(90deg, #0002, #0000 22%, #fff1 46%, #0000 70%, #0002), linear-gradient(#ffffff75 0 5px, #0000 5px 9px, #ffffff59 9px 11px, #0000 11px), var(--kain, var(--fusia)); color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); font-size: 16px; font-weight: 700; line-height: 1.16; transform-origin: 50% 0; animation: pn-kelepak 1.9s ease-in-out calc(var(--i) * -.37s) infinite alternate paused; transition: scale .4s cubic-bezier(.2,1.5,.4,1); }
 .ad-hidup .pn-temali button { animation-play-state: running; }
 @keyframes pn-kelepak { from { transform: skewX(-4deg) scaleY(.965); } to { transform: skewX(5deg) scaleY(1.03); } }
 .pn-temali button span { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
-.pn-temali li:nth-child(2) button { --kain: #b5521a; } .pn-temali li:nth-child(3) button { --kain: #0c6b5b; }
+.pn-temali li:nth-child(2) button { --kain: #a34512; } .pn-temali li:nth-child(3) button { --kain: #0c6b5b; }
 .pn-temali:nth-child(even) li:nth-child(1) button { --kain: #6b35a0; } .pn-temali:nth-child(even) li:nth-child(2) button { --kain: #0c6b5b; } .pn-temali:nth-child(even) li:nth-child(3) button { --kain: #b81865; }
 .pn-temali button[aria-pressed=true] { scale: 1.17; z-index: 1; position: relative; }
 .ad-selesai .pn-temali li { opacity: 0; }

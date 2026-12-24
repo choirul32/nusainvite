@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment, type CSSProperties } from 'react';
-import HujanBunga from '../adat/hujan-bunga';
 import { ukur } from '../adat/umum';
 import type { DataJudul } from '../popup-jawa/tipe';
 import { KELOPAK } from './aset';
 import Kapal from './kapal';
 import Ombak from './ombak';
+import { HujanBunga } from './pulau';
 
 /* Panggung pembuka sekaligus sampul: pinisi di laut bunga saat senja, kedua mempelai muncul dari ombak
    depan. Gaya dasar = keadaan akhir; gerak.css mengatur keadaan sebelumnya. */

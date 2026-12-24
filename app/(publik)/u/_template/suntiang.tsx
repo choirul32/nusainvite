@@ -1,23 +1,12 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import Akar, { TombolUlang } from './adat/akar';
 import { Bagian, Kutipan, TeksPenutup } from './adat/umum';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import { sesiTerdekat } from './layar';
 import { susun } from './popup-jawa/susun';
 import { Acara, Halaman, Mempelai, Sudut, Untaian } from './suntiang/bagian';
-import Hitung from './suntiang/hitung';
-import JalanBendi from './suntiang/jalan-bendi';
-import Kado from './suntiang/kado';
 import Panggung from './suntiang/panggung';
-import Pintu from './suntiang/pintu';
-import RamGaleri from './suntiang/ram-galeri';
-import Rsvp from './suntiang/rsvp';
-import Ucapan from './suntiang/ucapan';
-import './adat/dasar.css';
-import './suntiang/dasar.css';
-import './suntiang/gerak.css';
-import './suntiang/isi.css';
+import { Akar, Hitung, JalanBendi, Kado, Pintu, RamGaleri, Rsvp, TombolUlang, Ucapan } from './suntiang/pulau';
 
 /* Template 20: Minang "Suntiang" (2026-12-24, docs/product/seri-adat.md).
 

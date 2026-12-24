@@ -1,23 +1,12 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import Akar, { TombolUlang } from './adat/akar';
 import { Bagian, Kutipan, TeksPenutup } from './adat/umum';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import { sesiTerdekat } from './layar';
 import { susun } from './popup-jawa/susun';
 import { Acara, GerbangBertemu, Kisah, Mempelai, Semak } from './taman-jepun/bagian';
-import Burung from './taman-jepun/burung';
-import Hitung from './taman-jepun/hitung';
-import Kado from './taman-jepun/kado';
-import KreiGaleri from './taman-jepun/krei-galeri';
 import Panggung from './taman-jepun/panggung';
-import Pintu from './taman-jepun/pintu';
-import Rsvp from './taman-jepun/rsvp';
-import Ucapan from './taman-jepun/ucapan';
-import './adat/dasar.css';
-import './taman-jepun/dasar.css';
-import './taman-jepun/gerak.css';
-import './taman-jepun/isi.css';
+import { Akar, Burung, Hitung, Kado, KreiGaleri, Pintu, Rsvp, TombolUlang, Ucapan } from './taman-jepun/pulau';
 
 /* Template 19: Bali "Taman Jepun" (2026-12-24, docs/product/seri-adat.md).
 

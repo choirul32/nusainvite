@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from 'react';
-import HujanBunga from '../adat/hujan-bunga';
 import Rumpun from '../adat/rumpun';
 import { ukur } from '../adat/umum';
 import type { DataJudul } from '../popup-jawa/tipe';
 import { DEPAN, KEMBANG, MANGGAR, ONDEL } from './aset';
+import { HujanBunga } from './pulau';
 
 /* Panggung pembuka sekaligus sampul: sinar label petasan berputar, kembang kelapa mengembang, dan sepasang
    ondel-ondel menari mengapit kedua mempelai. Gaya dasar = keadaan akhir; gerak.css mengatur sebelumnya. */

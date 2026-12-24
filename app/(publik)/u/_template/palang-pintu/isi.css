@@ -2,7 +2,7 @@
 .pp-akar .ad-bagian { border-top: 4px solid var(--tinta); background: var(--w, var(--krem)); }
 .pp-akar .ad-b-kutipan { --w: var(--toska); }
 .pp-akar .ad-b-mempelai, .pp-akar .ad-b-ucapan { --w: #ffd8e4; }
-.pp-akar .ad-b-hitung { --w: var(--kunyit); }
+.pp-akar .ad-b-hitung { --w: var(--kunyit); --ad-warna-judul: #a5150b; }
 .pp-akar .ad-b-acara, .pp-akar .ad-b-kado { --w: #bfe6e0; }
 .pp-akar .ad-b-galeri { --w: var(--daun); --ad-warna-judul: var(--kunyit); color: var(--krem); }
 .pp-akar .ad-b-rsvp { --w: #ffe39c; }
@@ -70,7 +70,7 @@
 .ad-hidup .pp-spanduk li > div { animation-play-state: running; }
 @keyframes pp-kibar { from { background-position: 0 0, 0 0; transform: skewY(-.7deg); } to { background-position: 100% 0, 0 0; transform: skewY(.7deg); } }
 .pp-spanduk h3 { font-size: 31px; text-shadow: 2px 2px 0 var(--tinta); }
-.pp-spanduk .ad-jam { color: var(--kunyit); }
+.pp-spanduk .ad-jam { color: #ffeaa3; }
 .ad-selesai .pp-spanduk .ad-muncul:not(.ad-tampak) > div { clip-path: inset(0 50%); }
 .ad-selesai .pp-spanduk .ad-tampak { animation: pp-bentang 1s cubic-bezier(.3,1.2,.4,1) .1s backwards; }
 @keyframes pp-bentang { from { clip-path: inset(-30px 50%); } to { clip-path: inset(-30px -30px); } }
@@ -151,7 +151,7 @@
 .pp-kado { position: relative; }
 
 /* Penutup */
-.pp-akar .ad-tanda { color: var(--kunyit); text-shadow: 2px 3px 0 var(--tinta); }
+.pp-akar .ad-tanda { color: #ffd766; text-shadow: 2px 3px 0 var(--tinta); }
 .pp-pantun { display: grid; margin: 34px -10px 8px; font: 400 min(19px, 4.7vw)/1.62 var(--ad-hias); }
 .pp-akar .ad-b-penutup .ad-kolom { padding-bottom: 0; }
 .pp-pamit { position: relative; left: 50%; width: min(100vw, 620px); height: 400px; margin-top: 12px; translate: -50% 0; overflow: hidden; }

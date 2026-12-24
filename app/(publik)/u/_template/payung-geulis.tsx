@@ -1,26 +1,14 @@
 import Link from 'next/link';
 import type { UndanganProps } from '../../../../lib/undangan-props.ts';
-import Akar, { TombolUlang } from './adat/akar';
 import Rumpun from './adat/rumpun';
 import { Bagian, Kutipan, TeksPenutup } from './adat/umum';
 import { daftarkanTemplate, type EntriTemplate } from './index';
 import { sesiTerdekat } from './layar';
 import { TEPI, TEPI_KANAN } from './payung-geulis/aset';
 import { Acara, Mempelai, Merpati } from './payung-geulis/bagian';
-import Hitung from './payung-geulis/hitung';
-import Kado from './payung-geulis/kado';
-import JalanKisah from './payung-geulis/jalan-kisah';
 import Panggung from './payung-geulis/panggung';
-import Pintu from './payung-geulis/pintu';
-import RodaGaleri from './payung-geulis/roda-galeri';
-import Rsvp from './payung-geulis/rsvp';
-import Sawer from './payung-geulis/sawer';
-import Ucapan from './payung-geulis/ucapan';
+import { Akar, Hitung, JalanKisah, Kado, Pintu, RodaGaleri, Rsvp, Sawer, TombolUlang, Ucapan } from './payung-geulis/pulau';
 import { susun } from './popup-jawa/susun';
-import './adat/dasar.css';
-import './payung-geulis/dasar.css';
-import './payung-geulis/gerak.css';
-import './payung-geulis/isi.css';
 
 /* Template 18: Sunda "Payung Geulis" (2026-12-24, docs/product/seri-adat.md).
 

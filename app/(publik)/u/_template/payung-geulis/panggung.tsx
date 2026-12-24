@@ -4,7 +4,7 @@ import Rumpun from '../adat/rumpun';
 import { ukur } from '../adat/umum';
 import type { DataJudul } from '../popup-jawa/tipe';
 import { BUKIT, DEPAN, PAYUNG, POJOK_KANAN, POJOK_KIRI, SAMPING } from './aset';
-import Sembur from './sembur';
+import { Sembur } from './pulau';
 
 /* Panggung pembuka sekaligus sampul. Gaya dasarnya adalah keadaan akhir; animasi di gerak.css hanya
    mengatur keadaan sebelumnya, jadi tombol Lewati cukup melepas kelas animasi. */
