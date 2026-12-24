@@ -212,6 +212,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tarik tuas liftnya', 'Tiap lantai pintu berbeda', 'Nama digurat di kuningan'],
   },
   {
+    kode: 'ukir-jati',
+    nama: 'Ukir Jati',
+    deskripsi: 'Papan jati polos dipahat jari tamu. Sulur, bunga, dan burung bermunculan dari kayunya, lalu papan itu terbuka seperti pintu dan kalian berdiri di baliknya.',
+    gambar: '/preview/ukir-jati.png',
+    demo: '/demo/ukir-jati',
+    orientasi: 'Portrait',
+    ciri: ['Pahat pintunya sendiri', 'Ukiran dalam bersepuh emas', 'Nama tamu dipahat di kayu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

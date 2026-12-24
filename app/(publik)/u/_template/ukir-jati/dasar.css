@@ -1,0 +1,60 @@
+/* Ukir Jati: huruf, warna, dinding tiap bagian, papan berbingkai, dan cahaya kerawang. */
+@font-face { font-family: 'UJ Almendra'; font-weight: 700; font-display: swap; src: url(/ukir-jati/font/almendra-700.woff2) format('woff2'); }
+@font-face { font-family: 'UJ Faustina'; font-weight: 400; font-display: swap; src: url(/ukir-jati/font/faustina-400.woff2) format('woff2'); }
+@font-face { font-family: 'UJ Faustina'; font-weight: 700; font-display: swap; src: url(/ukir-jati/font/faustina-700.woff2) format('woff2'); }
+.uj-akar {
+  --jati: #8a5526; --tua: #2c1709; --kapur: #f4ead6; --tinta: #371f0f; --daun: #1e3a22; --merah: #6d1a10; --emas: #f0cb7f; --undak: polygon(0 9px, 9px 9px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 9px, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 9px), 0 calc(100% - 9px));
+  --tm-krem: var(--kapur); --tm-malam: #14260f; --tm-inti: #e2a24b; --tm-tinta: var(--tinta); --tm-h: 30px; --t-hadir: 2.7s; --t-nama: 3.2s;
+  --ad-hias: 'UJ Almendra', Georgia, serif; --ad-tebal: 700; --ad-huruf: 'UJ Faustina', Georgia, serif; --ad-latar: var(--kapur); --ad-teks: var(--tinta); --ad-warna-judul: var(--merah);
+  --ad-utama: var(--daun); --ad-utama-teks: #fdf5e2; --ad-garis: #a9834f; --ad-sudut: 0; --ad-isian: #fffaf0; --ad-isian-teks: var(--tinta); --ad-fokus: #b4570c; --ad-galat: #9c1c10; --ad-kendali: var(--kapur); --ad-kendali-teks: var(--tinta); --ad-lihat: var(--kapur); --ad-lihat-teks: var(--tinta);
+}
+.uj-akar.ad-singkat { --t-hadir: 1.1s; --t-nama: 1.5s; }
+.uj-akar .ad-tombol { min-height: 50px; padding: 10px 22px; border: 0; background: #e3c795; color: var(--tinta); clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+.uj-akar .uj-di-muda .ad-tombol { background: #fbf2df; }
+.uj-akar .ad-tombol.ad-utama, .uj-akar .uj-di-muda .ad-utama { background: linear-gradient(#2b5030, #1a341e); color: #fdf5e2; }
+.uj-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px #b4570c; }
+.uj-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 4px #ffcf74; }
+.uj-tengahkan { justify-content: center; margin: 20px 0; }
+
+/* Ukiran: dua cetakan bertumpuk, cahaya kiri di bawah dan cahaya kanan di atas */
+.uj-relief { position: absolute; display: block; pointer-events: none; }
+.uj-akar .uj-relief canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.uj-akar .uj-tercetak > canvas:first-child { opacity: 1; transition: opacity .5s; }
+.uj-relief:not(.uj-lengkap) > canvas:last-child { visibility: hidden; }
+
+/* Papan: selama ukirannya belum tercetak, bingkainya kayu polos */
+.uj-papan { position: relative; isolation: isolate; padding: var(--l); }
+.uj-papan + .uj-papan, .uj-acara li + li { margin-top: 30px; }
+.uj-papan > .uj-relief { z-index: -1; inset: -26px; }
+.uj-papan::before { content: ''; position: absolute; z-index: -2; inset: 3px; border: calc(var(--l) - 5px) solid #8d5a2c; border-image: url(/ukir-jati/kayu.webp) 60 / calc(var(--l) - 5px); background: var(--kapur) padding-box; clip-path: var(--undak); }
+.uj-isi { position: relative; padding: 20px 14px; }
+.uj-akar .uj-atas > .uj-isi { padding-top: 80px; } .uj-akar .uj-bawah > .uj-isi { padding-bottom: 72px; }
+
+/* Dinding */
+.uj-akar .ad-bagian::before { display: none; }
+.uj-ruang { isolation: isolate; overflow-x: clip; }
+.uj-di-kapur { --w: linear-gradient(#efe5cf, #e4d6b9); }
+.uj-di-muda { --w: linear-gradient(#efd9b3cc, #e6c892cc), url(/ukir-jati/kayu.webp) 50% 0 / 460px; }
+.uj-di-hijau { --w: linear-gradient(90deg, #0c1c0fd9, #1a3520d1 28% 72%, #0c1c0fd9), url(/ukir-jati/kayu.webp) 50% 0 / 460px; }
+.uj-di-merah { --w: linear-gradient(90deg, #330b06db, #5a150dd6 28% 72%, #330b06db), url(/ukir-jati/kayu.webp) 50% 0 / 460px; }
+.uj-di-jati { --w: linear-gradient(90deg, #1b0d04e0, #2c1708c7 28% 72%, #1b0d04e0), url(/ukir-jati/kayu.webp) 50% 0 / 460px; }
+.uj-di-senja { --w: #f0c79a; }
+:is(.uj-di-hijau, .uj-di-merah, .uj-di-jati) { --ad-warna-judul: var(--emas); --ad-fokus: #ffcf74; color: #f8ecd3; }
+.uj-ruang :is(.uj-papan, .ad-lihat) { --ad-warna-judul: var(--merah); --ad-fokus: #b4570c; color: var(--tinta); }
+.uj-akar .ad-kolom { z-index: 1; max-width: 520px; padding: 96px 22px 78px; }
+.uj-akar .ad-kaki { background: var(--tua); color: #ecdcbc; }
+.uj-lis { z-index: 2; left: 0; right: 0; top: -30px; height: 78px; }
+.uj-judul { position: relative; margin-bottom: 40px; padding-bottom: 50px; }
+.uj-akar .uj-judul .ad-judul { margin: 0; font-size: clamp(35px, 10vw, 54px); line-height: 1.05; }
+.uj-sela { left: 50%; bottom: 0; width: 250px; height: 50px; margin-left: -125px; }
+.uj-sulur { z-index: 0; left: -122px; top: 70px; width: 190px; height: min(620px, calc(100% - 90px)); }
+.uj-sulur-kanan { left: auto; right: -126px; top: auto; bottom: 6px; }
+
+/* Cahaya matahari lewat kerawang */
+.uj-cahaya { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.uj-cahaya b { position: absolute; inset: -80px; background: url(/ukir-jati/cahaya.svg) 0 0 / 520px; opacity: .75; }
+.uj-cahaya.uj-balik b { background-size: 700px; opacity: .5; }
+
+@media (max-width: 345px) { .uj-akar .ad-kolom { padding-inline: 15px; } .uj-isi { padding: 16px 6px; } .uj-akar .ad-tombol { padding-inline: 14px; } .uj-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .uj-akar .ad-kolom { padding-block: 128px 112px; } .uj-isi { padding: 30px 30px; } .uj-sulur { left: 2vw; } .uj-sulur-kanan { left: auto; right: 2vw; } }
+@media (min-width: 900px) { .uj-sulur { left: calc(50% - 540px); width: 240px; height: min(820px, calc(100% - 90px)); } .uj-sulur-kanan { left: auto; right: calc(50% - 540px); } }

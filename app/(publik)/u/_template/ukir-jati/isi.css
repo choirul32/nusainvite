@@ -1,0 +1,109 @@
+/* Isi Ukir Jati, dari kutipan sampai penutup. */
+.uj-akar .ad-kutipan cite { color: var(--merah); }
+
+/* Mempelai */
+.uj-mempelai { display: grid; gap: 74px; }
+.uj-potret { position: relative; width: min(100%, 330px); aspect-ratio: 1 / 1.22; margin: 0 auto 34px; }
+.uj-foto { position: absolute; inset: 34px; overflow: hidden; background: #e8d9ba; color: var(--daun); }
+.uj-akar .uj-foto img { width: 100%; height: 100%; object-fit: cover; }
+.uj-potret > .uj-relief { z-index: 1; inset: -26px; }
+.uj-akar .uj-potret button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; background: none; }
+.uj-akar .ad-orang h3 { font-size: min(36px, calc((100vw - 50px) / var(--kata) / .56)); }
+
+/* Hitung mundur */
+.uj-hitung { text-align: center; font-weight: 700; }
+.uj-hari { position: relative; width: min(100%, 350px); aspect-ratio: 1.55; margin: 0 auto 4px; }
+.uj-hari .uj-relief { inset: -26px; }
+.uj-hitung > p { font-size: 21px; }
+.uj-hitung ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 380px); margin: 26px auto 0; }
+.uj-hitung li > span { display: flex; justify-content: center; }
+.uj-angka { position: relative; display: grid; place-items: center; width: 50%; max-width: 60px; aspect-ratio: 60 / 84; }
+.uj-akar .uj-angka canvas { width: 100%; height: 100%; animation: uj-jatuh .28s cubic-bezier(.3,1.5,.5,1); }
+@keyframes uj-jatuh { from { transform: translateY(-5px) scale(1.06); } }
+.uj-angka b { font: 700 40px/1 var(--ad-hias); }
+.uj-akar .uj-tiba-hari { font: 700 34px/1.2 var(--ad-hias); text-align: center; color: var(--merah); }
+
+/* Acara */
+.uj-acara { text-align: center; }
+.uj-acara .uj-isi { padding: 26px 14px 24px; }
+.uj-akar .uj-acara h3 { color: var(--merah); font-size: 34px; }
+.uj-akar .uj-acara + .uj-papan { margin-top: 34px; }
+.uj-lanjut { text-align: center; }
+.uj-lanjut .ad-baris { justify-content: center; }
+.uj-lanjut .ad-catatan { margin-top: 24px; }
+.uj-lanjut .ad-catatan:first-child { margin-top: 0; }
+.uj-lanjut dt { color: var(--merah); }
+
+/* Kisah */
+.uj-kisah { display: grid; gap: 40px; }
+.uj-kisah li { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 16px; align-items: center; }
+.uj-kisah .uj-panel { position: relative; grid-row: 1; aspect-ratio: 170 / 250; margin: -8px; }
+.uj-kisah .uj-kanan { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); text-align: right; }
+.uj-kisah .uj-kanan .uj-panel { grid-column: 2; }
+.uj-kisah .uj-kanan > div { grid-column: 1; grid-row: 1; }
+.uj-akar .uj-tahun { font: 700 42px/1 var(--ad-hias); color: var(--emas); }
+.uj-akar .uj-kisah h3 { margin: 4px 0 6px; font-size: 26px; }
+
+/* Galeri: relung yang tidak sejajar */
+.uj-galeri { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin: 0 -4px; }
+.uj-galeri li { text-align: center; font-size: 17px; line-height: 1.35; }
+.uj-galeri li:nth-child(4n + 1) > div { aspect-ratio: 1 / 1.42; } .uj-galeri li:nth-child(4n + 2) > div { aspect-ratio: 1 / 1.18; } .uj-galeri li:nth-child(4n + 3) > div { aspect-ratio: 1 / 1.2; } .uj-galeri li:nth-child(4n) > div { aspect-ratio: 1 / 1.44; }
+.uj-galeri li:nth-child(even) { margin-top: 46px; } .uj-galeri li:nth-child(even) + li { margin-top: -20px; }
+.uj-galeri li > div { position: relative; margin-bottom: 12px; }
+.uj-akar .uj-galeri img { position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); max-width: none; object-fit: cover; }
+.uj-galeri .uj-relief { z-index: 1; inset: -26px; }
+.uj-akar .uj-galeri button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; background: none; }
+.uj-galeri.uj-satu { grid-template-columns: minmax(0, 320px); justify-content: center; }
+
+/* Ukir satu panel */
+.uj-meja { position: relative; width: min(100%, 420px); margin: 0 auto; box-shadow: 0 20px 26px -10px #3a1d087a; }
+.uj-meja > div { position: relative; aspect-ratio: 1 / 1.02; background: url(/ukir-jati/kayu.webp) 0 0 / 420px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.uj-akar .uj-meja canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uj-akar .uj-meja .uj-beling { inset: 0 0 auto; height: 130%; }
+.uj-akar .uj-meja .uj-pahat { height: 150px; top: -150px; left: -12px; opacity: 0 !important; animation: none !important; transition: opacity .2s; }
+.uj-akar .uj-meja [data-kerja] .uj-pahat { opacity: 1 !important; }
+.uj-alat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 420px; margin: 22px auto 0; }
+.uj-akar .uj-alat button { display: grid; justify-items: center; gap: 5px; min-height: 66px; padding: 8px 2px 6px; border: 2px solid #a67a41; background: var(--kapur); font-weight: 700; }
+.uj-akar .uj-alat [aria-pressed='true'] { border-color: var(--merah); background: #fffaf0; box-shadow: inset 0 0 0 2px var(--merah); }
+.uj-alat i { width: 26px; height: 22px; background: linear-gradient(135deg, #b9793a, #7a451a); clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%); }
+.uj-warna-emas i { background: linear-gradient(135deg, #f6d68c, #a87324); } .uj-warna-merah i { background: linear-gradient(135deg, #a32a1b, #5b120a); } .uj-warna-hijau i { background: linear-gradient(135deg, #3f7247, #1b3a20); }
+.uj-ket { min-height: 3em; margin: 14px 0 0; text-align: center; text-wrap: balance; font-weight: 700; }
+.uj-sepuh .uj-tengahkan { gap: 10px; }
+.uj-hasil { width: min(100%, 300px); margin: 26px auto 0; text-align: center; }
+.uj-akar .uj-hasil img { box-shadow: 0 14px 22px -8px #3a1d0899; }
+.uj-hasil figcaption { margin-top: 16px; }
+
+/* RSVP */
+.uj-nama { position: relative; height: calc(128px + var(--baris) * 72px); margin: 0 -4px 34px; }
+.uj-nama .uj-relief { inset: -26px; }
+.uj-akar .uj-nama > img { position: absolute; left: 0; top: 0; width: auto; height: 130px; margin: -118px 0 0 -10px; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(-8px 10px 6px #0008); }
+.uj-memahat > img { animation: uj-tulis var(--lama) linear .25s both; }
+@keyframes uj-tulis { 0% { opacity: 0; transform: translate(12%, 45%) rotate(24deg); } 6% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } 0%, 100% { left: 8%; top: 46%; } 50% { left: 92%; top: 46%; } 51% { left: 8%; top: 68%; } 99% { left: 92%; top: 68%; } }
+.uj-tiba { margin-bottom: 24px; text-align: center; }
+
+/* Pohon doa */
+.uj-pohon { position: relative; height: 540px; margin: 0 -8px 26px; }
+.uj-pohon .uj-relief { inset: -26px; }
+.uj-akar .uj-pohon li { position: absolute; left: 5%; top: calc(var(--y) * 592px - 40px); width: 41%; }
+.uj-akar .uj-pohon .uj-kanan { left: auto; right: 5%; }
+.uj-akar .uj-pohon button { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 92px; margin-top: -40px; padding: 0; border: 0; background: none; }
+.uj-pohon button span { display: -webkit-box; max-width: 100%; overflow: hidden; padding: 3px 9px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; background: var(--kapur); color: var(--tinta); font-size: 15px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; box-shadow: 0 5px 7px #0008; }
+.uj-akar .uj-pohon [aria-pressed='true'] span { background: var(--emas); }
+.uj-akar .uj-doa { text-align: center; min-height: 170px; }
+
+/* Kado */
+.uj-akar .uj-peti { position: relative; display: block; width: min(100%, 330px); aspect-ratio: 640 / 518; margin: -44px auto 46px; padding: 0; border: 0; background: none; }
+.uj-akar .uj-peti img { position: absolute; left: 0; bottom: 0; width: 100%; filter: drop-shadow(0 16px 12px #0009); transition: opacity .35s, transform .5s cubic-bezier(.3,1.4,.4,1); }
+.uj-akar .uj-peti img:first-child { opacity: 0; transform: scaleY(.9); transform-origin: 50% 100%; }
+.uj-akar .uj-buka img:first-child { opacity: 1; transform: none; }
+.uj-akar .uj-buka img:last-child { opacity: 0; }
+
+/* Penutup */
+.uj-ruang:has(.uj-senja) { text-align: center; }
+.uj-akar .uj-senja { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: auto; -webkit-mask: linear-gradient(#0000, #000 22%); mask: linear-gradient(#0000, #000 22%); }
+.uj-akar .ad-b-penutup > .ad-kolom { padding-bottom: 120vw; }
+.uj-akar .ad-tanda { color: var(--merah); font-size: min(42px, calc((100vw - 172px) / var(--kata) / .56)); }
+@media (min-width: 700px) {
+  .uj-akar .ad-b-penutup > .ad-kolom { padding-bottom: 420px; }
+  .uj-akar .uj-senja { height: 100%; object-fit: cover; object-position: 50% 78%; }
+}

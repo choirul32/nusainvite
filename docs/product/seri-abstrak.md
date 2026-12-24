@@ -54,11 +54,14 @@ Foto di relung ukir bersudut; kisah = panel relief; RSVP = nama tamu dipahat; uc
 
 Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
-- [x] A1 `tinta-pualam`. Commit di `feat/tinta-pualam`, belum di-merge
-- [x] A2 `retak-emas`. Commit di `feat/retak-emas`, belum di-merge
-- [x] A3 `taman-kubis`. Commit di `feat/taman-kubis`, belum di-merge
-- [x] A4 `menara-emas`. Commit di `feat/menara-emas`, belum di-merge
-- [ ] A5 `ukir-jati` **NEXT**
+- [x] A1 `tinta-pualam`. Sudah di-merge ke `main` dan tayang
+- [x] A2 `retak-emas`. Sudah di-merge ke `main` dan tayang
+- [x] A3 `taman-kubis`. Sudah di-merge ke `main` dan tayang
+- [x] A4 `menara-emas`. Sudah di-merge ke `main` dan tayang
+- [x] A5 `ukir-jati`. Commit di `feat/ukir-jati`, belum di-merge
+
+Seri selesai 2026-12-25. L1 sampai L5 dan A1 sampai A4 sudah di-merge dan tayang atas izin user; yang menunggu izin tinggal `ukir-jati`.
+Kesepuluhnya belum diuji di HP sungguhan. Berikutnya: F1 di `seri-bunga.md`.
 
 ### Catatan teknis `tinta-pualam`
 
@@ -97,3 +100,13 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - `jeruji.ts` menggambar kisi lipat di kanvas hanya saat bergerak. `galeri.tsx` memakai guliran bawaan peramban untuk sekat lipatnya.
 - Jadwal pembuka ada di `PENUH` (`pintu.tsx`) dan `--naik`, `--lama`, `--pintu`, `--t-hadir` (CSS); ubah semuanya.
 - Sisa: HP sungguhan (tarik tuas, suara, panas), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `ukir-jati`
+
+- Semua ukiran dihitung, bukan foto. `motif.ts` menyusun peta tinggi dan peta cat dari sembilan keping dan empat pita, `bentuk.ts` berisi
+  susunan tiap bagian (benih sama = hasil sama), `arsir.ts` menghitung cahaya, lekuk gelap, bayangan, serat, dan sepuhannya.
+- `relief.tsx` mencetak tiap ukiran dua kali (cahaya kiri dan kanan) lalu hanya memudarkannya silang saat digulir. Tanpa WebGL, `manual.ts`
+  menghitung ukiran yang sama di CPU. Memahat = topeng yang menurunkan papan rata sampai ke peta tingginya.
+- Peta tinggi baru: minta ke AI "grayscale heightmap for CNC bas-relief" lalu olah lewat `alat/proses_uj.py`.
+- Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan `sampul.css`; ubah semuanya.
+- Sisa: HP sungguhan (pahat, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
