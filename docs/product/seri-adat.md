@@ -46,7 +46,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T1 aset gambar 5 template (61 gambar Astrocade; kandidat di `marketing/sumber-template/<kode>/kandidat/`, tidak di-commit)
 - [x] T2 kode bersama `adat/`
 - [x] T3 `payung-geulis` (migrasi 0039, demo `/demo/payung-geulis`)
-- [ ] T4 `taman-jepun`
+- [ ] T4 `taman-jepun`: SEDANG DIKERJAKAN, lihat catatannya di bawah
 - [ ] T5 `suntiang`
 - [ ] T6 `palang-pintu`
 - [ ] T7 `layar-pinisi`
@@ -64,3 +64,19 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Konteks WebGL jangan dilepas paksa saat bersih-bersih: kanvas yang dipakai lagi tampil putih.
 - Total gambar 1 MB. Diuji headless 320, 390, 844x390, 1280 px.
 - Sisa: HP Android dan iPhone sungguhan (putaran jari, suara), RSVP dan doa bertoken ke Supabase.
+
+### `taman-jepun` (belum selesai, berhenti 2026-12-24)
+
+- Sudah: semua kode dan CSS, aset 1 MB, huruf, data demo. Pembuka dicek di 390x844: kuncup ditahan, menara terbelah, jalak hinggap.
+- Belum dilihat sama sekali: semua bagian isi, RSVP, ucapan, galeri bilah, penutup, ukuran 320, 844x390, 1280, varian data, putar ulang.
+  Perbaikan `isolation` di `.tj-mempelai` (foto menutupi nama) juga belum dilihat ulang.
+- Belum didaftarkan: migrasi 0040, kartu `katalog.ts`, `KELOMPOK_DESAIN`, rasio di `lib/potong-foto.ts`, daftar kode di
+  `katalog-template.test.ts` dan `skema-v2.test.ts`, preview. Sampai itu ada, `tests/seri-adat.test.ts` gagal untuk kode ini.
+
+### Bekal T5 sampai T7
+
+- Alat potret, olah aset, prompt, dan rute uji ada di `marketing/sumber-template/seri-adat/kandidat/` (lokal, tidak di-commit).
+  `uji-page.tsx` disalin sementara ke `app/(publik)/uji/[kode]/page.tsx`; jangan di-commit.
+- Huruf pilihan: Kalnia (`suntiang`), Shrikhand (`palang-pintu`), Charm (`layar-pinisi`).
+- Aset yang dipakai: `gadang-b`, `piring-2`; `pintu-2`, `wanita-2`; `ombak-tengah-2`, `ombak-depan-2`. Lima berkas berakhiran -2 belum dilihat.
+- Garis putih ala stiker pada bunga lepas dihapus dengan `lepas_stiker` di `alat/olah.py`.

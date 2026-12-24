@@ -86,12 +86,14 @@ export default function Akar({ kelas, musik, waktu, waktuSingkat, selaluPenuh, g
      classList dipakai supaya render ulang React tidak menimpanya. */
   useEffect(() => {
     const semua = akar.current?.querySelectorAll('.ad-bagian, .ad-panggung');
-    if (!semua || fase === 'diam') return;
+    if (!semua || !akar.current || fase === 'diam') return;
     const hidup = new IntersectionObserver((d) => d.forEach((e) => e.target.classList.toggle('ad-hidup', e.isIntersecting)), { rootMargin: '12% 0px' });
     const tampak = new IntersectionObserver((d) => {
       for (const e of d) if (e.isIntersecting) { e.target.classList.add('ad-tampak'); tampak.unobserve(e.target); }
     }, { rootMargin: '0px 0px -22% 0px' });
-    semua.forEach((b) => { hidup.observe(b); if (fase === 'selesai' && !b.classList.contains('ad-panggung')) tampak.observe(b); });
+    semua.forEach((b) => hidup.observe(b));
+    /* .ad-muncul = butir panjang di dalam bagian (momen kisah) yang muncul sendiri-sendiri. */
+    if (fase === 'selesai') akar.current.querySelectorAll('.ad-bagian, .ad-muncul').forEach((b) => tampak.observe(b));
     return () => { hidup.disconnect(); tampak.disconnect(); };
   }, [fase]);
 

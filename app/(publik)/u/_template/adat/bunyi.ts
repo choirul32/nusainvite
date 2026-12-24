@@ -121,10 +121,11 @@ const boleh = () => navigator.userActivation?.hasBeenActive ?? true;
 let keluaran: GainNode | null = null;
 let jam: ReturnType<typeof setInterval> | null = null;
 
-/** Mainkan daftar nada (harus urut waktu). Bila `redup` diisi, volume turun pelan mulai detik itu. */
-export function mainkan(nada: Nada[], vol = 0.22, redup?: number): void {
+/** Mainkan daftar nada (harus urut waktu). Bila `redup` diisi, volume turun pelan mulai detik itu.
+    false = peramban belum mengizinkan suara (tamu belum mengangkat jari) atau suara dibisukan. */
+export function mainkan(nada: Nada[], vol = 0.22, redup?: number): boolean {
   const ctx = efek.aktif && boleh() ? siapkanBunyi() : null;
-  if (!ctx) return;
+  if (!ctx) return false;
   hentikan();
   const ke = ctx.createGain();
   const t0 = ctx.currentTime + 0.03;
@@ -139,6 +140,7 @@ export function mainkan(nada: Nada[], vol = 0.22, redup?: number): void {
   };
   jam = setInterval(isi, 160);
   isi();
+  return true;
 }
 
 /** Satu bunyi pendek di atas yang sedang berjalan (ketukan, kelopak, koin). */

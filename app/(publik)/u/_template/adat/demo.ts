@@ -18,7 +18,7 @@ const UCAPAN: [string, string][] = [
 ];
 
 /* Template yang demonya memakai data ini. Dijaga tests/seri-adat.test.ts. */
-export const KODE_ADAT = ['payung-geulis'] as const;
+export const KODE_ADAT = ['payung-geulis', 'taman-jepun'] as const;
 
 export function propsDemoAdat(kode: string): UndanganProps {
   const p = propsDemoBoarding();

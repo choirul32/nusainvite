@@ -23,5 +23,6 @@ import './galeri-seni.tsx';
 import './sampul-majalah.tsx';
 import './lampung-pepadun.tsx';
 import './payung-geulis.tsx';
+import './taman-jepun.tsx';
 
 export {};
