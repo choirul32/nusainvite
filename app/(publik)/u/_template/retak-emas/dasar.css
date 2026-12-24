@@ -1,0 +1,63 @@
+/* Retak Emas: huruf, warna, kanvas porselen, papan tulisan, dan latar tiap bagian. */
+@font-face { font-family: 'RE Rufina'; font-weight: 700; font-display: swap; src: url(/retak-emas/font/rufina.woff2) format('woff2'); }
+@font-face { font-family: 'RE Proza'; font-weight: 400; font-display: swap; src: url(/retak-emas/font/proza-400.woff2) format('woff2'); }
+@font-face { font-family: 'RE Proza'; font-weight: 700; font-display: swap; src: url(/retak-emas/font/proza-700.woff2) format('woff2'); }
+.re-akar {
+  --kobalt: #1c2f7a; --tua: #131f52; --susu: #f1f4f8; --kabut: #93a2b3; --koral: #a83a26; --emas: #8a5613; --terang: #f3cf74;
+  --tm-krem: var(--tua); --tm-malam: var(--susu); --tm-inti: var(--koral); --tm-tinta: var(--tua); --tm-h: 60px; --t-hadir: 1.95s; --t-nama: 2.7s;
+  --ad-hias: 'RE Rufina', Georgia, serif; --ad-tebal: 700; --ad-huruf: 'RE Proza', system-ui, sans-serif; --ad-latar: var(--susu); --ad-teks: #232a45; --ad-warna-judul: var(--kobalt);
+  --ad-utama: var(--kobalt); --ad-utama-teks: #fff; --ad-garis: #7f8fae; --ad-sudut: 0; --ad-isian: #fff; --ad-isian-teks: #232a45; --ad-fokus: #c05a16; --ad-galat: #a3221a; --ad-kendali: #fbfcfd; --ad-lihat: #f7f9fb;
+}
+.re-akar.ad-akar { font-size: 17px; }
+.re-akar.ad-singkat { --t-hadir: .9s; --t-nama: 1.4s; }
+
+/* Kanvas menutupi induknya; muncul setelah tercetak. */
+.re-kanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.re-tercetak > .re-kanvas { opacity: 1; }
+.re-panel { position: absolute; inset: 0; pointer-events: none; }
+.re-naik { top: -26px; }
+.re-tepi { position: absolute; left: 0; right: 0; bottom: calc(100% - 8px); height: 40px; pointer-events: none; }
+
+/* Papan porselen susu untuk tulisan */
+.re-lempeng { position: relative; padding: 46px 32px 50px; color: var(--ad-teks); }
+.re-lempeng:not(.re-tercetak)::before { content: ''; position: absolute; inset: 9px 9px 15px; background: #f7f9fb; }
+.re-lempeng > :not(.re-kanvas) { position: relative; }
+.re-formulir { margin-top: 24px; }
+
+/* Judul: ruas emas patah di bawahnya; di atas porselen bermotif ia duduk di sekeping polos. */
+.re-akar .ad-judul { position: relative; padding-bottom: 34px; font-size: clamp(32px, 9vw, 48px); }
+.re-akar .ad-judul::after { content: ''; position: absolute; left: 50%; bottom: 0; width: min(270px, 82%); height: 24px; translate: -50% 0; background: url(/retak-emas/urat.svg) 50% / contain no-repeat; }
+.re-akar .ad-bagian:not(.re-susu, .ad-b-penutup) > .ad-kolom > .ad-judul { width: fit-content; max-width: 100%; margin-inline: auto; padding: 20px 44px 48px; background: linear-gradient(112deg, #fff 8%, #eef2f7 46%, #fbfcfd 50%, #e6ecf4); clip-path: polygon(3% 12%, 38% 0, 97% 6%, 100% 58%, 93% 100%, 52% 94%, 6% 99%, 0 44%); }
+.re-akar .ad-bagian:not(.re-susu, .ad-b-penutup) > .ad-kolom > .ad-judul::after { bottom: 16px; }
+
+.re-akar .ad-tombol { min-height: 50px; padding: 10px 26px; border: 0; background: #dbe3ef; color: var(--tua); clip-path: polygon(0 14%, 7% 0, 58% 5%, 98% 0, 100% 78%, 94% 100%, 42% 95%, 3% 100%); line-height: 1.2; }
+.re-akar .ad-tombol.ad-utama { background: linear-gradient(105deg, #243b93, #17265f 60%, #22378a); color: #fff; }
+.re-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 5px var(--ad-fokus); }
+.re-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 5px var(--terang); }
+.re-akar .ad-tombol:disabled { opacity: .7; }
+.re-tengahkan { justify-content: center; margin-top: 18px; }
+.re-ket { max-width: 34ch; margin: 18px auto 0; text-align: center; text-wrap: balance; }
+.re-tiba { margin-bottom: 22px; }
+
+/* Latar tiap bagian */
+.re-akar .ad-bagian { --w: var(--kobalt); }
+.re-akar .ad-bagian::before { display: none; }
+.re-akar .re-susu { --w: url(/retak-emas/rambut.svg) 50% 0 / 800px 1200px, linear-gradient(#f1f4f8, #e9eef5 60%, #f1f4f8); }
+.re-akar .re-kain { --w: #8191a6; }
+.re-akar .re-koral { --w: #9c3a29; }
+.re-akar .ad-b-penutup { --w: #d9d3c7; }
+.re-akar .ad-kolom { padding: 92px 18px 84px; }
+.re-akar .re-susu > .ad-kolom { padding-block: 76px 92px; }
+.re-akar .ad-pengantar { max-width: 40ch; }
+.re-akar .ad-kaki { background: #4a2d18; color: #f6e7d2; }
+.re-akar .ad-lihat { border: 0; padding: 20px; clip-path: polygon(0 3%, 40% 0, 97% 2%, 100% 60%, 97% 100%, 45% 98%, 2% 100%); }
+.re-akar .tm-ketuk .tm-daun { left: 40%; width: 20%; height: 70%; }
+.re-akar .tm-ketuk .tm-serpih { width: 11px; height: 11px; }
+
+/* Hiasan porselen di tepi bagian */
+.re-akar .re-hiasan { position: absolute; z-index: 3; width: 74px; padding: 0; border: 0; background: none; filter: drop-shadow(0 8px 6px #0c143459); }
+.re-akar .re-hiasan img { width: 100%; }
+.re-akar .ad-b-mempelai > .re-hiasan { right: 6%; top: -30px; rotate: 12deg; } .re-akar .ad-b-kisah > .re-hiasan { left: 7%; top: -44px; width: 58px; rotate: -14deg; } .re-akar .ad-b-ucapan > .re-hiasan { right: 8%; top: -44px; width: 56px; rotate: 16deg; }
+
+@media (max-width: 345px) { .re-akar .ad-kolom { padding-inline: 10px; } .re-lempeng { padding-inline: 26px; } .re-akar .ad-tombol { padding-inline: 16px; } .re-akar .ad-form fieldset span { font-size: 15px; } .re-akar .ad-judul { font-size: 29px; } }
+@media (min-width: 700px) { .re-akar .ad-kolom { padding-block: 132px 124px; } .re-akar .re-susu > .ad-kolom { padding-block: 108px 124px; } .re-lempeng { padding: 54px 46px 60px; } }
