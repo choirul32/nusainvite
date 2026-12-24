@@ -1,0 +1,60 @@
+/* Telaga Teratai: huruf, warna, dan pembuka. */
+@font-face { font-family: 'TT Forum'; font-weight: 400; font-display: swap; src: url(/telaga-teratai/font/forum.woff2) format('woff2'); }
+@font-face { font-family: 'TT Alegreya'; font-weight: 400; font-display: swap; src: url(/telaga-teratai/font/alegreya-400.woff2) format('woff2'); }
+@font-face { font-family: 'TT Alegreya'; font-weight: 700; font-display: swap; src: url(/telaga-teratai/font/alegreya-700.woff2) format('woff2'); }
+.tt-akar {
+  --teratai: #b3345f; --fajar: #fbe3d6; --embun: #e2f0e9; --giok: #1f6a5e; --dalam: #0d3b40; --krem: #fff8ef;
+  --tm-krem: var(--krem); --tm-malam: #0d3b40; --tm-inti: #ffb9c4; --tm-tinta: #1f4a40; --tm-batang: #5f8f6e;
+  --ar-kiri: 887 / 860; --ar-kanan: 560 / 860; --ar-atas: 526 / 800;
+  --ad-hias: 'TT Forum', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'TT Alegreya', system-ui, sans-serif; --ad-latar: var(--krem); --ad-teks: #17393a;
+  --ad-warna-judul: var(--teratai); --ad-utama: var(--teratai); --ad-garis: #7fae9f; --ad-sudut: 22px; --ad-isian: #fff; --ad-isian-teks: #17393a; --ad-fokus: var(--teratai); --ad-galat: #a3142f;
+}
+.tt-akar .ad-judul { font-size: clamp(38px, 10.6vw, 56px); }
+.tt-akar .tm-latar { transform: none; }
+.tt-air, .tt-ikan { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tt-air { visibility: hidden; } .tt-hidup { visibility: visible; }
+
+.tt-akar .tm-panggung { --mempelai: 51svh; }
+.tt-akar .tm-mempelai { bottom: 31svh; }
+.tt-akar .tm-relung { bottom: 38svh; }
+.tt-jembatan { left: 50%; bottom: 27.5svh; width: max(122vw, 60svh); aspect-ratio: 1200 / 310; margin-left: calc(max(122vw, 60svh) / -2); --asal: 50% 100%; --awal: translateY(70svh); }
+.tt-akar .tt-jembatan > img { animation: none; }
+.tt-akar .tm-sudut-kiri { left: -30vw; height: 34svh; bottom: 7svh; } .tt-akar .tm-sudut-kanan { height: 36svh; bottom: 7svh; }
+.tt-akar .tm-atas { width: min(48vw, 34svh, 340px); } .tt-akar .tm-atas-kanan { width: min(38vw, 27svh, 280px); }
+.tt-akar .tm-nama h1 { font-size: clamp(min(48px, calc((100vw - 40px) / var(--kata) / .5), calc((100vw - 40px) / var(--sisi) / .46)), calc((100vw - 40px) / (var(--panjang) + 3) / .45), max(8svh, 54px)); }
+
+/* Pembuka: permukaan air dengan teratai yang masih kuncup */
+.tt-pintu { cursor: pointer; }
+.tt-akar.ad-diam .tm-atas { transform: none; }
+.tt-sapa { position: absolute; left: 0; right: 0; top: calc(9svh + env(safe-area-inset-top)); color: #17393a; }
+.tt-sapa strong { color: #8d1f45; font-size: 46px; }
+.tt-sapa .tm-panjang { font-size: 29px; }
+.tt-sapa p { font-weight: 700; }
+.tt-sapa .ad-tombol { background: #fff8efd9; border-color: #8d1f45; color: #8d1f45; }
+.tt-apung { position: absolute; aspect-ratio: 1; translate: -50% -50%; animation: tt-apung 3.6s ease-in-out var(--fase) infinite alternate; }
+@keyframes tt-apung { from { transform: translateY(-3px) rotate(-1.5deg); } to { transform: translateY(4px) rotate(2deg); } }
+.tt-akar .tt-apung img { position: absolute; left: 50%; max-width: none; translate: -50% 0; }
+.tt-akar .tt-apung img:nth-child(1) { bottom: 0; width: 100%; height: 46%; }
+.tt-akar .tt-apung img:nth-child(2) { bottom: 22%; width: 30%; transform-origin: 50% 90%; transition: opacity .3s .1s, scale .5s; }
+.tt-akar .tt-apung img:nth-child(3) { bottom: 14%; width: 82%; scale: .1 .3; opacity: 0; transform-origin: 50% 82%; transition: scale .95s cubic-bezier(.2,1.5,.35,1), opacity .2s; }
+.tt-akar .tt-mekar img:nth-child(2) { opacity: 0; scale: 1.5 .8; }
+.tt-akar .tt-mekar img:nth-child(3) { scale: 1; opacity: 1; }
+
+.ad-main .tt-apung { animation: tt-menepi 1.9s cubic-bezier(.5,0,.6,1) .25s forwards; }
+@keyframes tt-menepi { to { transform: translate(calc(var(--ke) * 62vw), 9svh) scale(1.5); opacity: 0; } }
+.tt-akar { --t-hadir: 1.75s; --t-nama: 2.8s; }
+.ad-main.tt-akar .tm-lapis { animation-delay: .7s; }
+.ad-main.tt-akar .tt-jembatan { animation-duration: 1.5s; animation-delay: .35s; }
+.ad-main.tt-akar .tm-atas { animation: none; }
+.ad-singkat.ad-main .tt-apung { animation-duration: .9s; animation-delay: 0s; }
+.tt-akar.ad-singkat { --t-hadir: .4s; --t-nama: .8s; }
+
+@media (min-width: 700px) { .tt-akar .tm-atas { width: min(30vw, 44svh, 400px); } .tt-akar .tm-atas-kanan { width: min(24vw, 34svh, 330px); } .tt-akar .tm-sudut-kiri { left: -8vw; } .tt-jembatan { width: max(74vw, 96svh); margin-left: calc(max(74vw, 96svh) / -2); bottom: 22svh; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .tt-sapa { right: 50%; top: 5svh; } .tt-sapa strong { font-size: 34px; }
+  .tt-akar .tm-mempelai { left: 30%; bottom: 14svh; height: 84svh; } .tt-akar .tm-relung { bottom: 26svh; }
+  .tt-jembatan { left: 30%; width: 62vw; margin-left: -31vw; bottom: 4svh; }
+  .tt-akar .tm-atas { width: 26vw; }
+}
+/* Nama dua atau tiga baris: jembatan dan mempelai naik supaya tidak tertimpa. */
+@media (orientation: portrait) and (max-width: 699px) { .tm-dua-baris .tt-jembatan { bottom: 36svh; } .tt-akar .tm-dua-baris .tm-mempelai { bottom: 39svh; height: 43svh; } .tt-akar .tm-dua-baris .tm-relung { bottom: 45svh; width: min(52vw, 29svh); } }

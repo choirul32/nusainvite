@@ -46,8 +46,8 @@ export default function Panggung({ judul, foto, g, Hampar, HujanBunga, belakang,
           {foto.biasa ? <img src={foto.biasa} alt={`Foto ${judul.nama1} dan ${judul.nama2}`} draggable={false} /> : <span aria-hidden="true">{foto.inisial.replace('·', '&')}</span>}
         </div>
       )}
-      {depan}
       <i className="tm-gelap" aria-hidden="true" />
+      {depan}
       <Lapis g={g.atas} kelas="tm-atas tm-atas-kanan" /><Lapis g={g.atas} kelas="tm-atas" />
       <Lapis g={g.kiri} kelas="tm-sudut-kiri" /><Lapis g={g.kanan} kelas="tm-sudut-kanan" />
       <Hampar src={g.hampar} kelas="tm-kaki" geser={0.2} />

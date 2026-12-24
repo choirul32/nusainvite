@@ -86,6 +86,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Siram sampai mekar', 'Foto di balik kaca berembun', 'Mawar bernama tamu'],
   },
   {
+    kode: 'telaga-teratai',
+    nama: 'Telaga Teratai',
+    deskripsi: 'Tamu mengusap air telaga saat fajar. Riaknya membuka teratai satu per satu, koi berenang mengikuti jari, lalu kalian muncul di jembatan bunga.',
+    gambar: '/preview/telaga-teratai.png',
+    demo: '/demo/telaga-teratai',
+    orientasi: 'Portrait',
+    ciri: ['Koi mengikuti jari', 'Teratai mekar oleh riak', 'Lentera bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

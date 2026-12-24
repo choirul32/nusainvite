@@ -22,7 +22,7 @@ export type Kelompok = (typeof KELOMPOK)[number];
 /* Setiap template wajib punya kelompok; dijaga tests/landing.test.ts. */
 export const KELOMPOK_DESAIN: Record<string, Exclude<Kelompok, 'Semua'>> = {
   'lampung-pepadun': 'Adat', 'payung-geulis': 'Adat', 'taman-jepun': 'Adat', 'suntiang': 'Adat', 'palang-pintu': 'Adat', 'layar-pinisi': 'Adat', jawa: 'Adat', 'popup-jawa': 'Adat', 'pagelaran-wayang': 'Adat', 'taman-sari': 'Adat',
-  'rumah-mawar': 'Romantis', bunga: 'Romantis', 'surat-cinta': 'Romantis', 'cat-air': 'Romantis', 'diorama-kertas': 'Romantis',
+  'rumah-mawar': 'Romantis', 'telaga-teratai': 'Romantis', bunga: 'Romantis', 'surat-cinta': 'Romantis', 'cat-air': 'Romantis', 'diorama-kertas': 'Romantis',
   'boarding-pass': 'Seru', 'tiket-konser': 'Seru', 'peta-petualangan': 'Seru', 'rapor-cinta': 'Seru',
   'poster-tur': 'Seni', 'galeri-seni': 'Seni', 'sampul-majalah': 'Seni',
 };
