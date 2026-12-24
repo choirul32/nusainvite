@@ -42,12 +42,12 @@ di latar malam ≥ 4,5. Lihat "Catatan teknis" di `seri-taman.md`.
 
 ### Task
 
-- [ ] P1 gambar (±22): latar, gerbang, bianglala + kabin, komidi + kuda, loket, kereta, gelang + botol + 4 boneka, bebek, mesin capit,
+- [x] P1 gambar (±22): latar, gerbang, bianglala + kabin, komidi + kuda, loket, kereta, gelang + botol + 4 boneka, bebek, mesin capit,
       6 tokoh, hamparan, delapan bunga lepas, mempelai demo
-- [ ] P2 mesin lampu, kembang api, roda; pembuka dan sampul
-- [ ] P3 mempelai, hitung mundur, acara, kisah
-- [ ] P4 galeri bianglala dan lempar gelang
-- [ ] P5 RSVP, ucapan pancing bebek, kado mesin capit, penutup
+- [x] P2 mesin lampu, kembang api, roda; pembuka dan sampul
+- [x] P3 mempelai, hitung mundur, acara, kisah
+- [x] P4 galeri bianglala dan lempar gelang
+- [x] P5 RSVP, ucapan pancing bebek, kado mesin capit, penutup
 - [ ] P6 periksa 320 sampai 1920 px, tanpa foto, nama panjang, undangan umum, reduced-motion, axe, kontras, 4G lambat, CPU 4x
 - [ ] P7 daftarkan, tes, video, laporan. Merge dan deploy menunggu izin user
 
