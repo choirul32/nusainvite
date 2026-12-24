@@ -49,7 +49,7 @@ di latar malam ≥ 4,5. Lihat "Catatan teknis" di `seri-taman.md`.
 - [x] P4 galeri bianglala dan lempar gelang
 - [x] P5 RSVP, ucapan pancing bebek, kado mesin capit, penutup
 - [x] P6 periksa 320 sampai 1920 px, tanpa foto, nama panjang, undangan umum, reduced-motion, axe, kontras, 4G lambat, CPU 4x
-- [x] P7 daftarkan, tes, video, laporan. Di-merge ke `main` 2026-12-24. **NEXT:** Karnaval Bunga
+- [x] P7 daftarkan, tes, video, laporan. Di-merge ke `main` 2026-12-24. Sudah tayang. Tiga tema sisa ditunda sampai `seri-laris.md` selesai
 
 Alat siap pakai: `marketing/sumber-template/seri-taman/kandidat/alat/` (`mulai.sh`, `periksa.sh`, `selesai.sh`, `muat.mjs`, `axe.mjs`,
 `kontras.mjs`, `sebab.mjs`, `video.mjs`); salin ke folder sementara dulu. Tulis banyak berkas lewat satu paket + `bongkar.py`, karena perintah
