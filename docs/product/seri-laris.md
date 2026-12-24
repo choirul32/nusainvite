@@ -65,12 +65,12 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 ## Task
 
 - [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
-- [ ] L2 `kain-sutra` **NEXT**
-- [ ] L3 `kebun-senja`
+- [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), belum di-merge
+- [ ] L3 `kebun-senja` **NEXT**
 - [ ] L4 `malam-perdana`
 - [ ] L5 `rasi-kita`
 
-Nomor migrasi berikutnya 0051, urutan 28. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Nomor migrasi berikutnya 0052, urutan 29. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
 Merge dan deploy tiap tema menunggu izin user.
 
 ### Catatan teknis `gerbang-cahaya`
@@ -81,3 +81,13 @@ Merge dan deploy tiap tema menunggu izin user.
 - Diuji headless di build produksi, 320 sampai 1920 px dan semua varian data: axe bersih, muatan awal 1.020 KB, 4G lambat + CPU 4x
   tampil 2,0 dtk dan siap ditekan 5,6 dtk.
 - Sisa: HP Android dan iPhone sungguhan (putar cincin, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan teknis `kain-sutra`
+
+- Kain dihitung `jala.ts` (verlet) dan digambar `sutra.ts` (WebGL 1 tanpa pustaka). Tulisan di selubung diproyeksikan dari depan
+  (`rekamCetak`), jadi tetap terbaca lurus di atas lipatan. Tanpa WebGL atau gerak dikurangi: gambar `tirai.webp`, foto langsung terlihat.
+- Pita di tiap bagian memakai satu jam (`kerja.ts`) dan jarak dari sambungannya sendiri, supaya potongannya bertemu tanpa celah.
+- Bentuk bersudut atas permintaan user: pita miring, bingkai foto miring, renda runcing, sulaman wajik dari `alat/sulam-ks.mjs`.
+- Putaran dalam `jala.ts` sengaja tanpa larik sementara; versi rapinya 4 sampai 7 kali lebih lambat.
+- Build produksi: axe bersih, kontras bersih, muatan awal 904 KB, 4G lambat + CPU 4x tampil 1,6 dtk dan siap ditekan 5,2 dtk.
+- Sisa: HP Android dan iPhone sungguhan (tarik kain, panas, suara), RSVP dan doa bertoken ke Supabase.

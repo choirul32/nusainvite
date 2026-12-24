@@ -1,0 +1,52 @@
+/* Pembuka: selubung sutra. Panggung sudah lengkap di belakangnya sejak awal. */
+.ks-pintu { cursor: grab; }
+.ks-pintu:active { cursor: grabbing; }
+.ks-akar .ks-pintu canvas, .ks-tirai { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ks-akar .ks-pintu canvas { opacity: 0; }
+.ks-akar .ks-hidup canvas { opacity: 1; }
+.ks-tempat { position: absolute; inset: 0; }
+.ks-tirai { background: #e9dfd0 url(/kain-sutra/tirai.webp) 50% 0 / 100% 100%; transform: translateY(var(--tarik, 0px)); }
+.ks-hidup .ks-tirai, .ks-hidup .ks-sapa { visibility: hidden; }
+.ks-jatuh .ks-tirai { transform: translateY(115%); transition: transform 1.5s cubic-bezier(.5,0,.85,.6); }
+.ks-sapa { position: absolute; left: 0; right: 0; top: 18svh; color: #4a3828; }
+.ks-akar .ks-sapa strong { font: 230 min(86px, 20vw)/1.02 var(--tipis); }
+.ks-akar .ks-sapa .tm-panjang { font-size: 46px; }
+.ks-ajak { position: absolute; left: 50%; bottom: calc(5svh + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 12px; width: min(330px, calc(100vw - 40px)); padding: 18px 20px 20px; translate: -50% 0; background: #fcf9f3f0; box-shadow: 0 14px 34px -12px #5a3f2466; text-align: center; transition: opacity .4s, transform .7s cubic-bezier(.4,0,.7,.4); }
+.ks-akar .ks-ajak .ad-tombol { width: 100%; }
+.ks-jatuh :is(.ks-ajak, .ks-sapa) { opacity: 0; transform: translateY(90px); pointer-events: none; }
+
+/* Tidak ada benda yang masuk dari samping; yang terbuka hanya kainnya. */
+.ks-akar.ad-diam :is(.tm-mempelai, .tm-relung, .tm-nama, .tm-gulir, .tm-gelap) { visibility: visible; }
+.ks-akar :is(.tm-lapis, .tm-latar, .tm-gelap, .tm-relung, .tm-mempelai img, .tm-nama p) { animation: none !important; }
+.ks-akar.ad-diam .tm-lapis { transform: none; }
+.ks-akar .tm-latar { transform: none; object-position: 40% 50%; }
+.ks-akar .tm-kata b { animation: none !important; }
+.ks-alas { position: absolute; left: 50%; bottom: 0; width: max(100%, 780px); max-width: none; translate: -50% 0; }
+.ks-akar .ks-alas { max-width: none; height: auto; max-height: 27svh; object-fit: fill; -webkit-mask: linear-gradient(#000 78%, #0000); mask: linear-gradient(#000 78%, #0000); }
+.ks-akar.ad-diam .ks-alas { transform: translateY(100%); }
+.ks-akar.ad-main .ks-alas { animation: ks-gelar 1.3s cubic-bezier(.16,.9,.24,1) 1.05s backwards; }
+@keyframes ks-gelar { from { transform: translateY(100%) scaleY(.7); } }
+
+.ks-akar .tm-panggung { --mempelai: 58svh; background: #e6dccd; }
+.ks-akar .tm-mempelai { bottom: 26svh; filter: drop-shadow(26px 10px 22px #7a5f4252); }
+.ks-akar .tm-gelap { bottom: 0; height: 50svh; background: linear-gradient(transparent, #f3ebdfb3 34%, #f3ebdf 56%, #efe6d8); }
+.ks-akar .tm-relung { width: min(66vw, 42svh, 420px); border: 0; border-radius: 0; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); background: url(/kain-sutra/sulam-sudut.webp) 0 24px / 62% no-repeat, linear-gradient(140deg, #fbf5ea, #dccab0); font: 230 120px/1 var(--tipis); }
+.ks-akar .tm-sudut-kiri { left: -12vw; bottom: -1svh; height: 23svh; } .ks-akar .tm-sudut-kanan { right: -13vw; bottom: -1svh; height: 24svh; }
+.ks-akar .tm-nama { bottom: 18.5svh; text-shadow: 0 0 18px #f6f0e6, 0 0 5px #f6f0e6; }
+.ks-akar .tm-nama h1 { font: 230 60px/.95 var(--tipis); font-size: clamp(min(52px, calc((100vw - 44px) / var(--kata) / .4)), calc((100vw - 44px) / var(--panjang) / .375), max(15svh, 90px)); letter-spacing: -.01em; }
+.ks-akar .tm-dua-baris .tm-nama h1 { font-size: min(8.2svh, calc((100vw - 36px) / var(--sisi) / .385), 130px); }
+.ks-akar .tm-panggung .ks-sudut { width: min(38vw, 25svh); opacity: .92; }
+.ks-akar .tm-dan { padding-inline: .06em; }
+.ks-akar .tm-nama p { margin-top: 8px; letter-spacing: .02em; }
+.ks-akar .tm-panggung::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5svh; background: linear-gradient(#efe6d800, #efe6d8 94%); pointer-events: none; }
+.ks-akar .tm-gulir { z-index: 2; background: var(--kertas); }
+
+@media (min-width: 900px) {
+  .ks-akar .tm-sudut-kiri { left: -1vw; bottom: 5svh; height: 46svh; } .ks-akar .tm-sudut-kanan { right: -1vw; bottom: 5svh; height: 48svh; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .ks-sapa { top: 4svh; right: 45%; } .ks-ajak { left: 74%; bottom: 14svh; }
+  .ks-akar .tm-mempelai { left: 28%; bottom: 0; } .ks-akar .tm-relung { left: 28%; width: 46svh; bottom: 18svh; }
+  .ks-akar .tm-nama { left: 46%; bottom: 34svh; } .ks-akar .tm-mempelai { z-index: 1; } .ks-akar .tm-nama h1 { font-size: min(96px, calc(48vw / var(--panjang) / .38)); }
+  .ks-akar .tm-gelap { background: linear-gradient(90deg, transparent 30%, #f3ebdfd9 60%); height: 100%; }
+}
