@@ -1,0 +1,65 @@
+/* Kain Sutra: huruf, warna, alur latar, pita, cahaya jendela, dan aturan bersama. */
+@font-face { font-family: 'KS Imbue Tipis'; font-weight: 230; font-display: swap; src: url(/kain-sutra/font/imbue-tipis.woff2) format('woff2'); }
+@font-face { font-family: 'KS Imbue'; font-weight: 380; font-display: swap; src: url(/kain-sutra/font/imbue.woff2) format('woff2'); }
+@font-face { font-family: 'KS Ysabeau'; font-weight: 400; font-display: swap; src: url(/kain-sutra/font/ysabeau-400.woff2) format('woff2'); }
+@font-face { font-family: 'KS Ysabeau'; font-weight: 700; font-display: swap; src: url(/kain-sutra/font/ysabeau-700.woff2) format('woff2'); }
+/* Pengganti selebar Imbue selama hurufnya dimuat, supaya nama tidak berpindah baris. */
+@font-face { font-family: 'KS Cadang'; src: local('Georgia'), local('Noto Serif'), local('Times New Roman'); size-adjust: 66%; ascent-override: 118%; descent-override: 34%; }
+.ks-akar {
+  --tinta: #3a2c22; --lembut: #69523f; --gading: #f4ede2; --kertas: #fcf9f3; --sampanye: #d8c6a9; --teduh: #b59f84;
+  --tipis: 'KS Imbue Tipis', 'KS Cadang', Georgia, serif;
+  --tm-krem: var(--tinta); --tm-malam: #f6f0e6; --tm-inti: #75542f; --tm-tinta: var(--tinta); --tm-batang: #8c9682; --tm-h: 0px;
+  --ar-kiri: 764 / 760; --ar-kanan: 750 / 760;
+  --ad-hias: 'KS Imbue', 'KS Cadang', Georgia, serif; --ad-tebal: 380; --ad-huruf: 'KS Ysabeau', system-ui, sans-serif; --ad-latar: var(--gading); --ad-teks: var(--tinta);
+  --ad-warna-judul: var(--tinta); --ad-utama: var(--tinta); --ad-utama-teks: #fdf9f1; --ad-garis: #b7a48c; --ad-sudut: 2px; --ad-isian: var(--kertas); --ad-isian-teks: var(--tinta); --ad-fokus: #7a5426; --ad-galat: #9c2b1f; --ad-kendali: #fcf9f3e6; --ad-lihat: var(--kertas);
+  font-size: 19px;
+}
+/* Isi disembunyikan selama pembuka supaya gambar di bawahnya tidak ikut terunduh. */
+.ks-akar:not(.ad-selesai) .ad-isi main { display: none; }
+.ks-akar .ad-isi main { background: linear-gradient(#efe6d8, #f7f1e7 9%, #ebe0cf 24%, #f6f0e6 38%, #e9dfd1 55%, #f5eee3 70%, #eee2cf 86%, #f0dcc0); }
+.ks-akar .ad-bagian { overflow-x: clip; background: none; }
+.ks-akar .ad-bagian::before { display: none; }
+.ks-akar .ad-bagian > .ad-kolom { padding: 158px 26px 184px; }
+.ks-akar .ad-judul { margin-bottom: 44px; font: 230 clamp(62px, 19vw, 116px)/.92 var(--tipis); text-align: left; letter-spacing: -.012em; }
+.ks-akar .ad-judul::after { content: ''; display: block; width: 236px; height: 31px; margin-top: 18px; background: url(/kain-sutra/garis.webp) 0 50% / 100% 100%; filter: drop-shadow(0 1px 0 #8a6a4566); }
+.ks-akar h3 { font-size: 30px; }
+.ks-akar .ad-pengantar { max-width: 36ch; margin-inline: 0; }
+.ks-tengahkan { justify-content: center; margin: 26px 0 34px; }
+.ks-kartu { position: relative; background: var(--kertas); box-shadow: 0 1px 0 #fff inset, 0 1px 2px #6b4d2f2e, 0 18px 40px -14px #6b4d2f59; }
+
+/* Pita sutra di belakang isi */
+.ks-pita { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Potongan kain miring berlipit tajam, tepinya renda; sulaman panjang di sisi seberang pita. */
+.ks-hias { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ks-potong { position: absolute; left: 50%; top: 290px; width: max(124%, 560px); height: 180px; margin-left: calc(max(124%, 560px) / -2); transform: rotate(-12deg); filter: drop-shadow(10px 20px 18px #6b4d2f4d); }
+.ks-potong::before { content: ''; position: absolute; inset: 0; background: url(/kain-sutra/potong.webp) 50% 0 / auto 100% repeat-x; }
+.ks-potong::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 46px; background: url(/kain-sutra/renda.webp) 0 0 / 75px 46px repeat-x; }
+.ks-hias-b .ks-potong { transform: rotate(12deg) scaleX(-1); }
+/* Kain berlipit hanya di belakang benda yang tidak tembus: foto, kartu, amplop. */
+:is(.ad-b-kutipan, .ad-b-hitung, .ad-b-kisah, .ad-b-ucapan) .ks-potong, .ad-b-kisah .ks-sulur { display: none; }
+.ad-b-rsvp .ks-potong { top: 240px; }
+.ks-sulur { position: absolute; top: 150px; bottom: 150px; right: -34px; width: 118px; background: url(/kain-sutra/sulam-panjang.webp) 50% 0 / 118px 378px repeat-y; }
+.ks-hias-a .ks-sulur { right: auto; left: -40px; }
+.ks-sudut { position: absolute; z-index: 1; left: 0; top: 0; width: min(54vw, 380px); aspect-ratio: 1; background: url(/kain-sutra/sulam-sudut.webp) 0 0 / contain no-repeat; pointer-events: none; }
+.ks-balik { left: auto; right: 0; transform: scaleX(-1); }
+
+/* Cahaya jendela */
+.ks-jendela { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#0000 30px, #000 230px calc(100% - 230px), #0000 calc(100% - 30px)); mask: linear-gradient(#0000 30px, #000 230px calc(100% - 230px), #0000 calc(100% - 30px)); }
+.ks-jendela > div { position: absolute; left: 4%; top: 6%; width: min(118vw, 760px); height: min(150vw, 940px); will-change: transform; }
+.ks-jendela i { position: absolute; inset: 0; filter: blur(9px); opacity: .8; transform: skewY(-24deg) skewX(-6deg);
+  background: linear-gradient(90deg, #fffdf6 0 100%); 
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 26%, #0000 27% 30%), repeating-linear-gradient(#000 0 22%, #0000 23% 25%); -webkit-mask-composite: source-in; mask: repeating-linear-gradient(90deg, #000 0 26%, #0000 27% 30%) intersect, repeating-linear-gradient(#000 0 22%, #0000 23% 25%); }
+.ks-jendela i + i { opacity: .35; translate: 5% 3%; filter: blur(20px); }
+.ks-kanan > div { left: auto; right: -34%; top: 24%; }
+
+/* Foto berselubung */
+.ks-singkap { position: relative; }
+.ks-akar .ks-kain { position: absolute; z-index: 3; max-width: none; pointer-events: none; }
+
+.ks-akar .ad-tombol { padding-inline: 26px; border-width: 1px; background: #fcf9f3cc; letter-spacing: .01em; }
+.ks-akar .ad-tombol.ad-utama { background: var(--tinta); }
+.ks-akar .ad-form fieldset span { border-width: 1px; border-color: var(--ad-garis); background: #fcf9f3d9; }
+.ks-akar .ad-form input:checked + span { border-color: var(--tinta); background: var(--tinta); }
+.ks-akar .ad-isian :is(select, textarea) { border-width: 1px; }
+.ks-akar .ad-kaki { background: #e8cfae; color: var(--tinta); }
