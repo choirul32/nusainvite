@@ -87,6 +87,7 @@ Sisa: cek di HP Android dan iPhone (geser pintu, seret lilin, kelancaran air, RS
 | `herbarium` | Bunga kering di kertas specimen | Foto galeri = kartu specimen, pita | Rendah |
 | `deco` | Art Deco: emas, geometri, simetris | Bingkai emas, ornamen kipas | Rendah |
 | `jawa` ✅ | Prosesi adat Jawa gaya cap batik, indigo dan sogan | Tirai janur, kendi menuang, lempar gantal, RSVP = beli dawet | Sedang |
+| `lampung-pepadun` ✅ | Kain tapis Lampung Pepadun, sulam benang emas | Ketuk siger, penari Cangget, RSVP = nama tamu disulam, ucapan = motif | Tinggi |
 
 ### `jawa` — desain ulang "Prosesi Jawa" (keputusan grill 2026-12-23)
 
@@ -104,6 +105,33 @@ Sisa: cek di HP Android dan iPhone (geser pintu, seret lilin, kelancaran air, RS
 - Diuji headless 320, 360, 1280 px: nama panjang, tanpa foto, undangan umum, RSVP pratinjau, reduced-motion.
 
 NEXT: [ ] migrasi 0032 (otomatis saat deploy), [ ] uji RSVP dan doa bertoken ke Supabase, [ ] cek di HP Android dan iPhone.
+
+### `lampung-pepadun` — "Kain Tapis" (keputusan grill 2026-12-24)
+
+- Seri adat: Pepadun dulu, `lampung-saibatin` menyusul sebagai template terpisah dengan kode dasar yang sama. Data, RSVP, ucapan, dan kado
+  dipakai bersama; pembuka, ilustrasi, dan warna khusus per adat. Pepadun = siger 9 lekuk, putih; Saibatin = siger 7 lekuk, merah. Jangan dicampur.
+- Gaya: sulam benang emas di kain tapis. Pembuka marun gelap, isi putih-emas dengan aksen merah.
+- Pembuka 7-9 detik: ketuk siger, motif tersulam, kain tersibak, 4-6 penari dan payung putih-kuning masuk, siger bersinar, kedua mempelai
+  (foto tanpa latar `p1`/`p2`) naik di bawah siger, nama tersulam. Cadangan: foto sampul dalam bingkai tapis.
+  Tombol Lewati selalu ada; kunjungan berikutnya dan reduced-motion memakai versi singkat.
+- Suara: tabuhan perunggu pendek, lalu berpindah halus ke lagu dasbor; ada tombol bisu.
+- Isi: satu kain yang terbentang saat digulir, pita motif berbeda per bagian. RSVP menyulam nama tamu; ucapan = motif yang bisa diketuk.
+- Tambahan: ulangi pembuka, salam bahasa Lampung, simpan kain jadi gambar.
+- Akurasi: siger, busana, motif, dan salam dicek ke sumber; yang tidak terbukti tidak dipakai.
+- Aset: Astrocade, 2 kandidat per aset, user memilih. Demo memakai pasangan fiktif berbusana Pepadun.
+
+- Hasil riset: penari Cangget memakai tanggai, bukan kipas; payung putih dan kuning; tanpa melati; jangan menyebut "kulintang". "Tabik pun" dan
+  bentuk depan siger belum terverifikasi, perlu dicek penutur Lampung. Tiap gambar siger dihitung lekuknya (AI sering membuat 7).
+- Kode: `_template/lampung-pepadun.tsx` + `_template/lampung/`: `adat.ts` = pembeda per adat, `sulam.ts` + `motif.ts` + `huruf.ts` = mesin
+  sulam, `kain-tamu.ts` = kain RSVP dan gambar yang disimpan tamu, `linimasa.ts` = waktu gerak dan bunyi. Aset `public/lampung/`,
+  demo `/demo/lampung-pepadun`, migrasi `0038_template_lampung_pepadun.sql`. Data dan form memakai modul `popup-jawa`.
+- Alat "Foto tanpa latar" memotong sampai paha (rasio 2,3) bila template undangan `lampung-pepadun`, selain itu sampai pinggang (1,35).
+- Kilap siger memakai salinan gambar yang lebih terang, bukan `mask` CSS (mask membuat pembuka tersendat 0,3-0,4 detik).
+- Diuji headless 320, 390, 768, 844x390, 1280 px: nama panjang, foto potongan asli, tanpa foto, undangan umum, data minim, batas RSVP lewat,
+  RSVP dan doa pratinjau, simpan gambar kain, putar ulang, bisu, reduced-motion.
+
+NEXT: [ ] cek orang Lampung: bentuk depan siger, busana, dan salam "Tabik pun" (terbukti dipakai sebagai salam pembuka, artinya belum
+bersumber; belum dipasang); [ ] HP Android dan iPhone sungguhan; [ ] RSVP dan doa bertoken ke Supabase; [ ] merge dan rilis; [ ] Saibatin.
 
 ### `bunga` — desain ulang "Merangkai Buket" (keputusan grill 2026-12-23)
 

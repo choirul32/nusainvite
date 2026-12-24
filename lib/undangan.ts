@@ -34,7 +34,7 @@ export type Acara = {
   fotoSampul: string;
   fotoMempelai1: string;
   fotoMempelai2: string;
-  /** Foto mempelai tanpa latar (template Sampul Majalah); '' bila belum dibuat. */
+  /** Foto mempelai tanpa latar (template Sampul Majalah dan Lampung Pepadun); '' bila belum dibuat. */
   potongMempelai1: string;
   potongMempelai2: string;
   rekening: { bank: string; nomor: string; atasNama: string } | null;

@@ -37,13 +37,13 @@ function kanvas(l: number, t: number): [HTMLCanvasElement, CanvasRenderingContex
 /* Satu pekerja dipakai bersama; dua foto diproses bergantian supaya jawabannya tidak tertukar. */
 let antrean: Promise<unknown> = Promise.resolve();
 
-export function siapkanPotongan(src: string): Promise<Potongan> {
-  const p = antrean.then(() => proses(src));
+export function siapkanPotongan(src: string, rasio: number): Promise<Potongan> {
+  const p = antrean.then(() => proses(src, rasio));
   antrean = p.catch(() => undefined);
   return p;
 }
 
-async function proses(src: string): Promise<Potongan> {
+async function proses(src: string, rasio: number): Promise<Potongan> {
   const r = await fetch(src);
   if (!r.ok) throw new Error('Foto belum bisa dibuka. Muat ulang halaman lalu coba lagi.');
   const foto = await createImageBitmap(await r.blob());
@@ -52,7 +52,7 @@ async function proses(src: string): Promise<Potongan> {
   const [, kecil] = kanvas(ml, mt);
   kecil.drawImage(foto, 0, 0, ml, mt);
   const alfa = gumpalanTerbesar(await hitungAlfa(kecil.getImageData(0, 0, ml, mt).data, ml, mt), ml, mt);
-  const k = kotakOrang(alfa, ml, mt, 0.35);
+  const k = kotakOrang(alfa, ml, mt, 0.35, rasio);
   if (!k || k.l * k.t < ml * mt * 0.02) throw new Error('Tidak ada orang yang terdeteksi di foto ini. Coba foto lain.');
 
   const [topeng, ct] = kanvas(ml, mt);

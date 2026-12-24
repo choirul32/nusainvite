@@ -1,0 +1,87 @@
+/* Template Lampung (Pepadun, nanti Saibatin): huruf, palet, dan susunan panggung. Semua di bawah .lp-akar. */
+@font-face { font-family: 'LP Elsie'; font-weight: 400; font-display: swap; src: url(/lampung/font/elsie-400.woff2) format('woff2'); }
+@font-face { font-family: 'LP Elsie'; font-weight: 900; font-display: swap; src: url(/lampung/font/elsie-900.woff2) format('woff2'); }
+@font-face { font-family: 'LP Alegreya'; font-weight: 400; font-display: swap; src: url(/lampung/font/alegreya-400.woff2) format('woff2'); }
+@font-face { font-family: 'LP Alegreya'; font-weight: 700; font-display: swap; src: url(/lampung/font/alegreya-700.woff2) format('woff2'); }
+.lp-pepadun { --kain: #2a0a10; --kain-muda: #5b1420; --kertas: #fffdf8; --tinta: #3a0d15; --emas: #d9a441; --emas-terang: #ffe7a3; --emas-tua: #8a5a17; --merah: #b3262e; --perak: #a59c90; }
+.lp-akar {
+  position: relative; isolation: isolate; min-height: 100svh; overflow-x: hidden; overflow-x: clip;
+  background: var(--kertas); color: var(--tinta); font: 400 18px/1.5 'LP Alegreya', system-ui, sans-serif; -webkit-text-size-adjust: 100%;
+}
+.lp-akar:not(.lp-selesai) { height: 100svh; overflow: hidden; }
+.lp-akar *, .lp-akar *::before, .lp-akar *::after { box-sizing: border-box; }
+.lp-akar :where(h1,h2,p) { margin: 0; }
+.lp-akar button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lp-akar :focus-visible { outline: 3px solid var(--emas-terang); outline-offset: 3px; box-shadow: 0 0 0 3px var(--kain); }
+/* Ligatur "st" huruf Elsie berhias lingkaran dan tampak seperti salah cetak pada nama (Astri, Restu). */
+.lp-akar :is(h1, h2, h3, .lp-sapa strong) { font-variant-ligatures: none; }
+.lp-pita { display: block; overflow: hidden; }
+.lp-e { fill: var(--emas); } .lp-p { fill: var(--perak); } .lp-m { fill: var(--merah); }
+
+.lp-panggung { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100svh; min-height: 360px; overflow: hidden; background: var(--kain); }
+.lp-langit { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% 38%, var(--kain-muda), var(--kain) 75%); }
+.lp-sinar {
+  position: absolute; left: 50%; top: 36%; width: 106vmax; aspect-ratio: 1; margin: -53vmax 0 0 -53vmax; opacity: .16;
+  background: repeating-conic-gradient(var(--emas) 0 5deg, transparent 5deg 15deg);
+  -webkit-mask: radial-gradient(closest-side, #000 9%, transparent 98%); mask: radial-gradient(closest-side, #000 9%, transparent 98%);
+}
+.lp-kilat { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70vmax 62vmax at 50% 36%, var(--emas-terang), color-mix(in srgb, var(--emas) 45%, transparent) 40%, transparent); }
+.lp-adegan { position: relative; width: 100%; max-width: 620px; margin: 0 auto; container-type: size; }
+.lp-adegan > div { position: absolute; }
+.lp-adegan img { display: block; width: 100%; height: auto; user-select: none; }
+.lp-siger { left: 50%; top: 7cqh; width: min(94cqw, 72cqh); margin-left: calc(min(94cqw, 72cqh) / -2); }
+/* Kilap siger = salinan gambar yang lebih terang dan hanya diubah opasitasnya. Jangan pakai mask: membuat pembuka tersendat. */
+.lp-akar .lp-siger .lp-terang { position: absolute; inset: 0; opacity: 0; filter: brightness(1.7) saturate(.85); }
+.lp-payung { bottom: -2cqh; width: calc(84cqh * .64); transform-origin: 50% 100%; }
+.lp-payung-1 { left: -20cqh; rotate: -5deg; }
+.lp-payung-2 { right: -20cqh; rotate: 5deg; }
+.lp-penari { bottom: 1cqh; width: 42cqh; transform-origin: 50% 100%; }
+.lp-penari > div { position: relative; transform-origin: 50% 100%; }
+.lp-penari img + img { position: absolute; left: 50%; bottom: 0; width: 96%; translate: -50% 0; opacity: 0; }
+.lp-penari { left: 50%; margin-left: -21cqh; opacity: 0; }
+.lp-penari-2 > div, .lp-penari-4 > div { scale: -1 1; }
+/* Dua foto dipasang dari tengah dan digeser menurut lebarnya sendiri, supaya jaraknya pas untuk potongan
+   sampai pinggang (lebar) maupun sampai paha (ramping). */
+.lp-mempelai { inset: 0; }
+.lp-akar .lp-mempelai img { position: absolute; left: 50%; bottom: 0; width: auto; height: auto; max-width: 78cqw; max-height: 70cqh; }
+.lp-mempelai img:first-child { translate: calc(-26% + 4cqh) 0; }
+.lp-mempelai img:last-child { z-index: 1; translate: calc(-74% - 4cqh) 0; }
+.lp-bingkai {
+  left: 50%; bottom: 5cqh; display: grid; place-items: center; width: min(62cqw, 50cqh); aspect-ratio: 3 / 4; padding: 10px; translate: -50% 0;
+  border: 2px solid var(--emas); outline: 6px double var(--emas-tua); background: var(--kain); color: var(--emas-terang); font: 900 64px/1 'LP Elsie', Georgia, serif;
+}
+.lp-akar .lp-bingkai img { width: 100%; height: 100%; object-fit: cover; }
+.lp-serpihan { inset: 0; pointer-events: none; }
+.lp-serpihan i { position: absolute; left: var(--x); top: -16px; width: var(--ukuran); height: calc(var(--ukuran) * .6); background: var(--emas-terang); opacity: 0; }
+
+.lp-papan { position: relative; padding: 14px 64px calc(34px + env(safe-area-inset-bottom)); background: var(--kertas); text-align: center; }
+.lp-tepi { position: absolute; left: 0; bottom: 100%; margin-bottom: -4px; }
+.lp-papan h1 { font: 900 min(clamp(30px, 9vw, 60px), calc((100vw - 128px) / var(--kata) / .62))/1.08 'LP Elsie', Georgia, serif; overflow-wrap: break-word; }
+.lp-nama { display: inline-block; }
+.lp-dan { color: var(--merah); font-weight: 400; }
+.lp-tanggal { margin-top: 6px; font-weight: 700; }
+
+.lp-gulir { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); width: 22px; margin-left: -11px; color: var(--merah); }
+
+.lp-pintu { position: absolute; z-index: 10; inset: 0; overflow: hidden; }
+.lp-tirai { position: absolute; top: 0; bottom: 0; width: 50.2%; background: repeating-linear-gradient(0deg, #0000 0 22px, #0004 22px 24px), var(--kain); }
+.lp-tirai canvas { display: block; width: 100%; height: 100%; }
+.lp-tirai-kiri { left: 0; transform-origin: 0 50%; }
+.lp-tirai-kiri canvas { scale: -1 1; }
+.lp-tirai-kanan { right: 0; transform-origin: 100% 50%; }
+.lp-tirai::after { content: ''; position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(90deg, #0009 0 6%, #fff2 11%, #0009 18%); }
+.lp-sapa {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 24px; text-align: center; color: #fbeed2;
+  background: radial-gradient(75% 42% at 50% 50%, var(--kain) 35%, transparent);
+}
+.lp-sapa strong { max-width: 18ch; font: 900 34px/1.15 'LP Elsie', Georgia, serif; overflow-wrap: anywhere; text-wrap: balance; }
+.lp-sapa .lp-panjang { font-size: 25px; }
+.lp-sapa button { display: grid; justify-items: center; gap: 14px; margin: 18px 0; padding: 10px; border: 0; background: none; font-weight: 700; }
+.lp-sapa img { width: min(62vw, 270px); height: auto; }
+.lp-sapa span { padding-bottom: 3px; border-bottom: 2px solid var(--emas); }
+.lp-kendali { position: absolute; z-index: 20; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: flex-end; gap: 8px; }
+.lp-kendali button { min-height: 44px; border: 1.5px solid var(--emas); border-radius: 3px; background: var(--kain); color: #fbeed2; }
+.lp-lewati { padding: 0 16px; font-weight: 700; }
+.lp-selesai .lp-kendali { position: fixed; top: auto; left: auto; bottom: calc(12px + env(safe-area-inset-bottom)); }
+.lp-kendali .lp-ikon { width: 44px; padding: 9px; }
+.lp-ikon svg { display: block; width: 100%; height: 100%; }

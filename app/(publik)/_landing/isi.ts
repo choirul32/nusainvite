@@ -16,12 +16,12 @@ export const PULAU: Pulau[] = [
 export const layarHp = (kode: string) => [1, 2, 3].map((n) => `/landing/hp-${kode}-${n}.webp`);
 export const alamatDemo = (kode: string, nama: string) => `/demo/${kode}?to=${encodeURIComponent(nama.trim() || NAMA_CONTOH)}`;
 
-export const KELOMPOK = ['Semua', 'Adat Jawa', 'Romantis', 'Seru', 'Seni'] as const;
+export const KELOMPOK = ['Semua', 'Adat', 'Romantis', 'Seru', 'Seni'] as const;
 export type Kelompok = (typeof KELOMPOK)[number];
 
 /* Setiap template wajib punya kelompok; dijaga tests/landing.test.ts. */
 export const KELOMPOK_DESAIN: Record<string, Exclude<Kelompok, 'Semua'>> = {
-  jawa: 'Adat Jawa', 'popup-jawa': 'Adat Jawa', 'pagelaran-wayang': 'Adat Jawa', 'taman-sari': 'Adat Jawa',
+  'lampung-pepadun': 'Adat', jawa: 'Adat', 'popup-jawa': 'Adat', 'pagelaran-wayang': 'Adat', 'taman-sari': 'Adat',
   bunga: 'Romantis', 'surat-cinta': 'Romantis', 'cat-air': 'Romantis', 'diorama-kertas': 'Romantis',
   'boarding-pass': 'Seru', 'tiket-konser': 'Seru', 'peta-petualangan': 'Seru', 'rapor-cinta': 'Seru',
   'poster-tur': 'Seni', 'galeri-seni': 'Seni', 'sampul-majalah': 'Seni',

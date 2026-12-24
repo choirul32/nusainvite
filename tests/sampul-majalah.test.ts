@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { jadiBalik, kemajuan, lajuJari, lebarTeks, lipatan, suratUtama, ukurNama } from '../app/(publik)/u/_template/sampul-majalah/lipat.ts';
 import { kataUndangan, kunciSel, MAKS_KOLOM, selIsian, susunTekaTeki } from '../app/(publik)/u/_template/sampul-majalah/teka-teki.ts';
-import { gumpalanTerbesar, kotakOrang, RASIO_POTONG, ukuranModel } from '../lib/potong-foto.ts';
+import { gumpalanTerbesar, kotakOrang, RASIO_POTONG, rasioPotong, ukuranModel } from '../lib/potong-foto.ts';
 import { rakitIsi } from '../lib/isi.ts';
 import { susunAcara } from '../lib/undangan.ts';
 
@@ -68,6 +68,8 @@ test('potong foto: ukuran model kelipatan 32, benda terpisah dibuang, badan dipa
   assert.equal(g[100 * l + 20], 1);
   const k = kotakOrang(g, l, t, 0.35);
   assert.deepEqual(k, { x: 10, y: 20, l: 30, t: Math.round(30 * RASIO_POTONG) });
+  assert.equal(kotakOrang(g, l, t, 0.35, rasioPotong('lampung-pepadun'))?.t, Math.round(30 * 2.3));
+  assert.equal(rasioPotong('sampul-majalah'), RASIO_POTONG);
   assert.equal(kotakOrang(new Float32Array(l * t), l, t, 0.35), null);
 });
 

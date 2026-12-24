@@ -1,0 +1,118 @@
+/* Isi undangan: satu kain putih panjang, sesekali berganti ke kain marun. */
+.lp-akar :where(h2,h3) { font: 900 1em/1.12 'LP Elsie', Georgia, serif; overflow-wrap: break-word; text-wrap: balance; }
+.lp-akar :where(h3,ul,ol,dl,dd,figure,blockquote,fieldset) { margin: 0; padding: 0; }
+.lp-akar :where(ul,ol) { list-style: none; }
+.lp-akar a { color: inherit; }
+.lp-bagian { position: relative; background: repeating-linear-gradient(0deg, transparent 0 30px, #d9a44112 30px 32px), var(--kertas); }
+.lp-gelap { background: repeating-linear-gradient(0deg, transparent 0 30px, #0003 30px 32px), var(--kain); color: #fbeed2; }
+.lp-kolom { width: 100%; max-width: 560px; margin: 0 auto; padding: 52px 22px 76px; }
+.lp-bagian h2 { margin-bottom: 26px; font-size: clamp(33px, 9.6vw, 50px); color: var(--merah); }
+.lp-gelap h2 { color: var(--emas-terang); }
+.lp-selesai .lp-bentang { clip-path: inset(0 50%); transition: clip-path 1.5s cubic-bezier(.5,0,.2,1); }
+.lp-selesai .lp-bentang.lp-tampak { clip-path: inset(0); }
+
+.lp-akar .lp-tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 9px 20px; border: 1.5px solid currentColor; border-radius: 3px; background: none; font-weight: 700; text-decoration: none; transition: transform .15s; }
+.lp-akar .lp-tombol:active { transform: scale(.97); }
+.lp-akar .lp-tombol:disabled { opacity: .6; cursor: default; }
+.lp-akar .lp-utama { border-color: var(--merah); background: var(--merah); color: #fff; }
+.lp-akar .lp-gelap .lp-utama { border-color: var(--emas); background: var(--emas); color: var(--kain); }
+.lp-akar .lp-tautan { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.lp-baris { display: flex; flex-wrap: wrap; gap: 12px; }
+.lp-akar .lp-pengantar { max-width: 44ch; margin-bottom: 28px; }
+.lp-samar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lp-status { font-weight: 700; }
+.lp-status:empty { display: none; }
+.lp-galat { color: var(--merah); }
+.lp-gelap .lp-galat { color: #ffc0b0; }
+.lp-sulaman { display: block; }
+
+.lp-kutipan { font-size: 21px; line-height: 1.5; text-align: center; text-wrap: pretty; }
+.lp-utuh { white-space: nowrap; }
+.lp-kutipan cite { display: block; margin-top: 14px; font-size: 18px; font-style: normal; font-weight: 700; }
+
+.lp-pasangan { display: grid; gap: 50px; text-align: center; }
+.lp-potret { width: min(100% - 16px, 330px); margin: 8px auto 22px; padding: 10px; border: 2px solid var(--emas-tua); outline: 5px double var(--emas); outline-offset: 3px; background: var(--kain); }
+.lp-potret img, .lp-potret span { display: grid; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; place-items: center; }
+.lp-potret span { color: var(--emas-terang); font: 900 130px/1 'LP Elsie', Georgia, serif; }
+.lp-pasangan h3 { margin-bottom: 6px; font-size: min(31px, calc((100vw - 44px) / var(--kata) / .62)); }
+.lp-pasangan a { display: inline-block; padding: 9px 0; font-weight: 700; }
+
+.lp-hitung { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; text-align: center; }
+.lp-hitung > div { display: grid; justify-items: center; align-content: end; gap: 8px; }
+.lp-hitung .lp-hari { grid-column: 1 / -1; }
+.lp-hitung svg { height: 44px; max-width: 100%; }
+.lp-hitung .lp-hari svg { height: 104px; }
+.lp-kosong { visibility: hidden; }
+
+.lp-akar .lp-sesi { display: grid; gap: 30px; margin-bottom: 30px; }
+.lp-sesi li + li { padding-top: 28px; border-top: 3px dashed var(--emas); }
+.lp-sesi h3 { font-size: 29px; }
+.lp-akar .lp-jam { margin: 4px 0; color: var(--merah); font-size: 22px; font-weight: 700; }
+.lp-akar .lp-catatan { margin-top: 32px; }
+.lp-catatan dt { font-weight: 700; }
+.lp-catatan dd + dt { margin-top: 14px; }
+
+.lp-kisah { display: grid; gap: 40px; }
+.lp-tahun svg { height: 42px; margin-bottom: 12px; }
+.lp-waktu { color: var(--emas-terang); font-weight: 700; }
+.lp-kisah h3 { margin-bottom: 4px; font-size: 26px; }
+
+.lp-b-galeri { overflow-x: clip; }
+.lp-akar .lp-selendang { --tepi: max(22px, calc(50vw - 258px)); display: flex; gap: 14px; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 var(--tepi) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--tepi); scrollbar-width: none; }
+.lp-selendang::-webkit-scrollbar { display: none; }
+.lp-selendang li { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
+.lp-selendang button { display: block; width: 100%; padding: 0; border: 0; border-block: 6px solid var(--emas); background: var(--kain); }
+.lp-selendang img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.lp-selendang p { margin-top: 8px; }
+.lp-lihat { max-width: min(94vw, 720px); margin: auto; padding: 14px; border: 0; background: var(--kertas); color: var(--tinta); }
+.lp-lihat::backdrop { background: rgba(26,5,9,.88); }
+.lp-lihat img { display: block; max-width: 100%; max-height: 70svh; margin: 0 auto 12px; }
+.lp-lihat p { margin-bottom: 10px; }
+.lp-akar .lp-lihat .lp-tombol { flex: 1; padding: 9px 12px; }
+
+.lp-jangkar { scroll-margin-top: 20px; }
+.lp-kain { display: grid; justify-items: center; gap: 16px; margin-bottom: 28px; }
+.lp-kain canvas { display: block; width: 100%; max-width: 400px; height: auto; box-shadow: 0 0 0 1.5px var(--emas); }
+.lp-checkin { margin-bottom: 30px; }
+.lp-akar .lp-checkin figure { width: fit-content; margin-top: 18px; padding: 16px; background: #fff; color: var(--tinta); }
+.lp-checkin img { display: block; }
+.lp-checkin figcaption { max-width: 180px; margin-top: 10px; font-size: 16px; line-height: 1.4; }
+.lp-form { display: grid; gap: 20px; }
+.lp-form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; border: 0; }
+.lp-form legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.lp-form fieldset label { position: relative; }
+.lp-form fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lp-form fieldset span { display: grid; place-items: center; min-height: 50px; border: 1.5px solid currentColor; border-radius: 3px; font-weight: 700; }
+.lp-form input:checked + span { border-color: var(--emas-terang); background: var(--emas-terang); color: var(--kain); }
+.lp-form input:focus-visible + span { outline: 3px solid var(--emas); outline-offset: 3px; }
+.lp-isian { display: grid; gap: 8px; font-weight: 700; }
+.lp-isian :is(select, textarea) { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid var(--emas-tua); border-radius: 3px; background: #fff; color: var(--tinta); font: inherit; font-weight: 400; resize: vertical; }
+.lp-isian textarea::placeholder { color: #76565b; opacity: 1; }
+
+.lp-doa { margin-bottom: 40px; }
+.lp-baca { min-height: 128px; }
+.lp-baca blockquote { animation: lp-baca .4s ease-out; }
+.lp-baca blockquote p { font-size: 22px; line-height: 1.4; overflow-wrap: anywhere; }
+.lp-baca footer { margin-top: 10px; }
+.lp-baca small { font-size: 16px; }
+@keyframes lp-baca { from { opacity: 0; transform: translateY(8px); } }
+.lp-akar .lp-petunjuk { margin: 22px 0 10px; font-size: 16px; }
+.lp-akar .lp-doa ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; margin: 0 0 18px; padding: 10px; background: var(--kain); }
+.lp-doa li button { display: block; width: 100%; padding: 7px; border: 2px solid transparent; border-radius: 3px; background: none; }
+.lp-doa li button[aria-pressed=true] { border-color: var(--emas-terang); }
+.lp-doa li svg { width: 100%; }
+
+.lp-kotak + .lp-kotak { margin-top: 28px; padding-top: 26px; border-top: 3px dashed var(--emas); }
+.lp-kotak h3 { font-size: 24px; }
+.lp-nomor { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lp-kotak .lp-tombol { margin-top: 14px; }
+.lp-kotak img { width: 100%; max-width: 260px; margin-top: 10px; background: #fff; }
+.lp-akar .lp-b-kado .lp-status { margin-top: 18px; }
+
+.lp-b-penutup .lp-kolom { text-align: center; }
+.lp-kalimat { font-size: 20px; text-wrap: pretty; }
+.lp-akar .lp-tanda { margin: 26px 0 30px; color: var(--emas-terang); font: 900 min(38px, calc((100vw - 44px) / var(--kata) / .62))/1.12 'LP Elsie', Georgia, serif; }
+.lp-turut { margin-bottom: 34px; }
+.lp-turut h3 { margin-bottom: 10px; font-size: 23px; }
+.lp-kaki { padding: 8px 70px 30px; background: var(--kain); color: #e6d2b4; font-size: 16px; text-align: center; }
+@media (min-width: 700px) { .lp-kolom { padding: 72px 22px 104px; } }
