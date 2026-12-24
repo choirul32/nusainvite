@@ -55,3 +55,14 @@ test('suntiang: tujuh tingkat, setangkup kiri-kanan, semua bunga di dalam kanvas
     assert.ok(s.some((l) => l.baris === b.baris && Math.abs(l.x - (1 - b.x)) < 1e-9 && Math.abs(l.y - b.y) < 1e-9));
   }
 });
+
+test('palang pintu: pantun bersajak a-b-a-b, balasan bersajak a-a', async () => {
+  const { JAWABAN, PANTUN_JAWARA, PANTUN_PENUTUP } = await import('../app/(publik)/u/_template/palang-pintu/aset.ts');
+  const akhir = (b: string, n: number) => b.toLowerCase().replace(/[^a-z]/g, '').slice(-n);
+  for (const p of [PANTUN_JAWARA, PANTUN_PENUTUP]) {
+    assert.equal(p.length, 4);
+    assert.equal(akhir(p[0], 1), akhir(p[2], 1), p[0]);
+    assert.equal(akhir(p[1], 1), akhir(p[3], 1), p[1]);
+  }
+  for (const j of JAWABAN) assert.equal(akhir(j.sampiran, 2), akhir(j.isi, 2), j.isi);
+});

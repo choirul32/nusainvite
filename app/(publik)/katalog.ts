@@ -59,6 +59,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Suntiang disusun jari tamu', 'Bendi berjalan di kisah', 'Doa jadi daun sirih'],
   },
   {
+    kode: 'palang-pintu',
+    nama: 'Betawi Palang Pintu',
+    deskripsi: 'Jawara menjaga pintu dan melempar pantun. Tamu membalas, petasan renceng meledak, lalu ondel-ondel dan kembang kelapa menyambut di dalam.',
+    gambar: '/preview/palang-pintu.png',
+    demo: '/demo/palang-pintu',
+    orientasi: 'Portrait',
+    ciri: ['Balas pantun jawara', 'Petasan dan ondel-ondel', 'Roti buaya bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

@@ -48,7 +48,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T3 `payung-geulis` (migrasi 0039, demo `/demo/payung-geulis`)
 - [x] T4 `taman-jepun` (migrasi 0040, demo `/demo/taman-jepun`)
 - [x] T5 `suntiang` (migrasi 0041, demo `/demo/suntiang`)
-- [ ] T6 `palang-pintu`
+- [x] T6 `palang-pintu` (migrasi 0042, demo `/demo/palang-pintu`)
 - [ ] T7 `layar-pinisi`
 - [ ] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas) dan ringkasan untuk user
 
@@ -84,6 +84,15 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Istilah anak daro, marapulai, carano, bendi, dan "tarimo kasih" sudah dicek (2026-12-24). Arti warna marawa tidak dijelaskan.
 - Total gambar 1,2 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
 - Sisa: HP Android dan iPhone sungguhan (usapan, suara), RSVP dan doa bertoken ke Supabase.
+
+### `palang-pintu`
+
+- Pantunnya gubahan sendiri (`aset.ts`, sajaknya diuji). Balasan mana pun diterima, supaya tidak ada tamu yang tertahan di pintu.
+- Fasad disusun mengelilingi ambang, jadi lubang pintunya tembus ke panggung; petasan (CSS) dan serpihannya (kanvas) memakai jarak 95 ms
+  yang sama di `gerak.css` dan `pintu.tsx`.
+- Petasan renceng di pesta perkawinan Betawi sudah dicek (Dinas Kebudayaan DKI, Liputan6, 2026-12-24).
+- Total gambar 1,2 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
+- Sisa: HP Android dan iPhone sungguhan (suara petasan, kelancaran), RSVP dan doa bertoken ke Supabase.
 
 ### Bekal T5 sampai T7
 

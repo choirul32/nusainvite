@@ -25,5 +25,6 @@ import './lampung-pepadun.tsx';
 import './payung-geulis.tsx';
 import './taman-jepun.tsx';
 import './suntiang.tsx';
+import './palang-pintu.tsx';
 
 export {};

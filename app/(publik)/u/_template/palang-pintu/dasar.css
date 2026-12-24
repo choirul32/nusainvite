@@ -1,0 +1,98 @@
+/* Palang Pintu: huruf, warna, pembuka, dan panggung. Semua di bawah .pp-akar. */
+@font-face { font-family: 'PP Shrikhand'; font-weight: 400; font-display: swap; src: url(/palang-pintu/font/shrikhand-400.woff2) format('woff2'); }
+@font-face { font-family: 'PP Signika'; font-weight: 400; font-display: swap; src: url(/palang-pintu/font/signika-400.woff2) format('woff2'); }
+@font-face { font-family: 'PP Signika'; font-weight: 700; font-display: swap; src: url(/palang-pintu/font/signika-700.woff2) format('woff2'); }
+.pp-akar {
+  --krem: #fcf0d6; --cabe: #cf2418; --kunyit: #f8b51d; --daun: #126b3b; --toska: #0f8f89; --jambu: #d92b74; --tinta: #1b110c;
+  --ad-hias: 'PP Shrikhand', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'PP Signika', system-ui, sans-serif; --ad-latar: var(--krem); --ad-teks: var(--tinta);
+  --ad-warna-judul: var(--cabe); --ad-utama: var(--cabe); --ad-garis: var(--tinta); --ad-sudut: 10px; --ad-isian-teks: var(--tinta); --ad-fokus: var(--jambu); --ad-galat: #a3140c;
+  --raster: radial-gradient(circle, #1b110c 1.1px, transparent 1.5px) 0 0 / 7px 7px;
+  /* Gigi balang: deretan gigi lisplang rumah kebaya. */
+  --gigi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 30'%3E%3Cg stroke='%231b110c' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M1 1h34L27 13l-9 15L9 13Z' fill='%23f8b51d'/%3E%3Cpath d='M37 1h34L63 13l-9 15-9-15Z' fill='%23126b3b'/%3E%3C/g%3E%3Ccircle cx='18' cy='10' r='3' fill='%23cf2418'/%3E%3Ccircle cx='54' cy='10' r='3' fill='%23f8b51d'/%3E%3C/svg%3E");
+}
+.pp-akar .ad-tombol { border-width: 3px; border-color: var(--tinta); box-shadow: 3px 4px 0 var(--tinta); }
+.pp-akar .ad-tombol:active { transform: translate(3px, 4px); box-shadow: none; }
+.pp-akar .ad-tombol:not(.ad-utama) { background: var(--krem); color: var(--tinta); }
+
+.pp-panggung { position: relative; isolation: isolate; display: grid; grid-template: 1fr auto / 100%; height: 100svh; min-height: 400px; overflow: hidden; background: var(--kunyit); }
+.pp-sinar { position: absolute; left: 50%; top: 40svh; width: 210vmax; height: 210vmax; margin: -105vmax 0 0 -105vmax; background: repeating-conic-gradient(#f8b51d 0 7.5deg, #fde5a6 7.5deg 15deg); }
+.pp-raster { position: absolute; inset: 0; background: var(--raster); opacity: .2; -webkit-mask: linear-gradient(transparent 20%, #000 90%); mask: linear-gradient(transparent 20%, #000 90%); }
+.pp-adegan { position: relative; grid-area: 1 / 1; min-height: 0; }
+.pp-manggar { position: absolute; left: 50%; bottom: 24svh; width: 0; height: 0; }
+.pp-manggar i { position: absolute; left: 0; bottom: 0; height: 43svh; aspect-ratio: 76 / 420; margin-left: calc(43svh * -.0905); transform-origin: 50% 100%; transform: rotate(var(--s)); }
+.pp-akar .pp-manggar img { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.pp-ondel { position: absolute; bottom: -7svh; height: 58svh; aspect-ratio: 376 / 900; }
+.pp-akar .pp-ondel img { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.pp-panggung .pp-ondel-1 { left: calc(50% - min(54vw, 46svh)); }
+.pp-panggung .pp-ondel-2 { right: calc(50% - min(54vw, 46svh)); }
+.pp-mempelai { position: absolute; left: 50%; bottom: -8px; width: 0; height: min(47svh, 100%); }
+.pp-akar .pp-mempelai img { position: absolute; left: 0; bottom: 0; width: auto; max-width: min(56vw, 360px); height: auto; max-height: 100%; }
+/* Tepi putih tebal seperti potongan stiker, supaya foto menyatu dengan gambar bergaris. */
+.pp-mempelai img { filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) drop-shadow(0 0 0 #fffaf0); }
+.pp-mempelai img:first-child { translate: -8% 0; }
+.pp-mempelai img:last-child { translate: -92% 0; z-index: 1; }
+.pp-bundar { position: absolute; left: 50%; bottom: 9svh; width: min(62vw, 37svh, 380px); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; translate: -50% 0; border: 5px solid var(--tinta); border-radius: 50%; outline: 9px solid var(--cabe); box-shadow: 0 0 0 13px var(--tinta); background: var(--krem); color: var(--cabe); font: 400 74px/1 var(--ad-hias); }
+.pp-akar .pp-bundar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
+.pp-depan { left: 50%; bottom: -2px; width: min(100%, 62svh, 640px); height: 100px; translate: -50% 0; }
+
+.pp-papan { position: relative; z-index: 2; grid-area: 2 / 1; min-height: 20svh; display: grid; align-content: center; justify-items: center; padding: 34px 20px calc(36px + env(safe-area-inset-bottom)); border-top: 4px solid var(--tinta); background: var(--cabe); color: var(--krem); text-align: center; }
+.pp-papan::before, .pp-akar .ad-bagian::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 26px; background: var(--gigi) 50% 0 / 62px 26px repeat-x; pointer-events: none; }
+.pp-papan h1 { line-height: 1.14; text-shadow: 2px 3px 0 var(--tinta); font-size: clamp(min(36px, calc((100vw - 40px) / var(--kata) / .64)), calc((100vw - 40px) / (var(--panjang) + 3) / .55), max(6.6svh, 44px)); }
+.pp-papan h1 span { display: inline-block; }
+.pp-dan { color: var(--kunyit); }
+.pp-papan p { margin-top: 8px; padding: 3px 14px; border: 3px solid var(--tinta); border-radius: 7px; background: var(--kunyit); color: var(--tinta); font-weight: 700; rotate: -1.4deg; }
+.pp-gulir { position: absolute; left: 50%; bottom: calc(9px + env(safe-area-inset-bottom)); width: 22px; margin-left: -11px; }
+
+/* Fasad rumah: dinding disusun mengelilingi ambang, jadi lubang pintunya benar-benar tembus ke panggung. */
+.pp-pintu { --wp: min(80vw, 42svh, 460px); --hp: calc(var(--wp) * 1.1115); position: absolute; inset: 0; overflow: hidden; }
+.pp-fasad { position: absolute; inset: 0; display: grid; grid-template: 1fr var(--hp) 25svh / 1fr var(--wp) 1fr; transform-origin: 50% calc(75svh - var(--hp) / 2); }
+.pp-dinding { background: radial-gradient(circle, #1b110c1f 1.1px, transparent 1.5px) 0 0 / 7px 7px, #f6dfae; }
+.pp-dinding-atas { grid-area: 1 / 1 / 2 / 4; }
+.pp-dinding-kiri { grid-area: 2 / 1; border-right: 6px solid var(--tinta); }
+.pp-dinding-kanan { grid-area: 2 / 3; border-left: 6px solid var(--tinta); }
+.pp-ambang { grid-area: 2 / 2; display: grid; grid-template-columns: 1fr 1fr; perspective: 1100px; border-top: 6px solid var(--tinta); }
+/* Engsel di <i>; gambar daun kanan dicerminkan di dalamnya. */
+.pp-ambang i { min-width: 0; min-height: 0; transform-origin: 0 50%; }
+.pp-ambang i + i { transform-origin: 100% 50%; --buka: 104deg; }
+.pp-akar .pp-ambang img { width: 100%; height: 100%; outline: 2px solid var(--tinta); }
+.pp-ambang i + i img { scale: -1 1; }
+.pp-lantai { grid-area: 3 / 1 / 4 / 4; border-top: 6px solid var(--tinta); background: conic-gradient(#b5482a 25%, #e9c88f 0 50%, #b5482a 0 75%, #e9c88f 0) 50% 0 / 74px 74px; }
+
+.pp-kepada { position: absolute; left: 0; right: 0; top: 0; min-height: calc(66px + env(safe-area-inset-top)); padding: calc(9px + env(safe-area-inset-top)) 70px 12px 18px; border-bottom: 4px solid var(--tinta); background: var(--cabe); color: var(--krem); line-height: 1.15; }
+.pp-kepada::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background: var(--gigi) 50% 0 / 62px 26px repeat-x; }
+.pp-kepada span { display: block; font-size: 16px; }
+.pp-kepada strong { font: 400 25px/1.1 var(--ad-hias); overflow-wrap: anywhere; }
+.pp-kepada .pp-panjang { font-size: 18px; }
+.pp-balon { position: absolute; left: 50%; top: calc(112px + env(safe-area-inset-top)); width: min(100% - 40px, 380px); display: grid; padding: 11px 16px 13px; translate: -50% 0; border: 4px solid var(--tinta); border-radius: 22px; background: #fffaf0; font-size: min(18px, 4.4vw); line-height: 1.38; }
+.pp-balon::before { content: ''; position: absolute; left: 50%; top: 100%; width: 42px; height: 35px; margin-left: -12px; background: var(--tinta); clip-path: polygon(0 0, 100% 0, 16% 100%); }
+.pp-balon::after { content: ''; position: absolute; left: 50%; top: calc(100% - 1px); width: 30px; height: 25px; margin-left: -6px; background: #fffaf0; clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.pp-balon b { color: var(--cabe); font: 400 23px/1.25 var(--ad-hias); }
+.pp-jawara { position: absolute; left: 50%; bottom: 19svh; width: 0; height: 46svh; }
+.pp-akar .pp-jawara img { position: absolute; bottom: 0; left: 0; width: auto; max-width: none; height: 100%; translate: -50% 0; }
+.pp-akar .pp-jawara .pp-silakan { translate: -40% 0; visibility: hidden; }
+.pp-pilihan { position: absolute; left: 50%; bottom: calc(1.6svh + env(safe-area-inset-bottom)); width: min(100% - 28px, 420px); display: grid; gap: 7px; translate: -50% 0; }
+.pp-pilihan p { justify-self: center; padding: 1px 12px; border-radius: 7px; background: var(--tinta); color: var(--krem); font-size: 16px; font-weight: 700; }
+.pp-pilihan button { min-height: 56px; padding: 6px 14px; border: 4px solid var(--tinta); border-radius: 13px; background: var(--krem); box-shadow: 3px 4px 0 var(--tinta); line-height: 1.24; text-align: center; }
+.pp-pilihan button:nth-of-type(2) { background: #ffd977; }
+.pp-pilihan button:active, .pp-pilihan button[aria-pressed=true] { transform: translate(3px, 4px); box-shadow: none; }
+
+/* Petasan renceng */
+.pp-renceng { position: absolute; top: 88px; bottom: 28svh; width: 44px; display: grid; }
+.pp-renceng::before { content: ''; position: absolute; left: 50%; top: -20px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--tinta); }
+.pp-renceng-kiri { left: calc(7.5vw - 22px); } .pp-renceng-kanan { right: calc(7.5vw - 22px); }
+.pp-renceng i { position: relative; display: block; }
+.pp-renceng b { position: absolute; top: 20%; width: 23px; height: 11px; border: 2px solid var(--tinta); border-radius: 3px; background: linear-gradient(90deg, var(--kunyit) 22%, var(--cabe) 22% 78%, var(--kunyit) 78%); }
+.pp-renceng b:first-child { right: 50%; rotate: -28deg; } .pp-renceng b:last-child { left: 50%; rotate: 28deg; }
+.pp-renceng i::after { content: ''; position: absolute; left: 50%; top: 40%; width: 92px; height: 92px; margin: -46px; opacity: 0; background: radial-gradient(circle, #fff 18%, #ffe169 34%, #ff8a1f 62%, #cf2418); clip-path: polygon(50% 0, 60% 30%, 86% 12%, 74% 40%, 100% 50%, 73% 60%, 88% 88%, 59% 71%, 50% 100%, 40% 72%, 13% 88%, 27% 60%, 0 50%, 27% 40%, 12% 12%, 41% 30%); }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .pp-panggung { grid-template: 100% / 56% 44%; }
+  .pp-papan { grid-area: 1 / 2; min-height: 100%; border-top: 0; border-left: 4px solid var(--tinta); }
+  .pp-sinar { left: 28%; top: 50svh; }
+  .pp-mempelai { height: 88svh; } .pp-ondel { height: 92svh; } .pp-manggar i { height: 74svh; margin-left: calc(74svh * -.0905); }
+  .pp-pintu { --wp: 62svh; } .pp-fasad { grid-template: 1fr var(--hp) 12svh / 14vw var(--wp) 1fr; }
+  .pp-jawara { left: calc(14vw + var(--wp) / 2); bottom: 6svh; height: 76svh; }
+  .pp-balon { left: auto; right: 24px; top: 84px; width: 330px; translate: none; } .pp-balon::before, .pp-balon::after { display: none; }
+  .pp-pilihan { left: auto; right: 24px; width: 330px; translate: none; } .pp-pilihan p, .pp-balon b { display: none; }
+  .pp-kepada { min-height: 0; } .pp-renceng { bottom: 6svh; }
+}
