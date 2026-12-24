@@ -203,6 +203,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Susun lukisannya', 'Bidang yang terus berubah', 'Lukisan buatan tamu'],
   },
   {
+    kode: 'menara-emas',
+    nama: 'Menara Emas',
+    deskripsi: 'Tamu menarik tuas lift. Lantai demi lantai menara menyala, pintunya terbuka di atap, dan kalian berdiri di atas kota malam.',
+    gambar: '/preview/menara-emas.png',
+    demo: '/demo/menara-emas',
+    orientasi: 'Portrait',
+    ciri: ['Tarik tuas liftnya', 'Tiap lantai pintu berbeda', 'Nama digurat di kuningan'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
