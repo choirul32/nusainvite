@@ -1,0 +1,76 @@
+/* Kebun Senja: huruf, warna, papan bercat, pembatas perca, dan benda yang dipakai berulang. */
+@font-face { font-family: 'KB Rakkas'; font-weight: 400; font-display: swap; src: url(/kebun-senja/font/rakkas.woff2) format('woff2'); }
+@font-face { font-family: 'KB Overlock'; font-weight: 400; font-display: swap; src: url(/kebun-senja/font/overlock-400.woff2) format('woff2'); }
+@font-face { font-family: 'KB Overlock'; font-weight: 700; font-display: swap; src: url(/kebun-senja/font/overlock-700.woff2) format('woff2'); }
+.kb-akar {
+  --linen: #f3e3c0; --kertas: #fff7e4; --merah: #8a2a1c; --kuning: #e0a032; --nila: #2a3c5c; --daun: #5c7250; --coklat: #3f2414;
+  --tm-krem: var(--kertas); --tm-malam: #2c170c; --tm-inti: #9a5f0c; --tm-tinta: var(--coklat); --tm-batang: var(--daun); --tm-h: 132px;
+  --ar-kiri: 546 / 760; --ar-kanan: 510 / 760; --t-hadir: 2s; --t-nama: 3s;
+  --ad-hias: 'KB Rakkas', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'KB Overlock', system-ui, sans-serif; --ad-latar: var(--linen); --ad-teks: var(--coklat);
+  --ad-warna-judul: var(--merah); --ad-utama: var(--merah); --ad-utama-teks: #fff7e4; --ad-garis: #a77a45; --ad-sudut: 3px; --ad-isian: #fffdf6; --ad-isian-teks: var(--coklat); --ad-fokus: #1d4f8f; --ad-galat: #a01c14; --ad-kendali: #fff7e4;
+  font-size: 19px;
+}
+/* Isi disembunyikan selama pembuka supaya gambar di bawahnya tidak ikut terunduh. */
+.kb-akar:not(.ad-selesai) .ad-isi main { display: none; }
+
+/* Dinding papan: satu tekstur kayu, catnya berbeda di tiap bagian. */
+.kb-akar .ad-bagian { isolation: isolate; overflow-x: clip; background: var(--cat, var(--linen)); }
+.kb-akar :is(.ad-b-mempelai, .ad-b-hitung, .ad-b-acara, .ad-b-galeri, .ad-b-kado), .kb-dinding i { background: url(/kebun-senja/kayu.webp) 50% 0 / 372px auto var(--cat); background-blend-mode: multiply; }
+.kb-akar .ad-bagian::before { z-index: 3; top: 0; bottom: auto; height: 36px; background: var(--tepi, url(/kebun-senja/tepi-a.svg)) 50% 0 / 72px 36px repeat-x; -webkit-mask: none; mask: none; box-shadow: 0 7px 12px #2c170c4d; }
+.kb-akar :is(.ad-b-hitung, .ad-b-kisah, .ad-b-main, .ad-b-ucapan)::before { --tepi: url(/kebun-senja/tepi-b.svg); }
+.kb-akar :is(.ad-b-acara, .ad-b-rsvp, .ad-b-penutup)::before { --tepi: url(/kebun-senja/tepi-c.svg); }
+/* Tenunan tipis di atas linen */
+.kb-akar :is(.ad-b-kutipan, .ad-b-kisah, .ad-b-main)::after { content: ''; position: absolute; z-index: -1; inset: 0; background: #8a5a2b; opacity: .13; -webkit-mask: var(--tenun) 0 0 / 48px; mask: var(--tenun) 0 0 / 48px; --tenun: url(/kebun-senja/anyam.svg); pointer-events: none; }
+.kb-akar .ad-b-kisah::after { --tenun: url(/kebun-senja/ikan.svg); -webkit-mask-size: 68px; mask-size: 68px; opacity: .16; }
+
+.kb-akar .ad-judul { font-size: clamp(38px, 11vw, 60px); }
+.kb-akar .ad-judul::after { content: ''; display: block; width: 186px; height: 21px; margin: 10px auto 0; background: url(/kebun-senja/silang-bunga.svg) 50% 50% / auto 21px repeat-x; }
+.kb-gelap, .kb-akar :is(.ad-b-mempelai, .ad-b-acara, .ad-b-kado, .ad-b-penutup) { --ad-teks: #fff3d8; --ad-warna-judul: #fff3d8; --ad-fokus: #ffd98a; --ad-galat: #ffd0c4; color: #fff3d8; }
+.kb-akar :is(.ad-b-mempelai, .ad-b-acara, .ad-b-kado) .ad-judul::after { background-color: var(--linen); background-size: auto 17px; box-shadow: 0 0 0 4px var(--linen); height: 17px; margin-top: 15px; }
+.kb-akar .ad-b-penutup .ad-judul::after { display: none; }
+
+.kb-akar .ad-tombol { background: #fff7e4; color: var(--coklat); border: 2px solid var(--coklat); box-shadow: 3px 3px 0 var(--coklat); }
+.kb-akar .ad-tombol.ad-utama { background: var(--merah); color: #fff7e4; }
+.kb-akar .ad-tombol:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--coklat); }
+.kb-akar .ad-tombol:disabled { opacity: 1; background: #d9c6a0; color: #5b4128; }
+.kb-akar .ad-b-penutup .ad-tombol { border-color: #fff3d8; box-shadow: 3px 3px 0 #000000a6; }
+.kb-tengahkan { justify-content: center; margin: 14px 0; }
+.kb-ket { min-height: 1.5em; margin: 14px 0; text-align: center; font-weight: 700; text-wrap: balance; }
+.kb-tiba { margin-bottom: 24px; text-align: center; font-size: 20px; }
+
+/* Kertas berbingkai perca */
+.kb-kertas { position: relative; padding: 14px 12px; border: 20px solid transparent; border-image: url(/kebun-senja/bingkai.svg) 24 / 20px round; background: var(--kertas) padding-box; color: var(--coklat); --ad-teks: var(--coklat); --ad-warna-judul: var(--merah); --ad-fokus: #1d4f8f; --ad-galat: #a01c14; box-shadow: 0 14px 26px #2c170c59; }
+.kb-kertas .ad-form span, .kb-kertas .ad-isian :is(select, textarea) { border-width: 2px; }
+.kb-kertas .ad-kotak h3 { color: var(--merah); }
+
+/* Blok perca */
+.kb-perca { display: block; overflow: visible; }
+.kb-jahit { fill: none; stroke: #fff8e2; stroke-width: .42; stroke-dasharray: 1.7 1.3; opacity: .75; }
+
+/* Untaian bendera */
+.kb-bendera { position: absolute; z-index: 2; left: -8px; right: -8px; top: 34px; height: 0; pointer-events: none; }
+.kb-bendera svg { position: absolute; left: 0; top: 0; width: 100%; height: var(--lendut); overflow: visible; }
+.kb-bendera path { fill: none; stroke: #5b3420; stroke-width: 2.5; }
+.kb-akar .kb-bendera img { position: absolute; left: calc(var(--t) * 100%); top: calc(var(--y) * var(--lendut)); width: clamp(34px, 9.6vw, 62px); height: auto; margin-left: calc(clamp(34px, 9.6vw, 62px) / -2); transform-origin: 50% 0; rotate: calc(var(--m) * var(--lendut) / 1px * .42deg); filter: drop-shadow(0 4px 3px #2c170c66); animation: kb-kibar 2.7s ease-in-out calc(var(--i) * -.41s) infinite alternate paused; }
+.ad-hidup .kb-bendera img, .ad-diam .kb-bendera img, .ad-main .kb-pintu .kb-bendera img { animation-play-state: running; }
+@keyframes kb-kibar { from { transform: rotate(-5deg) skewX(-3deg); } to { transform: rotate(6deg) skewX(4deg); } }
+
+/* Lampu gantung */
+.kb-lampu { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.kb-lampu i { position: absolute; top: -7svh; left: 4%; height: 25svh; aspect-ratio: 296 / 640; transform-origin: 50% 0; animation: kb-ayun 4.4s ease-in-out calc(var(--i) * -1.5s) infinite alternate paused; }
+.kb-lampu i:nth-child(2) { left: auto; right: 2%; height: 26svh; }
+.kb-lampu i:nth-child(3) { left: 27%; height: 19svh; }
+.kb-lampu i::before { content: ''; position: absolute; left: -60%; right: -60%; bottom: -26%; aspect-ratio: 1; background: radial-gradient(closest-side, #ffc65c8c, #ffb84a00); }
+.kb-akar .kb-lampu img { position: relative; width: 100%; height: 100%; }
+.ad-hidup .kb-lampu i, .ad-diam .ad-panggung .kb-lampu i { animation-play-state: running; }
+@keyframes kb-ayun { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* Seikat bunga kering */
+.kb-rangkai { position: absolute; z-index: 3; left: 0; bottom: 0; width: 0; height: 0; }
+.kb-akar .kb-rangkai img { position: absolute; left: 0; bottom: 0; max-width: none; translate: -50% 0; transform-origin: 50% 100%; filter: drop-shadow(1px 3px 2px #2c170c59); }
+.kb-akar .kb-rangkai .kb-inti { width: 52px; height: auto; translate: -50% 50%; }
+.kb-akar .kb-rangkai .kb-inti-2 { width: 40px; translate: 12% 82%; }
+
+/* Tokoh */
+.kb-akar .kb-ayam { height: 104px; }
+.kb-akar .kb-anjing { height: 210px; }

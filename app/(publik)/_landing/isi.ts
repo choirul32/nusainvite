@@ -23,7 +23,7 @@ export type Kelompok = (typeof KELOMPOK)[number];
 export const KELOMPOK_DESAIN: Record<string, Exclude<Kelompok, 'Semua'>> = {
   'lampung-pepadun': 'Adat', 'payung-geulis': 'Adat', 'taman-jepun': 'Adat', 'suntiang': 'Adat', 'palang-pintu': 'Adat', 'layar-pinisi': 'Adat', jawa: 'Adat', 'popup-jawa': 'Adat', 'pagelaran-wayang': 'Adat', 'taman-sari': 'Adat',
   'rumah-mawar': 'Romantis', 'telaga-teratai': 'Romantis', 'ladang-matahari': 'Romantis', 'rimba-anggrek': 'Romantis', 'taman-wijayakusuma': 'Romantis', 'gerbang-cahaya': 'Romantis', 'kain-sutra': 'Romantis', bunga: 'Romantis', 'surat-cinta': 'Romantis', 'cat-air': 'Romantis', 'diorama-kertas': 'Romantis',
-  'pasar-malam': 'Seru', 'boarding-pass': 'Seru', 'tiket-konser': 'Seru', 'peta-petualangan': 'Seru', 'rapor-cinta': 'Seru',
+  'pasar-malam': 'Seru', 'kebun-senja': 'Seru', 'boarding-pass': 'Seru', 'tiket-konser': 'Seru', 'peta-petualangan': 'Seru', 'rapor-cinta': 'Seru',
   'poster-tur': 'Seni', 'galeri-seni': 'Seni', 'sampul-majalah': 'Seni',
 };
 

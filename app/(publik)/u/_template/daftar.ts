@@ -35,5 +35,6 @@ import './taman-wijayakusuma.tsx';
 import './pasar-malam.tsx';
 import './gerbang-cahaya.tsx';
 import './kain-sutra.tsx';
+import './kebun-senja.tsx';
 
 export {};

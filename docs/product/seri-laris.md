@@ -66,11 +66,11 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 
 - [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
 - [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), belum di-merge
-- [ ] L3 `kebun-senja` **NEXT**
-- [ ] L4 `malam-perdana`
+- [x] L3 `kebun-senja` (migrasi 0052, urutan 29, branch `feat/kebun-senja`), belum di-merge
+- [ ] L4 `malam-perdana` **NEXT**
 - [ ] L5 `rasi-kita`
 
-Nomor migrasi berikutnya 0052, urutan 29. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
+Nomor migrasi berikutnya 0053, urutan 30. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
 Merge dan deploy tiap tema menunggu izin user.
 
 ### Catatan teknis `gerbang-cahaya`
@@ -91,3 +91,12 @@ Merge dan deploy tiap tema menunggu izin user.
 - Putaran dalam `jala.ts` sengaja tanpa larik sementara; versi rapinya 4 sampai 7 kali lebih lambat.
 - Build produksi: axe bersih, kontras bersih, muatan awal 904 KB, 4G lambat + CPU 4x tampil 1,6 dtk dan siap ditekan 5,2 dtk.
 - Sisa: HP Android dan iPhone sungguhan (tarik kain, panas, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan teknis `kebun-senja`
+
+- `perca.ts` menghitung semua blok perca dari satu nomor benih; ornamen lain (pembatas, bingkai, tusuk silang, kapur, langit bersegi)
+  berupa SVG kecil dari `alat/svg-kb.mjs`. Dinding semua bagian memakai satu tekstur `kayu.webp` yang dicat lewat `background-blend-mode`.
+- Untuk tema berikutnya: `laris/tokoh.tsx` (tokoh dua pose), `laris/sembur.ts`, dan `laris/dasar.css`.
+- Pintunya berat: posisi menyusul jari lewat pegas, meluncur setelah dilepas, dan terbuka sendiri setelah 40%.
+- Build produksi: axe bersih, kontras bersih, muatan awal 1.272 KB, 4G lambat + CPU 4x tampil 1,7 sampai 2 dtk dan siap ditekan 6,8 dtk.
+- Sisa: HP Android dan iPhone sungguhan (geser pintu, seret barang, suara), RSVP dan doa bertoken ke Supabase.
