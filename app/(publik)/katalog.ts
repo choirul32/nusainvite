@@ -149,6 +149,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tarik kain sutranya', 'Foto tersingkap dari kain', 'Nama tamu disulam'],
   },
   {
+    kode: 'kebun-senja',
+    nama: 'Kebun Senja',
+    deskripsi: 'Tamu menggeser pintu lumbung, cahaya sore masuk, lalu kalian menyambutnya di meja jamuan penuh ornamen perca.',
+    gambar: '/preview/kebun-senja.png',
+    demo: '/demo/kebun-senja',
+    orientasi: 'Portrait',
+    ciri: ['Geser pintu lumbungnya', 'Tuang limun, panggang roti', 'Kartu nama tamu di meja'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

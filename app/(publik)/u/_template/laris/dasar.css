@@ -1,0 +1,9 @@
+/* Bagian bersama seri laris. Dimuat template yang memakainya. */
+.ad-akar .lr-tokoh { position: relative; display: block; width: auto; padding: 0; border: 0; background: none; transform-origin: 50% 100%; animation: lr-napas 2.6s ease-in-out infinite alternate paused; }
+.ad-hidup .lr-tokoh, .ad-diam .ad-pintu .lr-tokoh { animation-play-state: running; }
+.lr-tokoh > span { position: absolute; inset: 0; overflow: hidden; }
+.ad-akar .lr-tokoh span img { width: 200%; height: 100%; max-width: none; }
+.ad-akar .lr-aksi span img { transform: translateX(-50%); }
+@keyframes lr-napas { from { transform: scale(1, 1); } to { transform: scale(1.012, .982); } }
+.ad-akar .lr-aksi { animation: lr-lompat .56s cubic-bezier(.3,1.4,.4,1) 2 running; }
+@keyframes lr-lompat { 0% { transform: scale(1.12, .84); } 40% { transform: translateY(-11%) scale(.95, 1.07); } 100% { transform: none; } }
