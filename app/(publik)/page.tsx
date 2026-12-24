@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import QRCode from 'qrcode';
 import { rupiah } from '@/lib/jualan';
@@ -17,9 +18,22 @@ import './_landing/bagian.css';
 
 const harga = rupiah(HARGA);
 
-export const metadata = {
-  title: { absolute: 'Nusainvite: undangan pernikahan yang bisa dimainkan tamu' },
-  description: `Undangan pernikahan digital interaktif dengan nama tiap tamu, RSVP, dan QR check-in. ${TEMPLATE.length} desain, ${harga} untuk semua fitur.`,
+/* Alamat resmi ditulis tetap: APP_URL di produksi bisa berisi domain Vercel. */
+const ALAMAT = 'https://www.nusainvite.web.id';
+const judul = 'Nusainvite: undangan pernikahan yang bisa dimainkan tamu';
+const ringkas = `Undangan pernikahan digital interaktif dengan nama tiap tamu, RSVP, dan QR check-in. ${TEMPLATE.length} desain, ${harga} untuk semua fitur.`;
+
+export const metadata: Metadata = {
+  title: { absolute: judul },
+  description: ringkas,
+  /* Hanya beranda yang boleh diindeks; halaman lain mewarisi noindex dari app/_bersama/dokumen.tsx. */
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${ALAMAT}/` },
+  openGraph: {
+    title: judul, description: ringkas, url: `${ALAMAT}/`, type: 'website', locale: 'id_ID', siteName: 'Nusainvite',
+    images: [{ url: `${ALAMAT}/og`, width: 1200, height: 630, alt: judul }],
+  },
+  twitter: { card: 'summary_large_image', title: judul, description: ringkas, images: [`${ALAMAT}/og`] },
 };
 
 /* Landing page "Jelajah Nusa": docs/product/landing-nusa.md. */
