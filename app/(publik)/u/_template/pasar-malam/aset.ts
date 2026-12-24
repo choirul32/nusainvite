@@ -5,10 +5,10 @@ import type { GambarPanggung } from '../taman/panggung';
 /* Gambar template Pasar Malam Bunga. */
 const g = (nama: string, w: number, h: number): Gambar => ({ src: `/pasar-malam/${nama}.webp`, w, h });
 
-export const GERBANG = g('gerbang', 601, 1200);
+export const GERBANG = g('gerbang', 541, 1080);
 export const GARDU = g('gardu', 288, 1000);
 export const TUAS = g('tuas', 188, 174);
-export const RODA = g('roda', 900, 911);
+export const RODA = g('roda', 780, 790);
 export const KAKI = g('kaki', 291, 640);
 export const KABIN = g('kabin', 325, 640);
 export const ATAP = g('atap', 700, 425);
@@ -50,4 +50,4 @@ export const NAMA_BUNGA = ['Dahlia merah', 'Krisan kuning', 'Mawar merah muda', 
 
 export const JATUH: Butir[] = [{ src: KELOPAK.src, ukuran: [6, 11], bobot: 6 }, { src: SERUNI.src, ukuran: [13, 19], bobot: 2 }, { src: MAWAR.src, ukuran: [15, 22], bobot: 1 }];
 export const HAMPAR = '/pasar-malam/hampar.webp';
-export const G: GambarPanggung = { latar: g('latar', 768, 1376), kiri: g('kiri', 634, 860), kanan: g('kanan', 570, 860), atas: g('atas', 1200, 435), hampar: HAMPAR, jatuh: JATUH };
+export const G: GambarPanggung = { latar: g('latar', 768, 1376), kiri: g('kiri', 575, 780), kanan: g('kanan', 517, 780), atas: g('atas', 1080, 391), hampar: HAMPAR, jatuh: JATUH };

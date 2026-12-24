@@ -48,9 +48,20 @@ di latar malam ≥ 4,5. Lihat "Catatan teknis" di `seri-taman.md`.
 - [x] P3 mempelai, hitung mundur, acara, kisah
 - [x] P4 galeri bianglala dan lempar gelang
 - [x] P5 RSVP, ucapan pancing bebek, kado mesin capit, penutup
-- [ ] P6 periksa 320 sampai 1920 px, tanpa foto, nama panjang, undangan umum, reduced-motion, axe, kontras, 4G lambat, CPU 4x
-- [ ] P7 daftarkan, tes, video, laporan. Merge dan deploy menunggu izin user
+- [x] P6 periksa 320 sampai 1920 px, tanpa foto, nama panjang, undangan umum, reduced-motion, axe, kontras, 4G lambat, CPU 4x
+- [x] P7 daftarkan, tes, video, laporan. **NEXT:** merge dan deploy menunggu izin user
 
 Alat siap pakai: `marketing/sumber-template/seri-taman/kandidat/alat/` (`mulai.sh`, `periksa.sh`, `selesai.sh`, `muat.mjs`, `axe.mjs`,
 `kontras.mjs`, `sebab.mjs`, `video.mjs`); salin ke folder sementara dulu. Tulis banyak berkas lewat satu paket + `bongkar.py`, karena perintah
 panjang ditolak Windows. Prompt dan gambar acuan wajah: `kandidat/susun_prompt.py`.
+
+### Catatan teknis
+
+- `lampu.ts` menggambar tiap bohlam sekali saat gilirannya, lalu diam; kerlip dan lampu kejar (`kejar.tsx`, dua SVG garis putus) lewat CSS.
+- Kembang api dipudarkan tiap ±33 ms. Pudar tipis per bingkai tertahan pembulatan 8 bit dan meninggalkan bekas garis.
+- `kereta.tsx` lengket di layar dan maju mengikuti guliran; bila papan kisah tidak muat, layar pendek, atau gerak dikurangi, gerbongnya berbaris.
+- Selama pembuka `main` disembunyikan (`display: none`), kalau tidak gambar `loading="lazy"` di bawahnya ikut terunduh (±400 KB).
+- Diuji headless di build produksi: 320 sampai 1920 px, mendatar, tanpa foto, undangan umum, nama panjang, tiga sesi, 23 doa, reduced-motion.
+  axe 0 pelanggaran. Muatan awal 1.509 KB; 4G lambat + CPU 4x: tampil 1,6 dtk, siap ditekan 7,3 dtk; gulir CPU 4x hampir tanpa bingkai lambat.
+- Sisa: HP Android dan iPhone sungguhan (tarik tuas, jentik gelang, suara, panas), RSVP dan doa bertoken ke Supabase.
+- Alat, prompt hasil olah, dan video: `marketing/sumber-template/pasar-malam/kandidat/` (lokal). `alat/alur-pasar-malam.mjs` memainkan semua wahana.

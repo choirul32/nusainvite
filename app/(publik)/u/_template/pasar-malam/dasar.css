@@ -6,7 +6,7 @@
 .pm-akar {
   --malam: #120a2c; --nila: #1e1550; --ungu: #3b1d5e; --merah: #c3283f; --anggur: #5a1230; --kuning: #ffcf6b; --toska: #0f5a5a; --krem: #fff3d9; --tinta: #2b1230;
   --tm-krem: var(--krem); --tm-malam: #140a2a; --tm-inti: var(--kuning); --tm-tinta: var(--tinta); --tm-batang: #2f7f78;
-  --ar-kiri: 634 / 860; --ar-kanan: 570 / 860; --ar-atas: 1200 / 435;
+  --ar-kiri: 575 / 780; --ar-kanan: 517 / 780; --ar-atas: 1080 / 391;
   --ad-hias: 'PM Kavoon', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'PM Asap', system-ui, sans-serif; --ad-latar: var(--malam); --ad-teks: var(--krem);
   --ad-warna-judul: var(--kuning); --ad-utama: var(--kuning); --ad-utama-teks: var(--tinta); --ad-garis: #c99a57; --ad-sudut: 10px; --ad-isian: #fff8ea; --ad-isian-teks: var(--tinta); --ad-fokus: #7ff0df; --ad-galat: #ffc0b8; --ad-kendali: #2a1650;
 }

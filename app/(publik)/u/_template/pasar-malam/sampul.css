@@ -97,3 +97,5 @@
   .pm-bianglala { left: 30%; top: 48svh; width: 88svh; } .pm-putar > i { transform: rotate(var(--a)) translateY(-42svh) rotate(calc(var(--a) * -1)); }
   .pm-akar .tm-atas { width: 52vw; left: 28%; }
 }
+/* Selama pembuka, isi undangan tidak ditata supaya gambarnya belum ikut diunduh. */
+.pm-akar.ad-diam main { display: none; }
