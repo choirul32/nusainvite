@@ -95,6 +95,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Koi mengikuti jari', 'Teratai mekar oleh riak', 'Lentera bernama tamu'],
   },
   {
+    kode: 'ladang-matahari',
+    nama: 'Ladang Matahari',
+    deskripsi: 'Tamu menarik matahari naik dari balik bukit. Seluruh ladang bunga matahari ikut mendongak dan mekar, lalu kalian menyambut di tengahnya.',
+    gambar: '/preview/ladang-matahari.png',
+    demo: '/demo/ladang-matahari',
+    orientasi: 'Portrait',
+    ciri: ['Tarik mataharinya naik', 'Bunga menoleh ke jari', 'Tiup benih doa'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

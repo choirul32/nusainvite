@@ -29,7 +29,7 @@ bersama tetap `adat/` (pembuka, RSVP, ucapan, kado, hitung mundur); tambahan khu
 - [x] G2 kode bersama `taman/` (hamparan hidup, ketuk tumbuh, kebun tamu)
 - [x] G3 `rumah-mawar` (migrasi 0044)
 - [x] G4 `telaga-teratai` (migrasi 0045)
-- [ ] G5 `ladang-matahari` (migrasi 0046)
+- [x] G5 `ladang-matahari` (migrasi 0046)
 - [ ] G6 `rimba-anggrek` (migrasi 0047)
 - [ ] G7 `taman-wijayakusuma` (migrasi 0048)
 - [ ] G8 pemeriksaan akhir, video, laporan

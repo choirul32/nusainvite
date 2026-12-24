@@ -141,5 +141,5 @@
   .tm-nama h1 { font-size: min(44px, calc(46vw / (var(--panjang) + 3) / .49)); }
   .tm-gelap { height: 100%; background: linear-gradient(90deg, transparent 32%, color-mix(in srgb, var(--tm-malam) 88%, transparent) 60%); }
   .tm-sudut-kiri, .tm-sudut-kanan { height: 74svh; } .tm-kaki { height: 24svh; }
-  .tm-atas-kanan { display: none; }
+  .tm-atas { left: -7vw; width: 25vw; } .tm-atas-kanan { display: none; }
 }

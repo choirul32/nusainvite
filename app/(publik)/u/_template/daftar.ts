@@ -29,5 +29,6 @@ import './palang-pintu.tsx';
 import './layar-pinisi.tsx';
 import './rumah-mawar.tsx';
 import './telaga-teratai.tsx';
+import './ladang-matahari.tsx';
 
 export {};
