@@ -32,5 +32,5 @@ Logo A (perahu layar): `app/_bersama/logo.ts`, dipakai favicon, ikon PWA, gambar
 NEXT:
 - [x] Aset, logo, izin iframe, halaman, tes (`tests/landing.test.ts`), uji headless 320/360/1024/1440 px (2026-12-24)
 - [ ] Cek di HP Android dan iPhone (scroll peta, coba undangan layar penuh, tombol Kembali)
-- [ ] Putuskan apakah landing page boleh diindeks Google: `robots` di `app/_bersama/dokumen.tsx` masih `noindex` untuk semua halaman
+- [x] Beranda boleh diindeks Google (keputusan user 2026-12-24); halaman lain tetap `noindex`
 - [ ] Testimoni setelah ada klien sungguhan
