@@ -122,6 +122,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Kumpulkan kunang-kunang', 'Nama tamu dari cahaya', 'Lampion berisi foto'],
   },
   {
+    kode: 'pasar-malam',
+    nama: 'Pasar Malam Bunga',
+    deskripsi: 'Tamu menarik tuas, lampu pasar malam menyala, lalu ia masuk ke undangan yang tiap bagiannya sebuah wahana.',
+    gambar: '/preview/pasar-malam.png',
+    demo: '/demo/pasar-malam',
+    orientasi: 'Portrait',
+    ciri: ['Nyalakan lampunya', 'Bianglala berisi foto', 'Main lempar gelang'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
