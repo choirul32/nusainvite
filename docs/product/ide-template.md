@@ -130,8 +130,13 @@ NEXT: [ ] migrasi 0032 (otomatis saat deploy), [ ] uji RSVP dan doa bertoken ke 
 - Diuji headless 320, 390, 768, 844x390, 1280 px: nama panjang, foto potongan asli, tanpa foto, undangan umum, data minim, batas RSVP lewat,
   RSVP dan doa pratinjau, simpan gambar kain, putar ulang, bisu, reduced-motion.
 
+- Huruf judul Elsie Swash Caps, kecuali I dan E dari Elsie biasa (`unicode-range`): versi hiasnya terbaca "İbu" dan "εka".
+
+Sudah di produksi 2026-12-24 (migrasi 0038 jalan, langsung dijual atas keputusan user).
+
 NEXT: [ ] cek orang Lampung: bentuk depan siger, busana, dan salam "Tabik pun" (terbukti dipakai sebagai salam pembuka, artinya belum
-bersumber; belum dipasang); [ ] HP Android dan iPhone sungguhan; [ ] RSVP dan doa bertoken ke Supabase; [ ] merge dan rilis; [ ] Saibatin.
+bersumber; belum dipasang, keputusan user 2026-12-24); [ ] HP Android dan iPhone sungguhan; [ ] RSVP dan doa bertoken ke Supabase;
+[ ] Saibatin.
 
 ### `bunga` — desain ulang "Merangkai Buket" (keputusan grill 2026-12-23)
 
