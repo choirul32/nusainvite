@@ -1,0 +1,59 @@
+# Seri abstrak (5 tema, dikerjakan setelah `seri-laris.md`)
+
+Permintaan user 2026-12-24, setelah melihat laporan `gerbang-cahaya`: "tambahkan 5 lagi dong kurangi bentuk bentuk melingkar aku butuh
+abstrack dan ornament yang banyak". Keputusan desain diserahkan ke agen; pilihan tema di bawah adalah usulan agen, bukan pilihan user.
+
+## Aturan seri
+
+- **Hampir tanpa lingkaran**: tidak ada bingkai foto bulat/oval, medali, cincin, roda, mandala, atau lengkung setengah lingkaran sebagai
+  bentuk utama. Pakai pecahan bersudut, bidang miring, undakan, zigzag, ketupat, sulur panjang, dan garis patah. Butir kecil boleh.
+- **Abstrak dan padat ornamen**: tiap bagian punya susunan ornamen sendiri, bukan satu pola yang diulang. Ornamen memenuhi tepi dan latar;
+  bidang teks tetap polos supaya terbaca (kontras ≥ 4,5).
+- Ornamen geometris dihitung (SVG/kanvas), tekstur dan benda dari gambar AI.
+- Aturan `seri-laris.md` tetap berlaku: info penting terbaca tanpa bermain, muatan awal ≤ 1,5 MB, gambar ≤ 200 KB, satu branch per tema,
+  merge dan deploy menunggu izin user. Arahan "kurangi lingkaran" juga berlaku untuk tema L2 sampai L5 yang belum selesai.
+
+## 1. `tinta-pualam` (Tinta Pualam, template 34)
+
+Konsep: tinta dituang ke air dan ditarik jari sampai menjadi urat pualam; nama kalian muncul dari alirannya.
+Gaya: urat marmer, sisir tinta bergerigi, biru nila, merah bata, hijau lumut, serpih emas. Satu-satunya tema yang mengalir, bukan bersudut.
+Kisah = tiap momen satu lembar kertas marmer yang diangkat dari air; galeri = foto di sobekan kertas bertepi emas; RSVP = nama tamu ditulis
+tinta lalu tersisir; ucapan = tiap doa menambah satu urat warna pada lembar bersama.
+
+## 2. `retak-emas` (Retak Emas, template 35)
+
+Konsep: pecahan porselen berserakan; tamu mendekatkannya dan emas cair menyambung retaknya sampai utuh dan bergambar kalian.
+Gaya: pecahan tajam, porselen biru kobalt dan putih penuh ornamen lukis tangan, urat emas menyala. Makna: dua yang berbeda disatukan.
+Tiap foto berbingkai pecahan; hitung mundur di empat keping; kisah = retak emas yang merambat turun; RSVP = nama tamu mengisi satu retak;
+ucapan = keping-keping yang menyusun satu bidang besar.
+
+## 3. `taman-kubis` (Taman Kubis, template 36)
+
+Konsep: bidang warna acak digeser tamu sampai menyusun taman dan potret dua orang bergaya kubis.
+Gaya: bunga, daun, burung, dan jendela dipecah menjadi bidang bersudut; terakota, biru tua, kuning mustar, merah muda, hitam; goresan kuas
+kering. Tidak meniru karya atau tanda tangan pelukis tertentu. Paling berwarna di seri ini.
+Tiap bagian menyusun ulang bidang yang sama menjadi benda lain (meja, jendela, buket, burung).
+
+## 4. `menara-emas` (Menara Emas, template 37)
+
+Konsep: Art Deco. Tamu menaikkan lift; menara berundak menyala lantai demi lantai sampai ke puncak tempat kalian berdiri.
+Gaya: hitam, zamrud tua, emas kuningan; undakan, chevron, garis pancar lurus, bulu merak bersudut, inlay kayu dan kaca buram.
+Tiap bagian satu lantai dengan pintu lift berukir berbeda; penunjuk lantai ikut guliran; RSVP = nama tamu di papan kuningan;
+ucapan = kotak surat lobi. Menggantikan "Pesta Art Deco" di antrean lama.
+
+## 5. `ukir-jati` (Ukir Jati, template 38)
+
+Konsep: papan jati polos; usapan tamu memahat, serpih kayu beterbangan, dan sulur ukiran tumbuh sampai papan itu menjadi gebyok kalian.
+Gaya: ukiran sulur dan daun berlapis dalam, kayu jati, sepuhan emas dan merah tua, cahaya samping yang bergerak supaya reliefnya terasa.
+Ornamen terpadat di seri ini. Beda dari `jawa` dan `popup-jawa`: tidak ada prosesi atau tokoh, kayunya yang bercerita.
+Foto di relung ukir bersudut; kisah = panel relief; RSVP = nama tamu dipahat; ucapan = daun ukir yang bertambah.
+
+## Task
+
+Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
+
+- [ ] A1 `tinta-pualam`
+- [ ] A2 `retak-emas`
+- [ ] A3 `taman-kubis`
+- [ ] A4 `menara-emas`
+- [ ] A5 `ukir-jati`
