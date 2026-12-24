@@ -104,6 +104,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tarik mataharinya naik', 'Bunga menoleh ke jari', 'Tiup benih doa'],
   },
   {
+    kode: 'rimba-anggrek',
+    nama: 'Rimba Anggrek',
+    deskripsi: 'Tamu menyibak tirai daun lapis demi lapis sampai air terjun terlihat, lalu kalian berdiri di antara anggrek dan kupu-kupu.',
+    gambar: '/preview/rimba-anggrek.png',
+    demo: '/demo/rimba-anggrek',
+    orientasi: 'Portrait',
+    ciri: ['Sibak tirai daun', 'Lorong foto di hutan', 'Kupu-kupu pembawa doa'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

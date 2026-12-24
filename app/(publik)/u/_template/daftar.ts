@@ -30,5 +30,6 @@ import './layar-pinisi.tsx';
 import './rumah-mawar.tsx';
 import './telaga-teratai.tsx';
 import './ladang-matahari.tsx';
+import './rimba-anggrek.tsx';
 
 export {};

@@ -20,7 +20,7 @@ const UCAPAN: [string, string][] = [
 /* Template yang demonya memakai data ini. Dijaga tests/seri-adat.test.ts. */
 export const KODE_ADAT = ['payung-geulis', 'taman-jepun', 'suntiang', 'palang-pintu', 'layar-pinisi'] as const;
 /* Seri taman (docs/product/seri-taman.md) memakai data demo dan pola yang sama. */
-export const KODE_TAMAN = ['rumah-mawar', 'telaga-teratai', 'ladang-matahari'] as const;
+export const KODE_TAMAN = ['rumah-mawar', 'telaga-teratai', 'ladang-matahari', 'rimba-anggrek'] as const;
 
 export function propsDemoAdat(kode: string): UndanganProps {
   const p = propsDemoBoarding();
