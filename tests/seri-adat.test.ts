@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { TEMPLATE } from '../app/(publik)/katalog.ts';
-import { KODE_ADAT, propsDemoAdat } from '../app/(publik)/u/_template/adat/demo.ts';
+import { KODE_ADAT, KODE_TAMAN, propsDemoAdat } from '../app/(publik)/u/_template/adat/demo.ts';
 import { tangga } from '../app/(publik)/u/_template/adat/bunyi.ts';
 import { MUSIK_DEMO } from '../app/(publik)/u/_template/contoh.ts';
 import { rasioPotong } from '../lib/potong-foto.ts';
 
-/* Seri adat berbunga (docs/product/seri-adat.md): aset, demo, dan batas ukuran tiap template. */
+/* Seri adat dan seri taman (docs/product/seri-adat.md, seri-taman.md): aset, demo, dan batas ukuran tiap template. */
 
 const DASAR = 'app/(publik)/u/_template';
 
@@ -19,7 +19,8 @@ function asetDipakai(kode: string): string[] {
   return [...new Set(teks.match(new RegExp(`/${kode}/[a-z0-9/-]+\\.(?:webp|woff2)`, 'g')) ?? [])];
 }
 
-for (const kode of KODE_ADAT) {
+const SEMUA = [...KODE_ADAT, ...KODE_TAMAN];
+for (const kode of SEMUA) {
   test(`${kode}: foto demo, kartu katalog, dan aset yang disebut di kode tersedia`, () => {
     const { tautan, acara, pratinjau } = propsDemoAdat(kode);
     const foto = [...['p1', 'p2', 'm1', 'm2', 'sampul'].map((s) => tautan.foto(s)), ...acara.galeri.map((_, i) => tautan.foto('galeri', i))];
@@ -41,7 +42,7 @@ for (const kode of KODE_ADAT) {
       assert.doesNotMatch(teks, /^import '[^']+\.css'/m, f);
       for (const [, modul] of teks.matchAll(/^import (?!type )[^;]*? from '(\.[^']+)'/gm)) {
         const tujuan = cari(f, modul);
-        const milikSeri = tujuan && ['adat', ...KODE_ADAT].includes(relative(DASAR, tujuan).split(sep)[0]);
+        const milikSeri = tujuan && ['adat', 'taman', ...SEMUA].includes(relative(DASAR, tujuan).split(sep)[0]);
         if (milikSeri && basename(tujuan) !== 'pulau.ts') assert.ok(!klien(tujuan), `${f} mengimpor ${modul} langsung`);
       }
     }

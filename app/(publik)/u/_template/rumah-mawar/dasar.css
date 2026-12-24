@@ -1,0 +1,45 @@
+/* Rumah Kaca Mawar: huruf, warna, dan pembuka. */
+@font-face { font-family: 'RM Elsie'; font-weight: 900; font-display: swap; src: url(/rumah-mawar/font/elsie-900.woff2) format('woff2'); }
+@font-face { font-family: 'RM Rosario'; font-weight: 400; font-display: swap; src: url(/rumah-mawar/font/rosario-400.woff2) format('woff2'); }
+@font-face { font-family: 'RM Rosario'; font-weight: 700; font-display: swap; src: url(/rumah-mawar/font/rosario-700.woff2) format('woff2'); }
+.rm-akar {
+  --anggur: #7c1d38; --merona: #f8ded8; --krem: #fff6ec; --sage: #dfe9d8; --daun: #3f5f43; --aprikot: #f3b183;
+  --tm-krem: var(--krem); --tm-malam: #47121f; --tm-inti: #ffc9b4; --tm-tinta: #2f4a33; --tm-batang: #6d8f5f;
+  --ar-kiri: 549 / 860; --ar-kanan: 492 / 860; --ar-atas: 760 / 751;
+  --ad-hias: 'RM Elsie', Georgia, serif; --ad-tebal: 900; --ad-huruf: 'RM Rosario', system-ui, sans-serif; --ad-latar: var(--krem); --ad-teks: #3b1f24;
+  --ad-warna-judul: var(--anggur); --ad-utama: var(--anggur); --ad-garis: #b06a78; --ad-sudut: 999px; --ad-isian: #fffdf9; --ad-isian-teks: #3b1f24; --ad-fokus: var(--anggur); --ad-galat: #a3141f;
+}
+.rm-akar :is(.ad-isian select, .ad-isian textarea, .ad-lihat) { border-radius: 18px; }
+
+/* Pintu kaca: tiap belahan ubin daun pintu, jadi tetap penuh di layar lebar. */
+.rm-pintu { perspective: 1500px; cursor: grab; }
+.rm-daun-pintu { position: absolute; top: 0; bottom: 0; left: 0; width: 50.2%; background: #cfdcc8 100% 0 / auto 100% repeat-x; transform-origin: 0 50%; box-shadow: inset -2px 0 0 #6f8069; }
+.rm-daun-pintu.rm-kanan { left: auto; right: 0; background-position: 0 0; transform-origin: 100% 50%; }
+.rm-daun-pintu:not(.rm-kanan) { transform: scaleX(1); }
+.rm-daun-pintu i { position: absolute; aspect-ratio: 1; translate: -50% -50%; }
+.rm-akar .rm-daun-pintu img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; scale: 0; transition: scale .75s cubic-bezier(.2,1.6,.35,1) .12s; }
+.rm-akar .rm-daun-pintu img:nth-child(1) { inset: -44% auto auto -40%; width: 86%; rotate: -58deg; transition-delay: 0s; }
+.rm-akar .rm-daun-pintu img:nth-child(2) { inset: auto -40% -40% auto; width: 86%; rotate: 118deg; transition-delay: .05s; }
+.rm-akar .rm-mekar img { scale: 1; }
+.rm-papan { position: absolute; left: 50%; top: calc(9svh + env(safe-area-inset-top)); width: min(82vw, 350px); padding: 26px 22px 24px; translate: -50% 0; border: 3px solid #b9975a; border-radius: 170px 170px 26px 26px; outline: 5px solid var(--krem); background: var(--krem); color: #3b1f24; }
+.rm-papan strong { color: var(--anggur); font-size: 36px; }
+.rm-papan .tm-panjang { font-size: 25px; }
+.rm-papan .ad-tombol { border-color: var(--anggur); color: var(--anggur); }
+.rm-air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rm-akar .rm-gembor { position: absolute; left: 0; top: 0; width: min(44vw, 26svh, 220px); height: auto; transform-origin: 62% 62%; filter: drop-shadow(0 8px 10px #3b1f2440); pointer-events: none; }
+
+.ad-main .rm-papan { animation: rm-angkat .5s cubic-bezier(.5,0,.9,.4) forwards; }
+@keyframes rm-angkat { to { opacity: 0; transform: translateY(-50px) scale(.9); } }
+.ad-main .rm-gembor { animation: tm-pudar .4s ease-out .1s forwards; }
+.ad-main .rm-daun-pintu { animation: rm-kiri 2s cubic-bezier(.6,0,.2,1) .95s forwards; }
+.ad-main .rm-kanan { animation-name: rm-kanan; }
+@keyframes rm-kiri { 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(-14%) rotateY(-96deg); } }
+@keyframes rm-kanan { 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(14%) rotateY(96deg); } }
+.rm-akar { --t-hadir: 1.9s; --t-nama: 3s; }
+.ad-main.rm-akar .tm-lapis { animation-delay: 1.1s; }
+.ad-main.rm-akar .tm-latar { animation-delay: .9s; }
+.ad-singkat.ad-main .rm-daun-pintu { animation-duration: 1s; animation-delay: .1s; }
+.rm-akar.ad-singkat { --t-hadir: .4s; --t-nama: .8s; }
+.ad-singkat.ad-main.rm-akar :is(.tm-lapis, .tm-latar) { animation-delay: .2s; }
+
+@media (max-height: 520px) and (orientation: landscape) { .rm-papan { left: 26%; top: 6svh; width: 330px; padding: 14px 20px; border-radius: 26px; } }

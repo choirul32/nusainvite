@@ -1,0 +1,472 @@
+[
+ {
+  "kode": "telaga-teratai",
+  "nama": "latar",
+  "subtype": "background",
+  "transparan": false,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), new palette. Tall portrait 9:16 background: a wide still lotus lake at dawn. The upper 45 percent is a pale peach and rose sky with soft bands of mist and far blue-green hills with a few willow silhouettes on the horizon. The lower 55 percent is calm jade-teal water seen from above at a low angle, mirroring the pink sky, with small distant lotus pads only near the horizon, open empty water in the middle and front. Low contrast, airy and calm in the middle, nothing in the foreground. No people, no animals, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "kiri",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette rose pink, pale peach, jade green, deep teal. Overflowing with huge pink lotus flowers in full bloom, pale peach lotuses, lotus buds and seed pods on tall stems, big round lotus leaves, reeds and small white water lilies; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-left corner, up and toward the right, highest at the left edge; the upper-right half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "kanan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-RIGHT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette rose pink, pale peach, jade green, deep teal. Overflowing with huge rose pink lotus flowers in full bloom, white lotuses with pink tips, buds, big curled lotus leaves, purple water iris and reeds; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-right corner, up and toward the left, highest at the right edge; the upper-left half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "atas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Weeping willow branches with thin pale green leaves mixed with long hanging clusters of pink wisteria in full bloom, entering from the TOP-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), reaching right along the top and hanging down the left side. The lower-right half of the square is completely empty. Crisp edges. No background, no animals, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "hampar",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A very wide horizontal flower bed seen strictly from the side, format 21:9, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading): a dense continuous row of rose pink and white lotus flowers, buds, seed pods, purple water iris and big lotus leaves, growing up from the bottom edge across the full width from the left edge to the right edge, uneven lively top outline, some tall stems rising above. The bottom is completely filled with blooms and leaves with no gaps. Only the space above the flowers is empty. No background, no soil, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "lepas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY EIGHT separate items, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), 4 columns and 2 rows with very wide empty gaps, nothing touching, each about the same size, all seen straight from the front: 1) one rose pink lotus fully open, side view, tall and round; 2) one white lotus with pink tips fully open, side view; 3) one closed pink lotus bud, side view, no stem; 4) one pink water lily seen from directly above; 5) one round green lotus leaf seen from directly above with radial veins and a small notch; 6) one purple water iris flower; 7) ONE single pink lotus petal, narrow base pointing down; 8) one small white water lily seen from directly above. Crisp cut-out edges, no white outline, no background, no shadow, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "koi",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY THREE separate koi fish seen strictly from directly ABOVE (top view), each body perfectly straight and horizontal, head pointing RIGHT, pectoral fins spread, flowing translucent tail on the left, stacked in 3 rows with very wide empty gaps: 1) white koi with red-orange patches; 2) golden orange koi; 3) white koi with black and red patches. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "lentera",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One floating lotus lantern, strict side view: a wide lotus flower made of translucent glowing pink paper petals sitting on a small round green leaf base, a warm golden candle light inside, the front petals form a wide smooth almost plain pale area. The bottom of the base is flat and level. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "jembatan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One long low arched wooden garden bridge, strict front view, very wide format 21:9, weathered pale wood with a simple railing, the railing densely wrapped with pink lotus, white jasmine and green vines, hanging blossoms below the arch, both ends reach the left and right image edges. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "wanita",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQRQ9PG6G6PZYYZGE54320_f73251bd-0cc4-428f-8231-224ba74bdfc0_cfdd6eb0-873d-41f3-9185-924290a2177f.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian woman as in the reference photo (identical face, same skin tone, same gentle smile), dressed as a garden bride: a pale jade green long-sleeved lace kebaya with a high modest neckline and pearl beading, a rose pink and gold songket skirt, hair in a low bun decorated with one large fresh pink lotus and jasmine strands, small gold earrings, holding three long-stemmed pink lotus flowers in front. Framed from the top of the head down to mid-thigh, body turned slightly to the right, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "telaga-teratai",
+  "nama": "pria",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQEQQCA5GW4GQ6Q96EFH8X_0bf85976-a94b-4b4d-8884-495bbc3d0a7f_9d633529-6680-43c8-8521-794e2f2ad020.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian man as in the reference photo (identical face, same skin tone, same warm smile), dressed as a garden groom: an ivory closed-collar beskap jacket with fine jade green embroidery, a jade and gold batik cloth around the waist, a small pink lotus bud pinned on the chest. Short neat black hair, no hat. Framed from the top of the hair down to mid-thigh, body turned slightly to the left, hands clasped in front, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "latar",
+  "subtype": "background",
+  "transparan": false,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), new palette. Tall portrait 9:16 background: rolling hills covered with endless soft fields of small sunflowers under a big open sky. The upper 60 percent is a clear warm sky, pale butter yellow at the horizon rising to soft powder blue at the top with a few thin peach clouds, no sun visible. Gentle layered green and golden hills in the middle with a few small trees, soft yellow field below. Low contrast, airy and calm in the middle, nothing in the foreground. No people, no animals, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "kiri",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette golden yellow, warm orange, cornflower blue, cream, fresh leaf green. Overflowing with giant sunflowers with dark brown hearts on tall leafy stems, white daisies, orange cosmos, blue cornflowers and wild grasses; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-left corner, up and toward the right, highest at the left edge; the upper-right half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "kanan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-RIGHT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette golden yellow, warm orange, cornflower blue, cream, fresh leaf green. Overflowing with giant sunflowers with dark brown hearts, golden rudbeckia, orange and pink cosmos, blue cornflowers, white chamomile and wheat ears; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-right corner, up and toward the left, highest at the right edge; the upper-left half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "atas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A leafy tree branch covered with bright yellow trumpet flowers (tabebuia) in full bloom, dense golden clusters, entering from the TOP-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), reaching right along the top and hanging down the left side. The lower-right half of the square is completely empty. Crisp edges. No background, no animals, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "hampar",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A very wide horizontal flower bed seen strictly from the side, format 21:9, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading): a dense continuous row of sunflowers of different sizes, orange cosmos, white daisies, blue cornflowers, rudbeckia and grasses, growing up from the bottom edge across the full width from the left edge to the right edge, uneven lively top outline, some tall stems rising above. The bottom is completely filled with blooms and leaves with no gaps. Only the space above the flowers is empty. No background, no soil, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "lepas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY EIGHT separate items, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), 4 columns and 2 rows with very wide empty gaps, nothing touching, each about the same size, all seen straight from the front: 1) one big sunflower head, perfectly round, brown heart with a visible spiral of seeds; 2) one orange cosmos; 3) one white daisy with a yellow heart; 4) one blue cornflower; 5) one pink cosmos; 6) one golden rudbeckia with a dark cone; 7) ONE single yellow sunflower petal, narrow base pointing down; 8) one heart-shaped green sunflower leaf. Crisp cut-out edges, no white outline, no background, no shadow, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "batang",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One single tall sunflower STEM without any flower: a straight thick hairy green stem with six big heart-shaped leaves, three on each side, strictly vertical, very tall narrow format 1:3, the top end is bare and cut flat, the bottom end reaches the bottom edge. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "kupu",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY FOUR separate butterflies seen strictly from directly above with fully open symmetrical wings, heads pointing up, 2 columns and 2 rows with very wide empty gaps: 1) golden yellow swallowtail; 2) powder blue butterfly; 3) orange monarch; 4) white butterfly with soft grey veins. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "papan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One rustic wooden field sign, strict front view: one wide smooth pale empty plank with rounded ends, nailed on a single wooden post below it, small sunflowers, daisies and ivy climbing at the post and around the two lower corners of the plank. The plank surface is completely blank, no letters. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "dandelion",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY TWO separate things with a very wide empty gap: 1) LEFT: one big fluffy white dandelion seed head, a perfect airy sphere on a short thin stem; 2) RIGHT: ONE single dandelion seed with its white feathery parachute on top and a thin brown seed at the bottom, vertical, drawn large. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "wanita",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQRQ9PG6G6PZYYZGE54320_f73251bd-0cc4-428f-8231-224ba74bdfc0_cfdd6eb0-873d-41f3-9185-924290a2177f.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian woman as in the reference photo (identical face, same skin tone, same gentle smile), dressed as a garden bride wearing an elegant ivory hijab that covers hair, neck and chest, with a crown of fresh sunflowers, daisies and cornflowers over the hijab, an ivory long-sleeved lace gown with golden floral embroidery, holding a bouquet of sunflowers and white daisies in front. Framed from the top of the head down to mid-thigh, body turned slightly to the right, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "ladang-matahari",
+  "nama": "pria",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQEQQCA5GW4GQ6Q96EFH8X_0bf85976-a94b-4b4d-8884-495bbc3d0a7f_9d633529-6680-43c8-8521-794e2f2ad020.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian man as in the reference photo (identical face, same skin tone, same warm smile), dressed as a garden groom: a powder blue linen suit with a cream waistcoat, white shirt, mustard yellow tie, a boutonniere of one small sunflower and a cornflower. Short neat black hair, no hat. Framed from the top of the hair down to mid-thigh, body turned slightly to the left, hands clasped in front, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "latar",
+  "subtype": "background",
+  "transparan": false,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), new palette. Tall portrait 9:16 background: a lush tropical rainforest clearing with a tall slender white waterfall exactly in the horizontal centre, falling from a mossy cliff at the top into a small misty pool in the lower third. Soft sun rays from the upper left, layers of blue-green trees, ferns and hanging vines on both sides fading into mist. Low contrast, airy and calm in the middle, nothing in the foreground. No people, no animals, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "kiri",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette violet, magenta, white, lime green, deep emerald. Overflowing with cascading sprays of violet and magenta moth orchids, white orchids with yellow hearts, purple vanda orchids, big ferns and glossy monstera leaves; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-left corner, up and toward the right, highest at the left edge; the upper-right half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "kanan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-RIGHT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette violet, magenta, white, lime green, deep emerald. Overflowing with cascading sprays of white moth orchids, magenta cattleya orchids, spotted lime green cymbidium orchids, red anthurium, ferns and glossy tropical leaves; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-right corner, up and toward the left, highest at the right edge; the upper-left half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "atas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A thick mossy rainforest branch with ferns, hanging vines and long cascading sprays of white and violet moth orchids in full bloom, entering from the TOP-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), reaching right along the top and hanging down the left side. The lower-right half of the square is completely empty. Crisp edges. No background, no animals, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "hampar",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A very wide horizontal flower bed seen strictly from the side, format 21:9, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading): a dense continuous row of violet, magenta and white orchids of many kinds, red anthurium, ferns and glossy tropical leaves, growing up from the bottom edge across the full width from the left edge to the right edge, uneven lively top outline, some tall stems rising above. The bottom is completely filled with blooms and leaves with no gaps. Only the space above the flowers is empty. No background, no soil, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "lepas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY EIGHT separate items, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), 4 columns and 2 rows with very wide empty gaps, nothing touching, each about the same size, all seen straight from the front: 1) one white moth orchid with a yellow and pink heart; 2) one magenta moth orchid; 3) one violet vanda orchid with fine veins; 4) one lime green cymbidium orchid with a red-spotted lip; 5) one big ruffled pink cattleya orchid; 6) one closed green-violet orchid bud; 7) ONE single magenta orchid petal, narrow base pointing down; 8) one small curled young fern frond. Crisp cut-out edges, no white outline, no background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "tirai-a",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A tall curtain of huge overlapping tropical leaves growing in from the LEFT edge toward the right: monstera, banana leaves, philodendron and ferns in deep emerald, with a few magenta orchids between them. Portrait format about 2:3; it fills the full height and is completely dense on the left side with no gaps, leaf tips form an irregular edge on the right. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "tirai-b",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A tall curtain of huge overlapping tropical leaves growing in from the LEFT edge toward the right: fan palms, taro leaves and long ferns in blue-green and lime, with a few white and violet orchids between them. Portrait format about 2:3; it fills the full height and is completely dense on the left side with no gaps, leaf tips form an irregular edge on the right. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "kupu",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY FOUR separate butterflies seen strictly from directly above with fully open symmetrical wings, heads pointing up, 2 columns and 2 rows with very wide empty gaps: 1) black birdwing butterfly with bright emerald green bands; 2) shining blue morpho; 3) magenta and black butterfly; 4) white and lime butterfly. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "madu",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY TWO separate pictures of the same small Indonesian crimson sunbird with a long thin curved beak, red throat, violet cap and olive wings, both hovering in side view facing right, body at the same angle and size, one row with a very wide empty gap: 1) wings raised high; 2) wings swept down. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "papan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One small oval wooden name board, strict front view: a smooth pale empty wood slice with a thin bark rim, hanging from two thin green vines that go straight up to the top of the image, small violet and white orchids and fern leaves at both sides. The wood surface is completely blank, no letters. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "wanita",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQRQ9PG6G6PZYYZGE54320_f73251bd-0cc4-428f-8231-224ba74bdfc0_cfdd6eb0-873d-41f3-9185-924290a2177f.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian woman as in the reference photo (identical face, same skin tone, same gentle smile), dressed as a garden bride: a deep violet long-sleeved lace kebaya with a high modest neckline and silver embroidery, a magenta and silver songket skirt, hair in a low bun decorated with a cascade of fresh white and violet orchids, silver earrings, holding a cascading bouquet of white and magenta orchids in front. Framed from the top of the head down to mid-thigh, body turned slightly to the right, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "rimba-anggrek",
+  "nama": "pria",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQEQQCA5GW4GQ6Q96EFH8X_0bf85976-a94b-4b4d-8884-495bbc3d0a7f_9d633529-6680-43c8-8521-794e2f2ad020.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian man as in the reference photo (identical face, same skin tone, same warm smile), dressed as a garden groom: a deep emerald green velvet suit jacket, black trousers, white shirt, black bow tie, a boutonniere of one white orchid. Short neat black hair, no hat. Framed from the top of the hair down to mid-thigh, body turned slightly to the left, hands clasped in front, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "latar",
+  "subtype": "background",
+  "transparan": false,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), new palette. Tall portrait 9:16 background: a quiet garden at night under a big full moon. The large glowing pale moon stands in the upper middle in a midnight indigo sky with many tiny stars and thin silver clouds. Below it dark blue silhouettes of cypress trees, a low garden wall and a round stone pavilion far away, thin silver mist over a dark lawn with a pale path in the lower third. Low contrast, airy and calm in the middle, nothing in the foreground. No people, no animals, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "kiri",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette white, silver blue, midnight indigo, soft violet, touches of warm gold light. Overflowing with huge glowing white night-blooming cereus flowers (Epiphyllum oxypetalum, many long slender white petals with golden stamens), white moonflowers, blue hydrangea heads, jasmine sprays and dark blue-green leaves, softly lit by moonlight; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-left corner, up and toward the right, highest at the left edge; the upper-right half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "kanan",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Foreground flower cluster for the BOTTOM-RIGHT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), palette white, silver blue, midnight indigo, soft violet, touches of warm gold light. Overflowing with huge glowing white night-blooming cereus flowers (Epiphyllum oxypetalum, many long slender white petals with golden stamens), violet-blue wisteria spires, white lilies, silver-blue roses and dark blue-green leaves, softly lit by moonlight; at least twelve large blooms, lush and abundant. Everything grows out of the bottom-right corner, up and toward the left, highest at the right edge; the upper-left half of the square is completely empty. Crisp edges. No background, no vase, no animals, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "atas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Long flat green stems of night-blooming cereus with hanging buds and huge open white flowers (many long slender petals), mixed with trailing white jasmine and blue-violet wisteria, moonlit, entering from the TOP-LEFT corner of a picture, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), reaching right along the top and hanging down the left side. The lower-right half of the square is completely empty. Crisp edges. No background, no animals, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "hampar",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "A very wide horizontal flower bed seen strictly from the side, format 21:9, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading): a dense continuous row of white night-blooming cereus flowers, white lilies, blue hydrangeas, silver-blue roses, violet lavender spires and dark blue-green leaves in moonlight, growing up from the bottom edge across the full width from the left edge to the right edge, uneven lively top outline, some tall stems rising above. The bottom is completely filled with blooms and leaves with no gaps. Only the space above the flowers is empty. No background, no soil, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "lepas",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY EIGHT separate items, same painting technique as the reference (very fine ink outlines, soft dark-to-light shading), 4 columns and 2 rows with very wide empty gaps, nothing touching, each about the same size, all seen straight from the front: 1) one huge fully open white night-blooming cereus flower (Epiphyllum oxypetalum) seen straight from the front, two rings of long slender petals, golden stamens; 2) one closed cereus bud, white with rosy green outer sepals, pointing up; 3) one white moonflower seen from the front; 4) one blue hydrangea head; 5) one silver-blue rose; 6) one small five-petalled white jasmine; 7) ONE single long slender white petal, narrow base pointing down; 8) one violet wisteria floret. Crisp cut-out edges, no white outline, no background, no shadow, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "mekar",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY THREE separate stages of the same white night-blooming cereus flower (Epiphyllum oxypetalum) seen from the side, growing upward from the same point at the bottom, 3 columns with very wide empty gaps, same scale: 1) tightly closed slender bud; 2) half open like a tall cup; 3) fully open and wide with long slender white petals, thin rosy outer sepals and golden stamens. Luminous white on transparent. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "lampion",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "One round paper garden lantern hanging from a thin cord that goes straight up to the top of the image, strict front view: warm softly glowing cream paper with thin bamboo ribs and a large plain empty round front, dark indigo wooden rings at top and bottom, a small garland of white jasmine and blue flowers around the lower ring, a short tassel. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "ngengat",
+  "subtype": "object",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJYNZ1S4GDWDZF19XFZHQVX_8c179f49-a2ab-464b-ab8f-588e497d0eac_714ee1d7-e0ed-422c-88d7-a7377802cbf5.webp"
+  ],
+  "prompt": "Sheet of EXACTLY TWO separate luna moths seen strictly from directly above with fully open symmetrical wings and long tails, heads pointing up, 2 columns with a very wide empty gap: 1) pale silver-green moth; 2) pale lavender-blue moth. Same painting technique as the reference (very fine ink outlines, soft dark-to-light shading). Whole object in frame. No background, no shadow, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "wanita",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQRQ9PG6G6PZYYZGE54320_f73251bd-0cc4-428f-8231-224ba74bdfc0_cfdd6eb0-873d-41f3-9185-924290a2177f.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian woman as in the reference photo (identical face, same skin tone, same gentle smile), dressed as an evening garden bride: a midnight blue long-sleeved gown with a high modest neckline and silver star-like floral embroidery, a long sheer silver veil, hair in a low bun with a crown of white jasmine and one large white night-blooming cereus flower, small diamond earrings, holding a bouquet of white and silver-blue flowers in front. Framed from the top of the head down to mid-thigh, body turned slightly to the right, soft even light. Isolated, no background, no text."
+ },
+ {
+  "kode": "taman-wijayakusuma",
+  "nama": "pria",
+  "subtype": "character",
+  "transparan": true,
+  "ref": [
+   "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MAJQEQQCA5GW4GQ6Q96EFH8X_0bf85976-a94b-4b4d-8884-495bbc3d0a7f_9d633529-6680-43c8-8521-794e2f2ad020.webp"
+  ],
+  "prompt": "Photorealistic studio cut-out photograph. The same young Indonesian man as in the reference photo (identical face, same skin tone, same warm smile), dressed as an evening garden groom: an elegant midnight navy tuxedo with satin lapels, white shirt, silver bow tie, a boutonniere of white jasmine and a small blue flower. Short neat black hair, no hat. Framed from the top of the hair down to mid-thigh, body turned slightly to the left, hands clasped in front, soft even light. Isolated, no background, no text."
+ }
+]

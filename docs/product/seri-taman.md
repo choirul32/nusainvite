@@ -25,9 +25,9 @@ bersama tetap `adat/` (pembuka, RSVP, ucapan, kado, hitung mundur); tambahan khu
 
 ## Task
 
-- [ ] G1 gambar 5 taman (±55) dan olah aset
-- [ ] G2 kode bersama `taman/` (hamparan hidup, ketuk tumbuh, kebun tamu)
-- [ ] G3 `rumah-mawar` (migrasi 0044)
+- [x] G1 gambar 5 taman (±55) dan olah aset
+- [x] G2 kode bersama `taman/` (hamparan hidup, ketuk tumbuh, kebun tamu)
+- [x] G3 `rumah-mawar` (migrasi 0044)
 - [ ] G4 `telaga-teratai` (migrasi 0045)
 - [ ] G5 `ladang-matahari` (migrasi 0046)
 - [ ] G6 `rimba-anggrek` (migrasi 0047)

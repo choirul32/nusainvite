@@ -27,5 +27,6 @@ import './taman-jepun.tsx';
 import './suntiang.tsx';
 import './palang-pintu.tsx';
 import './layar-pinisi.tsx';
+import './rumah-mawar.tsx';
 
 export {};

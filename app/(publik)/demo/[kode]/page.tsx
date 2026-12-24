@@ -9,7 +9,7 @@ import { propsDemoGaleri } from '@/app/(publik)/u/_template/galeri-seni/demo';
 import { propsDemoMajalah } from '@/app/(publik)/u/_template/sampul-majalah/demo';
 import { propsDemoPoster } from '@/app/(publik)/u/_template/poster-tur/demo';
 import { propsDemoPepadun } from '@/app/(publik)/u/_template/lampung/demo';
-import { KODE_ADAT, propsDemoAdat } from '@/app/(publik)/u/_template/adat/demo';
+import { KODE_ADAT, KODE_TAMAN, propsDemoAdat } from '@/app/(publik)/u/_template/adat/demo';
 import '@/app/(publik)/u/_template/daftar';
 
 /* Demo publik template React dengan data contoh (tanpa DB), untuk tombol "Lihat template"
@@ -19,7 +19,7 @@ import '@/app/(publik)/u/_template/daftar';
    template sudah punya tampilan cadangan yang rapi bila foto belum diunggah. Tanpa tamu,
    form RSVP/ucapan otomatis terkunci, jadi demo tidak bisa mengirim apa pun.
 
-   Boarding Pass, Bunga, Prosesi Jawa, Cat Air, Taman Sari, Poster Tur, Galeri Seni, Sampul Majalah, Lampung Pepadun, Diorama Kertas, dan seri adat (KODE_ADAT) memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
+   Boarding Pass, Bunga, Prosesi Jawa, Cat Air, Taman Sari, Poster Tur, Galeri Seni, Sampul Majalah, Lampung Pepadun, Diorama Kertas, seri adat (KODE_ADAT), dan seri taman (KODE_TAMAN) memakai data demo sendiri: foto, dan tamu contoh dalam mode pratinjau supaya
    hasil RSVP (cap, pita buket, dawet) bisa dicoba tanpa mengirim data. */
 
 const PAKAI_TAMU = new Set(['boarding-pass', 'bunga', 'jawa', 'cat-air', 'taman-sari']);
@@ -56,7 +56,7 @@ export default async function HalamanDemo({ params, searchParams }: Params) {
   if (t.kode === 'poster-tur') return <t.Komponen {...pakaiNama(propsDemoPoster(), nama)} />;
   if (t.kode === 'sampul-majalah') return <t.Komponen {...pakaiNama(propsDemoMajalah(), nama)} />;
   if (t.kode === 'lampung-pepadun') return <t.Komponen {...pakaiNama(propsDemoPepadun(), nama)} />;
-  if ((KODE_ADAT as readonly string[]).includes(t.kode)) return <t.Komponen {...pakaiNama(propsDemoAdat(t.kode), nama)} />;
+  if (([...KODE_ADAT, ...KODE_TAMAN] as string[]).includes(t.kode)) return <t.Komponen {...pakaiNama(propsDemoAdat(t.kode), nama)} />;
   if (t.kode === 'diorama-kertas') return <t.Komponen {...pakaiNama(propsDemoDiorama(), nama)} />;
   if (t.kode === 'galeri-seni') return <t.Komponen {...pakaiNama(propsDemoGaleri(), nama)} />;
   if (PAKAI_TAMU.has(t.kode) || (nama && TERIMA_NAMA.has(t.kode))) return <t.Komponen {...pakaiNama(propsDemoBoarding(), nama)} />;

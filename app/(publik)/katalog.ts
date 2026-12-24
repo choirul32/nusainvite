@@ -77,6 +77,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Tarik tali layarnya', 'Laut bunga saat senja', 'Panji bernama tamu'],
   },
   {
+    kode: 'rumah-mawar',
+    nama: 'Rumah Kaca Mawar',
+    deskripsi: 'Tamu menyiram pintu rumah kaca sampai mawar merambat dan mekar, lalu pintunya terbuka ke taman tempat kalian berdiri.',
+    gambar: '/preview/rumah-mawar.png',
+    demo: '/demo/rumah-mawar',
+    orientasi: 'Portrait',
+    ciri: ['Siram sampai mekar', 'Foto di balik kaca berembun', 'Mawar bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
