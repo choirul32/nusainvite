@@ -1,0 +1,76 @@
+/* Gerak pembuka Palang Pintu. Keyframe hanya menulis keadaan sebelumnya; keadaan akhir ada di dasar.css.
+   --t-dor dan jarak 95 ms sama dengan DOR dan JARAK di pintu.tsx. */
+.pp-akar { --t-dor: 800ms; --t-pintu: 2150ms; --t-bunga: 3500ms; }
+.ad-diam .pp-adegan > *, .ad-diam .pp-papan { visibility: hidden; }
+
+.ad-diam .pp-balon { animation: pp-letup .5s cubic-bezier(.2,1.5,.4,1) .35s backwards; }
+@keyframes pp-letup { from { opacity: 0; transform: scale(.3) rotate(-8deg); } }
+.ad-diam .pp-balon span { animation: pp-baris .45s ease-out calc(.8s + var(--i) * .42s) backwards; }
+@keyframes pp-baris { from { opacity: 0; transform: translateX(-14px); } }
+.ad-diam .pp-pilihan > * { animation: pp-naik .55s cubic-bezier(.2,1.3,.4,1) 2.4s backwards; }
+.ad-diam .pp-pilihan > :last-child { animation-delay: 2.55s; }
+@keyframes pp-naik { from { opacity: 0; transform: translateY(60px); } }
+.ad-diam .pp-jaga { animation: pp-siaga 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes pp-siaga { 50% { transform: scaleY(1.012) rotate(.6deg); } }
+.ad-diam .pp-renceng { animation: pp-juntai 2.8s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes pp-juntai { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+/* Jawara luluh, mempersilakan, lalu menepi. */
+.ad-main .pp-jaga { visibility: hidden; }
+.pp-akar.ad-main .pp-jawara .pp-silakan { visibility: visible; transform-origin: 50% 100%; animation: pp-lonjak .6s cubic-bezier(.2,1.5,.4,1); }
+@keyframes pp-lonjak { 0% { transform: scale(1.06, .9); } 45% { transform: translateY(-7%) scale(.97, 1.05); } }
+.ad-main .pp-jawara { animation: pp-menepi .85s cubic-bezier(.6,0,.8,.5) calc(var(--t-pintu) - 150ms) forwards; }
+@keyframes pp-menepi { to { transform: translateX(-96vw) rotate(-7deg); } }
+.ad-main .pp-balon { animation: pp-letup .45s cubic-bezier(.2,1.6,.4,1), pp-hilang .3s ease-in 1.9s forwards; }
+.ad-main .pp-pilihan { animation: pp-hilang .35s ease-in .15s forwards; }
+.ad-main .pp-kepada { animation: pp-angkat .5s ease-in var(--t-pintu) forwards; }
+@keyframes pp-hilang { to { opacity: 0; } }
+@keyframes pp-angkat { to { transform: translateY(-160%); } }
+
+.ad-main .pp-renceng b { animation: pp-lenyap .01s linear calc(var(--t-dor) + var(--n) * 95ms + 60ms) forwards; }
+@keyframes pp-lenyap { to { visibility: hidden; } }
+.ad-main .pp-renceng i::after { animation: pp-kilat .38s ease-out calc(var(--t-dor) + var(--n) * 95ms) both; }
+@keyframes pp-kilat { 0% { opacity: 0; transform: scale(.2) rotate(0); } 30% { opacity: 1; transform: scale(1.12) rotate(24deg); } 100% { opacity: 0; transform: scale(1.5) rotate(50deg); } }
+.ad-main .pp-renceng { animation: pp-hilang .3s linear calc(var(--t-dor) + 1500ms) forwards; }
+.ad-main .pp-fasad { animation: pp-guncang .22s linear calc(var(--t-dor) + 60ms) 6 alternate, pp-masuk 1.35s cubic-bezier(.6,0,.35,1) calc(var(--t-pintu) + 380ms) forwards; }
+@keyframes pp-guncang { from { transform: translate(-2px, 1px); } to { transform: translate(2px, -2px); } }
+@keyframes pp-masuk { 72% { opacity: 1; } to { opacity: 0; transform: scale(3.3); } }
+.ad-main .pp-ambang i { animation: pp-buka 1.15s cubic-bezier(.5,0,.3,1) var(--t-pintu) forwards; }
+@keyframes pp-buka { to { transform: rotateY(var(--buka, -104deg)); } }
+
+/* Panggung menyusul begitu pintu terbuka. */
+.ad-main .pp-manggar i { animation: pp-mekar 1.2s cubic-bezier(.2,1.25,.35,1) calc(2.75s + var(--n) * 45ms) backwards; }
+@keyframes pp-mekar { from { transform: rotate(0) scaleY(.1); } }
+.ad-main .pp-ondel { animation: pp-datang 1.3s cubic-bezier(.2,1,.3,1) 2.95s backwards; --dari: -86vw; }
+.ad-main .pp-ondel-2 { --dari: 86vw; }
+@keyframes pp-datang { from { transform: translateX(var(--dari)); } }
+.ad-main :is(.pp-mempelai img, .pp-bundar) { animation: pp-hadir .95s cubic-bezier(.2,1.25,.35,1) 3.3s backwards; }
+.ad-main .pp-mempelai img:first-child { animation-delay: 3.45s; }
+@keyframes pp-hadir { from { opacity: 0; transform: translateY(60%) scale(.8); } 35% { opacity: 1; } }
+.ad-main .pp-papan { animation: pp-papan .8s cubic-bezier(.2,1.2,.35,1) 3.6s backwards; }
+@keyframes pp-papan { from { transform: translateY(calc(100% + 8px)); } }
+.ad-main .pp-papan h1 > span { animation: pp-cap .5s cubic-bezier(.2,1.6,.4,1) 4.1s backwards; }
+.ad-main .pp-papan h1 > .pp-dan { animation-delay: 4.3s; }
+.ad-main .pp-papan h1 > .pp-dan ~ span { animation-delay: 4.5s; }
+.ad-main .pp-papan p { animation: pp-cap .45s cubic-bezier(.2,1.6,.4,1) 4.8s backwards; }
+@keyframes pp-cap { from { opacity: 0; transform: scale(2.1) rotate(-9deg); } 55% { opacity: 1; } }
+
+.ad-singkat { --t-dor: 0ms; --t-pintu: 100ms; --t-bunga: 500ms; }
+.ad-singkat.ad-main .pp-renceng, .ad-singkat.ad-main .pp-balon { animation: pp-hilang .2s linear forwards; }
+.ad-singkat.ad-main .pp-fasad { animation: pp-masuk .9s cubic-bezier(.6,0,.35,1) .35s forwards; }
+.ad-singkat.ad-main :is(.pp-manggar i, .pp-ondel, .pp-mempelai img, .pp-mempelai img:first-child, .pp-bundar, .pp-papan) { animation-duration: .8s; animation-delay: .5s; }
+.ad-singkat.ad-main .pp-papan :is(h1 > span, h1 > .pp-dan, h1 > .pp-dan ~ span, p) { animation-duration: .4s; animation-delay: 1.1s; }
+
+/* Hidup terus */
+.pp-sinar, .pp-sinar-kecil { animation: pp-putar 90s linear infinite paused; }
+.ad-diam .pp-sinar, .ad-hidup :is(.pp-sinar, .pp-sinar-kecil, .pp-roset) { animation-play-state: running; }
+@keyframes pp-putar { to { transform: rotate(360deg); } }
+.pp-manggar img { animation: pp-goyang 1.9s ease-in-out var(--fase) infinite alternate paused; }
+@keyframes pp-goyang { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+/* Tari ondel-ondel: badan berayun dari kaki, sedikit melompat di tiap ayunan. */
+.pp-ondel img { animation: pp-tari 1.5s ease-in-out infinite alternate paused; }
+.pp-ondel-2 img { animation-delay: -.75s; }
+@keyframes pp-tari { 0% { transform: rotate(-5deg); } 50% { transform: translateY(-2.2%) rotate(0); } 100% { transform: rotate(5deg); } }
+.ad-hidup :is(.pp-manggar, .pp-ondel) img { animation-play-state: running; }
+.ad-selesai .pp-gulir { animation: pp-turun 1.6s ease-in-out infinite; }
+@keyframes pp-turun { 50% { transform: translateY(5px); } }

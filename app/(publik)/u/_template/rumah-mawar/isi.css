@@ -1,0 +1,73 @@
+/* Isi Rumah Kaca Mawar. */
+.rm-akar .ad-b-kutipan { --w: linear-gradient(#47121f, #7c1d38 40%, #a84258); --wt: #47121f; color: var(--krem); }
+.rm-akar .ad-b-mempelai { --w: linear-gradient(var(--krem), var(--merona)); --wt: var(--krem); }
+.rm-akar .ad-b-hitung { --w: var(--sage); --ad-warna-judul: var(--daun); overflow-x: clip; }
+.rm-akar .ad-b-acara { --w: linear-gradient(#f9d8cf, #fbe9df); --wt: #f9d8cf; }
+.rm-akar .ad-b-kisah { --w: var(--krem); }
+.rm-akar .ad-b-galeri { --w: linear-gradient(#4c6d50, #2f4a35); --wt: #4c6d50; --ad-warna-judul: var(--krem); --tm-inti: #ffd9b8; color: var(--krem); }
+.rm-akar .ad-b-rsvp { --w: var(--krem); }
+.rm-akar .ad-b-ucapan { --w: linear-gradient(#f4cfc9, #f8ded8); --wt: #f4cfc9; }
+.rm-akar .ad-b-kebun { --w: linear-gradient(#cfe3ea, #fdeee2 62%); --wt: #cfe3ea; }
+.rm-akar .ad-b-kado { --w: var(--sage); --ad-warna-judul: var(--daun); }
+.rm-akar .ad-b-penutup { --w: linear-gradient(#a84258, #7c1d38 44%, #47121f); --wt: #a84258; --ad-warna-judul: var(--krem); color: var(--krem); }
+.rm-akar .ad-kaki { background: #2c0a13; color: #f2cfcf; }
+.rm-akar .tm-tahun { color: #b4536a; }
+.rm-akar .ad-kutipan p { font-size: 22px; font-weight: 700; }
+.tm-ket { min-height: 1.6em; margin: 16px 0 18px; text-align: center; }
+.rm-akar :is(.ad-b-galeri, .ad-b-acara) .ad-baris { justify-content: center; }
+.tm-tiba { margin-bottom: 26px; text-align: center; font-size: 19px; }
+.rm-akar .tm-lagi { margin-bottom: 26px; }
+
+/* Jam enam puluh kelopak */
+.rm-jam { position: relative; width: min(88vw, 370px); margin: 0 auto 8px; aspect-ratio: 1; }
+.rm-kelopak i { position: absolute; left: 50%; top: 50%; width: 17%; height: 17%; margin: -8.5%; rotate: calc(var(--n) * 6deg); transform: translateY(calc(-150% - var(--ring) * 42%)); }
+.rm-akar .rm-kelopak img { width: 100%; height: 100%; object-fit: contain; rotate: 180deg; transition: opacity .5s; }
+.rm-akar .rm-habis img { opacity: .26; }
+.rm-akar .rm-gugur img { opacity: .26; animation: rm-gugur 1s cubic-bezier(.4,.1,.7,1); }
+@keyframes rm-gugur { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 40% -170%; rotate: 20deg; } }
+.rm-jam > p { position: absolute; inset: 31%; display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--krem); color: var(--anggur); line-height: 1; }
+.rm-jam b { font: 900 min(62px, 15vw)/1 var(--ad-hias); }
+.rm-jam span { font-size: 18px; font-weight: 700; }
+.rm-kosong b { opacity: 0; }
+.rm-kuncup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 360px; margin: 0 auto; }
+.rm-kuncup li { display: grid; justify-items: center; }
+.rm-akar .rm-kuncup img { height: 50px; width: auto; }
+.rm-kuncup b { color: var(--daun); font: 900 36px/1.1 var(--ad-hias); font-variant-numeric: tabular-nums; }
+.rm-ket { margin-top: 18px; text-align: center; }
+
+/* Acara: jendela lengkung bermahkota mawar */
+.rm-lengkung { display: grid; gap: 74px; margin: 60px 0 38px; }
+.rm-lengkung li { position: relative; width: min(100%, 340px); margin: 0 auto; padding: 116px 26px 34px; border: 3px solid #b9975a; border-radius: 170px 170px 14px 14px; outline: 6px solid #fff; background: linear-gradient(#e7efe2, #fffdf8 60%); text-align: center; }
+.rm-lengkung li > i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent calc(50% - 1px), #b9975a55 0 calc(50% + 1px), transparent 0) 0 0 / 100% 96px no-repeat, linear-gradient(transparent 94px, #b9975a55 0 96px, transparent 0); }
+.rm-akar .rm-lengkung .ad-sesi { position: relative; }
+.rm-lengkung :is(h3, .ad-jam) { color: var(--anggur); }
+.rm-pucuk { left: -8%; top: 22px; width: 116%; height: 100px; }
+.ad-selesai .rm-lengkung li:not(.ad-tampak) .ad-rumpun img { scale: 0; animation: none; }
+
+/* Galeri: kaca berembun */
+.rm-jendela { position: relative; width: min(100%, 400px); margin: 0 auto; aspect-ratio: 4 / 5; border: 9px solid var(--krem); border-radius: 200px 200px 12px 12px; outline: 3px solid #b9975a; overflow: hidden; background: #dfe9e0; }
+.rm-akar .rm-jendela img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s cubic-bezier(.2,.8,.2,1); }
+.rm-akar .rm-jernih img { scale: 1.04; }
+.rm-embun { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; transition: opacity .8s; }
+.rm-jernih .rm-embun { opacity: 0; pointer-events: none; }
+.rm-kisi { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - 3px), var(--krem) 0 calc(50% + 3px), transparent 0), linear-gradient(transparent calc(38% - 3px), var(--krem) 0 calc(38% + 3px), transparent 0), linear-gradient(transparent calc(72% - 3px), var(--krem) 0 calc(72% + 3px), transparent 0); transition: opacity .7s; }
+.rm-jernih .rm-kisi { opacity: 0; }
+
+/* RSVP: pot bernama */
+.rm-pot { position: relative; height: 400px; margin-bottom: 26px; }
+.rm-akar .rm-pot > img { position: absolute; left: 50%; bottom: 0; width: 200px; translate: -50% 0; }
+.rm-akar .rm-pot > .rm-semak { bottom: 150px; width: 182px; transform-origin: 50% 100%; scale: .02; opacity: 0; transition: scale 1.8s cubic-bezier(.25,1.35,.35,1), opacity .2s; }
+.rm-akar .rm-tumbuh > .rm-semak { scale: 1; opacity: 1; }
+.rm-pot p { position: absolute; left: 50%; bottom: 47px; display: grid; place-items: center; width: 112px; height: 62px; translate: -50% 0; color: var(--anggur); font: 900 min(24px, calc(178px / var(--huruf)))/1.05 var(--ad-hias); text-align: center; overflow-wrap: anywhere; }
+
+/* Ucapan: buket */
+.rm-buket { position: relative; width: min(100%, 360px); margin: 0 auto 10px; aspect-ratio: 360 / 420; }
+.rm-buket svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rm-buket li { position: absolute; width: 27%; translate: -50% -50%; }
+.rm-akar .rm-buket button { display: block; width: 100%; padding: 0; border: 0; background: none; transition: transform .5s cubic-bezier(.2,1.5,.4,1); }
+.rm-akar .rm-buket button[aria-pressed=true] { transform: translateY(-14px) scale(1.32); }
+.rm-akar .rm-buket li img { width: 100%; }
+.rm-akar .rm-buket-daun { position: absolute; width: 26%; translate: -50% -50%; }
+.ad-selesai .rm-buket li { scale: 0; }
+.ad-selesai .ad-tampak .rm-buket li { scale: 1; animation: tm-pop .8s cubic-bezier(.2,1.6,.35,1) calc(.2s + var(--i) * 80ms) backwards; }
+.rm-surat { min-height: 130px; margin: 14px 0 26px; padding: 22px; border-radius: 18px; background: #fffdf9; }

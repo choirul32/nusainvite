@@ -39,9 +39,9 @@ test('harga template baru sama dengan HARGA tunggal', async () => {
   for (const t of ts) assert.equal(Number(t.harga), 49000, `${t.kode} harga ${t.harga}`);
 });
 
-test('urutan katalog: boarding-pass, bunga, jawa, tiket-konser, surat-cinta, cat-air, popup-jawa, pagelaran-wayang, peta-petualangan, rapor-cinta, diorama-kertas, taman-sari, poster-tur, galeri-seni, sampul-majalah, lalu lampung-pepadun', async () => {
+test('urutan katalog: boarding-pass, bunga, jawa, tiket-konser, surat-cinta, cat-air, popup-jawa, pagelaran-wayang, peta-petualangan, rapor-cinta, diorama-kertas, taman-sari, poster-tur, galeri-seni, sampul-majalah, lampung-pepadun, lalu seri adat', async () => {
   const kode = (await daftarTemplate(db)).map((t) => t.kode);
-  assert.deepEqual(kode, ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta', 'cat-air', 'popup-jawa', 'pagelaran-wayang', 'peta-petualangan', 'rapor-cinta', 'diorama-kertas', 'taman-sari', 'poster-tur', 'galeri-seni', 'sampul-majalah', 'lampung-pepadun']);
+  assert.deepEqual(kode, ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta', 'cat-air', 'popup-jawa', 'pagelaran-wayang', 'peta-petualangan', 'rapor-cinta', 'diorama-kertas', 'taman-sari', 'poster-tur', 'galeri-seni', 'sampul-majalah', 'lampung-pepadun', 'payung-geulis', 'taman-jepun', 'suntiang', 'palang-pintu', 'layar-pinisi', 'rumah-mawar', 'telaga-teratai', 'ladang-matahari', 'rimba-anggrek', 'taman-wijayakusuma']);
 });
 
 test('migrasi 0013 idempoten (dijalankan ulang tidak menggandakan)', async () => {

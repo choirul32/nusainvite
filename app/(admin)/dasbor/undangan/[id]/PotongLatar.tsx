@@ -135,7 +135,7 @@ export default function PotongLatar({ id, kodeTemplate, foto }: Props) {
   const rasio = rasioPotong(kodeTemplate);
   return (
     <Kotak>
-      <Judul sub="Dipakai template Sampul Majalah (nama tampil di belakang kepala) dan Lampung Pepadun (mempelai berdiri di bawah siger). Latar dihapus di peramban ini; pemakaian pertama mengunduh alatnya, sekitar 28 MB. Hasil terbaik dari foto studio dengan kepala dan bahu yang tidak terpotong; untuk Lampung Pepadun, foto sampai paha. Setelah ganti template, hapus latar ulang.">
+      <Judul sub="Dipakai template Sampul Majalah (nama tampil di belakang kepala) serta Lampung Pepadun dan seri adat (mempelai berdiri di sampul). Latar dihapus di peramban ini; pemakaian pertama mengunduh alatnya, sekitar 28 MB. Hasil terbaik dari foto studio dengan kepala dan bahu yang tidak terpotong; untuk template adat, foto sampai paha. Setelah ganti template, hapus latar ulang.">
         Foto tanpa latar
       </Judul>
       <div className={GRID2}>

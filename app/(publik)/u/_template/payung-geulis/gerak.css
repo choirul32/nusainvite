@@ -1,0 +1,52 @@
+/* Gerak pembuka Payung Geulis. Keyframe hanya menulis keadaan sebelumnya; keadaan akhir ada di dasar.css. */
+.pg-akar { --t-bunga: 900ms; }
+.ad-diam .pg-dunia { clip-path: circle(0 at 50% 37svh); }
+.ad-diam :is(.pg-payung, .pg-mempelai, .pg-lingkar, .pg-depan, .pg-belakang) { visibility: hidden; }
+.ad-diam .pg-papan { visibility: hidden; }
+
+.ad-main .pg-kanvas { visibility: hidden; }
+.ad-main .pg-sapa { animation: pg-turun-pergi .45s ease-in forwards; }
+@keyframes pg-turun-pergi { to { opacity: 0; transform: translateY(40px); } }
+.ad-diam .pg-panah { animation: pg-ajak 3.4s ease-in-out infinite; }
+.ad-main .pg-panah { display: none; }
+@keyframes pg-ajak { 0% { opacity: 0; transform: rotate(-50deg); } 30%, 62% { opacity: 1; } 90%, 100% { opacity: 0; transform: rotate(110deg); } }
+
+/* Laju awal putaran disamakan dengan laju kanvas ketika mekar penuh. */
+.ad-main .pg-payung img { animation: pg-berhenti 3.6s cubic-bezier(.2,.62,.35,1) backwards; }
+@keyframes pg-berhenti { from { rotate: calc(var(--pg-sudut, 0deg) - 720deg); } }
+.ad-main .pg-payung { animation: pg-hentak .7s cubic-bezier(.2,1.6,.4,1) backwards; }
+@keyframes pg-hentak { 35% { transform: scale(1.09); } }
+.ad-main .pg-dunia { animation: pg-dunia 1.25s cubic-bezier(.5,0,.2,1) backwards; }
+@keyframes pg-dunia { from { clip-path: circle(0 at 50% 37svh); } to { clip-path: circle(130vmax at 50% 37svh); } }
+.ad-main .pg-bukit { animation: pg-naik 1.2s cubic-bezier(.2,1.1,.35,1) .35s backwards; }
+@keyframes pg-naik { from { transform: translateY(110%); } }
+.ad-main .pg-mempelai img { animation: pg-hadir 1.15s cubic-bezier(.16,1,.3,1) 1s backwards; }
+.ad-main .pg-mempelai img:first-child { animation-delay: 1.2s; }
+@keyframes pg-hadir { from { opacity: 0; transform: translateY(46%) scale(.9); } 30% { opacity: 1; } }
+.ad-main .pg-lingkar { animation: pg-mekar-foto .95s cubic-bezier(.2,1.35,.35,1) 1s backwards; }
+@keyframes pg-mekar-foto { from { transform: scale(0) rotate(-60deg); } }
+.ad-main .pg-papan { animation: pg-papan-naik .9s cubic-bezier(.2,.95,.3,1) 1.25s backwards; }
+@keyframes pg-papan-naik { from { transform: translateY(calc(100% + 20px)); } }
+/* Nama seperti dilukis kuas dari kiri ke kanan. */
+.ad-main .pg-papan h1 span { animation: pg-kuas .75s cubic-bezier(.5,0,.3,1) 1.9s backwards; }
+.ad-main .pg-papan h1 .pg-dan { animation-delay: 2.35s; }
+.ad-main .pg-papan h1 .pg-dan ~ span { animation-delay: 2.5s; }
+@keyframes pg-kuas { from { clip-path: inset(-20% 100% -25% -8%); } to { clip-path: inset(-20% -8% -25% -8%); } }
+.ad-main .pg-kecil { animation: pg-terbang 1.5s cubic-bezier(.16,1,.3,1) calc(.7s + var(--n, 0) * .14s) backwards; }
+@keyframes pg-terbang { from { opacity: 0; transform: translateY(46svh) rotate(40deg); } }
+.pg-kecil-2 { --n: 1; } .pg-kecil-3 { --n: 2; } .pg-kecil-4 { --n: 3; }
+
+.ad-singkat.ad-main :is(.pg-bukit, .pg-mempelai img, .pg-mempelai img:first-child, .pg-lingkar, .pg-papan, .pg-kecil) { animation-duration: .8s; animation-delay: .1s; }
+.ad-singkat.ad-main .pg-papan h1 :is(span, .pg-dan, .pg-dan ~ span) { animation-duration: .5s; animation-delay: .7s; }
+.ad-singkat { --t-bunga: 150ms; }
+
+/* Setelah terbuka: payung berputar pelan, payung kecil melayang. */
+.ad-selesai .pg-hidup-payung, .ad-selesai .pg-payung { animation: pg-putar 80s linear infinite; }
+@keyframes pg-putar { to { transform: rotate(360deg); } }
+.pg-kecil img { animation: pg-apung 5s ease-in-out infinite alternate paused; transform-origin: 50% 40%; }
+.pg-kecil-2 img, .pg-kecil-4 img { animation-duration: 6.4s; animation-delay: -2.5s; }
+.ad-hidup .pg-kecil img { animation-play-state: running; }
+@keyframes pg-apung { from { transform: translateY(-7px) rotate(-5deg); } to { transform: translateY(9px) rotate(6deg); } }
+.ad-selesai .pg-gulir { animation: pg-ajak-gulir 1.6s ease-in-out infinite; }
+@keyframes pg-ajak-gulir { 50% { transform: translateY(5px); } }
+.ad-panggung:not(.ad-hidup) .pg-payung { animation-play-state: paused; }

@@ -22,5 +22,15 @@ import './poster-tur.tsx';
 import './galeri-seni.tsx';
 import './sampul-majalah.tsx';
 import './lampung-pepadun.tsx';
+import './payung-geulis.tsx';
+import './taman-jepun.tsx';
+import './suntiang.tsx';
+import './palang-pintu.tsx';
+import './layar-pinisi.tsx';
+import './rumah-mawar.tsx';
+import './telaga-teratai.tsx';
+import './ladang-matahari.tsx';
+import './rimba-anggrek.tsx';
+import './taman-wijayakusuma.tsx';
 
 export {};

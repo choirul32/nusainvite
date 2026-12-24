@@ -1,0 +1,62 @@
+/* Gerak pembuka Taman Jepun. Keyframe hanya menulis keadaan sebelumnya; keadaan akhir ada di dasar.css. */
+.ad-diam .tj-lapis { transform: var(--awal); }
+.ad-diam .tj-latar { transform: none; }
+.ad-diam :is(.tj-mempelai, .tj-relung, .tj-nama, .tj-dahan .tj-jalak) { visibility: hidden; }
+
+.ad-main .tj-lapis { animation: tj-masuk 2.7s cubic-bezier(.62,0,.16,1) .25s backwards; }
+.ad-main .tj-daun { animation-duration: 2.3s; }
+@keyframes tj-masuk { from { transform: var(--awal); } }
+.ad-main .tj-latar { animation: tj-dekat 3.6s cubic-bezier(.3,0,.2,1) backwards; }
+@keyframes tj-dekat { from { transform: none; } }
+.ad-main .tj-cahaya { animation: tj-cahaya 2.5s ease-out both; }
+@keyframes tj-cahaya { 0% { opacity: 0; transform: scaleX(.01); } 14% { opacity: 1; transform: scaleX(.05); } 46% { opacity: 1; transform: scaleX(.7); } 100% { opacity: 0; transform: scaleX(1.25); } }
+.ad-main .tj-mempelai img { animation: tj-hadir 1.7s cubic-bezier(.2,.8,.2,1) 1.15s backwards; }
+.ad-main .tj-mempelai img:first-child { animation-delay: 1.35s; }
+.ad-main .tj-relung { animation: tj-hadir 1.7s cubic-bezier(.2,.8,.2,1) 1.2s backwards; }
+@keyframes tj-hadir { from { opacity: 0; transform: translateY(5%) scale(.8); } 45% { opacity: 1; } }
+.ad-main .tj-kata b { animation: tj-huruf .8s cubic-bezier(.2,1.2,.4,1) calc(2.5s + var(--i) * 55ms) backwards; }
+@keyframes tj-huruf { from { opacity: 0; transform: translateY(.55em) rotate(14deg) scale(.7); } }
+.ad-main .tj-nama p { animation: tj-huruf .8s ease-out 3.6s backwards; }
+
+/* Bunga yang sudah mekar melayang jatuh ke arah tamu. */
+.ad-main .tj-tahan { animation: tj-lepas 1.7s cubic-bezier(.4,0,.6,1) forwards; }
+.ad-main .tj-tahan svg { opacity: 0; }
+@keyframes tj-lepas { 28% { opacity: 1; transform: translateY(-3svh) scale(1.3) rotate(-20deg); } 100% { opacity: 0; transform: translate(9vw, 44svh) scale(1.9) rotate(150deg); } }
+.ad-main .tj-sapa { animation: tj-pudar .4s ease-out forwards; }
+@keyframes tj-pudar { to { opacity: 0; } }
+
+/* Sepasang jalak datang dari dua sisi lalu bertengger di dahan. */
+.ad-main .tj-terbang { visibility: visible; animation: tj-datang 1.7s cubic-bezier(.3,.3,.3,1) 1.7s both; --dari: -58vw, 34svh; }
+.ad-main .tj-terbang-2 { --dari: 96vw, 22svh; animation-delay: 2.05s; }
+@keyframes tj-datang { 0% { opacity: 1; transform: translate(var(--dari)) rotate(-14deg) scale(1.5); } 94% { opacity: 1; } 100% { opacity: 0; transform: none; } }
+@keyframes tj-kepak { 50% { background-position: 100% 0; } }
+.ad-main .tj-dahan .tj-jalak { animation: tj-hinggap .35s cubic-bezier(.2,1.6,.4,1) 3.6s backwards; }
+.ad-main .tj-dahan .tj-jalak i:first-child { animation: tj-hinggap .3s cubic-bezier(.2,1.6,.4,1) 3.25s backwards; }
+@keyframes tj-hinggap { from { opacity: 0; transform: translateY(-12px) scale(.9); } }
+
+.ad-singkat.ad-main :is(.tj-lapis, .tj-latar, .tj-cahaya) { animation-duration: 1.1s; animation-delay: 0s; }
+.ad-singkat.ad-main :is(.tj-mempelai img, .tj-mempelai img:first-child, .tj-relung) { animation-duration: .9s; animation-delay: .3s; }
+.ad-singkat.ad-main .tj-kata b { animation-delay: calc(.8s + var(--i) * 25ms); }
+.ad-singkat.ad-main :is(.tj-nama p, .tj-dahan .tj-jalak, .tj-dahan .tj-jalak i:first-child) { animation-delay: 1.1s; }
+.ad-singkat.ad-main .tj-terbang { display: none; }
+
+/* Hidup terus: dedaunan, dahan, dan penjor berayun; kabut bergeser; jalak sesekali bernyanyi. */
+:is(.tj-daun, .tj-dahan, .tj-penjor) > img, .tj-semak img, .tj-ranting { animation: tj-ayun 5.6s ease-in-out infinite alternate paused; }
+.tj-daun-kanan > img, .tj-semak-kanan img { animation-duration: 6.8s; animation-delay: -3s; }
+.tj-penjor > img { animation-duration: 4.8s; }
+.tj-penjor-kiri > img { animation-delay: -2s; }
+@keyframes tj-ayun { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+.tj-kabut { animation: tj-hanyut 19s ease-in-out infinite alternate paused; }
+.tj-kabut-2 { animation-duration: 25s; animation-direction: alternate-reverse; }
+@keyframes tj-hanyut { to { transform: translateX(34vw); } }
+.tj-jalak i { animation: tj-nyanyi 7s steps(1) infinite paused; }
+.tj-jalak i + i { animation-delay: -4.4s; }
+@keyframes tj-nyanyi { 0%, 6%, 12% { background-position: 100% 0; } 4%, 10%, 18% { background-position: 0 0; } }
+.tj-jalak .tj-lompat { animation: tj-lompat .7s ease-out, tj-nyanyi 7s steps(1) infinite; }
+.tj-jalak .tj-lompat + .tj-lompat { animation-delay: .12s, .5s; }
+@keyframes tj-lompat { 30% { transform: translateY(-34%) rotate(-7deg); } 60% { transform: none; } 78% { transform: translateY(-12%); } }
+.ad-diam .ad-panggung :is(.tj-lapis > img, .tj-kabut), .ad-hidup :is(.tj-lapis > img, .tj-kabut, .tj-jalak i, .tj-semak img, .tj-ranting) { animation-play-state: running; }
+.ad-diam .tj-tahan { animation: tj-ajak 2.6s ease-in-out infinite; }
+@keyframes tj-ajak { 50% { transform: scale(1.06); } }
+.ad-selesai .tj-gulir { animation: tj-turun 1.6s ease-in-out infinite; }
+@keyframes tj-turun { 50% { transform: translateY(5px); } }

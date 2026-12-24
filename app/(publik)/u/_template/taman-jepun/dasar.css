@@ -1,0 +1,84 @@
+/* Taman Jepun: huruf, warna, pembuka, dan panggung. Semua di bawah .tj-akar. */
+@font-face { font-family: 'TJ Federo'; font-weight: 400; font-display: swap; src: url(/taman-jepun/font/federo-400.woff2) format('woff2'); }
+@font-face { font-family: 'TJ Laila'; font-weight: 400; font-display: swap; src: url(/taman-jepun/font/laila-400.woff2) format('woff2'); }
+@font-face { font-family: 'TJ Laila'; font-weight: 600 700; font-display: swap; src: url(/taman-jepun/font/laila-600.woff2) format('woff2'); }
+/* Kemekaran jepun: didaftarkan supaya bisa bertransisi. */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 1; }
+.tj-akar {
+  --embun: #e3f1ed; --gading: #fbf6e8; --hutan: #12393a; --daun: #2c6457; --bata: #a8431f; --koral: #ffb9a6; --inti: #f6cf57; --krem: #fffbee;
+  --ad-hias: 'TJ Federo', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'TJ Laila', system-ui, sans-serif; --ad-latar: var(--embun); --ad-teks: #17302f;
+  --ad-warna-judul: var(--bata); --ad-utama: var(--bata); --ad-garis: var(--daun); --ad-sudut: 3px; --ad-isian-teks: #17302f; --ad-fokus: var(--bata); --ad-galat: #a3211a;
+}
+.tj-panggung { position: relative; isolation: isolate; height: 100svh; min-height: 400px; overflow: hidden; background: var(--hutan); color: var(--krem); }
+.tj-akar .tj-latar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; transform: scale(1.12); transform-origin: 50% 36%; }
+.tj-kabut { position: absolute; left: -40%; top: 40svh; width: 130%; height: 24svh; background: radial-gradient(closest-side, #ffffffc4, transparent); }
+.tj-kabut-2 { left: 20%; top: 52svh; height: 20svh; }
+
+/* --awal = letak di luar gerbang; tanpa transform = letak sesudah masuk. */
+.tj-lapis { position: absolute; transform-origin: var(--asal); }
+.tj-akar .tj-lapis > img { width: 100%; height: 100%; max-width: none; transform-origin: var(--asal); }
+.tj-candi { --geser: min(33vw, 300px); bottom: 8svh; height: 82svh; aspect-ratio: 383 / 1420; }
+.tj-candi-kiri { right: calc(50% + var(--geser)); --asal: 100% 100%; --awal: translateX(var(--geser)) scale(.74); }
+.tj-candi-kanan { left: calc(50% + var(--geser)); --asal: 0 100%; --awal: translateX(calc(var(--geser) * -1)) scale(.74); }
+.tj-akar :is(.tj-candi-kanan, .tj-penjor-kiri) > img { scale: -1 1; transform-origin: 50% 100%; }
+.tj-penjor { right: -13vw; bottom: 12svh; height: 74svh; aspect-ratio: 351 / 1180; --asal: 92% 100%; --awal: translateX(-1vw) scale(.84); }
+.tj-penjor-kiri { left: -62vw; right: auto; --asal: 8% 100%; --awal: translateX(50vw) scale(.84); }
+.tj-dahan { left: -8vw; top: -3svh; width: min(64vw, 40svh, 400px); aspect-ratio: 638 / 649; --asal: 0 0; --awal: translate(-9%, -10%) scale(.94); }
+.tj-daun-kiri { left: -12vw; bottom: -5svh; height: 46svh; aspect-ratio: 552 / 900; --asal: 0 100%; --awal: translate(7%, 2%) scale(1.18); }
+.tj-daun-kanan { right: -17vw; bottom: -5svh; height: 42svh; aspect-ratio: 639 / 860; --asal: 100% 100%; --awal: translate(-6%, 2%) scale(1.18); }
+.tj-cahaya { position: absolute; left: 50%; bottom: 4svh; width: 110vw; height: 84svh; margin-left: -55vw; opacity: 0; background: radial-gradient(closest-side, #fffbe2, #ffeeb099 46%, transparent); }
+.tj-gelap { position: absolute; left: 0; right: 0; bottom: 0; height: 48svh; background: linear-gradient(transparent, #12393ad9 58%, var(--hutan) 88%); }
+
+.tj-mempelai { isolation: isolate; position: absolute; left: 50%; bottom: 12svh; width: 0; height: 61svh; }
+.tj-akar .tj-mempelai img { position: absolute; left: 0; bottom: 0; width: auto; max-width: min(58vw, 400px); height: auto; max-height: 100%; }
+.tj-mempelai img:first-child { translate: -12% 0; }
+.tj-mempelai img:last-child { translate: -90% 0; z-index: 1; }
+.tj-relung { position: absolute; left: 50%; bottom: 25svh; width: min(58vw, 35svh, 320px); aspect-ratio: 3 / 4.3; overflow: hidden; translate: -50% 0; display: grid; place-items: center; border: 6px solid var(--gading); border-bottom-width: 10px; border-radius: 999px 999px 0 0; outline: 4px solid var(--bata); background: var(--gading); color: var(--bata); font: 400 64px/1 var(--ad-hias); }
+.tj-akar .tj-relung img { width: 100%; height: 100%; object-fit: cover; }
+
+.tj-nama { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 22px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+.tj-nama h1 { font-size: clamp(min(40px, calc((100vw - 44px) / var(--kata) / .56)), calc((100vw - 44px) / (var(--panjang) + 3) / .49), max(7.4svh, 46px)); line-height: 1.04; }
+.tj-kata { display: inline-block; white-space: nowrap; }
+.tj-kata b { display: inline-block; font-weight: 400; }
+.tj-dan { color: var(--inti); }
+.tj-nama p { margin-top: 8px; font-weight: 600; }
+.tj-gulir { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: 22px; margin-left: -11px; color: var(--inti); }
+
+.tj-kuncup { position: relative; display: block; aspect-ratio: 1; }
+.tj-kuncup i { position: absolute; left: 50%; bottom: 50%; width: 38%; height: 50%; margin-left: -19%; transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--p)) * 46%)) rotate(calc(var(--n) * 72deg * var(--p) + (var(--n) - 2) * 7deg * (1 - var(--p)))) scale(calc(.4 + .6 * var(--p)), calc(.86 + .14 * var(--p))); }
+.tj-akar .tj-kuncup img { width: 100%; height: 100%; }
+
+.tj-pintu { position: absolute; inset: 0; color: var(--krem); }
+.tj-akar .tj-tahan { --p: 0; --maju: 0; position: absolute; left: 50%; top: 53svh; width: clamp(124px, 19svh, 176px); aspect-ratio: 1; padding: 0; translate: -50% -50%; border: 0; border-radius: 50%; background: radial-gradient(closest-side, #fffbe6, #fffbe6b0 58%, transparent); touch-action: none; -webkit-touch-callout: none; user-select: none; }
+.tj-tahan .tj-kuncup { width: 82%; margin: 0 auto; }
+.tj-tahan svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.tj-tahan circle { fill: none; stroke: #ffffff90; stroke-width: 3; }
+.tj-tahan circle + circle { stroke: var(--bata); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--maju) * 100); opacity: calc(var(--maju) * 40); }
+.tj-sapa { position: absolute; left: 0; right: 0; bottom: calc(7svh + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 3px; padding: 0 28px; text-align: center; }
+.tj-sapa strong { max-width: 18ch; color: #fff; font: 400 40px/1.12 var(--ad-hias); overflow-wrap: anywhere; text-wrap: balance; }
+.tj-sapa .tj-panjang { font-size: 27px; }
+.tj-sapa p { max-width: 30ch; text-wrap: balance; }
+.tj-sapa p:last-child { margin-top: 10px; font-weight: 600; }
+
+/* Jalak: lembar dua bingkai (diam, bernyanyi) dan dua bingkai terbang. */
+.tj-akar .tj-jalak { display: flex; padding: 0; border: 0; background: none; }
+.tj-jalak i { flex: 1; aspect-ratio: 364 / 355; background: url(/taman-jepun/jalak-hinggap.webp) 0 0 / 200% 100%; transform-origin: 50% 100%; }
+.tj-jalak i + i { scale: -1 1; }
+.tj-dahan .tj-jalak { position: absolute; left: 33%; bottom: 59%; width: 42%; }
+.tj-terbang { position: absolute; left: 14vw; top: 5svh; width: clamp(70px, 11svh, 110px); visibility: hidden; }
+.tj-terbang b, .tj-lintas b { display: block; width: 100%; aspect-ratio: 395 / 404; background: url(/taman-jepun/jalak-terbang.webp) 0 0 / 200% 100%; animation: tj-kepak .26s steps(1) infinite; }
+.tj-terbang-2 { left: 24vw; }
+.tj-terbang-2 b { scale: -1 1; animation-delay: -.1s; }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .tj-candi { --geser: 26vw; }
+  .tj-mempelai { left: 32%; bottom: 0; height: 88svh; }
+  .tj-relung { left: 32%; bottom: 8svh; width: 40svh; }
+  .tj-nama { left: 52%; bottom: 20svh; }
+  .tj-sapa { left: 54%; right: 0; bottom: 24svh; }
+  .tj-penjor { right: -2vw; }
+  .tj-gelap { height: 100%; background: linear-gradient(90deg, transparent 30%, #12393ae6 62%); }
+  .tj-daun { height: 60svh; }
+}
+@media (min-width: 900px) { .tj-penjor { right: 2vw; } .tj-penjor-kiri { left: 2vw; --awal: translateX(9vw) scale(.84); } .tj-penjor { --awal: translateX(-9vw) scale(.84); } .tj-dahan { left: -2vw; } .tj-daun-kiri { left: -3vw; } .tj-daun-kanan { right: -3vw; } }
