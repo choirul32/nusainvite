@@ -27,7 +27,9 @@ Gaya: pecahan tajam, porselen biru kobalt dan putih penuh ornamen lukis tangan, 
 Tiap foto berbingkai pecahan; hitung mundur di empat keping; kisah = retak emas yang merambat turun; RSVP = nama tamu mengisi satu retak;
 ucapan = keping-keping yang menyusun satu bidang besar.
 
-## 3. `taman-kubis` (Taman Kubis, template 36)
+## 3. `taman-kubis` (nama tampilan: Taman Seribu Sudut, template 36)
+
+Nama tampilannya diganti karena "kubis" juga berarti sayur kol dan mudah disalahpahami tamu. Kodenya tetap.
 
 Konsep: bidang warna acak digeser tamu sampai menyusun taman dan potret dua orang bergaya kubis.
 Gaya: bunga, daun, burung, dan jendela dipecah menjadi bidang bersudut; terakota, biru tua, kuning mustar, merah muda, hitam; goresan kuas
@@ -54,8 +56,8 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 
 - [x] A1 `tinta-pualam`. Commit di `feat/tinta-pualam`, belum di-merge
 - [x] A2 `retak-emas`. Commit di `feat/retak-emas`, belum di-merge
-- [ ] A3 `taman-kubis` **NEXT**
-- [ ] A4 `menara-emas`
+- [x] A3 `taman-kubis`. Commit di `feat/taman-kubis`, belum di-merge
+- [ ] A4 `menara-emas` **NEXT**
 - [ ] A5 `ukir-jati`
 
 ### Catatan teknis `tinta-pualam`
@@ -76,3 +78,13 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - Pembuka dan sampul memakai `bidangSampul()` yang sama, jadi retaknya tidak bergeser saat pembuka memudar.
 - Minta motif "key fret" ke AI menghasilkan bentuk mirip swastika. Larang eksplisit dan periksa tiap motif kisi.
 - Sisa: HP sungguhan (seret keping, suara, panas), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `taman-kubis`
+
+- Tiap lukisan dibelah `alat/belah_tk.py` menjadi 80 bidang cembung yang mengikuti garis lukisnya, lalu dicocokkan dengan lukisan sebelumnya
+  (warna, letak, luas). Hasilnya `bidang-lukis.ts`; jangan disunting tangan. Ganti gambar = jalankan ulang skripnya.
+- `arus.tsx`: satu kanvas WebGL menempel di layar, di atas latar bagian dan di bawah kertas tulisan. Saat diam yang terlihat `<img>` biasa.
+  Tanpa WebGL atau gerak dikurangi, semua lukisan langsung utuh. Bagian tanpa lukisan di antaranya membuat rombongannya bubar dulu.
+- `kuas.ts` dan `panel.tsx` melukis latar, kertas, dan bingkai dari sembilan lembar motif 400 px, dicicil lewat `cetak.ts`.
+- Jadwal pembuka ada di `JADWAL` (`pintu.tsx`) dan `--t-hadir` (`dasar.css`); ubah keduanya.
+- Sisa: HP sungguhan (sapuan, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
