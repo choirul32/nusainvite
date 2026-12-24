@@ -57,8 +57,8 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - [x] A1 `tinta-pualam`. Commit di `feat/tinta-pualam`, belum di-merge
 - [x] A2 `retak-emas`. Commit di `feat/retak-emas`, belum di-merge
 - [x] A3 `taman-kubis`. Commit di `feat/taman-kubis`, belum di-merge
-- [ ] A4 `menara-emas` **NEXT**
-- [ ] A5 `ukir-jati`
+- [x] A4 `menara-emas`. Commit di `feat/menara-emas`, belum di-merge
+- [ ] A5 `ukir-jati` **NEXT**
 
 ### Catatan teknis `tinta-pualam`
 
@@ -88,3 +88,12 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - `kuas.ts` dan `panel.tsx` melukis latar, kertas, dan bingkai dari sembilan lembar motif 400 px, dicicil lewat `cetak.ts`.
 - Jadwal pembuka ada di `JADWAL` (`pintu.tsx`) dan `--t-hadir` (`dasar.css`); ubah keduanya.
 - Sisa: HP sungguhan (sapuan, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `menara-emas`
+
+- Tamu naik ke atap di pembuka, lalu turun lantai demi lantai lewat guliran sampai lobi. Nomor lantai dihitung dari bagian yang ada.
+- `lantai.tsx`: `Lantai` (sepasang pintu, terbuka setelah dua pertiganya terlihat; tanpa JS atau gerak dikurangi langsung terbuka) dan `Papan`.
+  Kilau pintu memakai topeng `kilau-*.webp` dari `alat/proses_me.py`; ganti gambar pintu = jalankan ulang skripnya.
+- `jeruji.ts` menggambar kisi lipat di kanvas hanya saat bergerak. `galeri.tsx` memakai guliran bawaan peramban untuk sekat lipatnya.
+- Jadwal pembuka ada di `PENUH` (`pintu.tsx`) dan `--naik`, `--lama`, `--pintu`, `--t-hadir` (CSS); ubah semuanya.
+- Sisa: HP sungguhan (tarik tuas, suara, panas), RSVP dan doa bertoken ke Supabase.

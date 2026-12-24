@@ -1,0 +1,80 @@
+/* Menara Emas: huruf, warna, pintu lift, papan enamel, dinding tiap lantai, dan penunjuk lantai. */
+@font-face { font-family: 'ME Della'; font-weight: 400; font-display: swap; src: url(/menara-emas/font/della.woff2) format('woff2'); }
+@font-face { font-family: 'ME Hind'; font-weight: 400; font-display: swap; src: url(/menara-emas/font/hind-400.woff2) format('woff2'); }
+@font-face { font-family: 'ME Hind'; font-weight: 700; font-display: swap; src: url(/menara-emas/font/hind-700.woff2) format('woff2'); }
+.me-akar {
+  --zamrud: #0c4634; --gelap: #071a14; --onyx: #0b0e0c; --gading: #f6eedb; --tinta: #14291f; --emas: #f0cd83; --tembaga: #7b4b12;
+  --kuningan: linear-gradient(168deg, #5d3b10 0%, #b98836 9%, #ffeab5 15%, #c79643 21%, #7c5219 30%, #d9ad5c 38%, #fff2c8 43%, #b27f2e 50%, #65420f 60%, #cb9b48 69%, #ffedbd 74%, #a87528 82%, #5d3b10 92%, #b98836 100%);
+  --undak: polygon(0 16px, 8px 16px, 8px 8px, 16px 8px, 16px 0, calc(100% - 16px) 0, calc(100% - 16px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 16px, 100% 16px, 100% calc(100% - 16px), calc(100% - 8px) calc(100% - 16px), calc(100% - 8px) calc(100% - 8px), calc(100% - 16px) calc(100% - 8px), calc(100% - 16px) 100%, 16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px));
+  --tm-krem: var(--gading); --tm-malam: var(--gelap); --tm-inti: var(--emas); --tm-tinta: var(--tinta); --tm-h: 40px; --t-hadir: 4.2s; --t-nama: 4.75s;
+  --ad-hias: 'ME Della', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'ME Hind', system-ui, sans-serif; --ad-latar: var(--gelap); --ad-teks: var(--gading); --ad-warna-judul: var(--emas);
+  --ad-utama: var(--zamrud); --ad-utama-teks: #fdf6e3; --ad-garis: #a2814a; --ad-sudut: 0; --ad-isian: #fffaf0; --ad-isian-teks: var(--tinta); --ad-fokus: #ffd97a; --ad-galat: #9d1f16; --ad-kendali: #0b1f18; --ad-kendali-teks: var(--emas); --ad-lihat: var(--gading); --ad-lihat-teks: var(--tinta);
+}
+.me-akar.ad-singkat { --t-hadir: 1.9s; --t-nama: 2.3s; }
+.me-akar :is(.me-papan, .me-kaca, .ad-lihat) { --ad-warna-judul: var(--zamrud); --ad-fokus: #b3590d; color: var(--tinta); }
+
+.me-akar .ad-tombol { min-height: 50px; padding: 11px 24px 8px; border: 0; background: linear-gradient(174deg, #ffeeb9, #ddb25f 46%, #c4923e 54%, #ebc77c); color: #1c1405; line-height: 1.2; clip-path: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px)); }
+.me-akar .ad-tombol.ad-utama { background: linear-gradient(174deg, #17654c, #0c4634 48%, #093727 54%, #125240); color: #fdf6e3; }
+.me-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px #7a2f06; }
+.me-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 4px #ffd97a; }
+.me-akar .ad-tombol:disabled { opacity: .75; }
+.me-tengahkan { justify-content: center; margin-top: 20px; }
+
+/* Dinding tiap lantai */
+.me-akar .ad-bagian::before { display: none; }
+.me-tingkat { isolation: isolate; }
+.me-di-onyx { --w: linear-gradient(90deg, #050706d9, #0507061a 30% 70%, #050706d9), url(/menara-emas/onyx.webp) 50% 0 / 330px; }
+.me-di-zamrud { --w: linear-gradient(90deg, #03130dd9, #03130d00 30% 70%, #03130dd9), url(/menara-emas/zamrud.webp) 50% 0 / 330px; }
+.me-di-kenari { --w: linear-gradient(90deg, #140903cc, #14090300 30% 70%, #140903cc), url(/menara-emas/kenari.webp) 50% 0 / 330px; }
+.me-di-gading { --w: linear-gradient(90deg, #4a361a80, #4a361a00 26% 74%, #4a361a80), url(/menara-emas/gading.webp) 50% 0 / 330px; }
+.me-di-mutiara { --w: linear-gradient(90deg, #03201acc, #03201a33 30% 70%, #03201acc), url(/menara-emas/mutiara.webp) 50% 0 / 300px; }
+.me-di-fajar { --w: #1c2620; }
+.me-pelipit { position: absolute; z-index: 2; left: 0; right: 0; top: -17px; height: 34px; background: url(/menara-emas/pelipit.svg) 50% 0 / 56px 34px repeat-x; filter: drop-shadow(0 10px 8px #000a); }
+.me-akar .ad-kolom { max-width: 520px; padding: 74px 20px 92px; }
+.me-akar .ad-pengantar { max-width: 40ch; }
+.me-akar .ad-kaki { background: var(--onyx); color: #e8dabb; }
+
+/* Papan nama lantai, menjadi ambang pintu di bawahnya */
+.me-rambu { position: relative; z-index: 2; width: min(94%, 440px); margin: 0 auto; text-align: center; }
+.me-akar .me-rambu > img { position: relative; width: 74%; margin: 0 auto -1px; }
+.me-rambu > div { position: relative; padding: 17px 20px 15px; background: linear-gradient(#0000, #0000) padding-box, var(--kuningan) 0 30% / 100% 300%; clip-path: polygon(0 18px, 9px 18px, 9px 9px, 18px 9px, 18px 0, calc(100% - 18px) 0, calc(100% - 18px) 9px, calc(100% - 9px) 9px, calc(100% - 9px) 18px, 100% 18px, 100% 100%, 0 100%); }
+.me-rambu > div::before { content: ''; position: absolute; inset: 3px 3px 0; background: linear-gradient(105deg, #12201a, #060a08 45%, #16271f 52%, #070b09); clip-path: polygon(0 18px, 9px 18px, 9px 9px, 18px 9px, 18px 0, calc(100% - 18px) 0, calc(100% - 18px) 9px, calc(100% - 9px) 9px, calc(100% - 9px) 18px, 100% 18px, 100% 100%, 0 100%); }
+.me-rambu p { position: relative; color: #e6d3a4; font-size: 16px; line-height: 1.3; }
+.me-akar .me-rambu .ad-judul { position: relative; margin: 2px 0 0; font-size: clamp(29px, 8.4vw, 42px); }
+.me-akar .me-rambu-kecil { width: 62%; }
+
+/* Pintu lift */
+.me-lantai { position: relative; padding: 0 13px 15px; background: linear-gradient(90deg, #2c1b06 0, #a97b33 3px, #ffeebf 5px, #b8873a 7px, #5c3d12 9px, #d8ae5f 11px, #2a1905 13px, #0a0f0c 13px calc(100% - 13px), #2a1905 calc(100% - 13px), #d8ae5f calc(100% - 11px), #5c3d12 calc(100% - 9px), #b8873a calc(100% - 7px), #ffeebf calc(100% - 5px), #a97b33 calc(100% - 3px), #2c1b06 100%); box-shadow: 0 22px 34px -10px #000c; }
+.me-lantai::before { content: ''; position: absolute; left: -7px; right: -7px; bottom: 0; height: 15px; background: linear-gradient(#ffeebf, #b8873a 22%, #6d4a17 48%, #caa052 62%, #3a2408); }
+.me-ruang { position: relative; overflow: hidden; background: #07130e; box-shadow: inset 0 16px 22px #000a, inset 0 0 34px #000c; }
+.me-daun { position: absolute; z-index: 4; top: 0; bottom: 0; left: 0; width: calc(50% + .5px); overflow: hidden; transform: translateX(-101%); transition: transform 1.2s cubic-bezier(.62,0,.18,1) .16s; box-shadow: 0 0 18px #000; }
+.me-daun-1 { left: auto; right: 0; transform: translateX(101%); }
+[data-tutup] > .me-ruang > .me-daun { transform: none; }
+.me-daun > span { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; }
+.me-daun-1 > span { left: auto; right: 0; }
+.me-akar .me-daun img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.me-daun span > i { position: absolute; inset: 0; overflow: hidden; -webkit-mask: var(--topeng) 50% / cover; mask: var(--topeng) 50% / cover; }
+.me-daun span > i b { position: absolute; left: 0; right: 0; top: -100%; height: 300%; background: linear-gradient(163deg, #fff0 41%, #fff2c69e 46%, #fffbe8 49.5%, #ffe9a9b0 52%, #fff0 57%, #fff0 66%, #ffeebc75 69%, #fff0 73%); }
+.me-lampu { position: absolute; z-index: 3; top: -34px; left: -4px; width: 11px; height: 46px; background: linear-gradient(90deg, #8a5f22, #ffeec0 40%, #a87628); clip-path: polygon(50% 0, 100% 16%, 100% 74%, 72% 74%, 72% 88%, 50% 100%, 28% 88%, 28% 74%, 0 74%, 0 16%); }
+.me-lampu + .me-lampu { left: auto; right: -4px; }
+.me-lantai:not([data-tutup]) > .me-lampu { background: linear-gradient(#fff9e0, #ffdf93); transition: background .3s; }
+
+/* Enamel gading */
+.me-papan { position: relative; isolation: isolate; padding: 40px 28px 36px; box-shadow: 0 20px 26px -12px #000b; }
+.me-logam { position: absolute; z-index: -3; inset: 0; overflow: hidden; clip-path: var(--undak); }
+.me-logam b { position: absolute; left: 0; right: 0; top: -100%; height: 300%; background: var(--kuningan); }
+.me-papan::before { content: ''; position: absolute; z-index: -2; inset: 3px; background: #0a2a1f; clip-path: var(--undak); }
+.me-papan::after { content: ''; position: absolute; z-index: -1; inset: 10px; background: linear-gradient(#f9f3e4, #f3e9d1); box-shadow: inset 0 0 0 1.5px #b98f47; clip-path: var(--undak); }
+.me-sambung { margin-top: 22px; }
+.me-kaca { position: relative; padding: 62px 46px; background: #e3ead8; border: 0; }
+.me-kaca::before { content: ''; position: absolute; inset: 0; border: 44px solid; border-image: url(/menara-emas/kaca.webp) 118 fill / 44px stretch; }
+.me-kaca > * { position: relative; }
+
+/* Penunjuk lantai di tepi kiri layar */
+.me-penunjuk { position: fixed; z-index: 20; left: 3px; top: 24svh; height: 46svh; width: 9px; display: none; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 0; background: linear-gradient(90deg, #6d4a17, #f5d48c 40%, #7a5319) 0 0 / 2px 100% no-repeat; pointer-events: none; }
+.me-tampil { display: flex; }
+.me-penunjuk i { width: 7px; height: 2px; background: #e4ba68; box-shadow: 0 1px 1px #000a; }
+.me-penunjuk b { position: absolute; left: 0; top: -7px; width: 11px; height: 14px; background: linear-gradient(#fff6d6, #ffcf66); clip-path: polygon(0 50%, 60% 0, 100% 50%, 60% 100%); }
+
+@media (max-width: 345px) { .me-akar .ad-kolom { padding-inline: 15px; } .me-papan { padding-inline: 21px; } .me-kaca { padding: 50px 24px; } .me-kaca::before { border-width: 34px; border-image-width: 34px; } .me-akar .ad-tombol { padding-inline: 16px; } .me-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .me-akar .ad-kolom { padding-block: 100px 128px; } .me-papan { padding: 50px 48px 46px; } .me-penunjuk { left: 18px; } }
