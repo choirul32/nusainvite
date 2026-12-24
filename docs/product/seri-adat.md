@@ -49,7 +49,7 @@ dengan melihat kompetitor yang laris. Branch `feat/seri-adat`, satu commit per t
 - [x] T4 `taman-jepun` (migrasi 0040, demo `/demo/taman-jepun`)
 - [x] T5 `suntiang` (migrasi 0041, demo `/demo/suntiang`)
 - [x] T6 `palang-pintu` (migrasi 0042, demo `/demo/palang-pintu`)
-- [ ] T7 `layar-pinisi`
+- [x] T7 `layar-pinisi` (migrasi 0043, demo `/demo/layar-pinisi`)
 - [ ] T8 pemeriksaan akhir (tes, build, ukuran, aksesibilitas) dan ringkasan untuk user
 
 Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog + preview ada, tes lulus, dan sudah dilihat di 320, 390,
@@ -94,10 +94,21 @@ Satu template selesai bila: demo `/demo/<kode>` jalan, migrasi + kartu katalog +
 - Total gambar 1,2 MB. Diuji headless 320, 390, 844x390, 1280 px dengan semua varian.
 - Sisa: HP Android dan iPhone sungguhan (suara petasan, kelancaran), RSVP dan doa bertoken ke Supabase.
 
-### Bekal T5 sampai T7
+### `layar-pinisi`
+
+- Satu variabel `--naik` (0 sampai 7) menaikkan ketujuh layar; `pintu.tsx` menulisnya selama tali ditarik (7% tinggi layar = satu layar)
+  dan melanjutkannya sendiri setelah tali dilepas.
+- `kibar.ts` = mesin kain berkibar di kanvas, dipakai galeri dan panji RSVP. Irisannya dimiringkan sampai bertemu dan batasnya dibulatkan
+  ke piksel; tanpa itu muncul garis tegak di sambungan.
+- Ombak = empat gambar asli dan cermin berselang-seling yang bergeser separuh panjangnya. Di bawah tiap lapis ada warna dasar supaya langit
+  tidak mengintip saat ombak mengalun.
+- Nama yang dipecah per huruf wajib diberi spasi asli di antara kata. "Muhammad Alexandrian" sempat menyatu di sini dan di Taman Jepun.
+- Lebar kapal dan matahari ikut tinggi layar dan panjang nama (`.pn-dua-baris`), supaya tiang tidak menyentuh tanggal.
+- Total gambar 0,7 MB. Diuji headless 320 sampai 1920 px dengan semua varian.
+- Sisa: HP Android dan iPhone sungguhan (tarikan tali, suara), RSVP dan doa bertoken ke Supabase.
+
+### Alat uji
 
 - Alat potret, olah aset, prompt, dan rute uji ada di `marketing/sumber-template/seri-adat/kandidat/` (lokal, tidak di-commit).
   `uji-page.tsx` disalin sementara ke `app/(publik)/uji/[kode]/page.tsx`; jangan di-commit.
-- Huruf pilihan: Kalnia (`suntiang`), Shrikhand (`palang-pintu`), Charm (`layar-pinisi`).
-- Aset yang dipakai: `gadang-b`, `piring-2`; `pintu-2`, `wanita-2`; `ombak-tengah-2`, `ombak-depan-2`. Lima berkas berakhiran -2 belum dilihat.
 - Garis putih ala stiker pada bunga lepas dihapus dengan `lepas_stiker` di `alat/olah.py`.

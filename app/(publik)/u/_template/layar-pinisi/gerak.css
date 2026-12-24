@@ -1,0 +1,58 @@
+/* Gerak pembuka Layar Pinisi. Keyframe hanya menulis keadaan sebelumnya; keadaan akhir ada di dasar.css. */
+.ad-diam :is(.pn-mempelai, .pn-foto-layar, .pn-nama, .pn-gulir) { visibility: hidden; }
+.ad-diam .pn-fajar { opacity: 1; }
+.ad-diam .pn-surya { opacity: .5; transform: translateY(19svh); }
+.ad-diam .pn-kapal { transform: translateY(var(--turun)) scale(1.1); }
+.ad-diam .pn-ombak-3 { transform: translateY(52%); }
+
+.ad-main .pn-fajar { animation: pn-terang 2.2s ease-in-out backwards; }
+@keyframes pn-terang { from { opacity: 1; } }
+.ad-main .pn-surya { animation: pn-surya 2.6s cubic-bezier(.3,0,.2,1) backwards; }
+@keyframes pn-surya { from { opacity: .5; transform: translateY(19svh); } }
+/* Layar mengembang ditiup angin: kapal sedikit terangkat lalu melaju. */
+.ad-main .pn-kapal { animation: pn-melaju 2.7s cubic-bezier(.45,0,.2,1) backwards; }
+@keyframes pn-melaju { 0% { transform: translateY(var(--turun)) scale(1.1); } 22% { transform: translate(-3vw, calc(var(--turun) + .6svh)) scale(1.1) rotate(-3.4deg); } 58% { transform: translate(4vw, 3svh) scale(1.02) rotate(2.4deg); } }
+.ad-main .pn-ombak-3 { animation: pn-pasang 1.7s cubic-bezier(.2,1.1,.3,1) .35s backwards; }
+@keyframes pn-pasang { from { transform: translateY(52%); } }
+.ad-main :is(.pn-mempelai img, .pn-foto-layar) { animation: pn-muncul 1.5s cubic-bezier(.16,1,.3,1) 1.05s backwards; }
+.ad-main .pn-mempelai img:first-child { animation-delay: 1.25s; }
+@keyframes pn-muncul { from { opacity: 0; transform: translateY(64%) scale(.88); } 25% { opacity: 1; } }
+/* Huruf nama datang terbawa angin. */
+.ad-main .pn-kata b { animation: pn-terbawa 1s cubic-bezier(.16,1,.3,1) calc(1.9s + var(--i) * 60ms) backwards; }
+@keyframes pn-terbawa { from { opacity: 0; transform: translate(-54px, 14px) skewX(34deg) rotate(-14deg); } }
+.ad-main .pn-nama p { animation: pn-terbawa 1s cubic-bezier(.16,1,.3,1) 2.9s backwards; }
+.ad-main .pn-tali { animation: pn-tergulung .7s cubic-bezier(.6,0,.8,.4) forwards; }
+@keyframes pn-tergulung { to { transform: translateY(calc(-100% - 130px)); } }
+.ad-main .pn-sapa { animation: pn-pudar .4s ease-out forwards; }
+@keyframes pn-pudar { to { opacity: 0; } }
+
+.ad-singkat.ad-main :is(.pn-fajar, .pn-surya, .pn-kapal, .pn-ombak-3) { animation-duration: 1s; animation-delay: 0s; }
+.ad-singkat.ad-main :is(.pn-mempelai img, .pn-mempelai img:first-child, .pn-foto-layar) { animation-duration: .9s; animation-delay: .3s; }
+.ad-singkat.ad-main .pn-kata b { animation-delay: calc(.6s + var(--i) * 25ms); }
+.ad-singkat.ad-main .pn-nama p { animation-delay: .9s; }
+
+/* Hidup terus: ombak mengalir dan mengalun, kapal oleng, layar menggembung. */
+.pn-alun i { animation: pn-alir 74s linear infinite paused; }
+.pn-ombak-2 .pn-alun i { animation-duration: 52s; } .pn-ombak-3 .pn-alun i { animation-duration: 40s; }
+@keyframes pn-alir { to { transform: translateX(-50%); } }
+.pn-alun { animation: pn-alun 4.6s ease-in-out infinite alternate paused; }
+.pn-ombak-2 .pn-alun { animation-duration: 3.7s; animation-delay: -1.6s; } .pn-ombak-3 .pn-alun { animation-duration: 4.2s; animation-delay: -2.9s; }
+@keyframes pn-alun { from { transform: translateY(-4%); } to { transform: translateY(5%); } }
+.pn-oleng { animation: pn-oleng 5.4s ease-in-out infinite alternate paused; }
+@keyframes pn-oleng { from { transform: translateY(-1.6%) rotate(-1.7deg); } to { transform: translateY(1.8%) rotate(1.9deg); } }
+.pn-gembung { animation: pn-gembung 3.2s ease-in-out var(--fase) infinite alternate paused; }
+@keyframes pn-gembung { from { transform: scaleX(.965) skewY(-.9deg); } to { transform: scaleX(1.035) skewY(.9deg); } }
+.pn-awan { animation: pn-hanyut 26s ease-in-out infinite alternate paused; }
+.pn-awan-2 { animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes pn-hanyut { from { transform: translateX(-9vw); } to { transform: translateX(17vw); } }
+.pn-camar { animation: pn-camar 13s ease-in-out infinite alternate paused; }
+.pn-camar-2 { animation-duration: 17s; animation-direction: alternate-reverse; }
+@keyframes pn-camar { from { transform: translate(-7vw, 9px); } 50% { transform: translate(5vw, -18px) rotate(-6deg); } to { transform: translate(15vw, 5px) rotate(4deg); } }
+.pn-camar path { transform-origin: 50% 60%; transform-box: fill-box; animation: pn-kepak .55s ease-in-out infinite alternate paused; }
+@keyframes pn-kepak { from { transform: scaleY(1.1); } to { transform: scaleY(-.35); } }
+.ad-diam .ad-panggung :is(.pn-alun, .pn-alun i, .pn-oleng, .pn-gembung, .pn-awan, .pn-camar, .pn-camar path),
+.ad-hidup :is(.pn-alun, .pn-alun i, .pn-oleng, .pn-gembung, .pn-awan, .pn-camar, .pn-camar path) { animation-play-state: running; }
+.ad-diam .pn-tali b { animation: pn-ajak 1.9s ease-in-out infinite; }
+@keyframes pn-ajak { 0%, 55%, 100% { transform: none; } 28% { transform: translateY(20px); } }
+.ad-selesai .pn-gulir { animation: pn-turun 1.6s ease-in-out infinite; }
+@keyframes pn-turun { 50% { transform: translateY(5px); } }

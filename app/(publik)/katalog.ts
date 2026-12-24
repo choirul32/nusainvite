@@ -68,6 +68,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Balas pantun jawara', 'Petasan dan ondel-ondel', 'Roti buaya bernama tamu'],
   },
   {
+    kode: 'layar-pinisi',
+    nama: 'Bugis Layar Pinisi',
+    deskripsi: 'Tamu menarik tali sampai ketujuh layar sutra pinisi naik, lalu kapal melaju di laut bunga bugenvil dengan kalian di depannya.',
+    gambar: '/preview/layar-pinisi.png',
+    demo: '/demo/layar-pinisi',
+    orientasi: 'Portrait',
+    ciri: ['Tarik tali layarnya', 'Laut bunga saat senja', 'Panji bernama tamu'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

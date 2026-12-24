@@ -10,6 +10,7 @@ export function skalaWaktu(): number {
 }
 
 export function getar(pola: number | number[]): void {
-  if (kurangiGerak()) return;
+  /* Peramban menolak getar (dan mencatat galat) sebelum sentuhan pertama selesai. */
+  if (kurangiGerak() || navigator.userActivation?.hasBeenActive === false) return;
   try { navigator.vibrate?.(pola); } catch { /* perangkat tanpa getar */ }
 }

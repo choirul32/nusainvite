@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import HujanBunga from '../adat/hujan-bunga';
 import type { Gambar } from '../adat/rumpun';
 import { ukur } from '../adat/umum';
@@ -20,7 +20,7 @@ const Lapis = ({ g, kelas }: { g: Gambar; kelas: string }) => (
 function Huruf({ teks, mulai }: { teks: string; mulai: number }) {
   let n = mulai;
   return teks.split(/\s+/).map((kata, k) => (
-    <span key={k} className="tj-kata">{[...kata].map((h, i) => <b key={i} style={{ '--i': n++ } as CSSProperties}>{h}</b>)}</span>
+    <Fragment key={k}>{k ? ' ' : null}<span className="tj-kata">{[...kata].map((h, i) => <b key={i} style={{ '--i': n++ } as CSSProperties}>{h}</b>)}</span></Fragment>
   ));
 }
 

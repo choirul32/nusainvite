@@ -66,3 +66,16 @@ test('palang pintu: pantun bersajak a-b-a-b, balasan bersajak a-a', async () => 
   }
   for (const j of JAWABAN) assert.equal(akhir(j.sampiran, 2), akhir(j.isi, 2), j.isi);
 });
+
+test('layar pinisi: tujuh layar berporos di dalam bidangnya, nama panji terbagi rata', async () => {
+  const { LAYAR } = await import('../app/(publik)/u/_template/layar-pinisi/aset.ts');
+  const { barisNama } = await import('../app/(publik)/u/_template/layar-pinisi/kain.ts');
+  assert.equal(LAYAR.length, 7);
+  for (const { poros: [x, y] } of LAYAR) assert.ok(x >= 0 && x <= 1501 && y >= 0 && y <= 920);
+  assert.deepEqual(barisNama('Budi Santoso'), ['Budi Santoso']);
+  for (const nama of ['Bapak H. Muhammad Abdurrahman Kusumanegara & Keluarga', 'Keluarga Besar Bapak Surya', 'Ani']) {
+    const b = barisNama(nama);
+    assert.equal(b.join(' '), nama);
+    assert.ok(b.length <= 3 && b.every((x) => x.length > 0 && x.length <= nama.length * 0.72 + 1 || b.length === 1), b.join(' | '));
+  }
+});

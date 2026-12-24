@@ -118,7 +118,6 @@
 .tj-gores { display: grid; place-content: center; min-height: 52px; text-align: center; font: 400 min(33px, calc((100vw - 140px) / 9))/1.16 var(--ad-hias); }
 .tj-gores > span { display: inline-block; white-space: nowrap; }
 .tj-tergores .tj-gores { display: block; }
-.tj-tergores .tj-gores > span + span { margin-left: .28em; }
 .tj-gores b { display: inline-block; font-weight: 400; }
 .tj-samar { color: #7a5426; font-size: .72em; }
 .tj-baru .tj-gores b { animation: tj-gores .75s ease-out calc(.35s + var(--i) * 70ms) backwards; }

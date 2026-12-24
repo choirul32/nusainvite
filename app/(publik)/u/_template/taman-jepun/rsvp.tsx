@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type CSSProperties } from 'react';
+import { Fragment, useRef, type CSSProperties } from 'react';
 import IsianRsvp, { KodeQr } from '../adat/isian-rsvp';
 import { useRsvp } from '../adat/pakai-rsvp';
 import Rumpun from '../adat/rumpun';
@@ -24,7 +24,7 @@ export default function Rsvp({ d }: { d: DataRsvp }) {
       <div ref={atas} className={`tj-lembar${hadir ? ' tj-tergores' : ''}${r.baru ? ' tj-baru' : ''}`}>
         <p className="tj-gores" style={{ '--huruf': Math.max(10, r.tamu.length) } as CSSProperties} aria-label={hadir ? r.tamu : undefined}>
           {hadir ? r.tamu.split(/\s+/).map((kata, k) => (
-            <span key={k} aria-hidden="true">{[...kata].map((h, i) => <b key={i} style={{ '--i': n++ } as CSSProperties}>{h}</b>)}</span>
+            <Fragment key={k}>{k ? ' ' : null}<span aria-hidden="true">{[...kata].map((h, i) => <b key={i} style={{ '--i': n++ } as CSSProperties}>{h}</b>)}</span></Fragment>
           )) : <span className="tj-samar">nama Anda di sini</span>}
         </p>
         {hadir ? <Rumpun helai={UJUNG} kelas="tj-ujung" jeda={180} mulai={r.baru ? 900 : 0} /> : null}
