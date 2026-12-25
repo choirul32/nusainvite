@@ -95,11 +95,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'kota-isometrik',
     nama: 'Kota Kita',
-    deskripsi: 'Satu balok dijatuhkan tamu dan kota mungil tumbuh sepanjang undangan, dari pagi sampai lampunya menyala.',
+    deskripsi: 'Maket kota dari kayu balsa di papan potong. Setir mobil kayunya, lampu rumah menyala, tamu dapat tempat parkir.',
     gambar: '/preview/kota-isometrik.png',
     demo: '/demo/kota-isometrik',
     orientasi: 'Portrait',
-    ciri: ['Jatuhkan balok pertama', 'Rumah bernama tamu', 'Bangun kota sendiri'],
+    ciri: ['Mobil kayu bisa disetir', 'Jendela menyala tiap doa', 'Nama dari huruf busa'],
   },
   {
     kode: 'kartu-pos',
