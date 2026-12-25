@@ -32,11 +32,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'empat-musim',
     nama: 'Empat Musim',
-    deskripsi: 'Tamu mengusap embun beku di jendela, lalu satu lembah berganti musim sepanjang undangan sampai kembali bersemi.',
+    deskripsi: 'Tarik dahan kersen bersalju sampai bunganya mekar, lalu ikuti dahan yang sama berganti musim sampai salju lagi.',
     gambar: '/preview/empat-musim.png',
     demo: '/demo/empat-musim',
     orientasi: 'Portrait',
-    ciri: ['Usap jendela beku', 'Musim berganti saat digulir', 'Nama tamu di dahan'],
+    ciri: ['Satu dahan, empat musim', 'Tarik dahan, salju rontok', 'Label nama tamu di ranting'],
   },
   {
     kode: 'terminal-cinta',
