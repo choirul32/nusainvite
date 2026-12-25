@@ -5,11 +5,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'koran-pagi',
     nama: 'Koran Pagi',
-    deskripsi: 'Koran terlipat dibuka tamu dan pernikahan kalian menjadi berita utama, lengkap dengan agenda, iklan baris, dan teka-teki.',
+    deskripsi: 'Koran pagi di meja sarapan. Tarik lipatannya, coret dengan pulpen merah, lalu gunting kupon hadirnya.',
     gambar: '/preview/koran-pagi.png',
     demo: '/demo/koran-pagi',
     orientasi: 'Portrait',
-    ciri: ['Kalian jadi berita utama', 'Doa jadi iklan baris', 'Teka-teki silang'],
+    ciri: ['Pulpen merah bisa dipakai', 'Foto cetak titik koran', 'Kupon hadir digunting'],
   },
   {
     kode: 'obrolan-hp',
