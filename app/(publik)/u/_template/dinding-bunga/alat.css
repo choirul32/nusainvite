@@ -1,0 +1,19 @@
+/* Permainan "Cetak kertas Anda". */
+.db-meja { position: relative; width: min(100%, 420px); margin: 0 auto 40px; padding: 13px; background: #8a6236; background: repeating-linear-gradient(90deg, #8f673a 0 61px, #7a5429 61px 63px, #96703f 63px 128px, #7a5429 128px 130px); box-shadow: 0 16px 22px -4px #3a1d087a; }
+.db-meja > div { position: relative; aspect-ratio: 1 / 1.16; overflow: hidden; background: #f6ecd6; box-shadow: 0 3px 8px #0006; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.db-akar .db-meja canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.db-akar .db-meja > div > img { position: absolute; left: -46px; top: -76px; width: 92px; height: 152px; opacity: 0; pointer-events: none; filter: drop-shadow(0 8px 6px #0008); }
+.db-alat { padding: 2px 0; border-width: 22px; border-image-width: 22px; text-align: center; }
+.db-pilih { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.db-tinta { grid-template-columns: repeat(5, 1fr); margin-top: 10px; }
+.db-akar .db-pilih button { display: grid; place-items: center; min-width: 0; min-height: 58px; padding: 4px; border: 2px solid #cbb98f; background: #fffaf0; }
+.db-akar .db-tinta button { min-height: 48px; }
+.db-akar .db-pilih img { width: auto; height: 44px; max-width: 100%; object-fit: contain; }
+.db-tinta i { width: 30px; height: 30px; rotate: 45deg; }
+.db-akar .db-pilih [aria-pressed='true'] { border-color: var(--merah); box-shadow: inset 0 0 0 2px var(--merah); }
+.db-akar .db-alat .ad-tombol { padding-inline: 15px; font-size: 17px; }
+.db-alat .db-baris { gap: 8px 6px; }
+.db-ket { min-height: 3em; margin: 14px 0 10px; text-wrap: balance; font-weight: 700; }
+.db-hasil { width: min(100%, 280px); margin: 26px auto 0; }
+.db-akar .db-hasil img { filter: drop-shadow(0 10px 10px #3a1d0880); }
+.db-hasil figcaption { margin-top: 16px; }

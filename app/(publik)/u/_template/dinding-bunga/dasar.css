@@ -1,0 +1,74 @@
+/* Dinding Bunga: huruf, warna, kertas dinding tiap bagian, kertas contoh, dan bunga yang timbul. */
+@font-face { font-family: 'DB Chonburi'; font-weight: 400; font-display: swap; src: url(/dinding-bunga/font/chonburi.woff2) format('woff2'); }
+@font-face { font-family: 'DB Andada'; font-weight: 400; font-display: swap; src: url(/dinding-bunga/font/andada-400.woff2) format('woff2'); }
+@font-face { font-family: 'DB Andada'; font-weight: 700; font-display: swap; src: url(/dinding-bunga/font/andada-700.woff2) format('woff2'); }
+/* Terdaftar sebagai panjang supaya lapis.ts bisa membacanya dalam px. */
+@property --papan-px { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.db-akar {
+  --krem: #f8f0dd; --plester: #eadfc8; --tinta: #33261a; --merah: #8c1f33; --zaitun: #4d5627; --nila: #21325a; --oker: #c98d2b; --kayu: #59622f;
+  --d-sepatu: url(/dinding-bunga/d-sepatu.webp) 50% 0 / 340px 333.93px; --d-kenanga: url(/dinding-bunga/d-kenanga.webp) 50% 0 / 300px 300px; --d-peoni: url(/dinding-bunga/d-peoni.webp) 50% 0 / 360px 360px;
+  --d-klematis: url(/dinding-bunga/d-klematis.webp) 50% 0 / 330px 369.6px; --d-bakung: url(/dinding-bunga/d-bakung.webp) 50% 0 / 340px 328.67px; --d-bugenvil: url(/dinding-bunga/d-bugenvil.webp) 50% 0 / 330px 304.33px;
+  --d-iris: url(/dinding-bunga/d-iris.webp) 50% 0 / 330px 352.6px; --d-cempaka: url(/dinding-bunga/d-cempaka.webp) 50% 0 / 380px 329.33px; --d-soka: url(/dinding-bunga/d-soka.webp) 50% 0 / 290px 328.16px;
+  --papan-px: 23svh;
+  --tm-krem: var(--krem); --tm-malam: #e7dac0; --tm-inti: var(--oker); --tm-tinta: var(--tinta); --tm-h: 30px; --t-hadir: 2.2s; --t-nama: 2.8s;
+  --ad-hias: 'DB Chonburi', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'DB Andada', Georgia, serif; --ad-latar: var(--krem); --ad-teks: var(--tinta); --ad-warna-judul: var(--merah);
+  --ad-utama: var(--merah); --ad-utama-teks: #fff6e6; --ad-garis: #a08a63; --ad-sudut: 0; --ad-isian: #fffaf0; --ad-isian-teks: var(--tinta); --ad-fokus: #a65a06; --ad-galat: #a3142f; --ad-kendali: var(--krem); --ad-kendali-teks: var(--tinta); --ad-lihat: var(--krem); --ad-lihat-teks: var(--tinta);
+}
+.db-akar.db-dua { --papan-px: 29svh; }
+.db-akar.ad-singkat { --t-hadir: 1s; --t-nama: 1.3s; }
+.db-akar .ad-tombol { min-height: 50px; padding: 10px 20px; border: 0; background: #e2d3b0; color: var(--tinta); clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
+.db-akar .ad-tombol.ad-utama { background: var(--merah); color: #fff6e6; }
+.db-akar .ad-tombol.db-gelap { background: var(--krem); }
+.db-akar .ad-tombol:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px #a65a06; }
+.db-akar .ad-tombol.ad-utama:focus-visible { box-shadow: inset 0 0 0 4px #ffd078; }
+.db-baris, .db-akar .ad-baris { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* Dinding */
+.db-akar .ad-bagian::before { display: none; }
+.db-ruang { isolation: isolate; }
+.db-akar .db-ruang { background: var(--motif); }
+/* Kertas dinding baru diunduh saat bagiannya hampir terlihat (data-dekat dipasang mekar.tsx). */
+.db-akar:not(.ad-selesai) .ad-isi > main { display: none; }
+.db-ruang:not(.db-plester, [data-dekat]), .db-ruang:not(.db-plester, [data-dekat]) :is(.db-papan-doa i, .db-cuplik, .db-angka b, .db-kain i, .db-tepi i, .db-lis i) { background-image: none !important; }
+.db-akar .db-plester { background: linear-gradient(#efe5d0, #e3d5b8); }
+.db-akar .ad-kolom { z-index: 1; max-width: 480px; padding: 104px 34px 116px; }
+.db-akar .db-berlis > .ad-kolom { padding-top: 154px; }
+.db-akar .ad-kaki { background: #2b2015; color: #ecdfc6; }
+
+/* Tepi atas: kertas bagian ini koyak di atas kertas bagian sebelumnya */
+.db-tepi { position: absolute; z-index: 2; left: 0; right: 0; top: -52px; height: 53px; pointer-events: none; filter: drop-shadow(0 -4px 5px #2a1a0c80); }
+.db-tepi i { position: absolute; inset: 0; background: #f8f0dd; -webkit-mask: url(/dinding-bunga/sobek-1-inti.webp) 50% 0 / 1440px 60px repeat-x; mask: url(/dinding-bunga/sobek-1-inti.webp) 50% 0 / 1440px 60px repeat-x; }
+.db-tepi i + i { inset: 0; background: var(--motif); background-position: 50% 52px; -webkit-mask-image: url(/dinding-bunga/sobek-1-cetak.webp); mask-image: url(/dinding-bunga/sobek-1-cetak.webp); }
+.db-plester > .db-tepi i + i { background: #efe5d0; }
+.db-tepi-dua i { -webkit-mask-image: url(/dinding-bunga/sobek-2-inti.webp); mask-image: url(/dinding-bunga/sobek-2-inti.webp); -webkit-mask-position: 20% 0; mask-position: 20% 0; }
+.db-tepi-dua i + i { -webkit-mask-image: url(/dinding-bunga/sobek-2-cetak.webp); mask-image: url(/dinding-bunga/sobek-2-cetak.webp); }
+/* Tepi atas: lis kayu bercat dan pita cetak */
+.db-lis { position: absolute; z-index: 2; left: 0; right: 0; top: -14px; height: 106px; pointer-events: none; filter: drop-shadow(0 6px 7px #1d120766); }
+.db-lis::before { content: ''; position: absolute; inset: 0 0 auto; height: 32px; background: linear-gradient(#87914f 0 2px, #6c7640 2px 9px, #454e22 9px 12px, #7a8448 12px 14px, #626b39 14px 25px, #3b431c 25px 28px, #565f31 28px); }
+.db-lis i { position: absolute; inset: 32px 0 0; background: url(/dinding-bunga/pita-1.webp) 50% 0 / auto 74px repeat-x; }
+.db-pita-2 i { background-image: url(/dinding-bunga/pita-2.webp); } .db-pita-3 i { background-image: url(/dinding-bunga/pita-3.webp); }
+
+/* Bunga timbul: bayangan di bawah, bunganya di atas; diam tepat di atas cetakannya */
+.db-mekar { position: absolute; inset: 0; overflow: hidden; overflow: clip; pointer-events: none; }
+.db-mekar i { position: absolute; }
+.db-mekar b { position: absolute; inset: 0; background: var(--lembar) var(--sx) 0 / var(--lw) var(--lh) no-repeat; transition: transform 1.25s cubic-bezier(.2,1.7,.35,1) var(--t), opacity .8s var(--t); }
+.db-mekar b:first-child { filter: brightness(0) blur(5px); opacity: 0; }
+.db-mekar [data-timbul] b:first-child { opacity: .5; transform: translate(10px, 15px) scale(1.13); }
+.db-mekar [data-timbul] b:last-child { transform: translate(-1px, -6px) scale(1.27) rotate(var(--r)); }
+
+/* Kertas contoh bergerigi: tempat semua tulisan */
+.db-contoh { position: relative; padding: 14px 8px; border: 30px solid #0000; border-image: url(/dinding-bunga/contoh-zaitun.svg) 40 / 30px round; background: linear-gradient(var(--krem), var(--krem)) 50% / calc(100% - 13px) calc(100% - 13px) no-repeat border-box; color: var(--tinta); filter: drop-shadow(0 8px 9px #1d120773); }
+.db-merah { border-image-source: url(/dinding-bunga/contoh-merah.svg); } .db-nila { border-image-source: url(/dinding-bunga/contoh-nila.svg); }
+.db-polos { border-image-source: url(/dinding-bunga/contoh-polos.svg); }
+.db-contoh + .db-contoh { margin-top: 74px; }
+.db-akar .db-tangkai { position: absolute; z-index: 1; right: -44px; top: -112px; width: auto; height: 128px; max-width: none; pointer-events: none; rotate: 4deg; transform-origin: 0 100%; filter: drop-shadow(5px 8px 5px #1d120780); }
+.db-akar .db-tangkai-bawah { right: auto; left: -46px; top: auto; bottom: -100px; rotate: 180deg; height: 116px; transform-origin: 50% 50%; }
+.ad-hidup .db-tangkai { animation: db-angin 5.2s ease-in-out infinite alternate; }
+@keyframes db-angin { from { transform: rotate(-2deg); } to { transform: rotate(2.6deg); } }
+
+.db-judul { width: fit-content; max-width: 100%; margin: 0 auto 64px; padding: 12px 6px 14px; border: 14px solid #0000; border-image: url(/dinding-bunga/contoh-polos.svg) 40 / 14px round; background: linear-gradient(var(--krem), var(--krem)) 50% / calc(100% - 7px) calc(100% - 7px) no-repeat border-box; filter: drop-shadow(0 7px 8px #1d120773); rotate: -1.2deg; }
+.db-akar .db-judul .ad-judul { margin: 0; padding: 0 8px; font-size: clamp(28px, 8vw, 44px); line-height: 1.16; }
+.db-judul::after { content: ''; display: block; height: 9px; margin: 9px 8px 0; background: conic-gradient(from 135deg at 50% 2px, var(--zaitun) 90deg, #0000 0) 50% 0 / 14px 9px repeat-x; clip-path: inset(1.5px 0 0); }
+
+@media (max-width: 345px) { .db-akar .ad-kolom { padding-inline: 20px; } .db-contoh { padding: 10px 0; border-width: 24px; border-image-width: 24px; } .db-akar .ad-tombol { padding-inline: 15px; } .db-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .db-akar .ad-kolom { max-width: 540px; padding-block: 140px 150px; } .db-akar .db-berlis > .ad-kolom { padding-top: 196px; } .db-contoh { padding: 26px 26px; } .db-akar .db-tangkai { height: 176px; right: -92px; top: -112px; } .db-akar .db-tangkai-bawah { right: auto; left: -96px; top: auto; bottom: -104px; height: 164px; } }
