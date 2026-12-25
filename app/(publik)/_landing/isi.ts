@@ -24,6 +24,9 @@ export const KELOMPOK_DESAIN: Record<string, Exclude<Kelompok, 'Semua'>> = {
   'lampung-pepadun': 'Adat', 'payung-geulis': 'Adat', 'taman-jepun': 'Adat', 'suntiang': 'Adat', 'palang-pintu': 'Adat', 'layar-pinisi': 'Adat', jawa: 'Adat', 'popup-jawa': 'Adat', 'pagelaran-wayang': 'Adat', 'taman-sari': 'Adat',
   'permadani-bunga': 'Romantis', 'lukisan-lama': 'Romantis', 'herbarium': 'Romantis', 'batik-buketan': 'Romantis', 'dinding-bunga': 'Romantis', 'ukir-jati': 'Romantis', 'menara-emas': 'Romantis', 'retak-emas': 'Romantis', 'tinta-pualam': 'Romantis', 'rasi-kita': 'Romantis', 'rumah-mawar': 'Romantis', 'telaga-teratai': 'Romantis', 'ladang-matahari': 'Romantis', 'rimba-anggrek': 'Romantis', 'taman-wijayakusuma': 'Romantis', 'gerbang-cahaya': 'Romantis', 'kain-sutra': 'Romantis', bunga: 'Romantis', 'surat-cinta': 'Romantis', 'cat-air': 'Romantis', 'diorama-kertas': 'Romantis',
   'pasar-malam': 'Seru', 'kebun-senja': 'Seru', 'malam-perdana': 'Seru', 'boarding-pass': 'Seru', 'tiket-konser': 'Seru', 'peta-petualangan': 'Seru', 'rapor-cinta': 'Seru',
+  'empat-musim': 'Romantis', 'bunga-garis': 'Romantis', 'aurora-utara': 'Romantis', 'taman-pasir': 'Romantis', 'kartu-pos': 'Romantis',
+  'obrolan-hp': 'Seru', 'kaset-kita': 'Seru', 'laut-dalam': 'Seru', 'layang-layang': 'Seru', 'terminal-cinta': 'Seru', 'kampung-piksel': 'Seru', 'neon-hujan': 'Seru', 'kota-isometrik': 'Seru',
+  'koran-pagi': 'Seni', 'lipat-origami': 'Seni', 'tirai-manik': 'Seni', 'huruf-besar': 'Seni', 'ubin-kinetik': 'Seni', 'komik-cinta': 'Seni', 'gelombang-janji': 'Seni',
   'taman-kubis': 'Seni', 'poster-tur': 'Seni', 'galeri-seni': 'Seni', 'sampul-majalah': 'Seni',
 };
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kartu Pos</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Undangan pernikahan Rani dan Dimas dalam setumpuk kartu pos dari berbagai kota.">
+<meta name="description" content="Undangan pernikahan dalam setumpuk kartu pos bergambar.">
 <style>@font-face {
   font-family: 'Alfa Slab One';
   font-style: normal;
@@ -95,7 +95,7 @@ html:not(.terbuka) #isi,html:not(.terbuka) .suara{visibility:hidden}
 .pk .muka,.pk .balik{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:7px solid #fbf5e6;box-shadow:0 8px 18px rgba(50,35,10,.35);background:#fbf5e6 center/cover}
 .pk .balik{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;overflow:hidden;border-image:repeating-linear-gradient(135deg,#d5432f 0 10px,#f7f0e0 10px 20px,#2f5fa8 20px 30px,#f7f0e0 30px 40px) 7}
 .pk .balik .l{font:400 .85rem var(--ketik);letter-spacing:.14em;text-transform:uppercase}
-.pk .balik .n{font:700 2.5rem/.95 var(--tulis);margin:6px 0}
+.pk .balik .n{font:700 2.5rem/.95 var(--tulis);margin:6px 0;overflow-wrap:anywhere}.pk .balik .n.pjg{font-size:1.5rem;line-height:1}
 .pk .balik .d{font:700 1.3rem var(--tulis)}
 .pk:nth-child(1){transform:rotate(-7deg) translate(-6px,4px)}
 .pk:nth-child(2){transform:rotate(4deg) translate(5px,0)}
@@ -141,7 +141,7 @@ section[data-bagian]{padding:22px 14px}
 .pos .sisi{min-height:0}
 h1,h2{font:400 clamp(1.7rem,7vw,2.3rem)/1.1 var(--cetak);letter-spacing:.01em;margin-bottom:8px}
 .nama-b{font:700 clamp(3rem,15vw,5rem)/.9 var(--tulis);color:var(--bata);margin:4px 0 6px;transform:rotate(-2deg)}
-.nama-b span{color:var(--tinta);font-size:.6em}
+.nama-b{overflow-wrap:anywhere}.nama-b.pjg{font-size:clamp(1.9rem,9vw,3rem);line-height:1}.nama-b span{color:var(--tinta);font-size:.6em}
 .tulis{font:600 1.5rem/1.25 var(--tulis)}
 .kecilx{font:400 .8rem/1.5 var(--ketik);letter-spacing:.04em;color:rgba(31,42,68,.8)}
 /* depan */
@@ -150,20 +150,21 @@ h1,h2{font:400 clamp(1.7rem,7vw,2.3rem)/1.1 var(--cetak);letter-spacing:.01em;ma
 .dpn .judul-d{position:relative;z-index:2;align-self:flex-start;margin:0 0 14px 12px;background:#fbf5e6;color:var(--tinta);padding:4px 12px 3px;font:400 1.1rem var(--cetak);letter-spacing:.04em;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--bata)}
 .dpn svg.lt{position:absolute;inset:0;width:100%;height:100%}
 .dpn .duo{position:absolute;left:0;right:0;bottom:0;height:88%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
-.dpn .duo img{height:100%;width:auto;max-width:none}
-.dpn .duo .w{margin-right:-12%;z-index:2;height:92%}
+.dpn .duo img{height:auto;max-height:100%;width:auto;max-width:54%;object-fit:contain}
+.dpn .duo .w{margin-right:-10%;z-index:2;max-height:92%}
 .dpn .tl{position:absolute;top:12px;left:12px;max-width:calc(100% - 84px);z-index:2;font:700 clamp(1.4rem,6vw,1.9rem)/1.05 var(--tulis);color:var(--tinta);background:#fbf5e6;padding:3px 12px 5px;box-shadow:3px 3px 0 var(--bata);transform:rotate(-2deg)}
 .stempel-pojok{position:absolute;z-index:3;top:10px;right:10px;width:54px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transform:rotate(4deg)}
 /* perangko hitung */
 .hs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin:14px auto 0}
 .hs svg{width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}.hs div:nth-child(odd) svg{transform:rotate(-2deg)}.hs div:nth-child(even) svg{transform:rotate(2deg)}
 /* kisah */
-.tigas .pos:nth-child(1){transform:rotate(-1.6deg)}.tigas .pos:nth-child(2){transform:rotate(1.4deg)}.tigas .pos:nth-child(3){transform:rotate(-.8deg)}
+.tigas .pos:nth-child(3n+1){transform:rotate(-1.6deg)}.tigas .pos:nth-child(3n+2){transform:rotate(1.4deg)}.tigas .pos:nth-child(3n){transform:rotate(-.8deg)}
 /* galeri */
 .album{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding:22px 16px 26px;background:#8a6a4a repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 3px,transparent 3px 8px);box-shadow:0 10px 22px rgba(60,40,10,.35);position:relative}
 .album figure{position:relative;margin:0}
 .album button{display:block;width:100%;padding:8px 8px 0;background:#fbf5e6;border:0;cursor:pointer;box-shadow:0 5px 10px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
-.album figure:nth-child(1){--r:-2deg}.album figure:nth-child(2){--r:1.5deg;margin-top:16px}.album figure:nth-child(3){--r:1deg}.album figure:nth-child(4){--r:-1.6deg;margin-top:16px}
+.album figure:nth-child(4n+1){--r:-2deg}.album figure:nth-child(4n+2){--r:1.5deg;margin-top:16px}.album figure:nth-child(4n+3){--r:1deg}.album figure:nth-child(4n){--r:-1.6deg;margin-top:16px}
+.album figure:only-child{grid-column:1/-1;width:min(100%,320px);margin-inline:auto}.album figure:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;margin-top:0;width:min(100%,360px);margin-inline:auto}.album figure:last-child:nth-child(odd):not(:only-child) img{aspect-ratio:4/3}
 .album img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .album figcaption{font:600 1.05rem/1.1 var(--tulis);padding:6px 2px 8px;text-align:left;color:var(--tinta)}
 .album button::before{content:"";position:absolute;left:50%;top:-10px;width:56px;height:20px;margin-left:-28px;background:rgba(240,215,150,.78);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
@@ -199,18 +200,20 @@ textarea{min-height:110px;resize:vertical}
 .cap-hadir.jalan{opacity:.9;transform:rotate(-12deg) scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 /* tumpukan doa */
 .dtumpuk{position:relative;height:290px;margin:22px auto 6px;touch-action:pan-y}
-.dk{position:absolute;left:0;right:0;top:0;min-height:210px;padding:14px 16px 16px;background:var(--kertas);box-shadow:0 8px 18px rgba(60,40,10,.3),0 0 0 1px rgba(60,40,10,.2);transition:transform .45s cubic-bezier(.3,.8,.2,1),opacity .4s;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.dk{position:absolute;left:0;right:0;top:0;height:270px;overflow:auto;padding:14px 16px 16px;background:var(--kertas);box-shadow:0 8px 18px rgba(60,40,10,.3),0 0 0 1px rgba(60,40,10,.2);transition:transform .45s cubic-bezier(.3,.8,.2,1),opacity .4s;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .dk.seret{transition:none;cursor:grabbing}
-.dk .dr{display:block;margin-top:10px;font:700 .85rem var(--ketik);letter-spacing:.1em;text-transform:uppercase;color:var(--bata)}
+.dk .dr small{display:block;font:400 .75rem var(--ketik);letter-spacing:.04em;text-transform:none;color:rgba(31,42,68,.7)}.dk p,.dk .dr{overflow-wrap:anywhere}.dk .dr{display:block;margin-top:10px;font:700 .85rem var(--ketik);letter-spacing:.1em;text-transform:uppercase;color:var(--bata)}
 .dk svg{position:absolute;top:10px;right:10px;width:40px}
 .dk p{padding-right:48px;font-size:1.4rem}
+.u-sesi{border:2px solid var(--tinta);padding:10px 14px;margin:0 0 14px;background:#fffaf0}.u-sesi legend{padding:0 6px;font:700 .8rem var(--ketik);letter-spacing:.1em;text-transform:uppercase}.u-sesi label{font:700 .9rem var(--ketik)}.u-info{margin:6px 0 12px;font:700 .85rem var(--ketik);color:var(--bata)}.u-qr{border:2px solid var(--tinta)}
+.blk h2,.blk p,.blk b{overflow-wrap:anywhere}.dpn .judul-d{max-width:85%;overflow-wrap:anywhere}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .rek .tbl{margin-top:8px}#alamat{margin:2px 0 12px}.rek b{display:block;font:700 1.9rem/1.2 var(--tulis);overflow-wrap:anywhere}
 .suara{position:fixed;right:10px;top:10px;z-index:60;width:46px;height:46px;border:2px solid var(--tinta);background:var(--kertas);cursor:pointer;display:grid;place-items:center}
 .suara svg{width:22px;height:22px}.suara[aria-pressed=false] .gel{display:none}
 [data-bagian] .pos,[data-bagian] .album,[data-bagian] .lebar>*{opacity:0;transform:translateY(34px) rotate(var(--m,0deg));transition:opacity .8s,transform .9s}
 [data-bagian].tampak .pos,[data-bagian].tampak .album,[data-bagian].tampak .lebar>*{opacity:1;transform:rotate(var(--m,0deg))}
-.tigas .pos:nth-child(1){--m:-1.6deg}.tigas .pos:nth-child(2){--m:1.4deg}.tigas .pos:nth-child(3){--m:-.8deg}
+.tigas .pos:nth-child(3n+1){--m:-1.6deg}.tigas .pos:nth-child(3n+2){--m:1.4deg}.tigas .pos:nth-child(3n){--m:-.8deg}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-bagian] .pos,[data-bagian] .album,[data-bagian] .lebar>*{opacity:1;transform:none}}
 @media (min-width:640px){.blk .pesan{padding-right:100px}.meja{grid-template-columns:auto 1fr;justify-items:start;align-items:center}.blk .perangko{width:74px}}
 </style>
@@ -224,7 +227,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="pk" data-i="2"><div class="muka" style="background-image:url(aset/candi.webp)"></div><div class="balik"></div></div>
     <div class="pk" data-i="3"><div class="muka" id="muka4"></div><div class="balik"></div></div>
     <div class="pk" data-i="4" id="kt5"><div class="muka" style="background-image:url(aset/bromo.webp)"></div>
-      <div class="balik"><span class="l">Kami menikah</span><span class="n">Rani &amp; Dimas</span><span class="d" id="pk-tgl"></span></div></div>
+      <div class="balik"><span class="l">Kami menikah</span><span class="n" id="pk-n"></span><span class="d" id="pk-tgl"></span></div></div>
     <div class="pita" id="pita"></div>
     <button class="simpul" id="simpul" type="button" aria-label="Tarik pita pengikat kartu pos">
       <svg viewBox="0 0 96 130" aria-hidden="true"><g class="denyut"><polygon points="48,34 6,8 6,56" fill="#a8382a"/><polygon points="48,34 90,8 90,56" fill="#a8382a"/><polygon points="48,34 14,16 14,50" fill="#c4472f"/><polygon points="48,34 82,16 82,50" fill="#c4472f"/><polygon points="38,34 58,34 58,50 38,50" fill="#8a2c20"/><polygon points="40,50 28,126 42,112 48,128 50,50" fill="#c4472f"/><polygon points="52,50 70,126 56,112 52,128 46,50" fill="#a8382a"/></g></svg>
@@ -264,8 +267,8 @@ textarea{min-height:110px;resize:vertical}
 <section data-bagian="rsvp"><div class="lebar">
   <div class="pos"><div class="kartu"><div class="sisi tepi blk" style="min-height:0">
     <div class="ketik" style="margin-bottom:6px">Kartu balasan</div><h2>Kabari kami</h2>
-    <p class="tulis">Kepada: Rani &amp; Dimas, Bandung</p>
-    <p class="kecilx" style="margin:6px 0 10px">Ditulis tangan oleh:</p><div class="dari" id="dari" aria-live="polite"></div>
+    <p class="tulis" id="rs-kpd"></p>
+    <p class="kecilx" id="rs-tulis" style="margin:6px 0 10px">Ditulis tangan oleh:</p><div class="dari" id="dari" aria-live="polite"></div>
     <svg class="cap-hadir" id="cap-hadir" viewBox="0 0 120 70" aria-hidden="true"><rect x="3" y="3" width="114" height="64" fill="none" stroke="#c4472f" stroke-width="4"/><rect x="9" y="9" width="102" height="52" fill="none" stroke="#c4472f" stroke-width="1.5"/><text x="60" y="44" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="26" letter-spacing="3" fill="#c4472f">HADIR</text></svg>
     <form id="f-rsvp" novalidate>
       <div class="bar" role="radiogroup" aria-label="Kehadiran"><label><input type="radio" name="hadir" value="ya"> Saya hadir</label><label><input type="radio" name="hadir" value="tidak"> Berhalangan</label></div>
@@ -294,6 +297,7 @@ textarea{min-height:110px;resize:vertical}
 const {$, $$} = U, kl = (v, a, b) => Math.max(a, Math.min(b, v)), TW = Math.PI * 2, NS = 'http://www.w3.org/2000/svg';
 const PAL = [{ bg: '#f4dcc0', f: '#c4472f', a: '#1f2a44' }, { bg: '#cfe5df', f: '#f4ead3', a: '#2f6f78' }, { bg: '#f2d58f', f: '#a8382a', a: '#4a3320' }, { bg: '#2a3a63', f: '#f4dcc0', a: '#e4b04a' }, { bg: '#d6e3b8', f: '#e0788a', a: '#3d5a2a' }, { bg: '#e3d3ec', f: '#5a3a82', a: '#d49a3a' }];
 let uid = 0;
+const ini = (n) => [...String(n).trim()][0]?.toUpperCase() || '', INI = ini(D.nama1) + '&' + ini(D.nama2), TH = (D.mulai || '').slice(0, 4), PD = (a) => (a && a.iso ? `${a.iso.slice(8, 10)}.${a.iso.slice(5, 7)}.${a.iso.slice(0, 4)}` : D.tanggalPendek || ''), A1 = U.aman(D.nama1), A2 = U.aman(D.nama2), PJ = (D.nama1 + D.nama2).length > 14 ? ' pjg' : '';
 
 /* ---------- bingkai bergerigi ---------- */
 function bingkai(w, h, g) {
@@ -356,46 +360,45 @@ const dep = (judul, bg, extra = '') => `<span class="judul-d">${judul}</span>${e
 
 /* sampul */
 isi('sampul', kartu({
-  blk: `<div class="pesan"><p class="ketik">Undangan pernikahan</p><p class="tulis">Dengan senang hati kami mengundangmu,</p><p class="nama-b">Rani <span>&amp;</span> Dimas</p><p class="tulis">${D.tanggal}</p><p class="kecilx">Bandung, Gedung Serbaguna Melati</p><p class="tulis" style="margin-top:10px">Gulir pelan. Tiap kartu punya dua sisi.</p></div>${stmp(0)}${capPos('persegi', 'BANDUNG', D.tanggalPendek)}<div class="alamat garis">Kepada Yth.<span id="sp-tamu"></span></div>`,
+  blk: `<div class="pesan"><p class="ketik">Undangan pernikahan</p><p class="tulis">Dengan senang hati kami mengundangmu,</p><p class="nama-b${PJ}">${A1} <span>&amp;</span> ${A2}</p>${D.tanggal ? `<p class="tulis">${U.aman(D.tanggal)}</p>` : ''}${D.acara?.[0]?.tempat ? `<p class="kecilx">${U.aman(D.acara[0].tempat)}</p>` : ''}<p class="tulis" style="margin-top:10px">Gulir pelan. Tiap kartu punya dua sisi.</p></div>${stmp(0)}${capPos('persegi', INI, D.tanggalPendek || '')}<div class="alamat garis">Kepada Yth.<span id="sp-tamu"></span></div>`,
   dpn: dep('Gunung Bromo'), bg: 'aset/bromo.webp' }));
 $('#sp-tamu').textContent = D.tamu;
 /* kutipan */
 isi('kutipan', kartu({
-  blk: `<div class="pesan"><p class="ketik">Doa</p><p class="tulis" style="font-size:1.8rem;line-height:1.2" id="k-teks"></p><p class="ketik" style="margin-top:10px;color:var(--bata)" id="k-sumber"></p></div>${stmp(1)}${capPos('pita', 'MAKASSAR', D.tanggalPendek.slice(0, 5))}<div class="alamat garis">Dari:<span>Semesta, dengan cinta</span></div>`,
+  blk: `<div class="pesan"><p class="ketik">Doa</p><p class="tulis" style="font-size:1.8rem;line-height:1.2" id="k-teks"></p><p class="ketik" style="margin-top:10px;color:var(--bata)" id="k-sumber"></p></div>${stmp(1)}${capPos('pita', INI, D.tanggalPendek || '')}<div class="alamat garis">Dari:<span>Semesta, dengan cinta</span></div>`,
   dpn: dep('Raja Ampat'), bg: 'aset/raja.webp', gaya: '--m:-1deg' }));
-$('#k-teks').textContent = D.kutipan.teks; $('#k-sumber').textContent = D.kutipan.sumber;
+$('#k-teks').textContent = D.kutipan.teks; $('#k-sumber').textContent = D.kutipan.sumber || ''; $('#k-sumber').hidden = !D.kutipan.sumber;
 /* mempelai */
 isi('mempelai', kartu({ mulai: 'depan', tepi: false,
-  dpn: `<span class="tl">Salam dari Yogyakarta</span><div class="duo"><img class="w" src="${D.foto('lembut', 'wanita')}" alt="Rani"><img src="${D.foto('lembut', 'pria')}" alt="Dimas"></div>${perangko({ w: 62, h: 78, g: 'gelombang', b: 'anggrek', pal: 2, teks: '2027', judul: 'RI', cls: 'stempel-pojok' })}`, bg: 'aset/candi.webp',
-  blk: `<div class="pesan" style="padding-right:78px"><p class="ketik">Kedua mempelai</p><p class="tulis"><b id="m1"></b></p><p class="kecilx" id="o1"></p><p class="tulis" style="margin-top:12px"><b id="m2"></b></p><p class="kecilx" id="o2"></p><p class="tulis" style="margin-top:10px"><a id="i1" href="#" style="color:var(--bata)">@</a> &nbsp; <a id="i2" href="#" style="color:var(--bata)">@</a></p></div>${stmp(3)}${capPos('persegi', 'YOGYA', D.tanggalPendek)}<div class="alamat garis">Alamat:<span>Dalam doa kami</span></div>` }));
-D.mempelai.forEach((m, i) => { $('#m' + (i + 1)).textContent = m.nama; $('#o' + (i + 1)).textContent = m.ortu; const a = $('#i' + (i + 1)); a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); a.rel = 'noopener'; });
+  dpn: `<span class="tl">Salam hangat dari kami</span><div class="duo"><img class="w" src="${D.foto('lembut', 'wanita')}" alt="${A1}"><img src="${D.foto('lembut', 'pria')}" alt="${A2}"></div>${perangko({ w: 62, h: 78, g: 'gelombang', b: 'anggrek', pal: 2, teks: TH || 'RI', judul: 'RI', cls: 'stempel-pojok' })}`, bg: 'aset/candi.webp',
+  blk: `<div class="pesan" style="padding-right:78px"><p class="ketik">Kedua mempelai</p><p class="tulis"><b id="m1"></b></p><p class="kecilx" id="o1"></p><p class="tulis" style="margin-top:12px"><b id="m2"></b></p><p class="kecilx" id="o2"></p><p class="tulis" style="margin-top:10px"><a id="i1" href="#" hidden style="color:var(--bata)">@</a> &nbsp; <a id="i2" href="#" hidden style="color:var(--bata)">@</a></p></div>${stmp(3)}${capPos('persegi', INI, D.tanggalPendek || '')}<div class="alamat garis">Alamat:<span>Dalam doa kami</span></div>` }));
+D.mempelai.forEach((m, i) => { $('#m' + (i + 1)).textContent = m.nama; $('#o' + (i + 1)).textContent = m.ortu || ''; $('#o' + (i + 1)).hidden = !m.ortu; const a = $('#i' + (i + 1)); if (m.ig) { a.hidden = false; a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); a.rel = 'noopener'; } else a.hidden = true; });
 /* hitung: perangko */
-$('#h-tgl').textContent = D.tanggal; const hs = $('#hs');
+$('#h-tgl').textContent = D.tanggal || ''; $('#h-tgl').hidden = !D.tanggal; const hs = $('#hs');
 [['HARI', 'bergerigi', 'mawar', 0], ['JAM', 'gigi', 'melati', 1], ['MENIT', 'gelombang', 'kenanga', 4], ['DETIK', 'kotak', 'teratai', 3]].forEach(([j, g, b, p]) => { const d = document.createElement('div'); d.innerHTML = perangko({ w: 120, h: 150, g, b, pal: p, teks: '00', judul: j }); hs.append(d); });
 const nilai = $$('#hs .val'); U.hitung((s) => { [s.hari, s.jam, s.menit, s.detik].forEach((n, i) => { nilai[i].textContent = U.dua(n); }); });
 /* acara */
-D.acara.forEach((a, i) => isi('acara', kartu({ gaya: `--m:${i ? 1 : -1}deg`, lanskap: true, bg: '', dpn: litho(i ? 'kota' : 'phinisi', 30 + i, LPAL[i ? 'rose' : 'teal']) + dep(i ? 'Bandung' : 'Makassar'),
-  blk: `<div class="pesan"><p class="ketik">${U.aman(a.nama)}</p><p class="tulis" style="font-size:1.9rem;line-height:1.1;margin:4px 0">${U.aman(a.tanggal)}</p><p class="tulis"><b>${U.aman(a.jam)}</b></p><p class="tulis">${U.aman(a.tempat)}</p><div class="ctl"><button class="tbl" data-ics="${i}" type="button">Simpan ke kalender</button><a class="tbl alt" href="${D.peta}" target="_blank" rel="noopener">Buka peta</a></div></div>${stmp(i + 2)}${capPos(i ? 'pita' : 'persegi', 'BANDUNG', D.tanggalPendek.slice(0, 5))}<div class="alamat garis">Tempat:<span>${U.aman(a.tempat)}</span></div>` })));
+D.acara.forEach((a, i) => isi('acara', kartu({ gaya: `--m:${i % 2 ? 1 : -1}deg`, lanskap: true, bg: '', dpn: litho(i % 2 ? 'kota' : 'phinisi', 30 + i, LPAL[['teal', 'rose', 'navy'][i % 3]]) + dep(U.aman(a.nama)),
+  blk: `<div class="pesan"><p class="ketik">${U.aman(a.nama)}</p>${a.tanggal ? `<p class="tulis" style="font-size:1.9rem;line-height:1.1;margin:4px 0">${U.aman(a.tanggal)}</p>` : ''}${a.jam ? `<p class="tulis"><b>${U.aman(a.jam)}</b></p>` : ''}${a.tempat ? `<p class="tulis">${U.aman(a.tempat)}</p>` : ''}<div class="ctl"><button class="tbl" data-ics="${i}" type="button">Simpan ke kalender</button><a class="tbl alt" href="${D.peta}" target="_blank" rel="noopener">Buka peta</a></div></div>${stmp(i + 2)}${capPos(i % 2 ? 'pita' : 'persegi', INI, PD(a))}${a.tempat ? `<div class="alamat garis">Tempat:<span>${U.aman(a.tempat)}</span></div>` : ''}` })));
 $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[+b.dataset.ics])));
-isi('acara', Object.assign(document.createElement('div'), { className: 'pos', innerHTML: '<div class="sisi tepi kecil blk" style="min-height:0;padding:14px 16px"><p class="tulis"><b>Busana:</b> <span id="busana"></span></p><p class="kecilx" id="catatan"></p></div>' }));
-$('#busana').textContent = D.busana; $('#catatan').textContent = D.catatan;
+if (D.busana || D.catatan) { isi('acara', Object.assign(document.createElement('div'), { className: 'pos', innerHTML: '<div class="sisi tepi kecil blk" style="min-height:0;padding:14px 16px"><p class="tulis" id="p-busana"><b>Busana:</b> <span id="busana"></span></p><p class="kecilx" id="catatan"></p></div>' })); $('#busana').textContent = D.busana || ''; $('#p-busana').hidden = !D.busana; $('#catatan').textContent = D.catatan || ''; $('#catatan').hidden = !D.catatan; }
 /* kisah */
-const KOTA = [['BANDUNG', 'Kampus'], ['SURABAYA', 'Stasiun'], ['BANDUNG', 'Rumah keluarga']], TGL = ['14.02.2020', '03.07.2022', '21.12.2024'];
-D.kisah.forEach((k, i) => isi('kisah', kartu({ tepi: false, lanskap: true, dpn: litho(i % 2 ? 'phinisi' : 'kota', 50 + i, LPAL[['navy', 'teal', 'rose'][i]]) + dep(KOTA[i][0].charAt(0) + KOTA[i][0].slice(1).toLowerCase()),
-  blk: `<div class="pesan"><p class="ketik" style="color:var(--bata)">${TGL[i]} · ${KOTA[i][1]}</p><p class="tulis" style="font-size:1.9rem;line-height:1.05;margin:4px 0">${U.aman(k.judul)}</p><p class="tulis">${U.aman(k.teks)}</p></div>${stmp(i + 1)}${capPos(i === 1 ? 'pita' : 'persegi', KOTA[i][0].slice(0, 8), TGL[i].slice(0, 5))}<div class="alamat garis">Tahun:<span>${U.aman(k.tahun)}</span></div>` })));
+D.kisah.forEach((k, i) => isi('kisah', kartu({ tepi: false, lanskap: true, dpn: litho(i % 2 ? 'phinisi' : 'kota', 50 + i, LPAL[['navy', 'teal', 'rose'][i % 3]]) + dep('Kisah ' + (i + 1)),
+  blk: `<div class="pesan">${k.tahun ? `<p class="ketik" style="color:var(--bata)">${U.aman(k.tahun)}</p>` : ''}<p class="tulis" style="font-size:1.9rem;line-height:1.05;margin:4px 0">${U.aman(k.judul)}</p><p class="tulis">${U.aman(k.teks)}</p></div>${stmp(i + 1)}${capPos(i % 3 === 1 ? 'pita' : 'persegi', INI, D.tanggalPendek || '')}${k.tahun ? `<div class="alamat garis">Tahun:<span>${U.aman(k.tahun)}</span></div>` : ''}` })));
 /* galeri */
 const gal = $('#gal'), bs = $('#besar');
-D.galeri.forEach((g) => { const f = document.createElement('figure'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Perbesar foto: ' + g.ket); const im = document.createElement('img'); im.src = g.src; im.alt = g.ket; im.loading = 'lazy'; const c = document.createElement('figcaption'); c.textContent = g.ket; b.append(im, c); b.onclick = () => { $('#b-img').src = g.src; $('#b-img').alt = g.ket; $('#b-ket').textContent = g.ket; bs.showModal(); }; f.append(b); gal.append(f); });
+D.galeri.forEach((g) => { const f = document.createElement('figure'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', g.ket ? 'Perbesar foto: ' + g.ket : 'Perbesar foto'); const im = document.createElement('img'); im.src = g.src; im.alt = g.ket || ''; im.loading = 'lazy'; b.append(im); if (g.ket) { const c = document.createElement('figcaption'); c.textContent = g.ket; b.append(c); } b.onclick = () => { $('#b-img').src = g.src; $('#b-img').alt = g.ket || ''; $('#b-ket').textContent = g.ket || ''; $('#b-ket').hidden = !g.ket; bs.showModal(); }; f.append(b); gal.append(f); });
 $('#b-tutup').onclick = () => bs.close(); bs.addEventListener('click', (e) => { if (e.target === bs) bs.close(); });
 /* kado */
 isi('kado', kartu({ lanskap: true, dpn: litho('kota', 71, LPAL.teal) + dep('Alamat kami'),
-  blk: `<div class="pesan"><p class="ketik">Tanda kasih</p><p class="tulis">Doa sudah cukup. Bila ingin berbagi:</p><div class="rek"><span class="ketik" id="bank"></span><b id="nomor"></b><p class="tulis" id="an"></p><button class="tbl" id="b-nomor" type="button">Salin nomor</button></div><p class="kecilx" style="margin-top:12px">Atau kirim ke alamat:</p><p class="tulis" id="alamat"></p><button class="tbl alt" id="b-alamat" type="button">Salin alamat</button><p class="st" role="status" id="st-kado"></p></div>${stmp(5)}${capPos('persegi', 'BANDUNG', D.tanggalPendek.slice(0, 5))}` }));
-$('#bank').textContent = D.kado.bank; $('#nomor').textContent = D.kado.nomor; $('#an').textContent = 'a.n. ' + D.kado.atasNama; $('#alamat').textContent = D.kado.alamat;
-U.salin($('#b-nomor'), D.kado.nomor, $('#st-kado'), 'Nomor rekening tersalin.'); U.salin($('#b-alamat'), D.kado.alamat, $('#st-kado'), 'Alamat tersalin.');
+  blk: `<div class="pesan"><p class="ketik">Tanda kasih</p><p class="tulis">Doa sudah cukup. Bila ingin berbagi:</p><div class="rek" id="rek-n"><span class="ketik" id="bank"></span><b id="nomor"></b><p class="tulis" id="an"></p><button class="tbl" id="b-nomor" type="button">Salin nomor</button></div><div id="rek-a"><p class="kecilx" style="margin-top:12px" id="al-k">Kirim ke alamat:</p><p class="tulis" id="alamat"></p><button class="tbl alt" id="b-alamat" type="button">Salin alamat</button></div><p class="st" role="status" id="st-kado"></p></div>${stmp(5)}${capPos('persegi', INI, D.tanggalPendek || '')}` }));
+{ const K = D.kado || {}; $('#bank').textContent = K.bank || ''; $('#bank').hidden = !K.bank; $('#nomor').textContent = K.nomor || ''; $('#an').textContent = K.atasNama ? 'a.n. ' + K.atasNama : ''; $('#an').hidden = !K.atasNama; $('#alamat').textContent = K.alamat || '';
+  $('#rek-n').hidden = !K.nomor; $('#rek-a').hidden = !K.alamat; if (K.nomor && K.alamat) $('#al-k').textContent = 'Atau kirim ke alamat:'; if (!K.nomor && !K.alamat) $('[data-bagian=kado]').hidden = true;
+  U.salin($('#b-nomor'), K.nomor || '', $('#st-kado'), 'Nomor rekening tersalin.'); U.salin($('#b-alamat'), K.alamat || '', $('#st-kado'), 'Alamat tersalin.'); }
 /* penutup */
-isi('penutup', kartu({ mulai: 'depan', tepi: false, dpn: `<span class="tl">Sampai jumpa di Bandung</span>${perangko({ w: 62, h: 78, g: 'bergerigi', b: 'melati', pal: 4, teks: '2027', judul: 'RI', cls: 'stempel-pojok' })}<span class="judul-d">Bali</span>`, bg: 'aset/bali.webp',
-  blk: `<div class="pesan"><p class="ketik">Terima kasih</p><p class="tulis" style="font-size:1.9rem;line-height:1.1" id="p-teks"></p><p class="kecilx" style="margin-top:12px" id="p-turut"></p><p class="nama-b" style="font-size:3rem">Rani <span>&amp;</span> Dimas</p></div>${stmp(2)}${capPos('pita', 'BALI', D.tanggalPendek.slice(0, 5))}` }));
-$('#p-teks').textContent = D.penutup; $('#p-turut').textContent = 'Turut mengundang: ' + D.turut.join(' dan ');
+isi('penutup', kartu({ mulai: 'depan', tepi: false, dpn: `<span class="tl">Sampai jumpa di hari bahagia</span>${perangko({ w: 62, h: 78, g: 'bergerigi', b: 'melati', pal: 4, teks: TH || 'RI', judul: 'RI', cls: 'stempel-pojok' })}<span class="judul-d">Bali</span>`, bg: 'aset/bali.webp',
+  blk: `<div class="pesan"><p class="ketik">Terima kasih</p><p class="tulis" style="font-size:1.9rem;line-height:1.1" id="p-teks"></p><p class="kecilx" style="margin-top:12px" id="p-turut"></p><p class="nama-b${PJ}" ${PJ ? '' : 'style="font-size:3rem"'}>${A1} <span>&amp;</span> ${A2}</p></div>${stmp(2)}${capPos('pita', INI, D.tanggalPendek || '')}` }));
+$('#p-teks').textContent = D.penutup; $('#p-turut').textContent = D.turut?.length ? 'Turut mengundang: ' + D.turut.join(', ') : ''; $('#p-turut').hidden = !D.turut?.length;
 U.tombolSuara($('#suara'));
 
 /* ---------- perancang perangko ---------- */
@@ -414,14 +417,16 @@ U.tombolSuara($('#suara'));
 })();
 
 /* ---------- RSVP: kartu balasan ---------- */
-const dari = $('#dari'); dari.textContent = ''; dari.style.display = 'none';
-U.rsvp($('#f-rsvp'), $('#st-rsvp'), ({ hadir }) => { if (hadir) { dari.style.display = 'inline-block'; dari.textContent = 'Dari: ' + D.tamu; dari.classList.remove('jalan'); void dari.offsetWidth; dari.classList.add('jalan'); const c = $('#cap-hadir'); c.classList.remove('jalan'); void c.getBoundingClientRect(); setTimeout(() => { c.classList.add('jalan'); U.nada(150, 0.3, 0.1, 'square'); }, 700); U.nada(500, 0.2, 0.05, 'triangle'); } });
+const dari = $('#dari'); dari.textContent = ''; dari.style.display = 'none'; $('#rs-kpd').textContent = 'Kepada: ' + D.nama1 + ' & ' + D.nama2;
+U.rsvp($('#f-rsvp'), $('#st-rsvp'), ({ hadir }) => { if (!hadir) { dari.style.display = 'none'; dari.textContent = ''; $('#cap-hadir').classList.remove('jalan'); return; } if (hadir) { dari.style.display = 'inline-block'; dari.textContent = 'Dari: ' + D.tamu; dari.classList.remove('jalan'); void dari.offsetWidth; dari.classList.add('jalan'); const c = $('#cap-hadir'); c.classList.remove('jalan'); void c.getBoundingClientRect(); setTimeout(() => { c.classList.add('jalan'); U.nada(150, 0.3, 0.1, 'square'); }, 700); U.nada(500, 0.2, 0.05, 'triangle'); } });
 
+if ($('#f-rsvp').hidden) $('#rs-tulis').hidden = true;
 /* ---------- tumpukan doa ---------- */
 const dt = $('#dt'), ROT = [-2, 2.5, -4, 3, -1.5];
-const buatDoa = (d, i) => { const e = document.createElement('article'); e.className = 'dk'; const p = document.createElement('p'); p.className = 'tulis'; p.textContent = d.pesan; const s = document.createElement('span'); s.className = 'dr'; s.textContent = 'Dari: ' + d.nama; e.innerHTML = stmp(i + 1).replace('class="perangko"', ''); e.append(p, s); return e; };
-const atur = () => { [...dt.children].forEach((c, i) => { const d = Math.min(i, 3); c.style.zIndex = 100 - i; c.style.opacity = i > 3 ? 0 : 1; c.style.transform = `translate(${d * 6}px,${d * 12}px) rotate(${ROT[i % 5]}deg) scale(${1 - d * 0.035})`; c.setAttribute('aria-hidden', i ? 'true' : 'false'); }); $('#d-info').textContent = `Kartu 1 dari ${dt.children.length}`; };
-D.doa.forEach((d, i) => dt.append(buatDoa(d, i))); atur();
+const buatDoa = (d, i) => { const e = document.createElement('article'); e.className = 'dk'; const p = document.createElement('p'); p.className = 'tulis'; p.textContent = d.pesan; const s = document.createElement('span'); s.className = 'dr'; s.textContent = 'Dari: ' + d.nama; if (d.waktu) { const w = document.createElement('small'); w.textContent = d.waktu; s.append(w); } e.innerHTML = stmp(i + 1).replace('class="perangko"', ''); e.append(p, s); return e; };
+const atur = () => { [...dt.children].forEach((c, i) => { const d = Math.min(i, 3); c.style.zIndex = 100 - i; c.style.opacity = i > 3 ? 0 : 1; c.style.transform = `translate(${d * 6}px,${d * 12}px) rotate(${ROT[i % 5]}deg) scale(${1 - d * 0.035})`; c.setAttribute('aria-hidden', i ? 'true' : 'false'); }); $('#d-info').textContent = dt.children.length ? `Kartu 1 dari ${dt.children.length}` : ''; $('#d-lalu').hidden = dt.children.length < 2; };
+if (!D.doa.length) { const e = document.createElement('article'); e.className = 'dk'; const p = document.createElement('p'); p.className = 'tulis'; p.textContent = 'Belum ada kartu doa. Jadilah yang pertama menulis doa untuk kami.'; e.append(p); dt.append(e); }
+D.doa.forEach((d, i) => dt.append(buatDoa(d, i))); atur(); if (!D.doa.length) $('#d-info').textContent = '';
 const lempar = (arah) => { const c = dt.firstElementChild; if (!c || c.dataset.terbang) return; c.dataset.terbang = '1'; c.style.transform = `translate(${arah * 420}px,40px) rotate(${arah * 24}deg)`; c.style.opacity = 0; U.nada(380, 0.1, 0.04, 'square'); setTimeout(() => { delete c.dataset.terbang; dt.append(c); atur(); }, U.kurangi ? 0 : 430); };
 $('#d-lalu').onclick = () => lempar(1);
 let sx = 0, dx = 0, sedang = null;
@@ -434,7 +439,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>@keyframes masukk{from{opa
 
 /* ---------- pembuka: tarik pita ---------- */
 const sp = $('#simpul'), pita = $('#pita'), tm = $('#tumpuk'), uk = $('#ukur'); let tarik = null, sudah = false;
-$('#tamu').textContent = D.tamu; $('#pk-tgl').textContent = D.tanggal; $('#muka4').innerHTML = litho('phinisi', 90, LPAL.rose);
+$('#tamu').textContent = D.tamu; $('#pk-tgl').textContent = D.tanggal || ''; { const n = $('#pk-n'); n.textContent = D.nama1 + ' & ' + D.nama2; if (Math.max(...(D.nama1 + ' ' + D.nama2).split(/\s+/).map((x) => x.length)) > 7) n.classList.add('pjg'); } $('#muka4').innerHTML = litho('phinisi', 90, LPAL.rose);
 const mulai = () => {
   if (sudah) return; sudah = true; uk.style.width = '100%'; sp.style.transform = ''; sp.classList.add('lepas'); pita.classList.add('lepas'); U.nada(220, 0.4, 0.06, 'sawtooth'); U.nada(330, 0.3, 0.05, 'triangle', 0.15);
   const t1 = U.kurangi ? 0 : 500, t2 = U.kurangi ? 0 : 1100; tm.style.setProperty('--s', 1);

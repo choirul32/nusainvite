@@ -1,3 +1,5 @@
+import { TEMPLATE_HTML } from './katalog-html.ts';
+
 export type Kartu = {
   kode: string;
   nama: string;
@@ -265,6 +267,7 @@ export const TEMPLATE: Kartu[] = [
     orientasi: 'Portrait',
     ciri: ['Tenun permadaninya', 'Hewan tenun yang menyapa', 'Buat pola tenun sendiri'],
   },
+  ...TEMPLATE_HTML,
   {
     kode: 'bunga',
     nama: 'Merangkai Buket',

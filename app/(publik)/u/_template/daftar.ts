@@ -48,5 +48,26 @@ import './batik-buketan.tsx';
 import './herbarium.tsx';
 import './lukisan-lama.tsx';
 import './permadani-bunga.tsx';
+/* Template HTML mandiri (html/buat.tsx). */
+import './koran-pagi.tsx';
+import './obrolan-hp.tsx';
+import './kaset-kita.tsx';
+import './empat-musim.tsx';
+import './laut-dalam.tsx';
+import './layang-layang.tsx';
+import './lipat-origami.tsx';
+import './bunga-garis.tsx';
+import './terminal-cinta.tsx';
+import './kampung-piksel.tsx';
+import './tirai-manik.tsx';
+import './neon-hujan.tsx';
+import './huruf-besar.tsx';
+import './ubin-kinetik.tsx';
+import './aurora-utara.tsx';
+import './komik-cinta.tsx';
+import './taman-pasir.tsx';
+import './gelombang-janji.tsx';
+import './kota-isometrik.tsx';
+import './kartu-pos.tsx';
 
 export {};
