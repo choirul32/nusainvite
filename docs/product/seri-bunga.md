@@ -47,8 +47,8 @@ Hewan tenun bereaksi saat diketuk. RSVP = nama tamu ditenun; ucapan = tiap doa s
 Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar periksa mengikuti P1 sampai P7 di `seri-pesta.md`.
 
 - [x] F1 `dinding-bunga`
-- [ ] F2 `batik-buketan` **NEXT**
-- [ ] F3 `herbarium`
+- [x] F2 `batik-buketan`
+- [ ] F3 `herbarium` **NEXT**
 - [ ] F4 `lukisan-lama`
 - [ ] F5 `permadani-bunga`
 
@@ -61,3 +61,12 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
 - Kertas tiap bagian baru diunduh saat hampir terlihat (`data-dekat`). Muatan awal 961 KB.
 - Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan `sampul.css`; ubah semuanya.
 - Sisa: HP sungguhan (tarik kertas, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `batik-buketan`
+
+- Garis malam (`g-*`) diturunkan dari kain berwarnanya (`k-*`) oleh `alat/malam.py`, karena garis batik selalu lebih putih dari sekitarnya.
+  Shader pembuka (`celupan.ts`) menghitungnya sendiri dan membagi warna menjadi tiga celupan; tanpa WebGL kain warnanya naik lurus.
+- Warna yang meresap (`celup.ts`) hanya mengubah `transform`: topeng tepinya turun, isinya digeser balik. `--jari` dan `JARI` harus sama.
+- Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan `sampul.css`; ubah semuanya.
+- Peta bidang permainan (`colet.webp`) tanpa rugi, jangan dikompres ulang. Kembang tumpal sengaja serong supaya tidak terbaca salib.
+- Sisa: HP sungguhan (tarik kain, beban GPU, suara), RSVP dan doa bertoken ke Supabase.

@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { getar, kurangiGerak } from '../popup-jawa/gerak';
 import { BALOK, CAP } from './aset';
-import { kerapatan } from './antre';
+import { kerapatan } from '../laris/antre';
 import { cap, denting } from './bunyi';
 import { acak, muat } from './sobek';
 

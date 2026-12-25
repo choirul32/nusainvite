@@ -54,7 +54,7 @@ test('katalog template menambah urutan + demo_slug; baris baru masuk lewat 0013'
   const rows = await db.query<{ kode: string; urutan: number }>(
     `select kode, urutan from templates where aktif order by urutan, id`,
   );
-  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta', 'cat-air', 'popup-jawa', 'pagelaran-wayang', 'peta-petualangan', 'rapor-cinta', 'diorama-kertas', 'taman-sari', 'poster-tur', 'galeri-seni', 'sampul-majalah', 'lampung-pepadun', 'payung-geulis', 'taman-jepun', 'suntiang', 'palang-pintu', 'layar-pinisi', 'rumah-mawar', 'telaga-teratai', 'ladang-matahari', 'rimba-anggrek', 'taman-wijayakusuma', 'pasar-malam', 'gerbang-cahaya', 'kain-sutra', 'kebun-senja', 'malam-perdana', 'rasi-kita', 'tinta-pualam', 'retak-emas', 'taman-kubis', 'menara-emas', 'ukir-jati', 'dinding-bunga']);
+  assert.deepEqual(rows.map((r) => r.kode), ['boarding-pass', 'bunga', 'jawa', 'tiket-konser', 'surat-cinta', 'cat-air', 'popup-jawa', 'pagelaran-wayang', 'peta-petualangan', 'rapor-cinta', 'diorama-kertas', 'taman-sari', 'poster-tur', 'galeri-seni', 'sampul-majalah', 'lampung-pepadun', 'payung-geulis', 'taman-jepun', 'suntiang', 'palang-pintu', 'layar-pinisi', 'rumah-mawar', 'telaga-teratai', 'ladang-matahari', 'rimba-anggrek', 'taman-wijayakusuma', 'pasar-malam', 'gerbang-cahaya', 'kain-sutra', 'kebun-senja', 'malam-perdana', 'rasi-kita', 'tinta-pualam', 'retak-emas', 'taman-kubis', 'menara-emas', 'ukir-jati', 'dinding-bunga', 'batik-buketan']);
   assert.equal(Number(rows[0].urutan), 0);
 });
 

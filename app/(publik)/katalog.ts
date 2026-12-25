@@ -230,6 +230,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Kelupas kertas dindingnya', 'Bunga timbul dari motifnya', 'Cetak kertas sendiri'],
   },
   {
+    kode: 'batik-buketan',
+    nama: 'Batik Buketan',
+    deskripsi: 'Tamu mencelup kain batik tiga kali. Buket, burung, dan kupu-kupunya berwarna satu demi satu, lalu kalian muncul di depannya.',
+    gambar: '/preview/batik-buketan.png',
+    demo: '/demo/batik-buketan',
+    orientasi: 'Portrait',
+    ciri: ['Celup kainnya', 'Warna meresap saat digulir', 'Colet kain sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
