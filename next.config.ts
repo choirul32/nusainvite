@@ -94,6 +94,11 @@ export default function configFase(phase: string): NextConfig {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: csp("'self'") },
         ] },
+        /* Template HTML dijalankan di bingkai undangan (_template/html/bingkai.tsx). */
+        { source: '/prototipe/:path*', headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp("'self'") },
+        ] },
       ];
     },
   };

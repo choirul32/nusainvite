@@ -83,7 +83,7 @@ p{text-wrap:pretty}
 .pb-k p{font-style:italic;color:var(--tinta2)}
 .lipat{position:relative;width:min(80vw,350px);aspect-ratio:5/6.2;perspective:1500px;margin:6px 0}
 .lipat>*{position:absolute;inset:0}
-.dalam{background:#efe8d4;border:2px solid var(--tinta);padding:12px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.dalam{overflow:hidden;overflow-wrap:anywhere;background:#efe8d4;border:2px solid var(--tinta);padding:12px;display:flex;flex-direction:column;gap:6px;text-align:center}
 .dalam .fraktur{font-size:30px;line-height:1;border-bottom:3px double var(--tinta);padding-bottom:6px}
 .dalam b{font-size:23px;line-height:1.05;text-transform:uppercase}
 .dalam i{font-size:13px}
@@ -132,12 +132,17 @@ section[data-bagian].tampak{opacity:1;transform:none;transition:opacity .8s,tran
 .f1 .depan .hd{font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.05;text-align:center}
 .tajuk{font-weight:700;text-transform:uppercase;font-size:clamp(34px,10.2vw,82px);line-height:.98;letter-spacing:-.01em;margin:14px 0 6px;text-align:center}
 .tajuk em{color:var(--bata);font-style:normal}
+.tajuk{overflow-wrap:anywhere}.tajuk.pjg{font-size:clamp(24px,7vw,60px)}.pr h3,.ag h3,.tamat p,.kd p,.bab h3{overflow-wrap:anywhere}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.kilat:empty{display:none}
+.u-sesi{border:2px solid var(--tinta);padding:8px 10px;background:var(--kertas);position:relative;margin:0 0 12px}.u-sesi legend{text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding:0 4px}.u-info{font-style:italic;color:var(--bata);margin-bottom:10px}.u-qr{border:2px solid var(--tinta)}
+.kosong-doa{font-style:italic;column-span:all}
 .turunan{text-align:center;font-style:italic;font-size:19px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:6px 0;margin-bottom:14px}
 .sampul-g{display:grid;gap:18px}
 @media(min-width:760px){.sampul-g{grid-template-columns:5fr 6fr;align-items:start}}
 .raster{position:relative;isolation:isolate;aspect-ratio:1/1.18;background:#d6ccb2;border:3px solid var(--tinta);outline:1px solid var(--tinta);outline-offset:3px;overflow:hidden}
 .raster img{position:absolute;bottom:0;height:auto;filter:grayscale(1) contrast(1.45) brightness(1.02);mix-blend-mode:multiply}
-.raster .w{left:2%;width:58%;z-index:2}.raster .p{right:2%;width:50%;z-index:1}
+.raster .w{left:2%;width:58%;z-index:2}.raster .p{right:2%;width:50%;z-index:1}.raster .w,.raster .p{height:100%;object-fit:contain;object-position:center bottom}
 .raster::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 36%,#d9cfb5 64%) 0 0/4px 4px;z-index:3;pointer-events:none;opacity:.85}
 .raster::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(27,24,21,.09) 6px 7px)}
 .keterangan{font-size:13px;font-style:italic;border-bottom:1px solid var(--tinta);padding:4px 0}
@@ -152,7 +157,7 @@ section[data-bagian].tampak{opacity:1;transform:none;transition:opacity .8s,tran
 @media(min-width:640px){.profil{grid-template-columns:1fr 1fr}}
 .pr{border:2px solid var(--tinta);padding:10px;background:rgba(255,255,255,.18)}
 .pr .raster{aspect-ratio:4/5;margin-bottom:10px}
-.pr .raster img{left:50%;transform:translateX(-50%);width:68%;right:auto}
+.pr .raster img{left:50%;transform:translateX(-50%);width:68%;height:100%;object-fit:contain;object-position:center bottom;right:auto}
 .pr h3{font-size:25px;line-height:1.1;text-transform:uppercase}
 .pr dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;margin-top:6px}
 .pr dt{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.1em;padding-top:4px}
@@ -187,8 +192,9 @@ section[data-bagian].tampak{opacity:1;transform:none;transition:opacity .8s,tran
 .bab+.bab{margin-top:0}
 .sambung{text-align:right;font-style:italic;font-size:14px;margin-top:6px}
 /* foto berita */
-.foto-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(min-width:760px){.foto-g{grid-template-columns:repeat(4,1fr)}}
+.foto-g{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.fb{width:calc(50% - 7px);min-width:0}.foto-g.n1 .fb{width:min(100%,340px)}
+@media(min-width:760px){.fb{width:calc(25% - 10.5px)}.foto-g.n1 .fb{width:340px}}
 .fb{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer}
 .fb .raster{aspect-ratio:3/4}
 .fb .raster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply;left:0;right:0}
@@ -266,8 +272,8 @@ textarea{min-height:100px;resize:vertical}
     <div class="dalam" aria-hidden="true">
       <div class="fraktur">Warta Pagi</div>
       <i class="kecil">Edisi khusus pernikahan</i>
-      <b>Rani &amp; Dimas sepakat menikah</b>
-      <i>Dua keluarga bersiap. Halaman berikut memuat selengkapnya.</i>
+      <b id="pb-judul"></b>
+      <i>Halaman berikut memuat selengkapnya.</i>
     </div>
     <div class="f2" id="f2" aria-hidden="true">
       <div class="lembar d"><span></span><span style="width:90%"></span><span></span><span style="width:70%"></span><span></span><span style="width:84%"></span></div>
@@ -303,40 +309,53 @@ textarea{min-height:100px;resize:vertical}
   const A = U.aman, $ = U.$, $$ = U.$$;
   const sv = (d) => `<svg viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6h9l3-5 3 5 3 5 3-5h9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6l3-4 3 4-3 4z" fill="currentColor"/></svg>`;
   const hias = `<div class="hias" aria-hidden="true">${sv()}</div>`;
-  const duo = (s) => `<div class="raster"><img class="p" src="${D.foto(s, 'pria')}" alt=""><img class="w" src="${D.foto(s, 'wanita')}" alt="Rani dan Dimas"></div>`;
+  const T = (x) => String(x ?? '').trim();
+  const duo = (s) => `<div class="raster"><img class="p" src="${A(D.foto(s, 'pria'))}" alt=""><img class="w" src="${A(D.foto(s, 'wanita'))}" alt="${A(D.nama1)} dan ${A(D.nama2)}"></div>`;
   const [m1, m2] = D.mempelai;
   const rub = (n, t, h) => `<div class="rubrik kecil"><span>${t}</span><em>${h}</em></div>`;
-  $('#pb-tamu').textContent = D.tamu;
+  const tgl = T(D.tanggal), tglPendek = T(D.tanggalPendek), tamu = T(D.tamu);
+  const tglIsi = tgl.replace(/^[^,]+,\s*/, '');
+  const pjg = D.nama1.length + D.nama2.length > 20 || Math.max(...(D.nama1 + ' ' + D.nama2).split(/\s+/).map((w) => w.length)) > 9;
+  $('#pb-tamu').textContent = tamu || 'Pembaca yang terhormat';
+  const pb = $('#pb-judul'); pb.textContent = `${D.nama1} & ${D.nama2} sepakat menikah`; if (pb.textContent.length > 34) pb.style.fontSize = '17px';
+  const rom = (n) => { const t = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let h = ''; for (const [v, r] of t) while (n >= v) { h += r; n -= v; } return h; };
+  const ac = Array.isArray(D.acara) ? D.acara : [];
+  const kalimat = ac.map((a, i) => `${i === 0 ? 'Rangkaian dibuka dengan' : 'Disusul'} ${A(T(a.nama))}${T(a.jam) ? `, pukul ${A(a.jam)}` : ''}${T(a.tempat) ? ` di ${A(a.tempat)}` : ''}.`);
+  const busana = T(D.busana), catatan = T(D.catatan);
+  const mempelai = [['wanita', m1], ['pria', m2]];
+  const kado = D.kado || {}; const noKado = T(kado.nomor), alKado = T(kado.alamat), bank = T(kado.bank), an = T(kado.atasNama);
+  const turut = (D.turut || []).map(T).filter(Boolean);
 
   $('#isi').innerHTML = `
   <section data-bagian="sampul" style="border-top:0;padding-top:4px">
     <div class="kepala"><div class="fraktur">Warta Pagi</div>
-      <div class="telinga kecil"><div>Edisi khusus · No. 20</div><div>${A(D.tanggal)}</div><div>Cerah berawan<br>Rp 0, gratis dibaca</div></div></div>
-    <h2 class="tajuk">${A(D.nama1)} &amp; ${A(D.nama2)} <em>sepakat menikah</em> pada ${A(D.tanggalPendek.slice(0,2))} Juni</h2>
-    <p class="turunan">Dua keluarga di Bandung bersiap menyambut akad dan resepsi, kata sumber terdekat.</p>
+      <div class="telinga kecil"><div>Edisi khusus</div><div>${A(tgl)}</div><div>Edisi pernikahan<br>Gratis dibaca</div></div></div>
+    <h2 class="tajuk${pjg ? ' pjg' : ''}">${A(D.nama1)} &amp; ${A(D.nama2)} <em>sepakat menikah</em>${tglIsi ? ` pada ${A(tglIsi)}` : ''}</h2>
+    <p class="turunan">Dua keluarga bersiap menyambut hari bahagia, kata sumber terdekat.</p>
     <div class="sampul-g">
       <figure>${duo('putih')}<figcaption class="keterangan">Foto: ${A(D.nama1)} dan ${A(D.nama2)}, sehari sebelum pengumuman ini terbit.</figcaption></figure>
       <div>
         <div class="kol">
-          <p class="cap">BANDUNG. Setelah empat tahun saling kenal, ${A(D.nama1)} Anggraini dan ${A(D.nama2)} Pratama memutuskan untuk melangkah ke pelaminan. Acara dibuka dengan akad nikah di ${A(D.acara[0].tempat)}, ${A(D.acara[0].jam)}.</p>
-          <p>Resepsi menyusul pukul ${A(D.acara[1].jam)} di ${A(D.acara[1].tempat)}. Panitia meminta seluruh tamu datang lebih awal dan berbusana ${A(D.busana.toLowerCase())}.</p>
-          <p>Redaksi ${A(D.tamu)} ikut diundang. Lanjutan berita ada di halaman berikutnya, lengkap dengan agenda, peta, dan formulir kehadiran.</p>
+          <p class="cap">${A(D.nama1)} dan ${A(D.nama2)} memutuskan untuk melangkah ke jenjang pernikahan.${kalimat[0] ? ' ' + kalimat[0] : ''}</p>
+          ${kalimat.slice(1).map((k) => `<p>${k}</p>`).join('')}
+          ${busana ? `<p>Panitia meminta seluruh tamu datang lebih awal dan berbusana ${A(busana.toLowerCase())}.</p>` : ''}
+          <p>${tamu ? `Redaksi ${A(tamu)} ikut diundang. ` : ''}Lanjutan berita ada di halaman berikutnya, lengkap dengan agenda, peta, dan formulir kehadiran.</p>
         </div>
-        <div class="kotak-merah">Gulir ke bawah, edisi ini 11 halaman</div>
+        <div class="kotak-merah" id="jml-hal">Gulir ke bawah untuk edisi lengkap</div>
       </div>
     </div>
   </section>
 
   <section data-bagian="kutipan">
     ${rub(2,'Tajuk rencana','Hal. 2')}
-    <div class="kutip"><q>${A(D.kutipan.teks)}</q><cite class="kecil">${A(D.kutipan.sumber)}</cite></div>
+    <div class="kutip"><q>${A(D.kutipan.teks)}</q>${T(D.kutipan.sumber) ? `<cite class="kecil">${A(D.kutipan.sumber)}</cite>` : ''}</div>
     ${hias}
   </section>
 
   <section data-bagian="mempelai">
     ${rub(3,'Profil','Hal. 3')}
     <div class="profil">
-      ${[['wanita',m1],['pria',m2]].map(([k,m]) => `<article class="pr"><div class="raster"><img src="${D.foto('merah',k)}" alt="${A(m.nama)}"></div><h3>${A(m.nama)}</h3><dl><dt>Putra/putri</dt><dd>${A(m.ortu)}</dd><dt>Akun</dt><dd>@${A(m.ig)}</dd></dl></article>`).join('')}
+      ${mempelai.map(([k,m]) => `<article class="pr"><div class="raster"><img src="${A(D.foto('merah',k))}" alt="${A(m.nama)}"></div><h3>${A(m.nama)}</h3>${T(m.ortu) || T(m.ig) ? `<dl>${T(m.ortu) ? `<dt>Putra/putri</dt><dd>${A(m.ortu)}</dd>` : ''}${T(m.ig) ? `<dt>Akun</dt><dd>@${A(T(m.ig).replace(/^@/, ''))}</dd>` : ''}</dl>` : ''}</article>`).join('')}
     </div>
   </section>
 
@@ -345,42 +364,39 @@ textarea{min-height:100px;resize:vertical}
       <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6v8M27 40v8M6 27h8M40 27h8M12 12l6 6M36 36l6 6M12 42l6-6M36 18l6-6" stroke="#1b1815" stroke-width="4"/><rect x="19" y="19" width="16" height="16" transform="rotate(45 27 27)" fill="#a23c26"/></svg>
       ${rub(4,'Prakiraan hari','Hal. 4')}
       <div class="cuaca-g" id="cd" role="timer" aria-label="Hitung mundur"><div><b data-k="hari">0</b><span>Hari</span></div><div><b data-k="jam">0</b><span>Jam</span></div><div><b data-k="menit">0</b><span>Menit</span></div><div><b data-k="detik">0</b><span>Detik</span></div></div>
-      <p>Menuju ${A(D.tanggal)}: cerah, 31 derajat, kemungkinan haru sangat tinggi.</p>
+      <p>${tgl ? `Menuju ${A(tgl)}: ` : 'Menuju hari bahagia: '}kemungkinan haru sangat tinggi.</p>
     </div>
   </section>
 
   <section data-bagian="acara">
     ${rub(5,'Agenda kota','Hal. 5')}
-    <div class="agenda">${D.acara.map((a,i) => `<article class="ag"><header><span>Acara ${i+1}</span><span>${A(a.tanggal.split(',')[0])}</span></header><div><h3>${A(a.nama)}</h3><div class="jam">${A(a.jam)}</div><p>${A(a.tempat)}</p><div class="aksi"><button class="btn t" data-ics="${i}">Simpan ke kalender</button></div></div></article>`).join('')}</div>
-    <div class="catatan"><span><b>Busana:</b> ${A(D.busana)}</span><span><b>Catatan:</b> ${A(D.catatan)}</span></div>
-    <p style="margin-top:12px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${A(D.peta)}" target="_blank" rel="noopener">Buka peta</a></p>
+    <div class="agenda">${ac.map((a,i) => `<article class="ag"><header><span>Acara ${i+1}</span><span>${A(T(a.tanggal).split(',')[0])}</span></header><div><h3>${A(a.nama)}</h3><div class="jam">${A(a.jam)}</div>${T(a.tempat) ? `<p>${A(a.tempat)}</p>` : ''}<div class="aksi"><button class="btn t" data-ics="${i}">Simpan ke kalender</button></div></div></article>`).join('')}</div>
+    ${busana || catatan ? `<div class="catatan">${busana ? `<span><b>Busana:</b> ${A(busana)}</span>` : ''}${catatan ? `<span><b>Catatan:</b> ${A(catatan)}</span>` : ''}</div>` : ''}
+    <div class="aksi" style="margin-top:12px"><a class="btn" href="${A(D.peta || '#tanpa-peta')}" target="_blank" rel="noopener">Buka peta</a></div>
   </section>
 
   <section data-bagian="kisah">
     ${rub(6,'Feuilleton bersambung','Hal. 6')}
-    <div class="feu kol">${D.kisah.map((k,i) => `<div class="bab"><h3><b>Bab ${['I','II','III'][i]}.</b> ${A(k.judul)} <small>(${A(k.tahun)})</small></h3><p class="${i===0?'cap':''}">${A(k.teks)}</p></div>`).join('')}<p class="sambung">Bersambung pada tanggal ${A(D.tanggalPendek)}.</p></div>
+    <div class="feu kol">${D.kisah.map((k,i) => `<div class="bab"><h3><b>Bab ${rom(i+1)}.</b> ${A(k.judul)}${T(k.tahun) ? ` <small>(${A(k.tahun)})</small>` : ''}</h3><p class="${i===0?'cap':''}">${A(k.teks)}</p></div>`).join('')}<p class="sambung">${tglPendek ? `Bersambung pada tanggal ${A(tglPendek)}.` : 'Bersambung di hari bahagia.'}</p></div>
   </section>
 
   <section data-bagian="galeri">
     ${rub(7,'Foto berita','Hal. 7')}
-    <div class="foto-g">${D.galeri.map((g,i) => `<button class="fb" data-g="${i}"><div class="raster"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy"></div><span>${A(g.ket)}</span></button>`).join('')}</div>
+    <div class="foto-g n${Math.min(D.galeri.length, 4)}">${D.galeri.map((g,i) => `<button class="fb" data-g="${i}"><div class="raster"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy"></div>${T(g.ket) ? `<span>${A(g.ket)}</span>` : ''}</button>`).join('')}</div>
   </section>
 
   <section data-bagian="rsvp">
     ${rub(8,'Formulir pembaca','Hal. 8')}
     <form class="form-p" novalidate>
-      <p style="position:relative;margin-bottom:10px">Isi dan kirim ke redaksi. Setiap balasan hadir akan dicetak sebagai berita kilat.</p>
-      <fieldset><legend>Kehadiran ${A(D.tamu)}</legend>
+      <p style="position:relative;margin-bottom:10px">Isi dan kirim ke redaksi. Balasan Anda akan dicetak sebagai berita kilat.</p>
+      <fieldset><legend>${tamu ? `Kehadiran ${A(tamu)}` : 'Kehadiran Anda'}</legend>
         <label class="pil"><input type="radio" name="hadir" value="ya"><span>Hadir</span></label>
         <label class="pil"><input type="radio" name="hadir" value="tidak"><span>Berhalangan</span></label></fieldset>
       <label style="position:relative;display:block;margin-bottom:12px"><span class="kecil">Jumlah tamu</span><select name="jumlah">${[1,2,3,4,5].map(n=>`<option value="${n}">${n} orang</option>`).join('')}</select></label>
       <button class="btn" type="submit" style="position:relative">Kirim ke redaksi</button>
       <p role="status"></p>
     </form>
-    <div class="kilat" id="kilat" aria-live="polite">
-      <article><b>Berita kilat</b>Alya &amp; Reza memastikan hadir berdua.</article>
-      <article><b>Berita kilat</b>Keluarga Bapak Surya hadir dengan lima orang.</article>
-    </div>
+    <div class="kilat" id="kilat" aria-live="polite"></div>
   </section>
 
   <section data-bagian="ucapan">
@@ -399,14 +415,16 @@ textarea{min-height:100px;resize:vertical}
   <section data-bagian="kado">
     ${rub(11,'Rubrik hadiah','Hal. 11')}
     <div class="kado">
-      <div class="kd"><p class="kecil">${A(D.kado.bank)} · a.n. ${A(D.kado.atasNama)}</p><p class="no">${A(D.kado.nomor)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div>
-      <div class="kd"><p class="kecil">Alamat kiriman</p><p class="no" style="font-size:20px">${A(D.kado.alamat)}</p><button class="btn t" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div>
+      ${noKado ? `<div class="kd">${bank || an ? `<p class="kecil">${[bank, an && `a.n. ${A(an)}`].filter(Boolean).map((x, i) => i === 0 && bank ? A(bank) : x).join(' · ')}</p>` : ''}<p class="no">${A(noKado)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div>` : ''}
+      ${alKado ? `<div class="kd"><p class="kecil">Alamat kiriman</p><p class="no" style="font-size:20px">${A(alKado)}</p><button class="btn t" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div>` : ''}
     </div>
   </section>
 
   <section data-bagian="penutup" style="border-top:0">
-    <div class="tamat"><div class="fraktur">Tamat</div><p style="margin-top:8px">${A(D.penutup)}</p>${hias}<p class="kecil">Turut mengundang</p><p>${D.turut.map(A).join(' · ')}</p><small>Dicetak khusus untuk ${A(D.tamu)} · ${A(D.nama1)} &amp; ${A(D.nama2)} · ${A(D.tanggalPendek)}</small></div>
+    <div class="tamat"><div class="fraktur">Tamat</div><p style="margin-top:8px">${A(D.penutup)}</p>${hias}${turut.length ? `<p class="kecil">Turut mengundang</p><p>${turut.map(A).join(' · ')}</p>` : ''}<small>${tamu ? `Dicetak khusus untuk ${A(tamu)} · ` : ''}${A(D.nama1)} &amp; ${A(D.nama2)}${tglPendek ? ` · ${A(tglPendek)}` : ''}</small></div>
   </section>`;
+  if (!noKado && !alKado) $('[data-bagian=kado]').hidden = true;
+  { let h = 0; $$('#isi section[data-bagian]').forEach((x) => { if (x.hidden || getComputedStyle(x).display === 'none') return; h++; const e = $('.rubrik em', x); if (e) e.textContent = 'Hal. ' + h; }); $('#jml-hal').textContent = `Gulir ke bawah, edisi ini ${h} halaman`; }
 
   /* ---- pembuka: tarik tali ---- */
   const f1 = $('#f1'), f2 = $('#f2'), ikat = $('#ikat'), tali = $('#tali'), lipat = $('#lipat');
@@ -439,33 +457,35 @@ textarea{min-height:100px;resize:vertical}
 
   /* ---- acara, kado, galeri ---- */
   $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[b.dataset.ics])));
-  U.salin($('#salin-no'), D.kado.nomor, $('#st-no'), 'Nomor rekening tersalin.');
-  U.salin($('#salin-al'), D.kado.alamat, $('#st-al'), 'Alamat tersalin.');
+  if (noKado) U.salin($('#salin-no'), noKado, $('#st-no'), 'Nomor rekening tersalin.');
+  if (alKado) U.salin($('#salin-al'), alKado, $('#st-al'), 'Alamat tersalin.');
   const dlg = $('#besar');
   $$('[data-g]').forEach((b) => b.addEventListener('click', () => { const g = D.galeri[b.dataset.g]; $('img', dlg).src = g.src; $('img', dlg).alt = g.ket; $('p', dlg).textContent = g.ket; dlg.showModal(); }));
 
   /* ---- rsvp: berita kilat ---- */
   const fr = $('[data-bagian=rsvp] form');
+  let kilatku = null;
   U.rsvp(fr, $('[role=status]', fr), ({ hadir, jumlah }) => {
-    const a = document.createElement('article'); a.className = 'baru';
-    const b = document.createElement('b'); b.textContent = 'Berita kilat · baru saja';
-    const s = document.createElement('span'); s.textContent = hadir ? `${D.tamu} memastikan hadir bersama ${jumlah} orang. Kursi sudah dicatat redaksi.` : `${D.tamu} berhalangan hadir, tetapi mengirim doa dari jauh.`;
-    const c = document.createElement('i'); c.className = 'cap-stempel'; c.textContent = 'TERCETAK';
-    a.append(b, s, c); $('#kilat').prepend(a); U.nada(300, .12, .05, 'square'); U.nada(240, .12, .05, 'square', .09);
+    const nama = tamu || 'Pembaca';
+    if (!kilatku) { kilatku = document.createElement('article'); kilatku.append(document.createElement('b'), document.createElement('span')); const c = document.createElement('i'); c.className = 'cap-stempel'; c.textContent = 'TERCETAK'; kilatku.append(c); $('#kilat').prepend(kilatku); }
+    kilatku.className = 'baru'; kilatku.firstChild.textContent = 'Berita kilat · baru saja';
+    kilatku.children[1].textContent = hadir ? `${nama} memastikan hadir bersama ${jumlah} orang. Kursi sudah dicatat redaksi.` : `${nama} berhalangan hadir, tetapi mengirim doa dari jauh.`;
+    U.nada(300, .12, .05, 'square'); U.nada(240, .12, .05, 'square', .09);
   });
 
   /* ---- doa ---- */
   const dl = $('#doa');
-  const tulis = (x, baru) => { const d = document.createElement('div'); d.className = 'baris' + (baru ? ' baru' : ''); const h = document.createElement('b'); h.textContent = 'Doa · ' + x.nama; const t = document.createElement('span'); t.textContent = x.pesan; d.append(h, t); return d; };
-  D.doa.forEach((x) => dl.append(tulis(x)));
+  const tulis = (x, baru) => { const d = document.createElement('div'); d.className = 'baris' + (baru ? ' baru' : ''); const h = document.createElement('b'); h.textContent = 'Doa · ' + T(x.nama) + (T(x.waktu) ? ' · ' + T(x.waktu) : ''); const t = document.createElement('span'); t.textContent = x.pesan; d.append(h, t); return d; };
+  const kosongDoa = document.createElement('p'); kosongDoa.className = 'kosong-doa'; kosongDoa.textContent = 'Belum ada doa yang dimuat. Jadilah yang pertama memasang iklan doa.';
+  if (D.doa.length) D.doa.forEach((x) => dl.append(tulis(x))); else dl.append(kosongDoa);
   const fd = $('[data-bagian=ucapan] form');
-  U.doa(fd, $('[role=status]', fd), (x) => dl.prepend(tulis(x, true)));
+  U.doa(fd, $('[role=status]', fd), (x) => { kosongDoa.remove(); dl.prepend(tulis(x, true)); });
 
   /* ---- teka-teki ---- */
   const KUNCI = 2;
-  const kata = [['MASJID', 'Tempat akad nikah berlangsung: Al-Ikhlas.'], ['RANI', 'Nama mempelai wanita.'], ['AKAD', 'Acara pertama pada pagi hari itu.'], ['DIMAS', 'Nama mempelai pria.'], ['BANDUNG', 'Kota tempat resepsi.'], ['JARAK', 'Enam ratus kilometer yang pernah memisahkan.'], ['HADIR', 'Jawaban yang kami tunggu dari Anda.']];
-  const kunciKata = 'SAKINAH';
-  const idx = [2, 1, 1, 1, 2, 1, 0];
+  const kata = [['BUNGA', 'Hiasan segar yang mempercantik pesta.'], ['SALAM', 'Ucapan yang diberikan saat bertemu tamu.'], ['HADIR', 'Jawaban yang kami tunggu dari Anda.'], ['TAMU', 'Orang yang diundang ke sebuah acara.'], ['GELAK', 'Tawa lepas yang menular di pesta.'], ['CINTA', 'Perasaan yang mempertemukan dua orang.'], ['KADO', 'Pemberian untuk yang berbahagia.']];
+  const kunciKata = 'BAHAGIA';
+  const idx = kata.map(([w], r) => w.indexOf(kunciKata[r]));
   const papan = $('#papan'), ol = $('#petunjuk'); const sel = [];
   kata.forEach(([w, c], r) => {
     const baris = document.createElement('div'); baris.className = 'bar'; const no = document.createElement('span'); no.className = 'no'; no.textContent = r + 1; baris.append(no);
@@ -487,7 +507,7 @@ textarea{min-height:100px;resize:vertical}
   $('#periksa').addEventListener('click', () => {
     let benar = 0, total = 0, penuh = true;
     kata.forEach(([w], r) => w.split('').forEach((h, j) => { const i = sel[r][j]; total++; if (!i.value) { penuh = false; i.classList.remove('benar', 'salah'); return; } const ok = i.value === h; i.classList.toggle('benar', ok); i.classList.toggle('salah', !ok); if (ok) benar++; }));
-    if (benar === total) { st.textContent = `Lengkap. Kata kuncinya: ${kunciKata}. Itulah doa kami untuk rumah tangga baru.`; [523, 659, 784].forEach((f, k) => U.nada(f, .25, .06, 'triangle', k * .12)); }
+    if (benar === total) { st.textContent = `Lengkap. Kata kuncinya: ${kunciKata}. Itulah harapan kami untuk hari bahagia ini.`; [523, 659, 784].forEach((f, k) => U.nada(f, .25, .06, 'triangle', k * .12)); }
     else st.textContent = penuh ? `${benar} dari ${total} huruf benar. Huruf yang salah diberi warna merah.` : `${benar} dari ${total} huruf benar. Masih ada kotak kosong.`;
   });
   $('#ulang').addEventListener('click', () => { urut.forEach((i) => { i.value = ''; i.classList.remove('benar', 'salah'); }); st.textContent = ''; urut[0].focus(); });

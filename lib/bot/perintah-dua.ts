@@ -35,6 +35,9 @@ import {
   teksRingkasan, kbRingkasan, teksDibatalkan, infoBayar, simpanPengaturan,
 } from'../jualan.ts';
 
+/** Kartu desain per halaman di /template. */
+const PER_HALAMAN = 5;
+
 export async function perintahDua(k: { deps: BotDeps; pesan: Pesan; peran: PeranMenu; perintah: string; argumen: string; nama?: string; asliAdmin?: boolean; teksPerintah?: string }) {
   const { deps, pesan, peran, perintah, argumen, nama, asliAdmin = false, teksPerintah = '' } = k;
   if (perintah === '/template') {
@@ -44,16 +47,24 @@ export async function perintahDua(k: { deps: BotDeps; pesan: Pesan; peran: Peran
       await kirim(deps, pesan.chat.id, 'Paket sedang disiapkan. Ketuk 💬 Tanya admin untuk info harga.', kb([T.tanya, T.menu]));
       return { dibalas: true };
     }
-    for (const t of ts) {
+    /* Tautan "Pesan desain ini" di web membawa kodenya: cukup satu kartu. Selain itu per halaman, karena desainnya
+       puluhan dan Telegram membatasi jumlah pesan. */
+    const dipilih = ts.find((t) => t.kode === argumen.toLowerCase());
+    const halaman = Math.ceil(ts.length / PER_HALAMAN);
+    const ke = Math.min(halaman, Math.max(1, Number.parseInt(argumen, 10) || 1));
+    for (const t of dipilih ? [dipilih] : ts.slice((ke - 1) * PER_HALAMAN, ke * PER_HALAMAN)) {
       if (t.gambar_url) await kirimFoto(deps, pesan.chat.id, t.gambar_url, teksKartuPaket(t), kbKartuPaket(t));
       else await kirim(deps, pesan.chat.id, teksKartuPaket(t), kbKartuPaket(t));
     }
-    await kirim(deps, pesan.chat.id, 'Masih ragu? Tanya admin dulu juga boleh 🙂', kb([T.tanya, T.menu]));
+    const web = /^https:/.test(deps.appUrl) ? [{ text: '🖼 Lihat semua gambarnya di web', url: `${deps.appUrl.replace(/\/+$/, '')}/#katalog` }] : [];
+    const lanjut = dipilih ? [{ text: 'Desain lainnya', callback_data: 'menu:/template 1' }]
+      : ke < halaman ? [{ text: `Desain berikutnya (${ke + 1} dari ${halaman})`, callback_data: `menu:/template ${ke + 1}` }] : [];
+    await kirim(deps, pesan.chat.id, 'Masih ragu? Tanya admin dulu juga boleh 🙂', kb(lanjut, web, [T.tanya, T.menu]));
     return { dibalas: true };
   }
 
   if (perintah === '/contoh') {
-    const ts = (await daftarTemplate(deps.db)).filter((t) => t.demo_url);
+    const ts = (await daftarTemplate(deps.db)).filter((t) => t.demo_url).slice(0, 30);
     await kirim(deps, pesan.chat.id, ts.length
       ? '<b>Contoh undangan</b>\nBuka seperti tamu sungguhan: coba konfirmasi hadir dan lihat QR-nya 👇'
       : 'Contoh undangan sedang disiapkan. Ketuk 💬 Tanya admin, nanti dikirimi contohnya.',
@@ -130,9 +141,11 @@ export async function perintahDua(k: { deps: BotDeps; pesan: Pesan; peran: Peran
       return { dibalas: true };
     }
     const ts = await daftarTemplate(deps.db);
+    /* Satu pesan Telegram paling banyak 4096 karakter. */
+    const baris = ts.map((t) => `• <code>${esc(t.kode)}</code> · demo ${t.demo_url ? '✅' : '—'} · poin ${t.poin ? '✅' : '—'} · foto ${t.gambar_url ? '✅' : '—'}`);
+    for (let i = 0; i < baris.length; i += 30) await kirim(deps, pesan.chat.id, `<b>Paket</b>${i ? ' (lanjutan)' : ''}\n${baris.slice(i, i + 30).join('\n')}`, null);
     await kirim(deps, pesan.chat.id,
-      '<b>Paket</b>\n' + ts.map((t) => `• <code>${esc(t.kode)}</code> · demo ${t.demo_url ? '✅' : '—'} · poin ${t.poin ? '✅' : '—'} · foto ${t.gambar_url ? '✅' : '—'}`).join('\n') +
-      '\n\nContoh:\n<code>/setpaket boarding-pass demo https://…/rani-dimas/to/token</code>\n' +
+      'Contoh:\n<code>/setpaket boarding-pass demo https://…/rani-dimas/to/token</code>\n' +
       '<code>/setpaket boarding-pass poin</code> lalu satu poin per baris\n' +
       'Foto: kirim gambar dengan caption <code>/setpaket boarding-pass</code>', null);
     return { dibalas: true };

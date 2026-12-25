@@ -143,7 +143,7 @@ h2{font-size:clamp(28px,8vw,42px);margin-bottom:12px}
 .hilir{position:relative;margin:auto -22px 0;max-width:calc(100% + 44px);height:min(96vw,420px);overflow:hidden}
 .hilir::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(135deg,#8fbf7a 0 40%,#6f9f5c 40% 70%,#4e7e47 70%);clip-path:polygon(0 40%,28% 6%,52% 34%,76% 0,100% 28%,100% 100%,0 100%)}
 .hilir::after{content:"";position:absolute;left:12%;right:12%;bottom:0;top:12%;background:#f6c4cf;opacity:.9;clip-path:polygon(0 100%,24% 0,100% 0,76% 100%);z-index:0}
-.hilir img{position:absolute;bottom:0;height:auto;z-index:1}
+.hilir img{position:absolute;bottom:0;height:100%;object-fit:contain;object-position:center bottom;z-index:1}.p h1,.p h2,.p h3,.p p,.ac,.kd,.mp,.dk{overflow-wrap:anywhere}.ac{padding-right:22px}
 .hilir .w{left:max(7%,calc(50% - 210px));width:min(48%,216px);z-index:2}.hilir .pr{right:max(6%,calc(50% - 210px));width:min(49%,206px);z-index:1}
 /* kutipan */
 .kutip{font:700 clamp(24px,6.6vw,36px)/1.2 'Syne',sans-serif;text-wrap:balance}
@@ -151,16 +151,16 @@ h2{font-size:clamp(28px,8vw,42px);margin-bottom:12px}
 .kutip cite{display:block;margin-top:12px;font:700 13px 'Karla';letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
 /* mempelai */
 .kartu2{display:grid;gap:18px}
-@media(min-width:540px){.kartu2{grid-template-columns:1fr 1fr}}
+@media(min-width:540px){.kartu2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .mp{position:relative;background:#fff;border:3px solid var(--tx);padding-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
 .mp .ft{height:230px;background:linear-gradient(160deg,var(--ac2),#f3c969);position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
-.mp .ft img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto}
-.mp h3{font-size:22px;margin:8px 12px 2px}.mp p{margin:0 12px;font-size:15px}
+.mp .ft img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:92%;object-fit:contain;object-position:center bottom}
+.mp h3{font-size:clamp(16px,5.4vw,22px);margin:8px 12px 2px}.mp p{margin:0 12px;font-size:15px}
 /* hitung */
 .matahari{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .matahari div{background:var(--ac2);color:#fff;text-align:center;padding:12px 2px;clip-path:polygon(0 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
 .matahari div:nth-child(even){background:var(--ac);color:#201400}
-.matahari b{display:block;font:800 clamp(22px,6.4vw,44px)/1 'Syne';font-variant-numeric:tabular-nums}
+.matahari b{white-space:nowrap;display:block;font:800 clamp(17px,5.4vw,44px)/1 'Syne';font-variant-numeric:tabular-nums}
 .matahari span{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .sinar{display:block;width:100%;height:46px;margin-bottom:6px}
 /* acara */
@@ -178,10 +178,11 @@ h2{font-size:clamp(28px,8vw,42px);margin-bottom:12px}
 /* galeri */
 .ga{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ga button{border:0;padding:0;background:#fff;cursor:pointer;position:relative;aspect-ratio:3/4;overflow:hidden}
-.ga button:nth-child(1){clip-path:polygon(0 0,86% 0,100% 12%,100% 100%,0 100%)}
-.ga button:nth-child(2){clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 12%);margin-top:16px}
-.ga button:nth-child(3){clip-path:polygon(0 0,100% 0,100% 88%,86% 100%,0 100%)}
-.ga button:nth-child(4){clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 88%);margin-top:16px}
+.ga button:nth-child(4n+1){clip-path:polygon(0 0,86% 0,100% 12%,100% 100%,0 100%)}
+.ga button:nth-child(4n+2){clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 12%);margin-top:16px}
+.ga button:nth-child(4n+3){clip-path:polygon(0 0,100% 0,100% 88%,86% 100%,0 100%)}
+.ga button:nth-child(4n){clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 88%);margin-top:16px}
+.ga button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:62%}
 .ga img{width:100%;height:100%;object-fit:cover;display:block}
 .ga span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(40,20,10,.85));color:#fff;font-size:12px;padding:20px 8px 6px;text-align:left}
 dialog{border:3px solid #4a1f17;background:#f8e3c8;padding:10px;max-width:min(92vw,480px);color:#4a1f17}
@@ -208,6 +209,7 @@ dialog p{margin:8px 0;text-align:center}
 .pohon text{font:700 11px 'Karla',sans-serif;fill:#3a1e10}
 form.f{display:grid;gap:12px;margin-top:14px;background:rgba(255,255,255,.55);padding:14px;border:2px solid var(--ac)}
 form.f fieldset{border:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+form.f fieldset.u-sesi{display:grid;border:2px solid var(--tx);padding:8px 10px;background:#fff}.u-info{color:#25314d;background:rgba(255,255,255,.8);padding:8px 12px}.u-qr{border:2px solid #25314d}.kosong-d{font-size:15px;opacity:.8}
 form.f legend,form.f .lab{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:6px;display:block}
 .pil{position:relative}.pil input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .pil span{display:flex;align-items:center;min-height:46px;padding:0 18px;background:#fff;border:2px solid var(--tx);font-weight:700;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
@@ -228,7 +230,7 @@ textarea{min-height:96px;resize:vertical}
 @keyframes ter{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 /* kado */
 .kd{background:#fff;padding:12px 14px;margin-top:12px;border-left:8px solid var(--ac)}
-.kd .no{font:800 clamp(22px,6.4vw,30px)/1.1 'Syne';overflow-wrap:anywhere;margin:4px 0 8px}
+.kd .no{font:800 clamp(18px,5.6vw,30px)/1.1 'Syne';overflow-wrap:anywhere;margin:4px 0 8px}
 .pen{text-align:center;padding-bottom:36px}
 .pen h2{font-size:clamp(34px,11vw,60px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -270,27 +272,33 @@ textarea{min-height:96px;resize:vertical}
   const eb = (s, t) => `<div class="eyebrow">${glif(s)}<span>Musim ${NAMA[s].toLowerCase()} · ${t}</span></div>`;
   const P = (k, s, isi, extra = '') => `<section class="p s${s} ${extra}" data-bagian="${k}" data-s="${s}">${isi}</section>`;
   const [m1, m2] = D.mempelai;
+  const T = (x) => String(x ?? '').trim(); const tamu = T(D.tamu), tgl = T(D.tanggal);
+  const ac = Array.isArray(D.acara) ? D.acara : [], busana = T(D.busana), catatan = T(D.catatan);
+  const kado = D.kado || {}, noKado = T(kado.nomor), alKado = T(kado.alamat), bank = T(kado.bank), an = T(kado.atasNama), turut = (D.turut || []).map(T).filter(Boolean);
+  const maks = Math.max(...(D.nama1 + ' ' + D.nama2).split(/\s+/).map((w) => w.length), 1);
+  const h1gaya = maks > 7 ? ` style="font-size:clamp(20px,${Math.floor(700 / maks) / 10}vw,${Math.max(26, Math.floor(600 / maks))}px)"` : '';
 
   /* ---- pohon bersudut ---- */
   const ANC = [[84, 206], [330, 176], [190, 70], [286, 110], [120, 140], [270, 170], [246, 100], [170, 120], [130, 200]];
   const pohon = (w, isi, id) => `<svg class="pohon" id="${id}" viewBox="0 0 400 440" role="img" aria-label="Pohon dengan ${id === 'pohon-r' ? 'label nama tamu' : 'daun dan burung kertas doa'}"><path d="M2 428h396v12H2z" fill="${w[2]}"/><path d="M168 440l16-190-8-62 16 14 8-48 6 50 12-16-6 62 18 190z" fill="${w[0]}"/><g fill="none" stroke="${w[0]}" stroke-linejoin="miter" stroke-linecap="square"><path d="M188 262L130 200L84 206" stroke-width="8"/><path d="M130 200L120 140" stroke-width="5"/><path d="M212 236L270 170L330 176" stroke-width="8"/><path d="M270 170L286 110" stroke-width="5"/><path d="M200 196L170 120L190 70" stroke-width="7"/><path d="M170 120L150 96M204 160L246 100" stroke-width="5"/></g>${isi}</svg>`;
-  const tag = (x, y, nm, baru, i) => { const t = nm.length > 13 ? nm.slice(0, 12) + '…' : nm; return `<g transform="translate(${x} ${y})" class="${baru ? 'tag-b' : ''}"><g class="ayun" style="animation-delay:${-i * .7}s"><path d="M0 0v20" stroke="#5e3a1f" stroke-width="2"/><path d="M-38 20h76v30l-10 10h-56l-10-10z" fill="${['#f4d58d', '#f2b8a2', '#cfe3b0'][i % 3]}" stroke="#5e3a1f" stroke-width="2"/><circle cx="0" cy="26" r="2.6" fill="#5e3a1f"/><text x="0" y="46" text-anchor="middle">${A(t)}</text></g></g>`; };
+  const tag = (x, y, nm, baru, i) => { const t = nm.length > 13 ? nm.slice(0, 12) + '…' : nm; return `<g aria-label="${A(nm)}" transform="translate(${x} ${y})" class="${baru ? 'tag-b' : ''}"><g class="ayun" style="animation-delay:${-i * .7}s"><path d="M0 0v20" stroke="#5e3a1f" stroke-width="2"/><path d="M-38 20h76v30l-10 10h-56l-10-10z" fill="${['#f4d58d', '#f2b8a2', '#cfe3b0'][i % 3]}" stroke="#5e3a1f" stroke-width="2"/><circle cx="0" cy="26" r="2.6" fill="#5e3a1f"/><text x="0" y="46" text-anchor="middle">${A(t)}</text><title>${A(nm)}</title></g></g>`; };
 
   $('#isi').innerHTML =
-  P('sampul', 0, `${eb(0, 'Bab satu')}<h1 class="syne">${A(D.nama1)}<br><span>&amp;</span> ${A(D.nama2)}</h1><p><b>${A(D.tanggal)}</b>. Seluruh lembah menanti kabar bahagia ini. Gulir, dan lihat musim berganti sampai hari pernikahan tiba.</p><div class="hilir"><img class="pr" src="${D.foto('lembut', 'pria')}" alt=""><img class="w" src="${D.foto('lembut', 'wanita')}" alt="${A(D.nama1)} dan ${A(D.nama2)}"></div>`, 'sampul') +
-  P('kutipan', 0, `${eb(0, 'Kelopak pertama')}<p class="kutip"><q>${A(D.kutipan.teks)}</q><cite>${A(D.kutipan.sumber)}</cite></p>`) +
-  P('mempelai', 1, `${eb(1, 'Dua pohon, satu lembah')}<h2>Mempelai</h2><div class="kartu2">${[['wanita', m1, 'merah'], ['pria', m2, 'biru']].map(([k, x, s]) => `<article class="mp"><div class="ft"><img src="${D.foto(s, k)}" alt=""></div><h3>${A(x.nama)}</h3><p>${A(x.ortu)}</p><p>@${A(x.ig)}</p></article>`).join('')}</div>`) +
+  P('sampul', 0, `${eb(0, 'Bab satu')}<h1 class="syne"${h1gaya}>${A(D.nama1)}<br><span>&amp;</span> ${A(D.nama2)}</h1><p>${tgl ? `<b>${A(tgl)}</b>. ` : ''}Seluruh lembah menanti kabar bahagia ini. Gulir, dan lihat musim berganti sampai hari pernikahan tiba.</p><div class="hilir"><img class="pr" src="${D.foto('lembut', 'pria')}" alt=""><img class="w" src="${D.foto('lembut', 'wanita')}" alt="${A(D.nama1)} dan ${A(D.nama2)}"></div>`, 'sampul') +
+  P('kutipan', 0, `${eb(0, 'Kelopak pertama')}<p class="kutip"><q>${A(D.kutipan.teks)}</q>${T(D.kutipan.sumber) ? `<cite>${A(D.kutipan.sumber)}</cite>` : ''}</p>`) +
+  P('mempelai', 1, `${eb(1, 'Dua pohon, satu lembah')}<h2>Mempelai</h2><div class="kartu2">${[['wanita', m1, 'merah'], ['pria', m2, 'biru']].map(([k, x, s]) => `<article class="mp"><div class="ft"><img src="${D.foto(s, k)}" alt=""></div><h3>${A(x.nama)}</h3>${T(x.ortu) ? `<p>${A(x.ortu)}</p>` : ''}${T(x.ig) ? `<p>@${A(T(x.ig).replace(/^@/, ''))}</p>` : ''}</article>`).join('')}</div>`) +
   P('hitung', 1, `${eb(1, 'Siang menjelang')}<svg class="sinar" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 15 }, (_, i) => `<path d="M${i * 20} 46l10-40 10 40z" fill="${i % 2 ? '#e39a00' : '#0e8f9c'}" opacity=".85"/>`).join('')}</svg><h2>Hitung mundur</h2><div class="matahari" id="cd" role="timer" aria-label="Hitung mundur"><div><b data-k="hari">0</b><span>Hari</span></div><div><b data-k="jam">0</b><span>Jam</span></div><div><b data-k="menit">0</b><span>Menit</span></div><div><b data-k="detik">0</b><span>Detik</span></div></div>`) +
-  P('acara', 1, `${eb(1, 'Hari yang dinanti')}<h2>Acara</h2>${D.acara.map((a, i) => `<article class="ac"><h3>${A(a.nama)}</h3><div class="j">${A(a.jam)}</div><p>${A(a.tempat)}</p><div class="aksi"><button class="btn t" data-ics="${i}">Simpan ke kalender</button></div></article>`).join('')}<div class="info"><span><b>Busana:</b> ${A(D.busana)}</span><span><b>Catatan:</b> ${A(D.catatan)}</span></div><p style="margin-top:12px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${A(D.peta)}" target="_blank" rel="noopener">Buka peta</a></p>`) +
-  P('kisah', 2, `${eb(2, 'Daun pertama gugur')}<h2>Kisah kami</h2><div class="lini">${D.kisah.map((k) => `<div><small>${A(k.tahun)}</small><h3>${A(k.judul)}</h3><p>${A(k.teks)}</p></div>`).join('')}</div>`) +
-  P('galeri', 2, `${eb(2, 'Bingkai kenangan')}<h2>Galeri</h2><div class="ga">${D.galeri.map((g, i) => `<button data-g="${i}"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy"><span>${A(g.ket)}</span></button>`).join('')}</div>`) +
+  P('acara', 1, `${eb(1, 'Hari yang dinanti')}<h2>Acara</h2>${ac.map((a, i) => `<article class="ac"><h3>${A(a.nama)}</h3><div class="j">${A(a.jam)}</div>${T(a.tempat) ? `<p>${A(a.tempat)}</p>` : ''}<div class="aksi"><button class="btn t" data-ics="${i}">Simpan ke kalender</button></div></article>`).join('')}${busana || catatan ? `<div class="info">${busana ? `<span><b>Busana:</b> ${A(busana)}</span>` : ''}${catatan ? `<span><b>Catatan:</b> ${A(catatan)}</span>` : ''}</div>` : ''}<div class="aksi-w"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${A(D.peta || '#tanpa-peta')}" target="_blank" rel="noopener">Buka peta</a></div>`) +
+  P('kisah', 2, `${eb(2, 'Daun pertama gugur')}<h2>Kisah kami</h2><div class="lini">${D.kisah.map((k) => `<div>${T(k.tahun) ? `<small>${A(k.tahun)}</small>` : ''}<h3>${A(k.judul)}</h3><p>${A(k.teks)}</p></div>`).join('')}</div>`) +
+  P('galeri', 2, `${eb(2, 'Bingkai kenangan')}<h2>Galeri</h2><div class="ga">${D.galeri.map((g, i) => `<button data-g="${i}"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy">${T(g.ket) ? `<span>${A(g.ket)}</span>` : ''}</button>`).join('')}</div>`) +
   P('waktu', 2, `${eb(2, 'Pengatur waktu')}<h2>Putar musimnya</h2><p>Geser pengatur ini. Lembah di belakang akan berganti musim mengikuti jarimu.</p><div class="atur"><div class="nama-m" id="w-nama" aria-live="polite">Gugur</div><p class="ket-m" id="w-ket"></p><input class="rentang" id="w-r" type="range" min="0" max="300" value="200" aria-label="Pengatur musim"><div class="skala"><span>Semi</span><span>Panas</span><span>Gugur</span><span>Dingin</span></div><div class="aksi-w"><button class="btn" id="w-main" type="button">Putar otomatis</button><button class="btn k" id="w-lepas" type="button">Ikuti gulir lagi</button></div></div>`) +
   P('rsvp', 2, `${eb(2, 'Tali di dahan')}<h2>Gantung namamu</h2>${pohon(['#4a2a18', '#b8431f', '#7a4a2a'], '<g id="tags"></g>', 'pohon-r')}<form class="f" novalidate><fieldset><legend>Kehadiran</legend><label class="pil"><input type="radio" name="hadir" value="ya"><span>Hadir</span></label><label class="pil"><input type="radio" name="hadir" value="tidak"><span>Berhalangan</span></label></fieldset><div><label class="lab" for="jml">Jumlah tamu</label><select name="jumlah" id="jml">${[1, 2, 3, 4, 5].map((x) => `<option value="${x}">${x} orang</option>`).join('')}</select></div><button class="btn" type="submit">Gantung label</button><p role="status"></p></form>`) +
-  P('ucapan', 3, `${eb(3, 'Burung kertas')}<h2>Doa untuk kami</h2>${pohon(['#3c4766', '#8fb4d8', '#c9d6e6'], '<g id="kertas"></g>', 'pohon-d')}<div class="doa-l" id="doa"></div><form class="f" novalidate><label class="lab" for="ps">Terbangkan doamu</label><textarea id="ps" name="pesan" placeholder="Tulis doa untuk Rani dan Dimas"></textarea><button class="btn" type="submit">Terbangkan</button><p role="status"></p></form>`) +
-  P('kado', 3, `${eb(3, 'Hangat di rumah')}<h2>Tanda kasih</h2><div class="kd"><b>${A(D.kado.bank)}</b> · a.n. ${A(D.kado.atasNama)}<p class="no">${A(D.kado.nomor)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div><div class="kd"><b>Alamat kiriman</b><p class="no" style="font-size:19px">${A(D.kado.alamat)}</p><button class="btn t" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div>`) +
-  P('penutup', 0, `${eb(0, 'Semi lagi')}<div class="pen"><h2>${A(D.nama1)} &amp; ${A(D.nama2)}</h2><p>${A(D.penutup)}</p><div class="bagi"></div><p style="font-size:14px">Turut mengundang: ${D.turut.map(A).join(', ')}</p></div>`);
+  P('ucapan', 3, `${eb(3, 'Burung kertas')}<h2>Doa untuk kami</h2>${pohon(['#3c4766', '#8fb4d8', '#c9d6e6'], '<g id="kertas"></g>', 'pohon-d')}<div class="doa-l" id="doa"></div><form class="f" novalidate><label class="lab" for="ps">Terbangkan doamu</label><textarea id="ps" name="pesan" placeholder="Tulis doa untuk kedua mempelai"></textarea><button class="btn" type="submit">Terbangkan</button><p role="status"></p></form>`) +
+  P('kado', 3, `${eb(3, 'Hangat di rumah')}<h2>Tanda kasih</h2>${noKado ? `<div class="kd">${bank || an ? `<b>${[bank, an && 'a.n. ' + an].filter(Boolean).map(A).join(' · ')}</b>` : ''}<p class="no">${A(noKado)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div>` : ''}${alKado ? `<div class="kd"><b>Alamat kiriman</b><p class="no" style="font-size:19px">${A(alKado)}</p><button class="btn t" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div>` : ''}`) +
+  P('penutup', 0, `${eb(0, 'Semi lagi')}<div class="pen"><h2${h1gaya}>${A(D.nama1)} &amp; ${A(D.nama2)}</h2><p>${A(D.penutup)}</p>${turut.length ? `<div class="bagi"></div><p style="font-size:14px">Turut mengundang: ${turut.map(A).join(', ')}</p>` : ''}</div>`);
+  if (!noKado && !alKado) $('[data-bagian=kado]').hidden = true;
 
-  $('#pb-tamu').textContent = D.tamu;
+  $('#pb-tamu').textContent = tamu || 'Anda';
   /* bintang di pembuka */
   { const r = U.acak(3); let h = ''; for (let i = 0; i < 40; i++) { const x = r() * 400, y = r() * 480, s = 2 + r() * 4; h += `<path d="M${x} ${y}m0 -${s}l${s * .6} ${s} -${s * .6} ${s} -${s * .6} -${s}z" fill="#fff" opacity="${.3 + r() * .5}"/>`; } $('#bt').innerHTML = h; }
 
@@ -363,30 +371,32 @@ textarea{min-height:96px;resize:vertical}
   /* ---- acara, kado, galeri, hitung ---- */
   const kd = $$('#cd b'); U.hitung((t) => kd.forEach((b) => { b.textContent = b.dataset.k === 'hari' ? t.hari : U.dua(t[b.dataset.k]); }));
   $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[b.dataset.ics])));
-  U.salin($('#salin-no'), D.kado.nomor, $('#st-no'), 'Nomor rekening tersalin.'); U.salin($('#salin-al'), D.kado.alamat, $('#st-al'), 'Alamat tersalin.');
+  if (noKado) U.salin($('#salin-no'), noKado, $('#st-no'), 'Nomor rekening tersalin.'); if (alKado) U.salin($('#salin-al'), alKado, $('#st-al'), 'Alamat tersalin.');
   const dlg = $('#besar'); $$('[data-g]').forEach((b) => b.addEventListener('click', () => { const g = D.galeri[b.dataset.g]; $('img', dlg).src = g.src; $('img', dlg).alt = g.ket; $('p', dlg).textContent = g.ket; dlg.showModal(); }));
 
   /* ---- rsvp: label di dahan ---- */
-  const tags = $('#tags'); const daftarTag = ['Alya & Reza', 'Keluarga Surya', 'Dinda']; let nt = 0;
-  const gantung = (nm, baru) => { const [x, y] = ANC[nt % ANC.length]; const dx = nt >= ANC.length ? 14 : 0; tags.insertAdjacentHTML('beforeend', tag(x + dx, y + (nt >= ANC.length ? 40 : 0), nm, baru, nt)); nt++; };
-  daftarTag.forEach((n) => gantung(n, false));
+  const tags = $('#tags'); let tagku = null;
   const fr = $('[data-bagian=rsvp] form');
-  U.rsvp(fr, $('[role=status]', fr), ({ hadir }) => { gantung(hadir ? D.tamu : D.tamu + ' (doa)', true); U.nada(520, .2, .06, 'triangle'); U.nada(390, .25, .05, 'triangle', .1); });
+  U.rsvp(fr, $('[role=status]', fr), ({ hadir }) => {
+    if (hadir && !tagku) { const [x, y] = ANC[2]; tags.insertAdjacentHTML('beforeend', tag(x, y, tamu || 'Anda', true, 0)); tagku = tags.lastElementChild; U.nada(520, .2, .06, 'triangle'); U.nada(390, .25, .05, 'triangle', .1); }
+    else if (!hadir && tagku) { tagku.remove(); tagku = null; }
+  });
 
   /* ---- doa: daun dan burung kertas ---- */
   const kt = $('#kertas'), dl = $('#doa'); let nk = 0;
   const bentuk = (i, x, y) => i % 2 ? `<path d="M0 0l14 -10 16 6 -8 8 18 4 -22 6 -6 -8z" fill="#fff" stroke="#3c4766" stroke-width="2"/><path d="M0 0l8 4-4 8z" fill="#8fb4d8"/>` : `<path d="M0 0l16 -8 14 8 -4 18 -16 8 -10 -14z" fill="${['#f2a58b', '#e8c14f', '#d2481f'][i % 3]}" stroke="#3c4766" stroke-width="2"/><path d="M4 4l20 8" stroke="#3c4766" stroke-width="1.5"/>`;
-  const kartu = (x, baru) => { const e = document.createElement('div'); e.className = 'dk' + (baru ? ' baru' : ''); e.id = 'dk' + x.i; const b = document.createElement('b'); b.textContent = x.nama; const p = document.createElement('span'); p.textContent = x.pesan; e.append(b, p); return e; };
+  const kartu = (x, baru) => { const e = document.createElement('div'); e.className = 'dk' + (baru ? ' baru' : ''); e.id = 'dk' + x.i; const b = document.createElement('b'); b.textContent = T(x.nama) + (T(x.waktu) ? ' · ' + T(x.waktu) : ''); const p = document.createElement('span'); p.textContent = x.pesan; e.append(b, p); return e; };
   const taruh = (x, baru) => {
     x.i = nk; const [ax, ay] = ANC[nk % ANC.length]; const ox = nk >= ANC.length ? 20 : 0, oy = nk >= ANC.length ? 34 : 0;
     kt.insertAdjacentHTML('beforeend', `<g transform="translate(${ax - 14 + ox} ${ay - 6 + oy})"><g class="kertas ${nk % 2 ? 'terbang' : ''}" tabindex="0" role="button" aria-label="Doa dari ${A(x.nama)}" data-i="${nk}" style="animation-delay:${-nk * .6}s">${bentuk(nk)}</g></g>`);
     dl.append(kartu(x, baru)); nk++;
   };
-  D.doa.forEach((x) => taruh({ ...x }));
+  const kosongD = document.createElement('p'); kosongD.className = 'kosong-d'; kosongD.textContent = 'Belum ada doa. Terbangkan doa pertama di bawah.';
+  D.doa.forEach((x) => taruh({ ...x })); if (!D.doa.length) dl.append(kosongD);
   const sorot = (i) => { const e = $('#dk' + i); if (!e) return; e.classList.add('sorot'); U.nada(500 + i * 40, .15, .05, 'triangle'); setTimeout(() => e.classList.remove('sorot'), 1400); e.scrollIntoView({ block: 'nearest', behavior: U.kurangi ? 'auto' : 'smooth' }); };
   kt.addEventListener('click', (e) => { const g = e.target.closest('.kertas'); if (g) sorot(+g.dataset.i); });
   kt.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.kertas'); if (g) { e.preventDefault(); sorot(+g.dataset.i); } } });
-  const fd = $('[data-bagian=ucapan] form'); U.doa(fd, $('[role=status]', fd), (x) => { taruh({ ...x }, true); U.nada(700, .15, .05, 'sine'); });
+  const fd = $('[data-bagian=ucapan] form'); U.doa(fd, $('[role=status]', fd), (x) => { kosongD.remove(); taruh({ ...x }, true); U.nada(700, .15, .05, 'sine'); });
 })();
 </script>
 </body>

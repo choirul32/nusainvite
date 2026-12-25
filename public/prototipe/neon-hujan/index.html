@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neon Hujan | Rani &amp; Dimas</title>
+<title>Neon Hujan | Nusainvite</title>
 <meta name="robots" content="noindex">
 <style>@font-face {
   font-family: 'Barlow';
@@ -101,7 +101,7 @@ clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 
 .papanB svg{display:block;width:100%;height:auto;overflow:visible}
 .papanB .isiB{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16%;gap:0}
 .papanB .bg{width:min(22vw,76px);margin-bottom:2px;opacity:.18;transition:opacity .2s;filter:drop-shadow(0 0 10px var(--mg))}
-.nm{font:400 clamp(30px,9vw,52px)/1.05 var(--neon);color:#4a4f7a;letter-spacing:.04em;transition:color .15s,text-shadow .15s}
+.nm{overflow-wrap:anywhere;font:400 min(clamp(30px,9vw,52px),calc(min(70vw,380px)/(var(--n,6)*.92)))/1.05 var(--neon);color:#4a4f7a;letter-spacing:.04em;transition:color .15s,text-shadow .15s}
 .nm.d{color:#47406d}
 .papanB.on .nm.m{color:#fff;text-shadow:0 0 4px #fff,0 0 12px var(--mg),0 0 30px var(--mg),0 0 60px var(--mg)}
 .papanB.on .nm.s{color:#fff;text-shadow:0 0 4px #fff,0 0 12px var(--sn),0 0 30px var(--sn),0 0 60px var(--sn)}
@@ -152,7 +152,7 @@ section.tampak{opacity:1;transform:none}
 #sampul .bunga{width:min(56vw,250px);filter:drop-shadow(0 0 18px var(--mg)) drop-shadow(0 0 34px var(--sn));animation:napas 6s ease-in-out infinite}
 @keyframes napas{50%{opacity:.82;transform:scale(.98)}}
 .untuk{font:700 13px var(--isi);letter-spacing:.34em;text-transform:uppercase;color:var(--sn);text-shadow:0 0 8px var(--sn);margin:12px 0 2px}
-.bn{font:400 clamp(46px,17vw,110px)/.95 var(--neon);color:#fff;letter-spacing:.03em}
+.bn{overflow-wrap:anywhere;font:400 min(clamp(46px,17vw,110px),calc(min(84vw,640px)/(var(--n,6)*.72)))/.95 var(--neon);color:#fff;letter-spacing:.03em}
 .bn.m{text-shadow:0 0 4px #fff,0 0 14px var(--mg),0 0 34px var(--mg),0 0 70px var(--mg)}
 .bn.s{text-shadow:0 0 4px #fff,0 0 14px var(--sn),0 0 34px var(--sn),0 0 70px var(--sn)}
 .bn.k{font-size:.42em;color:var(--kn);text-shadow:0 0 6px var(--kn),0 0 20px var(--kn);display:block;line-height:1.2}
@@ -205,7 +205,8 @@ section.tampak{opacity:1;transform:none}
 .tabung h4{font:400 22px var(--neon);color:#fff}
 
 /* galeri */
-.rak{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rak{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.rak button{flex:0 1 calc(50% - 7px);min-width:0}
+.u-info{font-weight:700;margin:0 0 12px;color:var(--kn)}.u-sesi{padding:8px 12px;border:2px solid var(--sn)}.u-qr{margin-top:16px}.tembok-kosong{grid-column:1/-1;color:#fff;margin:0}
 .rak button{border:0;padding:0;cursor:pointer;text-align:left;background:var(--c);padding:2px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);filter:drop-shadow(0 0 6px var(--c));transition:transform .2s}
 .rak button:hover{transform:translateY(-3px)}
 .rak button:nth-child(2n){--c:var(--sn)}.rak button:nth-child(2n+1){--c:var(--mg)}.rak button:nth-child(3){--c:var(--kn)}
@@ -264,7 +265,7 @@ form.f{display:grid;gap:14px}
 .atm .no{display:block;font:400 clamp(26px,8vw,40px) var(--neon);letter-spacing:.06em;color:var(--kn);text-shadow:0 0 6px var(--kn),0 0 20px var(--kn);margin:4px 0}
 .tup{text-align:center}
 .tup img{width:min(40vw,170px);filter:drop-shadow(0 0 14px var(--mg)) drop-shadow(0 0 24px var(--sn))}
-.tup .bn{font-size:clamp(30px,10vw,56px)}
+.tup .bn{font-size:min(clamp(30px,10vw,56px),calc(min(80vw,520px)/(var(--n,6)*.72)))}
 .kel{list-style:none;padding:0;margin-top:10px;font-weight:700;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -340,7 +341,7 @@ form.f{display:grid;gap:14px}
       <form class="f" id="fDoa"><label class="j" for="pesan">Tulis doa untuk kedua mempelai</label>
         <textarea id="pesan" name="pesan" maxlength="400" placeholder="Semoga bahagia selalu..."></textarea>
         <button class="tmb" type="submit">Tempel di tembok</button><div class="st" role="status" id="sDoa"></div></form>
-      <div class="tembok" id="tembok"></div></div></div></div></section>
+      <div class="tembok" id="tembok"></div><div class="aksi" style="justify-content:center;padding:0;margin-top:30px"><button class="tmb sn" type="button" id="doaLagi" hidden>Doa berikutnya</button></div></div></div></div></section>
 
   <section data-bagian="kado"><div class="sign kn" data-sign="e|berlian|kn|Kado"></div>
     <div class="panel kn"><div class="o"><div class="in"><h3>Hadiah pernikahan</h3><div class="atm"><span id="kBank"></span><span class="no" id="kNo"></span><span id="kAn"></span>
@@ -388,7 +389,8 @@ U.putar(document.body, (dt) => {
 });
 
 /* ---------- Pembuka: rantai saklar ---------- */
-$('#pTamu').textContent = D.tamu; $('#n1').textContent = D.nama1.toUpperCase(); $('#n2').textContent = D.nama2.toUpperCase();
+const kata = (t) => Math.max(1, ...String(t).split(/\s+/).map((k) => k.length)); document.title = `Neon Hujan | ${D.nama1} & ${D.nama2}`;
+$('#pTamu').textContent = D.tamu; [['#n1', D.nama1], ['#n2', D.nama2]].forEach(([i, t]) => { const e = $(i); e.textContent = t.toUpperCase(); e.style.setProperty('--n', kata(t)); });
 const pb = $('#papanB'), rt = $('#rantai'); let y0 = null, dy = 0, menyala = false;
 const klik = () => { U.nada(180, .05, .1, 'square'); U.nada(90, .08, .1, 'sawtooth', .03); };
 function nyalakan() {
@@ -404,17 +406,17 @@ const lepas = () => { if (y0 == null) return; const t = dy; y0 = null; dy = 0; r
 $('[data-buka]').addEventListener('click', () => { rt.classList.add('balik'); rt.style.transform = 'translateY(80px)'; setTimeout(() => { rt.style.transform = ''; }, 250); nyalakan(); });
 
 /* ---------- Isi ---------- */
-$('#h1').innerHTML = `<span class="bn m">${U.aman(D.nama1.toUpperCase())}</span><span class="bn k">&amp;</span><span class="bn s">${U.aman(D.nama2.toUpperCase())}</span>`; $('#h1').style.display = 'block'; $('#h1p').innerHTML = $('#h1').innerHTML;
-$('#sTgl').textContent = D.tanggalPendek;
-$('#kTeks').textContent = D.kutipan.teks; $('#kSumber').textContent = D.kutipan.sumber;
+$('#h1').innerHTML = `<span class="bn m" style="--n:${kata(D.nama1)}">${U.aman(D.nama1.toUpperCase())}</span><span class="bn k">&amp;</span><span class="bn s" style="--n:${kata(D.nama2)}">${U.aman(D.nama2.toUpperCase())}</span>`; $('#h1').style.display = 'block'; $('#h1p').innerHTML = $('#h1').innerHTML;
+if (D.tanggalPendek) $('#sTgl').textContent = D.tanggalPendek; else $('#sTgl').hidden = true;
+$('#kTeks').textContent = D.kutipan.teks; if (D.kutipan.sumber) $('#kSumber').textContent = D.kutipan.sumber; else $('#kSumber').hidden = true;
 const pt = $('#pentas'); [['w', D.foto('malam', 'wanita'), D.nama1], ['p', D.foto('malam', 'pria'), D.nama2]].forEach(([k, s, n]) => { const i = new Image(); i.src = s; i.alt = 'Foto ' + n; i.className = k; pt.append(i); });
-D.mempelai.forEach((m) => { const d = document.createElement('div'); d.className = 'kmp'; d.innerHTML = '<h3></h3><p></p><a target="_blank" rel="noopener"></a>'; d.querySelector('h3').textContent = m.nama; d.querySelector('p').textContent = m.ortu; const a = d.querySelector('a'); a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); $('#dua').append(d); });
+D.mempelai.forEach((m) => { const d = document.createElement('div'); d.className = 'kmp'; d.innerHTML = '<h3></h3><p></p><a target="_blank" rel="noopener"></a>'; d.querySelector('h3').textContent = m.nama; const po = d.querySelector('p'); if (m.ortu) po.textContent = m.ortu; else po.hidden = true; const a = d.querySelector('a'); if (m.ig) { a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); } else a.hidden = true; $('#dua').append(d); });
 const hit = $('#hit'), sel = {}; ['hari', 'jam', 'menit', 'detik'].forEach((k) => { const d = document.createElement('div'); d.innerHTML = `<b>00</b><span>${k}</span>`; hit.append(d); sel[k] = d.firstChild; });
 U.hitung((s) => { for (const k in sel) sel[k].textContent = U.dua(s[k]); hit.setAttribute('aria-label', `${s.hari} hari ${s.jam} jam ${s.menit} menit lagi`); });
-D.acara.forEach((a, i) => { const d = document.createElement('div'); d.className = 'tiket'; d.style.setProperty('--c', i ? 'var(--sn)' : 'var(--mg)'); d.innerHTML = '<h4></h4><div class="jam"></div><p></p><p></p><div class="aksi"><button class="tmb gh" type="button">Simpan ke kalender</button></div>'; const [h4, jam, p1, p2] = $$('h4,.jam,p', d); h4.textContent = a.nama; jam.textContent = a.jam; p1.textContent = a.tanggal; p2.textContent = a.tempat; $('button', d).addEventListener('click', () => U.ics(a)); $('#ac').append(d); });
-[['Busana', D.busana], ['Catatan', D.catatan]].forEach(([k, v]) => { const d = document.createElement('div'); d.className = 'cat'; d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = k; d.lastChild.textContent = v; $('#cat').append(d); }); $('#peta').href = D.peta;
-D.kisah.forEach((k) => { const a = document.createElement('article'); a.innerHTML = '<small></small><h4></h4><p></p>'; a.querySelector('small').textContent = k.tahun; a.querySelector('h4').textContent = k.judul; a.querySelector('p').textContent = k.teks; $('#tabung').append(a); });
-const dlg = $('#dlg'); D.galeri.forEach((g) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Perbesar: ' + g.ket); b.innerHTML = '<span class="z"><img alt="" loading="lazy"><span class="k"></span></span>'; $('img', b).src = g.src; $('.k', b).textContent = g.ket; b.addEventListener('click', () => { $('#dImg').src = g.src; $('#dImg').alt = g.ket; $('#dKet').textContent = g.ket; dlg.showModal(); }); $('#rak').append(b); });
+D.acara.forEach((a, i) => { const d = document.createElement('div'); d.className = 'tiket'; d.style.setProperty('--c', i ? 'var(--sn)' : 'var(--mg)'); d.innerHTML = '<h4></h4><div class="jam"></div><p></p><p></p><div class="aksi"><button class="tmb gh" type="button">Simpan ke kalender</button></div>'; const [h4, jam, p1, p2] = $$('h4,.jam,p', d); h4.textContent = a.nama; jam.textContent = a.jam; if (a.tanggal) p1.textContent = a.tanggal; else p1.hidden = true; if (a.tempat) p2.textContent = a.tempat; else p2.hidden = true; $('button', d).addEventListener('click', () => U.ics(a)); $('#ac').append(d); });
+[['Busana', D.busana], ['Catatan', D.catatan]].forEach(([k, v]) => { if (!v) return; const d = document.createElement('div'); d.className = 'cat'; d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = k; d.lastChild.textContent = v; $('#cat').append(d); }); $('#peta').href = D.peta;
+D.kisah.forEach((k) => { const a = document.createElement('article'); a.innerHTML = '<small></small><h4></h4><p></p>'; if (k.tahun) a.querySelector('small').textContent = k.tahun; else a.querySelector('small').hidden = true; a.querySelector('h4').textContent = k.judul; a.querySelector('p').textContent = k.teks; $('#tabung').append(a); });
+const dlg = $('#dlg'); D.galeri.forEach((g) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', g.ket ? 'Perbesar: ' + g.ket : 'Perbesar foto'); b.innerHTML = '<span class="z"><img alt="" loading="lazy"><span class="k"></span></span>'; $('img', b).src = g.src; if (g.ket) $('.k', b).textContent = g.ket; else $('.k', b).hidden = true; b.addEventListener('click', () => { $('#dImg').src = g.src; $('#dImg').alt = g.ket || 'Foto'; $('#dKet').textContent = g.ket || ''; $('#dKet').hidden = !g.ket; dlg.showModal(); }); $('#rak').append(b); });
 $('#dTutup').addEventListener('click', () => dlg.close()); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- Gambar neon ---------- */
@@ -433,10 +435,17 @@ new IntersectionObserver((e) => { if (e[0].isIntersecting) ukurG(); }).observe(g
 
 /* ---------- RSVP, doa, kado, penutup ---------- */
 U.rsvp($('#fRsvp'), $('#sRsvp'), (r) => { const t = $('#toko'); t.hidden = !r.hadir; if (r.hadir) { $('#tKet').textContent = `terdaftar: ${r.jumlah} orang`; const n = $('#nT'); n.textContent = D.tamu; n.style.fontSize = D.tamu.length <= 14 ? '30px' : D.tamu.length <= 28 ? '22px' : '16px'; t.classList.remove('nyala'); void t.offsetWidth; t.classList.add('nyala'); U.nada(180, .05, .1, 'square'); [523, 659, 784].forEach((f, i) => U.nada(f, .4, .04, 'triangle', .3 + i * .1)); } });
-const tw = $('#tembok'); const gambarDoa = (baru) => { tw.innerHTML = ''; D.doa.slice(0, 8).forEach((d, i) => { const e = document.createElement('div'); e.className = `st1 t${i % 4}` + (baru && i === 0 ? ' baru' : ''); e.innerHTML = '<b></b><span></span>'; e.firstChild.textContent = d.nama; e.lastChild.textContent = d.pesan; tw.append(e); }); };
+const tw = $('#tembok'), lagi = $('#doaLagi'); let tampil = 6;
+const gambarDoa = (baru) => { tw.innerHTML = '';
+  if (!D.doa.length) { const p = document.createElement('p'); p.className = 'tembok-kosong'; p.textContent = 'Belum ada doa. Tulis doa pertama untuk kedua mempelai di atas.'; tw.append(p); lagi.hidden = true; return; }
+  D.doa.slice(0, tampil).forEach((d, i) => { const e = document.createElement('div'); e.className = `st1 t${i % 4}` + (baru && i === 0 ? ' baru' : ''); e.innerHTML = '<b></b><span></span>'; e.firstChild.textContent = d.waktu ? `${d.nama} | ${d.waktu}` : d.nama; e.lastChild.textContent = d.pesan; tw.append(e); });
+  lagi.hidden = tampil >= D.doa.length; };
+lagi.addEventListener('click', () => { tampil += 6; gambarDoa(false); });
 gambarDoa(false); U.doa($('#fDoa'), $('#sDoa'), () => { gambarDoa(true); U.nada(150, .06, .1, 'square'); });
-$('#kBank').textContent = `Bank ${D.kado.bank}`; $('#kNo').textContent = D.kado.nomor; $('#kAn').textContent = `a.n. ${D.kado.atasNama}`; $('#kAlamat').textContent = `Hadiah fisik: ${D.kado.alamat}`; U.salin($('#salin'), D.kado.nomor, $('#sSalin'), 'Nomor rekening tersalin.');
-$('#pPenutup').textContent = D.penutup; $('#pN1').textContent = D.nama1.toUpperCase(); $('#pN2').textContent = D.nama2.toUpperCase(); D.turut.forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('#kel').append(li); });
+const KD = D.kado || {}; if (KD.bank) $('#kBank').textContent = `Bank ${KD.bank}`; if (KD.nomor) $('#kNo').textContent = KD.nomor; if (KD.atasNama) $('#kAn').textContent = `a.n. ${KD.atasNama}`;
+if (KD.alamat) $('#kAlamat').textContent = `Hadiah fisik: ${KD.alamat}`; else $('#kAlamat').hidden = true;
+if (KD.nomor) U.salin($('#salin'), KD.nomor, $('#sSalin'), 'Nomor rekening tersalin.'); else { $('#salin').closest('.aksi').hidden = true; $('#sSalin').hidden = true; } if (!KD.bank && !KD.nomor && !KD.atasNama) $('.atm').hidden = true;
+$('#pPenutup').textContent = D.penutup; [['#pN1', D.nama1], ['#pN2', D.nama2]].forEach(([i, t]) => { const e = $(i); e.textContent = t.toUpperCase(); e.style.setProperty('--n', kata(t)); }); (D.turut || []).forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('#kel').append(li); });
 U.tombolSuara($('#suara'));
 })();
 </script>

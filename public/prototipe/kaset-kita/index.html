@@ -105,7 +105,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kepala-l .cv svg{display:block;width:100%;height:100%}
 .kepala-l small{display:block;letter-spacing:.16em;color:var(--kuning);font-size:12px;font-weight:700}
 .kepala-l h2{font:400 clamp(24px,6.8vw,38px)/1.05 'Permanent Marker',cursive}
-.kepala-l .dr{margin-left:auto;font-size:13px;opacity:.7;align-self:flex-start}
+.kepala-l>div:nth-child(2){min-width:0}.kepala-l .dr{margin-left:auto;font-size:13px;opacity:.7;align-self:flex-start}
 .kartu{background:var(--krem);color:var(--tulis);padding:16px;position:relative;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .kartu::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--teal) 0 30%,var(--kuning) 30% 55%,var(--koral) 55% 80%,var(--ungu) 80%)}
 .kartu>:first-child{margin-top:8px}
@@ -115,7 +115,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .jcard{position:relative;background:var(--krem);color:var(--tulis);aspect-ratio:1/1.1;overflow:hidden;border:4px solid var(--krem);box-shadow:8px 8px 0 var(--ungu)}
 .jcard .pita-b{position:absolute;inset:0;background:linear-gradient(115deg,var(--teal) 0 24%,transparent 24% 30%,var(--kuning) 30% 46%,transparent 46% 50%,var(--koral) 50% 62%,transparent 62% 66%,var(--ungu) 66% 100%)}
 .jcard .duo{position:absolute;inset:0}
-.jcard img{position:absolute;bottom:0;height:auto}
+.jcard img{position:absolute;bottom:0;height:calc(100% - 44px);object-fit:contain;object-position:center bottom}.jcard .ttl b,.kepala-l h2,.kepala-l small,.vokal h3,.vokal p,.tiket .tx,.liner div,.label-h,.tamat p,.tamat h2,.lirik{overflow-wrap:anywhere}
 .jcard .w{left:5%;width:56%;z-index:2}.jcard .p{right:4%;width:48%;z-index:1}
 .jcard .ttl{position:absolute;left:10px;top:8px;right:10px;z-index:3;background:var(--krem);padding:4px 10px;clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,0 100%);transform:rotate(-1.5deg)}
 .jcard .ttl b{display:block;font:400 clamp(26px,8vw,40px)/1 'Permanent Marker',cursive}
@@ -130,7 +130,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vokal{position:relative;display:flex;gap:12px;background:var(--ar2);border:3px solid var(--krem);padding:10px;box-shadow:6px 6px 0 var(--teal)}
 .vokal:nth-child(2){box-shadow:6px 6px 0 var(--koral)}
 .vokal .ft{flex:none;width:96px;height:130px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ungu),var(--teal));clip-path:polygon(0 0,100% 0,100% 85%,85% 100%,0 100%)}
-.vokal .ft img{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:128%;max-width:none;height:auto}
+.vokal .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .vokal h3{font:400 20px/1.1 'Permanent Marker',cursive}
 .vokal p{font-size:13px;opacity:.85}
 .vokal small{color:var(--kuning);letter-spacing:.14em;font-size:11px;font-weight:700}
@@ -156,8 +156,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .liner small{color:var(--kuning);font-weight:700;letter-spacing:.14em}
 .liner h3{font:400 22px/1.1 'Permanent Marker',cursive;margin:2px 0}
 /* galeri */
-.polar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(min-width:760px){.polar{grid-template-columns:repeat(4,1fr)}}
+.polar{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.po{width:calc(50% - 7px)}.polar.n1 .po{width:min(100%,260px)}
+@media(min-width:760px){.po{width:calc(25% - 10.5px)}.polar.n1 .po{width:260px}}
 .po{border:0;background:var(--krem);color:var(--tulis);padding:7px 7px 6px;cursor:pointer;text-align:left;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));box-shadow:0 0 0 2px var(--ar)}
 .po:nth-child(odd){transform:rotate(-2deg)}.po:nth-child(even){transform:rotate(2deg) translateY(10px)}
 .po img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.85) contrast(1.05)}
@@ -184,6 +185,7 @@ dialog p{margin:8px 0;text-align:center}
 .ks-b{filter:drop-shadow(8px 8px 0 var(--ungu))}
 form.f{background:var(--ar2);border:3px solid var(--krem);padding:14px;display:grid;gap:12px}
 form.f fieldset{border:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+form.f fieldset.u-sesi{display:grid;border:2px solid var(--krem);padding:8px 10px}.u-info{max-width:980px;margin:0 0 12px;color:var(--kuning)}.u-qr{border:3px solid var(--krem)}.kosong-d{margin-top:10px;opacity:.8;font-size:14px}
 form.f legend,form.f .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--kuning);font-weight:700;margin-bottom:6px;display:block}
 .pil{position:relative}
 .pil input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -254,9 +256,11 @@ textarea{min-height:96px;resize:vertical}
   const C = ['#19a7a0', '#f2b631', '#f0644a', '#6a45a8', '#f3ead4', '#1c1b22'];
   /* kaset SVG buatan sendiri */
   const reel = (x) => `<g class="reel"><path d="M${x - 15} ${86 - 8}l8-7h14l8 7v16l-8 7h-14l-8-7z" fill="#2c2a33"/><path d="M${x - 8} ${86 - 4}l4-3h8l4 3v8l-4 3h-8l-4-3z" fill="#f3ead4"/><path d="M${x - 2} 77v4M${x + 2} 77v4M${x - 7} 86h4M${x + 3} 86h4M${x - 2} 95v-4M${x + 2} 95v-4" stroke="#1c1b22" stroke-width="2"/></g>`;
-  const kaset = (a, b, id = '') => `<svg class="ks" viewBox="0 0 300 190" ${id} role="img" aria-label="Kaset: ${A(a)}"><path d="M12 0h276l12 12v166l-12 12H12L0 178V12z" fill="#34313d"/><path d="M12 0h276l12 12v30H0V12z" fill="#fff" opacity=".07"/><path d="M22 14h256v104H22z" fill="#f3ead4"/><path d="M22 14h256v9H22z" fill="#19a7a0"/><path d="M22 23h256v5H22z" fill="#f2b631"/><path d="M22 28h256v4H22z" fill="#f0644a"/><path d="M200 118l78-60v60z" fill="#6a45a8" opacity=".9"/><text x="34" y="48" font-family="Permanent Marker,cursive" font-size="20" fill="#1c1b22" class="t1">${A(a)}</text><text x="34" y="64" font-family="Permanent Marker,cursive" font-size="12" fill="#f0644a" class="t2">${A(b)}</text><path d="M84 70h132l10 14v24H74V84z" fill="#14131a"/><path d="M86 74h128l8 10" stroke="#55515f" stroke-width="2" fill="none"/>${reel(112)}${reel(188)}<path d="M60 190l18-48h144l18 48z" fill="#1c1b22"/><path d="M96 166h10v10H96zM194 166h10v10h-10zM140 158h20v14h-20z" fill="#55515f"/><path d="M8 8h6v6H8zM286 8h6v6h-6zM8 176h6v6H8zM286 176h6v6h-6z" fill="#14131a"/></svg>`;
-  $('#pb-tamu').textContent = D.tamu;
-  $('#kaset-p').innerHTML = kaset('Kepada: ' + D.tamu.slice(0, 22), 'Rani & Dimas · Sisi A');
+  const kaset = (a, b, id = '') => `<svg class="ks" viewBox="0 0 300 190" ${id} role="img" aria-label="Kaset: ${A(a)}"><path d="M12 0h276l12 12v166l-12 12H12L0 178V12z" fill="#34313d"/><path d="M12 0h276l12 12v30H0V12z" fill="#fff" opacity=".07"/><path d="M22 14h256v104H22z" fill="#f3ead4"/><path d="M22 14h256v9H22z" fill="#19a7a0"/><path d="M22 23h256v5H22z" fill="#f2b631"/><path d="M22 28h256v4H22z" fill="#f0644a"/><path d="M200 118l78-60v60z" fill="#6a45a8" opacity=".9"/><text x="34" y="48" font-family="Permanent Marker,cursive" font-size="${Math.min(20, Math.floor(4100 / Math.max(a.length, 1)) / 10)}" fill="#1c1b22" class="t1">${A(a)}</text><text x="34" y="64" font-family="Permanent Marker,cursive" font-size="${Math.min(12, Math.floor(4100 / Math.max(b.length, 1)) / 10)}" fill="#f0644a" class="t2">${A(b)}</text><path d="M84 70h132l10 14v24H74V84z" fill="#14131a"/><path d="M86 74h128l8 10" stroke="#55515f" stroke-width="2" fill="none"/>${reel(112)}${reel(188)}<path d="M60 190l18-48h144l18 48z" fill="#1c1b22"/><path d="M96 166h10v10H96zM194 166h10v10h-10zM140 158h20v14h-20z" fill="#55515f"/><path d="M8 8h6v6H8zM286 8h6v6h-6zM8 176h6v6H8zM286 176h6v6h-6z" fill="#14131a"/></svg>`;
+  const Tk = (x) => String(x ?? '').trim(); const tamu = Tk(D.tamu), tgl = Tk(D.tanggal), tglP = Tk(D.tanggalPendek);
+  const labelTamu = tamu ? 'Kepada: ' + (tamu.length > 24 ? tamu.slice(0, 23) + '…' : tamu) : 'Untuk Anda';
+  $('#pb-tamu').textContent = tamu || 'Anda';
+  $('#kaset-p').innerHTML = kaset(labelTamu, `${D.nama1} & ${D.nama2} · Sisi A`);
 
   /* sampul geometris tiap lagu */
   const cover = (i) => {
@@ -272,33 +276,37 @@ textarea{min-height:96px;resize:vertical}
     return `<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
   };
   const zig = (i) => `<svg class="zig" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true">${[0, 1, 2, 3].map((j) => `<path d="M0 ${8 + j * 6}${Array.from({ length: 40 }, (_, k) => ` l10 ${k % 2 ? 7 : -7}`).join('')}${' l10 7'.repeat(0)}" fill="none" stroke="${C[(i + j) % 4]}" stroke-width="3" transform="translate(${(i % 3) * 3} 0)" vector-effect="non-scaling-stroke"/>`).join('')}<path d="M0 17h400" stroke="none"/></svg>`;
-  const m = D.mempelai;
+  const m = D.mempelai; const ac = Array.isArray(D.acara) ? D.acara : [], busana = Tk(D.busana), catatan = Tk(D.catatan);
+  const kado = D.kado || {}, noKado = Tk(kado.nomor), alKado = Tk(kado.alamat), bank = Tk(kado.bank), an = Tk(kado.atasNama), turut = (D.turut || []).map(Tk).filter(Boolean);
+  const pjgN = Math.max(D.nama1.length + D.nama2.length + 3, 1);
   const dr = ['3:42', '1:58', '4:07', '2:30', '3:15', '5:02', '2:48', '3:33', '4:20', '2:11', '3:00', '1:30', '0:59'];
-  const kep = (i, sisi, judul, no) => `<div class="kepala-l"><div class="cv">${cover(i)}</div><div><small>${sisi}${no} · RANI &amp; DIMAS</small><h2>${A(judul)}</h2></div><span class="dr">${dr[i]}</span></div>`;
+  const kep = (i, sisi, judul, no, mw = Math.max(...String(judul).split(/\s+/).map((w) => w.length))) => `<div class="kepala-l"><div class="cv">${cover(i)}</div><div><small>${sisi}${no} · ${A(D.nama1.toUpperCase())} &amp; ${A(D.nama2.toUpperCase())}</small><h2${mw > 9 ? ` style="font-size:clamp(14px,${(71 / mw).toFixed(1)}vw,38px)"` : ''}>${A(judul)}</h2></div><span class="dr">${dr[i]}</span></div>`;
   const L = (kode, i, sisi, no, judul, isi, extra = '') => `<section class="lagu" data-bagian="${kode}" data-sisi="${sisi}">${kep(i, sisi, judul, no)}${isi}</section>${zig(i + 1)}`;
 
   const jum = [1, 2, 3, 4, 5].map((x) => `<option value="${x}">${x} orang</option>`).join('');
-  const peta = `<p style="margin-top:12px"><a class="btn o" style="display:inline-flex;align-items:center;text-decoration:none" href="${A(D.peta)}" target="_blank" rel="noopener">Buka peta</a></p>`;
+  const peta = `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn o" style="display:inline-flex;align-items:center;text-decoration:none" href="${A(D.peta || '#tanpa-peta')}" target="_blank" rel="noopener">Buka peta</a></div>`;
 
   $('#lagu').innerHTML =
-  L('sampul', 0, 'A', 1, `${D.nama1} & ${D.nama2}`, `<div class="sampul"><div class="jcard"><div class="pita-b"></div><div class="duo"><img class="p" src="${D.foto('warna', 'pria')}" alt=""><img class="w" src="${D.foto('warna', 'wanita')}" alt="${A(D.nama1)} dan ${A(D.nama2)}"></div><div class="ttl"><b>${A(D.nama1)} &amp; ${A(D.nama2)}</b><small>SISI A · KAMI MENIKAH ${A(D.tanggalPendek)}</small></div></div>
-    <div><div class="kartu"><p><b>Album baru, satu-satunya:</b> pernikahan ${A(D.nama1)} dan ${A(D.nama2)}.</p><ul class="cred"><li><b>Akad</b> ${A(D.acara[0].jam)}, ${A(D.acara[0].tempat)}</li><li><b>Resepsi</b> ${A(D.acara[1].jam)}, ${A(D.acara[1].tempat)}</li><li><b>Tanggal</b> ${A(D.tanggal)}</li></ul><p style="margin-top:10px;font-size:14px">Diputar khusus untuk ${A(D.tamu)}. Gulir untuk pindah lagu.</p></div></div></div>`) +
-  L('kutipan', 1, 'A', 2, 'Lirik pembuka', `<div class="kartu"><p class="lirik">${A(D.kutipan.teks)}<small>${A(D.kutipan.sumber)}</small></p></div>`) +
-  L('mempelai', 2, 'A', 3, 'Duet', `<div class="duet">${[['wanita', m[0]], ['pria', m[1]]].map(([k, x], j) => `<article class="vokal"><div class="ft"><img src="${D.foto('ungu', k)}" alt=""></div><div><small>VOKAL ${j + 1}</small><h3>${A(x.nama)}</h3><p>${A(x.ortu)}</p><p>@${A(x.ig)}</p></div></article>`).join('')}</div>`) +
-  L('hitung', 3, 'A', 4, 'Hitung mundur (remix)', `<div class="lcd" id="cd" role="timer" aria-label="Hitung mundur"><div><b data-k="hari">0</b><span>Hari</span></div><div><b data-k="jam">0</b><span>Jam</span></div><div><b data-k="menit">0</b><span>Menit</span></div><div><b data-k="detik">0</b><span>Detik</span></div></div><p style="margin-top:10px;text-align:center;font-size:14px">Menuju ${A(D.tanggal)}.</p>`) +
-  L('acara', 4, 'A', 5, 'Jadwal tur', `<div class="setlist">${D.acara.map((a, i) => `<article class="tiket"><div class="no">${i + 1}</div><div class="tx"><h3>${A(a.nama)}</h3><p><b>${A(a.jam)}</b></p><p>${A(a.tempat)}</p><button class="btn k" style="margin-top:8px;min-height:44px" data-ics="${i}">Simpan ke kalender</button></div></article>`).join('')}</div><div class="info"><span><b>Busana:</b> ${A(D.busana)}</span><span><b>Catatan:</b> ${A(D.catatan)}</span></div>${peta}`) +
-  L('kisah', 5, 'B', 1, 'Lagu lama', `<div class="liner">${D.kisah.map((k) => `<div><small>${A(k.tahun)}</small><h3>${A(k.judul)}</h3><p>${A(k.teks)}</p></div>`).join('')}</div>`) +
-  L('galeri', 6, 'B', 2, 'Foto sampul', `<div class="polar">${D.galeri.map((g, i) => `<button class="po" data-g="${i}"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy"><span>${A(g.ket)}</span></button>`).join('')}</div>`) +
+  L('sampul', 0, 'A', 1, `${D.nama1} & ${D.nama2}`, `<div class="sampul"><div class="jcard"><div class="pita-b"></div><div class="duo"><img class="p" src="${D.foto('warna', 'pria')}" alt=""><img class="w" src="${D.foto('warna', 'wanita')}" alt="${A(D.nama1)} dan ${A(D.nama2)}"></div><div class="ttl"><b${pjgN > 16 ? ` style="font-size:clamp(15px,${Math.floor(1000 / pjgN) / 10}vw,${Math.max(15, Math.floor(560 / pjgN))}px)"` : ''}>${A(D.nama1)} &amp; ${A(D.nama2)}</b><small>SISI A · KAMI MENIKAH${tglP ? ' ' + A(tglP) : ''}</small></div></div>
+    <div><div class="kartu"><p><b>Album baru, satu-satunya:</b> pernikahan ${A(D.nama1)} dan ${A(D.nama2)}.</p><ul class="cred">${ac.map((a) => `<li><b>${A(a.nama)}</b> ${[Tk(a.jam), Tk(a.tempat)].filter(Boolean).map(A).join(', ')}</li>`).join('')}${tgl ? `<li><b>Tanggal</b> ${A(tgl)}</li>` : ''}</ul><p style="margin-top:10px;font-size:14px">${tamu ? `Diputar khusus untuk ${A(tamu)}. ` : ''}Gulir untuk pindah lagu.</p></div></div></div>`) +
+  L('kutipan', 1, 'A', 2, 'Lirik pembuka', `<div class="kartu"><p class="lirik">${A(D.kutipan.teks)}${Tk(D.kutipan.sumber) ? `<small>${A(D.kutipan.sumber)}</small>` : ''}</p></div>`) +
+  L('mempelai', 2, 'A', 3, 'Duet', `<div class="duet">${[['wanita', m[0]], ['pria', m[1]]].map(([k, x], j) => `<article class="vokal"><div class="ft"><img src="${D.foto('ungu', k)}" alt=""></div><div><small>VOKAL ${j + 1}</small><h3>${A(x.nama)}</h3>${Tk(x.ortu) ? `<p>${A(x.ortu)}</p>` : ''}${Tk(x.ig) ? `<p>@${A(Tk(x.ig).replace(/^@/, ''))}</p>` : ''}</div></article>`).join('')}</div>`) +
+  L('hitung', 3, 'A', 4, 'Hitung mundur (remix)', `<div class="lcd" id="cd" role="timer" aria-label="Hitung mundur"><div><b data-k="hari">0</b><span>Hari</span></div><div><b data-k="jam">0</b><span>Jam</span></div><div><b data-k="menit">0</b><span>Menit</span></div><div><b data-k="detik">0</b><span>Detik</span></div></div><p style="margin-top:10px;text-align:center;font-size:14px">${tgl ? `Menuju ${A(tgl)}.` : 'Menuju hari bahagia.'}</p>`) +
+  L('acara', 4, 'A', 5, 'Jadwal tur', `<div class="setlist">${ac.map((a, i) => `<article class="tiket"><div class="no">${i + 1}</div><div class="tx"><h3>${A(a.nama)}</h3><p><b>${A(a.jam)}</b></p>${Tk(a.tempat) ? `<p>${A(a.tempat)}</p>` : ''}<button class="btn k" style="margin-top:8px;min-height:44px" data-ics="${i}">Simpan ke kalender</button></div></article>`).join('')}</div>${busana || catatan ? `<div class="info">${busana ? `<span><b>Busana:</b> ${A(busana)}</span>` : ''}${catatan ? `<span><b>Catatan:</b> ${A(catatan)}</span>` : ''}</div>` : ''}${peta}`) +
+  L('kisah', 5, 'B', 1, 'Lagu lama', `<div class="liner">${D.kisah.map((k) => `<div>${Tk(k.tahun) ? `<small>${A(k.tahun)}</small>` : ''}<h3>${A(k.judul)}</h3><p>${A(k.teks)}</p></div>`).join('')}</div>`) +
+  L('galeri', 6, 'B', 2, 'Foto sampul', `<div class="polar n${Math.min(D.galeri.length, 4)}">${D.galeri.map((g, i) => `<button class="po" data-g="${i}"><img src="${A(g.src)}" alt="${A(g.ket)}" loading="lazy">${Tk(g.ket) ? `<span>${A(g.ket)}</span>` : ''}</button>`).join('')}</div>`) +
   L('gulung', 7, 'B', 3, 'Bonus: gulung ulang', `<div class="kartu" style="background:var(--ar2);color:var(--krem)"><div class="gulung"><p>Pitanya kusut. Putar pensil di tengah roda kiri, atau usap melingkar, sampai pita pindah penuh.</p>
     <div class="papan-g" id="pg"><svg viewBox="0 0 300 200" role="img" aria-label="Pita kaset yang harus digulung"><path d="M0 0h300v200H0z" fill="#14131a"/><path d="M20 20h260l8 8v144l-8 8H20l-8-8V28z" fill="#34313d"/><path d="M40 100h220" stroke="#6b4e2b" stroke-width="3"/><g id="kiri"><path id="tp-k" d="" fill="#4a3320"/></g><g id="kanan"><path id="tp-n" d="" fill="#4a3320"/></g><g class="hub" id="hk"><path d="M82 100l11-10h14l11 10v0l-11 10H93z" fill="#f3ead4"/></g><g class="hub" id="hn"><path d="M208 100l11-10h14l11 10-11 10h-14z" fill="#f3ead4"/></g><g id="pensil"><path d="M218 100l60-24 4 8-60 24z" fill="#f2b631" stroke="#1c1b22" stroke-width="2"/><path d="M278 76l10-4-2 12-6-2z" fill="#f0644a"/><path d="M218 100l-12 5 8-9z" fill="#1c1b22"/></g></svg></div>
     <div class="meter" role="progressbar" aria-label="Pita tergulung" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i></i></div>
     <div class="nada-aksi"><button class="btn" id="g-putar" type="button">Putar satu kali</button><button class="btn k" id="g-ulang" type="button">Kusutkan lagi</button></div><p role="status" id="g-st"></p></div></div>`) +
   L('nada', 8, 'B', 4, 'Bonus: papan 8 nada', `<div class="kartu" style="background:var(--ar2);color:var(--krem)"><p style="text-align:center;margin-bottom:12px">Ketuk bantalan, atau tekan angka 1 sampai 8. Rekam 8 ketukan lalu putar ulang.</p><div class="nada" id="nada"></div><div class="nada-aksi"><button class="btn" id="n-lagu" type="button">Dengar lagu kami</button><button class="btn k" id="n-ulang" type="button">Putar ketukanmu</button></div><p role="status" id="n-st" style="text-align:center"></p></div>`) +
-  L('rsvp', 9, 'B', 5, 'Tulis di label', `<div class="rsvp-g"><div class="ks-b">${kaset('Kepada: ' + D.tamu.slice(0, 22), 'Belum ditulis', 'id="ks-r"')}<div class="strip" id="strip"><span style="--r:-3deg">Alya &amp; Reza</span><span style="--r:2deg">Keluarga Surya</span><span style="--r:-1deg">Dinda</span></div></div>
+  L('rsvp', 9, 'B', 5, 'Tulis di label', `<div class="rsvp-g"><div class="ks-b">${kaset(labelTamu, 'Belum ditulis', 'id="ks-r"')}<div class="strip" id="strip"></div></div>
     <form class="f" novalidate><fieldset><legend>Kehadiran</legend><label class="pil"><input type="radio" name="hadir" value="ya"><span>Hadir</span></label><label class="pil"><input type="radio" name="hadir" value="tidak"><span>Berhalangan</span></label></fieldset><div><label class="lab" for="jml">Jumlah tamu</label><select name="jumlah" id="jml">${jum}</select></div><button class="btn" type="submit">Tulis di label</button><p role="status"></p></form></div>`) +
-  L('ucapan', 10, 'B', 6, 'Daftar lagu doa', `<ol class="daftar" id="doa"></ol><form class="f" style="margin-top:16px"><label class="lab" for="ps">Tambah lagu doa Anda</label><textarea id="ps" name="pesan" placeholder="Tulis doa untuk Rani dan Dimas"></textarea><button class="btn" type="submit">Rekam ke daftar</button><p role="status"></p></form>`) +
-  L('kado', 11, 'B', 7, 'Beli kasetnya', `<div class="harga"><div class="label-h"><small>${A(D.kado.bank)} · A/N ${A(D.kado.atasNama)}</small><p class="no">${A(D.kado.nomor)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div><div class="label-h"><small>Kirim ke alamat</small><p class="no" style="font-size:20px">${A(D.kado.alamat)}</p><button class="btn k" style="background:#1c1b22;color:#f3ead4" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div></div>`) +
-  `<section class="lagu tamat" data-bagian="penutup"><h2>Sisi B selesai</h2><p style="margin:10px 0">${A(D.penutup)}</p><p style="font-size:13px;opacity:.8">Turut mengundang: ${D.turut.map(A).join(', ')}</p><p style="margin-top:16px"><button class="btn o" id="ulang-p">Putar ulang dari awal</button></p></section>`;
+  L('ucapan', 10, 'B', 6, 'Daftar lagu doa', `<ol class="daftar" id="doa"></ol><p class="kosong-d" id="doa-kosong" hidden>Belum ada lagu doa. Rekam yang pertama di bawah.</p><form class="f" style="margin-top:16px"><label class="lab" for="ps">Tambah lagu doa Anda</label><textarea id="ps" name="pesan" placeholder="Tulis doa untuk kedua mempelai"></textarea><button class="btn" type="submit">Rekam ke daftar</button><p role="status"></p></form>`) +
+  L('kado', 11, 'B', 7, 'Beli kasetnya', `<div class="harga">${noKado ? `<div class="label-h">${bank || an ? `<small>${[bank, an && 'A/N ' + an].filter(Boolean).map(A).join(' · ')}</small>` : ''}<p class="no">${A(noKado)}</p><button class="btn" id="salin-no">Salin nomor</button><p role="status" id="st-no"></p></div>` : ''}${alKado ? `<div class="label-h"><small>Kirim ke alamat</small><p class="no" style="font-size:20px">${A(alKado)}</p><button class="btn k" style="background:#1c1b22;color:#f3ead4" id="salin-al">Salin alamat</button><p role="status" id="st-al"></p></div>` : ''}</div>`) +
+  `<section class="lagu tamat" data-bagian="penutup"><h2>Sisi B selesai</h2><p style="margin:10px 0">${A(D.penutup)}</p>${turut.length ? `<p style="font-size:13px;opacity:.8">Turut mengundang: ${turut.map(A).join(', ')}</p>` : ''}<p style="margin-top:16px"><button class="btn o" id="ulang-p">Putar ulang dari awal</button></p></section>`;
+
+  if (!noKado && !alKado) $('[data-bagian=kado]').hidden = true;
 
   /* ---- pembuka: kaset masuk, PLAY turun ---- */
   const kp = $('#kaset-p'), tbp = $('#tb-play'), pembuka = $('#pembuka');
@@ -331,7 +339,7 @@ textarea{min-height:96px;resize:vertical}
   /* ---- hitung, acara, kado, galeri ---- */
   const kd = $$('#cd b'); U.hitung((t) => kd.forEach((b) => { b.textContent = b.dataset.k === 'hari' ? t.hari : U.dua(t[b.dataset.k]); }));
   $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[b.dataset.ics])));
-  U.salin($('#salin-no'), D.kado.nomor, $('#st-no'), 'Nomor rekening tersalin.'); U.salin($('#salin-al'), D.kado.alamat, $('#st-al'), 'Alamat tersalin.');
+  if (noKado) U.salin($('#salin-no'), noKado, $('#st-no'), 'Nomor rekening tersalin.'); if (alKado) U.salin($('#salin-al'), alKado, $('#st-al'), 'Alamat tersalin.');
   const dlg = $('#besar');
   $$('[data-g]').forEach((b) => b.addEventListener('click', () => { const g = D.galeri[b.dataset.g]; $('img', dlg).src = g.src; $('img', dlg).alt = g.ket; $('p', dlg).textContent = g.ket; dlg.showModal(); }));
   $('#ulang-p').addEventListener('click', () => { scrollTo({ top: 0, behavior: U.kurangi ? 'auto' : 'smooth' }); U.nada(200, .2, .1, 'square'); });
@@ -361,15 +369,16 @@ textarea{min-height:96px;resize:vertical}
 
   /* ---- rsvp: nama di label ---- */
   const fr = $('[data-bagian=rsvp] form'), kr = $('#ks-r');
+  let labelku = null;
   U.rsvp(fr, $('[role=status]', fr), ({ hadir, jumlah }) => {
-    $('.t1', kr).textContent = D.tamu.slice(0, 22); $('.t2', kr).textContent = hadir ? `Hadir ${jumlah} orang · Sisi A` : 'Titip doa saja';
-    const s = document.createElement('span'); s.className = 'baru'; s.textContent = D.tamu; $('#strip').prepend(s);
+    $('.t1', kr).textContent = tamu ? labelTamu.replace(/^Kepada: /, '') : 'Anda'; $('.t2', kr).textContent = hadir ? `Hadir ${jumlah} orang · Sisi A` : 'Titip doa saja';
+    if (hadir) { if (!labelku) { labelku = document.createElement('span'); labelku.className = 'baru'; labelku.textContent = tamu || 'Anda'; $('#strip').prepend(labelku); } } else if (labelku) { labelku.remove(); labelku = null; }
     [330, 392, 494].forEach((f, i) => U.nada(f, .15, .06, 'square', i * .08));
   });
   /* ---- doa: daftar lagu ---- */
-  const ol = $('#doa'); const li = (x, baru) => { const e = document.createElement('li'); if (baru) e.className = 'baru'; const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = x.nama; const p = document.createElement('p'); p.textContent = x.pesan; d.append(b, p); const t = document.createElement('span'); t.className = 'dt'; t.textContent = dr[(ol.children.length + 3) % dr.length]; e.append(d, t); return e; };
-  D.doa.forEach((x) => ol.append(li(x)));
-  const fd = $('[data-bagian=ucapan] form'); U.doa(fd, $('[role=status]', fd), (x) => { ol.append(li(x, true)); U.nada(262, .1, .06, 'square'); U.nada(392, .15, .06, 'square', .1); });
+  const ol = $('#doa'); const li = (x, baru) => { const e = document.createElement('li'); if (baru) e.className = 'baru'; const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = x.nama; const p = document.createElement('p'); p.textContent = x.pesan; d.append(b, p); const t = document.createElement('span'); t.className = 'dt'; t.textContent = Tk(x.waktu) || dr[(ol.children.length + 3) % dr.length]; e.append(d, t); return e; };
+  const dk = $('#doa-kosong'); D.doa.forEach((x) => ol.append(li(x))); dk.hidden = D.doa.length > 0;
+  const fd = $('[data-bagian=ucapan] form'); U.doa(fd, $('[role=status]', fd), (x) => { dk.hidden = true; ol.append(li(x, true)); U.nada(262, .1, .06, 'square'); U.nada(392, .15, .06, 'square', .1); });
 })();
 </script>
 </body>

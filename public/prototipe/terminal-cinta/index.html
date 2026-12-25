@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terminal Cinta | Rani &amp; Dimas</title>
+<title>Terminal Cinta | Nusainvite</title>
 <meta name="robots" content="noindex">
 <style>@font-face {
   font-family: 'Atkinson Hyperlegible';
@@ -213,8 +213,7 @@ p{max-width:60ch}
 .glog h3{font:700 19px var(--mono);margin:2px 0}
 
 /* galeri */
-.rak{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:700px){.rak{grid-template-columns:repeat(4,1fr)}}
+.rak{gap:12px}
 .rak button{background:var(--pan);border:2px solid var(--gar);padding:0;text-align:left;cursor:pointer;display:block;transition:transform .2s}
 .rak button:hover{transform:translateY(-3px);border-color:var(--pk)}
 .rak img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-bottom:2px solid var(--gar)}
@@ -276,6 +275,10 @@ form.f{display:grid;gap:14px;border:2px solid var(--jg);padding:16px;background:
 .pohon{font:14px/1.7 var(--mono);color:var(--sn);white-space:pre-wrap;margin:10px 0}
 .pohon b{color:var(--jg);font-weight:400}
 .akhir{margin-top:20px;font:13px var(--mono);color:var(--dim)}
+.rak{display:flex;flex-wrap:wrap;justify-content:center}.rak button{flex:0 1 calc(50% - 6px);min-width:0}
+@media(min-width:700px){.rak button{flex-basis:calc(25% - 9px)}}
+.amp{font:700 28px/1.2 var(--mono);color:var(--jg);margin:.2em 0}.u-info{font:14px/1.5 var(--mono);color:var(--jg)}.u-sesi{font:13px var(--mono);border:2px dashed var(--gar);padding:8px 12px}.u-sesi legend{color:var(--jg);padding:0 6px}.u-qr{margin-top:16px}
+.log .kosong{padding:14px;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:1000px){#isi{max-width:820px}}
 </style>
@@ -339,7 +342,7 @@ form.f{display:grid;gap:14px;border:2px solid var(--jg);padding:16px;background:
     <div class="jadwal klip" id="jadwal"></div>
     <div class="catat" id="catat"></div>
     <div class="aksi"><a id="peta" target="_blank" rel="noopener">Buka peta</a></div>
-    <div class="kal" aria-label="Kalender Juni 2027"><h3>Juni 2027</h3><div class="kg" id="kal"></div></div>
+    <div class="kal" id="kalBox"><h3 id="kalJudul"></h3><div class="kg" id="kal"></div></div>
   </section>
 
   <section data-bagian="kisah">
@@ -433,7 +436,8 @@ const pecah = (nama, maks = 9, baris = 4) => { const o = []; let b = '';
   for (let k of String(nama).trim().split(/\s+/)) { while (k.length > maks) { if (b) { o.push(b); b = ''; } o.push(k.slice(0, maks)); k = k.slice(maks); }
     if ((b + ' ' + k).trim().length > maks) { o.push(b); b = k; } else b = (b + ' ' + k).trim(); }
   if (b) o.push(b); return o.slice(0, baris); };
-const namaBlok = (nama, kls) => pecah(nama, 7).map((b) => `<div class="blokwrap">${blok(b, 2, kls)}</div>`).join('');
+const namaBlok = (nama, kls) => { const b = pecah(nama, 12, 4), w = Math.max(...b.map((x) => x.length)) <= 5 ? 2 : 1; return b.map((x) => `<div class="blokwrap">${blok(x, w, kls)}</div>`).join(''); };
+const duaBlok = (kls) => namaBlok(D.nama1, kls) + `<div class="amp" aria-hidden="true">&amp;</div>` + namaBlok(D.nama2, kls);
 const isi = (id, t) => { const e = document.getElementById(id); e.textContent = t; return e; };
 
 /* ---------- Seni ASCII ---------- */
@@ -480,7 +484,7 @@ async function mulai(cmd) {
     bar.style.transform = `scaleX(${p})`; tg.innerHTML = `<span class="pk">${Math.round(p * 100)}%</span> kebahagiaan terpasang`;
     const i = Math.min(3, Math.floor(p * 4)); if (i >= n) { baris(`<span class="ok">[ OK ]</span> ${teks[i]}`); n = i + 1; U.nada(300 + i * 140, .1, .05, 'square'); }
     if (p >= 1) sel(); else requestAnimationFrame(f); }; f(); });
-  baris(`<div class="blokwrap">${blok(D.nama1 + ' & ' + D.nama2, 1, 'jg')}</div>`); [523, 659, 784, 1047].forEach((f, i) => U.nada(f, .5, .07, 'triangle', i * .12));
+  baris(duaBlok('jg')); [523, 659, 784, 1047].forEach((f, i) => U.nada(f, .5, .07, 'triangle', i * .12));
   baris('<span class="ok">Selesai.</span> Membuka undangan...'); await tunggu(500); U.buka(U.kurangi ? 0 : 900);
 }
 $('#pForm').addEventListener('submit', (e) => { e.preventDefault(); mulai(pCmd.value); });
@@ -489,31 +493,39 @@ $('[data-buka]').addEventListener('click', () => mulai(''));
 $('#pembuka .term').addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) pCmd.focus({ preventScroll: true }); });
 
 /* ---------- Sampul ---------- */
-isi('h1', `${D.nama1} dan ${D.nama2}`); $('#sNama1').innerHTML = blok(D.nama1, 2, 'pk'); $('#sNama2').innerHTML = blok(D.nama2, 2, 'sn'); $('#sTgl').textContent = '> ' + D.tanggal;
+isi('h1', `${D.nama1} dan ${D.nama2}`); $('#sNama1').innerHTML = namaBlok(D.nama1, 'pk'); $('#sNama2').innerHTML = namaBlok(D.nama2, 'sn'); if (D.tanggal) $('#sTgl').textContent = '> ' + D.tanggal; else $('#sTgl').parentElement.hidden = true;
+document.title = `Terminal Cinta | ${D.nama1} & ${D.nama2}`;
 const kv = $('#kelopak'); const kx = kv.getContext('2d'); const huruf = ['*', '.', '+', '❀', '✿', '·', 'o'], war = ['#ff6fb0', '#ff9d47', '#53e4ff', '#ffd866'];
 const R = U.acak(7); const bt = Array.from({ length: 26 }, () => ({ x: R(), y: R(), v: .03 + R() * .05, s: 10 + R() * 14, h: huruf[Math.floor(R() * huruf.length)], c: war[Math.floor(R() * 4)], f: R() * 6 }));
 U.putar($('#sampul'), (dt, t) => { const w = kv.clientWidth, h = kv.clientHeight; if (kv.width !== w) { kv.width = w; kv.height = h; }
   kx.clearRect(0, 0, w, h); kx.globalAlpha = .55; for (const b of bt) { b.y += b.v * dt; if (b.y > 1.05) { b.y = -.05; b.x = R(); } kx.fillStyle = b.c; kx.font = `${b.s}px JetBrains Mono, monospace`; kx.fillText(b.h, (b.x + Math.sin(t * .7 + b.f) * .03) * w, b.y * h); } });
 
 /* ---------- Isi ---------- */
-isi('kTeks', D.kutipan.teks); isi('kSumber', '-- ' + D.kutipan.sumber);
+isi('kTeks', D.kutipan.teks); if (D.kutipan.sumber) isi('kSumber', '-- ' + D.kutipan.sumber); else $('#kSumber').hidden = true;
 const pg = $('#panggung'); [['w', U.$ && D.foto('malam', 'wanita'), D.nama1], ['p', D.foto('malam', 'pria'), D.nama2]].forEach(([k, s, n]) => { const i = new Image(); i.src = s; i.alt = 'Foto ' + n; i.className = k; pg.append(i); });
 D.mempelai.forEach((m, i) => { const d = document.createElement('div'); d.className = 'profil'; d.innerHTML = `<div class="tag">mempelai_${i + 1}.json</div><h3></h3><p></p><a target="_blank" rel="noopener"></a>`;
-  d.querySelector('h3').textContent = m.nama; d.querySelector('p').textContent = m.ortu; const a = d.querySelector('a'); a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); $('#profil').append(d); });
+  d.querySelector('h3').textContent = m.nama; const po = d.querySelector('p'); if (m.ortu) po.textContent = m.ortu; else po.hidden = true; const a = d.querySelector('a'); if (m.ig) { a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); } else a.hidden = true; $('#profil').append(d); });
 const hit = $('#hit'); const sel = {}; [['hari', 'hari'], ['jam', 'jam'], ['menit', 'menit'], ['detik', 'detik']].forEach(([k, l]) => { const d = document.createElement('div'); d.innerHTML = `<div class="blokwrap" aria-hidden="true"></div><small>${l}</small>`; hit.append(d); sel[k] = d.firstChild; });
 const sr = document.createElement('span'); sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden'; hit.append(sr);
 U.hitung((s) => { for (const k in sel) { const v = k === 'hari' ? String(s.hari).padStart(3, '0') : U.dua(s[k]); sel[k].innerHTML = blok(v, 1, k === 'detik' ? 'pk' : k === 'menit' ? 'jg' : 'sn'); } sr.textContent = `${s.hari} hari ${s.jam} jam ${s.menit} menit lagi`; });
-isi('dH', `@@ ${D.tanggal} @@`);
+isi('dH', D.tanggal ? `@@ ${D.tanggal} @@` : '@@ hari pernikahan @@');
 const jd = $('#jadwal'); D.acara.forEach((a, i) => { const d = document.createElement('div'); d.className = 'k'; d.innerHTML = `<div class="hd">${U.aman('ACARA_' + (i + 1))}</div><div class="b"><h3></h3><p class="jam"></p><p></p><p></p><div class="aksi"><button type="button">Simpan ke kalender</button></div></div>`;
-  const [h3, jam, tg, tp] = $$('h3,p', d); h3.textContent = a.nama; jam.textContent = a.jam; tg.textContent = a.tanggal; tp.textContent = a.tempat; d.querySelector('button').addEventListener('click', () => U.ics(a)); jd.append(d); });
-[['Busana', D.busana], ['Catatan', D.catatan]].forEach(([k, v]) => { const d = document.createElement('div'); d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = k.toUpperCase(); d.lastChild.textContent = v; $('#catat').append(d); });
+  const [h3, jam, tg, tp] = $$('h3,p', d); h3.textContent = a.nama; jam.textContent = a.jam; if (a.tanggal) tg.textContent = a.tanggal; else tg.hidden = true; if (a.tempat) tp.textContent = a.tempat; else tp.hidden = true; d.querySelector('button').addEventListener('click', () => U.ics(a)); jd.append(d); });
+[['Busana', D.busana], ['Catatan', D.catatan]].forEach(([k, v]) => { if (!v) return; const d = document.createElement('div'); d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = k.toUpperCase(); d.lastChild.textContent = v; $('#catat').append(d); });
 $('#peta').href = D.peta;
-const kal = $('#kal'); ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach((h) => { const b = document.createElement('b'); b.textContent = h; kal.append(b); });
-for (let i = 0; i < 2; i++) { const e = document.createElement('span'); e.style.background = 'none'; kal.append(e); }
-for (let i = 1; i <= 30; i++) { const s = document.createElement('span'); s.textContent = i; if (i === 20) { s.className = 'x'; s.setAttribute('aria-label', '20 Juni, hari pernikahan'); } kal.append(s); }
-const hs = ['a3f9c21', '7be40d8', 'c51e9a6', 'd08b374']; D.kisah.forEach((k, i) => { const a = document.createElement('article'); a.innerHTML = '<div class="h"></div><h3></h3><p></p>'; a.firstChild.innerHTML = `commit ${hs[i % 4]} <em>(${U.aman(k.tahun)})</em>`; a.querySelector('h3').textContent = k.judul; a.querySelector('p').textContent = k.teks; $('#glog').append(a); });
-const dlg = $('#dlg'); D.galeri.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Perbesar: ' + g.ket); b.innerHTML = '<img alt="" loading="lazy"><span><b></b><em style="font-style:normal"></em></span>';
-  b.firstChild.src = g.src; b.querySelector('b').textContent = `foto-${i + 1}.jpg`; b.querySelector('em').textContent = g.ket; b.addEventListener('click', () => { $('#dImg').src = g.src; $('#dImg').alt = g.ket; $('#dKet').textContent = g.ket; dlg.showModal(); }); $('#rak').append(b); });
+const kal = $('#kal');
+(() => { const jkt = (iso) => { const t = new Date(iso); if (isNaN(t)) return null; const o = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(t).forEach((x) => { o[x.type] = +x.value; }); return o; };
+  const a0 = jkt(D.acara?.[0]?.iso || D.mulai); if (!a0) { $('#kalBox').hidden = true; return; }
+  const BL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const tanda = new Set((D.acara || []).map((e) => jkt(e.iso)).filter((x) => x && x.year === a0.year && x.month === a0.month).map((x) => x.day)); tanda.add(a0.day);
+  isi('kalJudul', `${BL[a0.month - 1]} ${a0.year}`); $('#kalBox').setAttribute('aria-label', `Kalender ${BL[a0.month - 1]} ${a0.year}`);
+  ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach((h) => { const b = document.createElement('b'); b.textContent = h; kal.append(b); });
+  const awal = new Date(Date.UTC(a0.year, a0.month - 1, 1)).getUTCDay(), hari = new Date(Date.UTC(a0.year, a0.month, 0)).getUTCDate();
+  for (let i = 0; i < awal; i++) { const e = document.createElement('span'); e.style.background = 'none'; kal.append(e); }
+  for (let i = 1; i <= hari; i++) { const s = document.createElement('span'); s.textContent = i; if (tanda.has(i)) { s.className = 'x'; s.setAttribute('aria-label', `${i} ${BL[a0.month - 1]}, hari acara`); } kal.append(s); } })();
+const hs = ['a3f9c21', '7be40d8', 'c51e9a6', 'd08b374']; D.kisah.forEach((k, i) => { const a = document.createElement('article'); a.innerHTML = '<div class="h"></div><h3></h3><p></p>'; a.firstChild.innerHTML = `commit ${hs[i % 4]}` + (k.tahun ? ` <em>(${U.aman(k.tahun)})</em>` : ''); a.querySelector('h3').textContent = k.judul; a.querySelector('p').textContent = k.teks; $('#glog').append(a); });
+const dlg = $('#dlg'); D.galeri.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', g.ket ? 'Perbesar: ' + g.ket : `Perbesar foto ${i + 1}`); b.innerHTML = '<img alt="" loading="lazy"><span><b></b><em style="font-style:normal"></em></span>';
+  b.firstChild.src = g.src; b.querySelector('b').textContent = `foto-${i + 1}.jpg`; b.querySelector('em').textContent = g.ket; b.addEventListener('click', () => { $('#dImg').src = g.src; $('#dImg').alt = g.ket; $('#dKet').textContent = g.ket || ''; $('#dKet').hidden = !g.ket; dlg.showModal(); }); $('#rak').append(b); });
 $('#dTutup').addEventListener('click', () => dlg.close()); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- Konsol permainan ---------- */
@@ -523,16 +535,16 @@ const CMD = {
   bantuan() { cetak('Perintah yang tersedia:\n  bunga   peluk   kopi   lagu\n  cinta   nama    tanggal  hujan\n  bersih  sudo nikah', 's'); },
   bunga() { cetak(BUNGA[Math.floor(Math.random() * 3)], 'p'); U.nada(660, .3, .06, 'sine'); },
   peluk() { cetak(PELUK, 'j'); cetak('Pelukan terkirim ke semua tamu.', 's'); [392, 494, 587].forEach((f, i) => U.nada(f, .4, .06, 'sine', i * .1)); },
-  kopi() { cetak(KOPI, 'j'); cetak('Kopinya sudah dingin lagi, karena kami keasyikan bercerita.', 's'); },
+  kopi() { cetak(KOPI, 'j'); cetak('Kopi siap. Silakan duduk dulu dan nikmati suasananya.', 's'); },
   lagu() { cetak('♪ ♫ memutar lagu sederhana ...', 'p'); [523, 587, 659, 523, 659, 523, 659, 698, 784].forEach((f, i) => U.nada(f, .28, .07, 'triangle', i * .22)); },
   cinta() { cetak('ERROR 404: kata-kata tidak ditemukan.\nSolusi: dimasak, dipeluk, dan didoakan setiap hari.', 'p'); },
   nama() { cetak(`${D.nama1}  &  ${D.nama2}`, 'u'); cetak(`${D.mempelai[0].nama}\n${D.mempelai[1].nama}`, 's'); },
-  tanggal() { const s = Math.max(0, Math.floor((new Date(D.mulai) - Date.now()) / 86400000)); cetak(`${D.tanggal}\nSisa ${s} hari lagi. Jangan lupa datang.`, 'j'); },
+  tanggal() { const s = Math.max(0, Math.floor((new Date(D.mulai) - Date.now()) / 86400000)); cetak((D.tanggal ? D.tanggal + '\n' : '') + `Sisa ${s} hari lagi. Jangan lupa datang.`, 'j'); },
   hujan() { cetak('* . ❀ . * . + . ✿ . * . ❀ . +\n . * . + . * ❀ . * . ✿ . * .\nHujan kelopak bunga turun untuk Anda.', 'p'); },
   bersih() { out.textContent = ''; },
 };
 function jalankan(t) { const c = t.trim().toLowerCase(); if (!c) return; cetak('$ ' + t.trim().slice(0, 60), 'u');
-  if (/^sudo/.test(c)) { cetak(/nikah/.test(c) ? 'Izin ditolak: pernikahan baru bisa dijalankan pada ' + D.tanggal + '.' : 'Izin ditolak. Percayalah, ini lebih aman.', 'j'); return; }
+  if (/^sudo/.test(c)) { cetak(/nikah/.test(c) ? 'Izin ditolak: pernikahan baru bisa dijalankan pada hari yang sudah ditentukan' + (D.tanggal ? ', yaitu ' + D.tanggal : '') + '.' : 'Izin ditolak. Percayalah, ini lebih aman.', 'j'); return; }
   if (CMD[c]) CMD[c](); else cetak(`perintah "${c.slice(0, 24)}" tidak dikenal. Ketik bantuan.`, 's'); }
 $('#kForm').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#kCmd'); jalankan(i.value); i.value = ''; });
 ['bantuan', 'bunga', 'peluk', 'kopi', 'lagu', 'cinta', 'tanggal', 'hujan'].forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', () => jalankan(c)); $('#cepat').append(b); });
@@ -541,15 +553,16 @@ cetak('nusa-shell 1.0. Ketik bantuan untuk melihat perintah.', 's');
 /* ---------- RSVP & doa ---------- */
 isi('rNama', D.tamu);
 U.rsvp($('#fRsvp'), $('#sRsvp'), (r) => { const a = $('#namaArt'); a.hidden = !r.hadir; if (r.hadir) { a.innerHTML = `<small>$ terdaftar: ${U.aman(r.jumlah)} orang</small>${namaBlok(D.tamu, 'hj')}<small>sampai jumpa di hari bahagia</small>`; U.nada(660, .3, .06); } else a.innerHTML = ''; });
-const log = $('#log'); const jm = ['08:12', '09:40', '11:05', '13:27', '15:50', '17:16', '19:02'];
-const tambah = (d, i, baru) => { const l = document.createElement('div'); l.className = 'l' + (baru ? ' baru' : ''); l.innerHTML = '<time></time><b></b><p></p>'; l.firstChild.textContent = baru ? 'baru saja' : `[${jm[i % 7]}] INFO`; l.children[1].textContent = d.nama; l.lastChild.textContent = d.pesan; return l; };
-const render = () => { log.innerHTML = ''; D.doa.forEach((d, i) => log.append(tambah(d, i, d.nama === D.tamu && i === 0 && D._baru))); const t = document.createElement('div'); t.className = 'tail'; t.textContent = '-- menunggu doa berikutnya ... --'; log.append(t); };
+const log = $('#log');
+const tambah = (d, i, baru) => { const l = document.createElement('div'); l.className = 'l' + (baru ? ' baru' : ''); l.innerHTML = '<time></time><b></b><p></p>'; l.firstChild.textContent = baru ? 'baru saja' : d.waktu ? `[${d.waktu}]` : '[INFO]'; l.children[1].textContent = d.nama; l.lastChild.textContent = d.pesan; return l; };
+const render = () => { log.innerHTML = ''; if (!D.doa.length) { const k = document.createElement('div'); k.className = 'kosong'; k.textContent = 'Belum ada doa. Tulis doa pertama untuk kedua mempelai di atas.'; log.append(k); } D.doa.forEach((d, i) => log.append(tambah(d, i, d.nama === D.tamu && i === 0 && D._baru))); const t = document.createElement('div'); t.className = 'tail'; t.textContent = '-- menunggu doa berikutnya ... --'; log.append(t); };
 render(); U.doa($('#fDoa'), $('#sDoa'), () => { D._baru = true; render(); U.nada(784, .3, .06); });
 
 /* ---------- Kado & penutup ---------- */
-isi('kBank', `bank: ${D.kado.bank}`); isi('kNo', D.kado.nomor); isi('kAn', `atas nama: ${D.kado.atasNama}`); isi('kAlamat', `Kirim hadiah fisik ke ${D.kado.alamat}`); U.salin($('#salin'), D.kado.nomor, $('#sSalin'), 'Nomor rekening tersalin.');
-isi('pPenutup', D.penutup); $('#pohon').textContent = 'keluarga/\n' + D.turut.map((t, i) => (i === D.turut.length - 1 ? '└── ' : '├── ') + t).join('\n') + '\n';
-$('#pBlok').innerHTML = blok(D.nama1 + ' & ' + D.nama2, 1, 'kn');
+const K = D.kado || {}; if (K.bank) isi('kBank', `bank: ${K.bank}`); if (K.nomor) isi('kNo', K.nomor); if (K.atasNama) isi('kAn', `atas nama: ${K.atasNama}`); if (K.alamat) isi('kAlamat', `Kirim hadiah fisik ke ${K.alamat}`); else $('#kAlamat').hidden = true;
+if (K.nomor) U.salin($('#salin'), K.nomor, $('#sSalin'), 'Nomor rekening tersalin.'); else { $('#salin').hidden = true; $('#sSalin').hidden = true; } if (!K.bank && !K.nomor && !K.atasNama) $('.dompet br').hidden = true;
+isi('pPenutup', D.penutup); if (D.turut?.length) $('#pohon').textContent = 'keluarga/\n' + D.turut.map((t, i) => (i === D.turut.length - 1 ? '└── ' : '├── ') + t).join('\n') + '\n';
+$('#pBlok').innerHTML = duaBlok('kn');
 U.tombolSuara($('#suara'));
 })();
 </script>

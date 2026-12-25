@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kota Kita</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Undangan pernikahan Rani dan Dimas: kota kecil isometrik yang tumbuh sepanjang guliran.">
+<meta name="description" content="Undangan pernikahan: kota kecil isometrik yang tumbuh sepanjang gulir.">
 <style>@font-face {
   font-family: 'Fredoka';
   font-style: normal;
@@ -169,12 +169,13 @@ h3{font:600 1.25rem/1.25 var(--hur)}
 .redup{color:#5a5262}
 .tengah{text-align:center}
 .cap-nama{font:700 clamp(2.4rem,11vw,3.6rem)/1 var(--hur);letter-spacing:-.01em}
-.cap-nama i{font-style:normal;color:var(--terakota)}
+.cap-nama{overflow-wrap:anywhere}.cap-nama.pjg{font-size:clamp(1.6rem,7.5vw,2.4rem);line-height:1.1}.cap-nama i{font-style:normal;color:var(--terakota)}
 .kutip{font:500 1.3rem/1.55 var(--hur)}
 cite{display:block;margin-top:10px;font:800 .85rem var(--isi);font-style:normal;letter-spacing:.08em}
 .duo{position:relative;display:flex;justify-content:center;align-items:flex-end;height:min(340px,90vw);overflow:hidden;margin-bottom:16px;background:var(--mint);border:3px solid var(--tinta);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
-.duo .w{height:min(300px,80vw);width:auto;margin-right:-34px;z-index:2}
-.duo .p{height:min(326px,86vw);width:auto}
+.duo img{width:auto;height:auto;max-width:52%;object-fit:contain}
+.duo .w{max-height:min(300px,80vw);margin-right:-8%;z-index:2}
+.duo .p{max-height:min(326px,86vw)}
 .orang{padding:12px 0;border-top:3px dashed rgba(45,42,58,.3)}
 .orang a{color:var(--terakota);font-weight:800}
 .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
@@ -182,9 +183,10 @@ cite{display:block;margin-top:10px;font:800 .85rem var(--isi);font-style:normal;
 .h-grid b{display:block;font:700 clamp(1.6rem,8vw,2.4rem)/1 var(--hur)}
 .h-grid span{font:600 .7rem var(--hur);letter-spacing:.14em;text-transform:uppercase}
 .papan{position:relative;margin-top:22px;padding:18px 16px 16px;background:#fffaf0;color:var(--tinta);border:3px solid var(--tinta);border-radius:14px}
-.papan::before{content:attr(data-judul);position:absolute;left:14px;top:-16px;background:var(--terakota);color:#fff;border:3px solid var(--tinta);padding:0 14px;font:600 .95rem/1.5 var(--hur);letter-spacing:.06em;text-transform:uppercase;border-radius:8px}
+.papan.pj{padding-top:44px}.papan::before{content:attr(data-judul);max-width:calc(100% - 28px);position:absolute;left:14px;top:-16px;background:var(--terakota);color:#fff;border:3px solid var(--tinta);padding:0 14px;font:600 .95rem/1.5 var(--hur);letter-spacing:.06em;text-transform:uppercase;border-radius:8px}
 .papan dl{margin:6px 0 12px}.papan dt{font:600 .72rem var(--hur);letter-spacing:.14em;text-transform:uppercase;color:#6a6275;margin-top:6px}
-.aksi{display:flex;flex-wrap:wrap;gap:12px}
+.aksi{display:flex;flex-wrap:wrap;gap:12px}.aksi .tbl{text-align:center;height:auto;padding-block:8px}.kartu h2,.kartu h3,.kartu p{overflow-wrap:anywhere}
+.u-sesi{border:3px solid var(--tinta);border-radius:12px;padding:10px 14px;margin:0 0 14px;background:#fffaf0;color:var(--tinta)}.u-sesi legend{padding:0 6px;font-weight:800}.u-info{margin:0 0 12px;font-weight:800}.u-qr{border:3px solid var(--tinta);border-radius:12px}.tali small{display:block;margin-top:2px;opacity:.7;font-size:.8rem}
 .rinci{margin-top:20px}
 .sudut{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;padding:14px 0;border-top:3px dashed rgba(45,42,58,.3)}
 .sudut .no{width:48px;height:48px;background:var(--tinta);color:var(--krem);font:700 1.5rem/48px var(--hur);text-align:center;border-radius:10px;transform:rotate(-4deg)}
@@ -192,6 +194,7 @@ cite{display:block;margin-top:10px;font:800 .85rem var(--isi);font-style:normal;
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding-bottom:10px}
 .gal button{position:relative;padding:0;border:3px solid var(--tinta);background:var(--tinta);cursor:pointer;display:block;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .gal button:nth-child(even){margin-top:24px}
+.gal button:only-child{grid-column:1/-1;width:min(100%,340px);margin-inline:auto}.gal button:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;margin-top:0}.gal button:last-child:nth-child(odd):not(:only-child) img{aspect-ratio:16/10}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .gal button:focus-visible{outline-offset:-8px;outline-color:#fff}
 dialog{border:3px solid var(--tinta);border-radius:16px;padding:0;background:var(--krem);max-width:min(92vw,520px);max-height:92vh}
@@ -225,7 +228,7 @@ textarea{min-height:110px;resize:vertical}
 <body>
 <div id="adegan">
   <canvas id="kc" aria-label="Kota kecil isometrik yang tumbuh saat undangan digulir" role="img"></canvas>
-  <div class="spanduk" id="spanduk">Alun-alun Rani &amp; Dimas</div>
+  <div class="spanduk" id="spanduk">Alun-alun kami</div>
   <div class="chip" id="chip" hidden role="status"></div>
   <button class="suara" id="suara" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#2d2a3a" stroke-width="2.4"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="gel" d="M16 9l3 3-3 3"/></svg></button>
 </div>
@@ -240,9 +243,9 @@ textarea{min-height:110px;resize:vertical}
 
 <main id="isi" inert>
 <section data-bagian="sampul" data-g="1">
-  <div class="kartu tengah"><h1 class="sembunyi" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rani dan Dimas</h1>
-    <span class="label">Kami menikah</span><p class="cap-nama" aria-hidden="true">Rani <i>&amp;</i> Dimas</p>
-    <p style="margin-top:10px;font-weight:800" id="s-tgl"></p><p class="redup">Bandung, Gedung Serbaguna Melati</p><p class="redup" style="margin-top:10px">Gulir pelan. Kota ini tumbuh bersamamu.</p></div>
+  <div class="kartu tengah"><h1 class="sembunyi" id="h1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></h1>
+    <span class="label">Kami menikah</span><p class="cap-nama" id="cap" aria-hidden="true"></p>
+    <p style="margin-top:10px;font-weight:800" id="s-tgl"></p><p class="redup" id="s-tempat"></p><p class="redup" style="margin-top:10px">Gulir pelan. Kota ini tumbuh bersamamu.</p></div>
 </section>
 
 <section data-bagian="kutipan" data-g="2">
@@ -250,24 +253,24 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <section data-bagian="mempelai" data-g="3" data-sorot="rani,dimas">
-  <div class="kartu"><span class="label">Dua rumah</span>
-    <div class="duo"><img class="w" id="f-w" alt="Rani" width="563" height="1000"><img class="p" id="f-p" alt="Dimas" width="579" height="1100"></div>
-    <div class="orang"><h2 id="m1"></h2><p class="redup" id="o1"></p><a id="i1" href="#">@</a></div>
-    <div class="orang"><h2 id="m2"></h2><p class="redup" id="o2"></p><a id="i2" href="#">@</a></div></div>
+  <div class="kartu"><span class="label">Mempelai</span>
+    <div class="duo"><img class="w" id="f-w" alt=""><img class="p" id="f-p" alt=""></div>
+    <div class="orang"><h2 id="m1"></h2><p class="redup" id="o1"></p><a id="i1" href="#" hidden>@</a></div>
+    <div class="orang"><h2 id="m2"></h2><p class="redup" id="o2"></p><a id="i2" href="#" hidden>@</a></div></div>
 </section>
 
 <section data-bagian="hitung" data-g="4" data-sorot="stasiun">
-  <div class="kartu s tengah"><span class="label">Kereta berangkat</span><h2>Sebentar lagi tiba</h2><p class="redup" id="h-tgl"></p>
+  <div class="kartu s tengah"><span class="label">Hitung mundur</span><h2>Sebentar lagi tiba</h2><p class="redup" id="h-tgl"></p>
     <div class="h-grid"><div><b id="h-h">0</b><span>Hari</span></div><div><b id="h-j">0</b><span>Jam</span></div><div><b id="h-m">0</b><span>Menit</span></div><div><b id="h-d">0</b><span>Detik</span></div></div></div>
 </section>
 
-<section data-bagian="acara" data-g="5" data-sorot="masjid,resepsi">
-  <div class="kartu k"><span class="label">Dua gedung</span><h2>Waktu dan tempat</h2><div id="acara"></div>
-    <div class="rinci"><p><b>Busana:</b> <span id="busana"></span></p><p class="redup" id="catatan"></p></div></div>
+<section data-bagian="acara" data-g="5" data-sorot="balai,gedung2">
+  <div class="kartu k"><span class="label">Acara</span><h2>Waktu dan tempat</h2><div id="acara"></div>
+    <div class="rinci" id="rinci"><p id="p-busana"></p><p class="redup" id="catatan"></p></div></div>
 </section>
 
 <section data-bagian="kisah" data-g="6" data-sorot="kampus,stasiun,rani">
-  <div class="kartu"><span class="label">Tiga sudut kota</span><h2>Dari sini kami mulai</h2><div id="kisah"></div></div>
+  <div class="kartu"><span class="label">Kisah kami</span><h2>Dari sini kami mulai</h2><div id="kisah"></div></div>
 </section>
 
 <section data-bagian="galeri" data-g="7" data-sorot="taman">
@@ -291,7 +294,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <section data-bagian="rsvp" data-g="9" data-sorot="tamu">
-  <div class="kartu"><span class="label">Rumah baru</span><h2>Kabari kami</h2><p class="redup">Kalau hadir, satu rumah baru dibangun di kota ini dengan namamu.</p>
+  <div class="kartu"><span class="label">Rumah baru</span><h2>Kabari kami</h2><p class="redup" id="rs-ket">Kalau hadir, satu rumah baru dibangun di kota ini dengan namamu.</p>
     <form id="f-rsvp" novalidate>
       <div class="bar" role="radiogroup" aria-label="Kehadiran"><label><input type="radio" name="hadir" value="ya"> Saya hadir</label><label><input type="radio" name="hadir" value="tidak"> Berhalangan</label></div>
       <div class="baris"><label for="jml">Jumlah tamu</label><select id="jml" name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
@@ -302,13 +305,13 @@ textarea{min-height:110px;resize:vertical}
   <div class="kartu m"><span class="label">Bendera di atap</span><h2>Tulis doamu</h2>
     <form id="f-doa" novalidate><div class="baris"><label for="pesan">Doa dan ucapan</label><textarea id="pesan" name="pesan" maxlength="400"></textarea></div>
       <button class="tbl" type="submit">Kibarkan doa</button><p class="st" role="status" id="st-doa"></p></form>
-    <div class="tali" id="doa"></div></div>
+    <div class="tali" id="doa"></div><button class="tbl alt" id="doa-lagi" type="button" hidden style="margin-top:6px">Doa berikutnya</button></div>
 </section>
 
 <section data-bagian="kado" data-g="11">
   <div class="kartu"><span class="label">Kado</span><h2>Tanda kasih</h2><p class="redup">Doa sudah cukup. Bila ingin berbagi, ini jalannya.</p>
-    <div class="rek"><span class="redup" id="bank"></span><b id="nomor"></b><p class="redup" id="an"></p><button class="tbl alt" id="b-nomor" type="button">Salin nomor</button></div>
-    <div class="rek"><span class="redup">Kirim ke alamat</span><p id="alamat"></p><button class="tbl alt" id="b-alamat" type="button">Salin alamat</button></div>
+    <div class="rek" id="rek-n"><span class="redup" id="bank"></span><b id="nomor"></b><p class="redup" id="an"></p><button class="tbl alt" id="b-nomor" type="button">Salin nomor</button></div>
+    <div class="rek" id="rek-a"><span class="redup">Kirim ke alamat</span><p id="alamat"></p><button class="tbl alt" id="b-alamat" type="button">Salin alamat</button></div>
     <p class="st" role="status" id="st-kado"></p></div>
 </section>
 
@@ -330,27 +333,34 @@ const ok = (i) => i && i.complete && i.naturalWidth;
 const C = { mint: '#a8d8c0', mint2: '#93c9ae', persik: '#f6c9a8', terra: '#c8593a', krem: '#f7ecd9', senja: '#5b78a8', jalan: '#b9bfd0', atap: '#d9704a', kayu: '#9a6a4a', putih: '#fffaf0', kuning: '#f3c969', pink: '#eaa0a8', biru: '#7fb6d9', hijau: '#6fb08a', hijau2: '#58a077', tanah: '#b07a55' };
 
 /* ---------- isi ---------- */
-$('#tamu').textContent = D.tamu; $('#s-tgl').textContent = D.tanggal; $('#k-teks').textContent = D.kutipan.teks; $('#k-sumber').textContent = D.kutipan.sumber;
-$('#f-w').src = D.foto('warna', 'wanita'); $('#f-p').src = D.foto('warna', 'pria');
-D.mempelai.forEach((m, i) => { $('#m' + (i + 1)).textContent = m.nama; $('#o' + (i + 1)).textContent = m.ortu; const a = $('#i' + (i + 1)); a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); a.rel = 'noopener'; });
-$('#h-tgl').textContent = D.tanggal;
+const ada = (e, v) => { e.textContent = v || ''; e.hidden = !v; };
+$('#tamu').textContent = D.tamu; ada($('#s-tgl'), D.tanggal); ada($('#s-tempat'), D.acara?.[0]?.tempat || ''); $('#h1').textContent = D.nama1 + ' dan ' + D.nama2; $('#k-teks').textContent = D.kutipan.teks; ada($('#k-sumber'), D.kutipan.sumber);
+{ const cap = $('#cap'), i = document.createElement('i'); i.textContent = '&'; cap.append(D.nama1 + ' ', i, ' ' + D.nama2); if ((D.nama1 + D.nama2).length > 16) cap.classList.add('pjg'); }
+$('#f-w').src = D.foto('warna', 'wanita'); $('#f-p').src = D.foto('warna', 'pria'); $('#f-w').alt = D.nama1; $('#f-p').alt = D.nama2;
+D.mempelai.forEach((m, i) => { $('#m' + (i + 1)).textContent = m.nama; ada($('#o' + (i + 1)), m.ortu); const a = $('#i' + (i + 1)); if (m.ig) { a.hidden = false; a.textContent = '@' + m.ig; a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); a.rel = 'noopener'; } else a.hidden = true; });
+ada($('#h-tgl'), D.tanggal);
 U.hitung((s) => { $('#h-h').textContent = s.hari; $('#h-j').textContent = U.dua(s.jam); $('#h-m').textContent = U.dua(s.menit); $('#h-d').textContent = U.dua(s.detik); });
 D.acara.forEach((a) => {
-  const e = document.createElement('article'); e.className = 'papan'; e.dataset.judul = a.nama; const dl = document.createElement('dl');
-  [['Hari', a.tanggal], ['Jam', a.jam], ['Tempat', a.tempat]].forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dd.style.fontWeight = '800'; dl.append(dt, dd); });
+  const e = document.createElement('article'); e.className = 'papan' + (a.nama.length > 20 ? ' pj' : ''); e.dataset.judul = a.nama; const dl = document.createElement('dl');
+  [['Hari', a.tanggal], ['Jam', a.jam], ['Tempat', a.tempat]].forEach(([k, v]) => { if (!v) return; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dd.style.fontWeight = '800'; dl.append(dt, dd); });
   const ak = document.createElement('div'); ak.className = 'aksi'; const b = document.createElement('button'); b.className = 'tbl'; b.type = 'button'; b.textContent = 'Simpan ke kalender'; b.onclick = () => U.ics(a);
   const p = document.createElement('a'); p.className = 'tbl alt'; p.href = D.peta; p.target = '_blank'; p.rel = 'noopener'; p.textContent = 'Buka peta'; ak.append(b, p); e.append(dl, ak); $('#acara').append(e);
 });
-$('#busana').textContent = D.busana; $('#catatan').textContent = D.catatan;
-const SD = ['Kampus', 'Stasiun', 'Rumah keluarga'];
-D.kisah.forEach((k, i) => { const w = document.createElement('div'); w.className = 'sudut'; const n = document.createElement('div'); n.className = 'no'; n.textContent = i + 1; n.setAttribute('aria-hidden', 'true'); const d = document.createElement('div'); const t = document.createElement('div'); t.className = 'thn'; t.textContent = `${SD[i]} · ${k.tahun}`; const h = document.createElement('h3'); h.textContent = k.judul; const p = document.createElement('p'); p.textContent = k.teks; d.append(t, h, p); w.append(n, d); $('#kisah').append(w); });
+if (D.busana) { const bb = document.createElement('b'); bb.textContent = 'Busana: '; $('#p-busana').append(bb, D.busana); } else $('#p-busana').hidden = true; ada($('#catatan'), D.catatan); $('#rinci').hidden = !(D.busana || D.catatan);
+D.kisah.forEach((k, i) => { const w = document.createElement('div'); w.className = 'sudut'; const n = document.createElement('div'); n.className = 'no'; n.textContent = i + 1; n.setAttribute('aria-hidden', 'true'); const d = document.createElement('div'); const t = document.createElement('div'); t.className = 'thn'; ada(t, k.tahun); const h = document.createElement('h3'); h.textContent = k.judul; const p = document.createElement('p'); p.textContent = k.teks; d.append(t, h, p); w.append(n, d); $('#kisah').append(w); });
 const gal = $('#gal'), bs = $('#besar');
-D.galeri.forEach((g) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Perbesar foto: ' + g.ket); const im = document.createElement('img'); im.src = g.src; im.alt = g.ket; im.loading = 'lazy'; b.append(im); b.onclick = () => { $('#b-img').src = g.src; $('#b-img').alt = g.ket; $('#b-ket').textContent = g.ket; bs.showModal(); }; gal.append(b); });
+D.galeri.forEach((g) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', g.ket ? 'Perbesar foto: ' + g.ket : 'Perbesar foto'); const im = document.createElement('img'); im.src = g.src; im.alt = g.ket || ''; im.loading = 'lazy'; b.append(im); b.onclick = () => { $('#b-img').src = g.src; $('#b-img').alt = g.ket || ''; ada($('#b-ket'), g.ket); bs.showModal(); }; gal.append(b); });
 $('#b-tutup').onclick = () => bs.close(); bs.addEventListener('click', (e) => { if (e.target === bs) bs.close(); });
-$('#bank').textContent = D.kado.bank; $('#nomor').textContent = D.kado.nomor; $('#an').textContent = 'a.n. ' + D.kado.atasNama; $('#alamat').textContent = D.kado.alamat;
-U.salin($('#b-nomor'), D.kado.nomor, $('#st-kado'), 'Nomor rekening tersalin.'); U.salin($('#b-alamat'), D.kado.alamat, $('#st-kado'), 'Alamat tersalin.');
-$('#p-teks').textContent = D.penutup; $('#p-turut').textContent = 'Turut mengundang: ' + D.turut.join(' dan '); U.tombolSuara($('#suara'));
-const tali = $('#doa'); const gambarDoa = () => { tali.textContent = ''; D.doa.slice(0, 7).forEach((d, i) => { const a = document.createElement('article'); a.style.animationDelay = (i * 0.05) + 's'; const b = document.createElement('b'); b.textContent = d.nama; const p = document.createElement('p'); p.textContent = d.pesan; a.append(b, p); tali.append(a); }); }; gambarDoa();
+const K = D.kado || {}; ada($('#bank'), K.bank); $('#nomor').textContent = K.nomor || ''; ada($('#an'), K.atasNama ? 'a.n. ' + K.atasNama : ''); $('#alamat').textContent = K.alamat || '';
+$('#rek-n').hidden = !K.nomor; $('#rek-a').hidden = !K.alamat; if (!K.nomor && !K.alamat) $('[data-bagian=kado]').hidden = true;
+U.salin($('#b-nomor'), K.nomor || '', $('#st-kado'), 'Nomor rekening tersalin.'); U.salin($('#b-alamat'), K.alamat || '', $('#st-kado'), 'Alamat tersalin.');
+$('#p-teks').textContent = D.penutup; ada($('#p-turut'), D.turut?.length ? 'Turut mengundang: ' + D.turut.join(', ') : ''); U.tombolSuara($('#suara'));
+const tali = $('#doa'); let nDoa = 6; const lagiD = $('#doa-lagi');
+const gambarDoa = () => { tali.textContent = '';
+  if (!D.doa.length) { const a = document.createElement('article'); const p = document.createElement('p'); p.textContent = 'Belum ada doa. Jadilah yang pertama menulis doa untuk kami.'; a.append(p); tali.append(a); }
+  D.doa.slice(0, nDoa).forEach((d, i) => { const a = document.createElement('article'); a.style.animationDelay = (i * 0.05) + 's'; const b = document.createElement('b'); b.textContent = d.nama; const p = document.createElement('p'); p.textContent = d.pesan; a.append(b, p); if (d.waktu) { const w = document.createElement('small'); w.textContent = d.waktu; a.append(w); } tali.append(a); });
+  lagiD.hidden = D.doa.length <= nDoa; };
+lagiD.onclick = () => { nDoa += 6; gambarDoa(); }; gambarDoa();
 
 /* ---------- pustaka isometrik ---------- */
 class Iso {
@@ -406,7 +416,7 @@ function gedung(v, x, y, o = {}) { const w = 1.2, d = 1.2, h = o.h || 46, col = 
 function orang(v, x, y, col, t = 0) { const b = Math.abs(Math.sin(t * 8)) * 1.5; v.box(x - 0.05, y - 0.05, 0.1, 0.1, 8, col, b); v.box(x - 0.04, y - 0.04, 0.08, 0.08, 5, '#f0c8a0', 8 + b); v.box(x - 0.045, y - 0.045, 0.09, 0.09, 2, tone(col, 0.7), 12.5 + b); }
 function mobil(v, x, y, col, ax) { const l = ax === 'x' ? 0.5 : 0.28, d = ax === 'x' ? 0.28 : 0.5; v.box(x - l / 2, y - d / 2, l, d, 6, col, 1); v.box(x - l * 0.28, y - d * 0.28, l * 0.56, d * 0.56, 5, '#cfe6f2', 7); v.box(x - l / 2 - 0.01, y - d / 2, 0.06, d, 2, '#2d2a3a', 0); }
 function bendera(v, x, y, h, col, t) { v.tiang(x, y, h, 0.04); const a = v.P(x, y, h), c = v.c, w = 12 * v.sc, s = Math.sin(t * 5 + x) * 2 * v.sc; c.fillStyle = col; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] + w, a[1] + 3 * v.sc + s); c.lineTo(a[0], a[1] + 7 * v.sc); c.closePath(); c.fill(); }
-function papanN(v, x, y, teks) { v.tiang(x - 0.25, y, 18, 0.05, '#6a5a4a'); v.tiang(x + 0.25, y, 18, 0.05, '#6a5a4a'); const p = v.P(x, y, 22), c = v.c, w = 40 * v.sc, h = 15 * v.sc; c.fillStyle = '#fffaf0'; c.strokeStyle = '#2d2a3a'; c.lineWidth = Math.max(1.5, 2 * v.sc); c.fillRect(p[0] - w / 2, p[1] - h / 2, w, h); c.strokeRect(p[0] - w / 2, p[1] - h / 2, w, h); c.fillStyle = '#a84326'; c.font = `600 ${Math.max(7, 10 * v.sc)}px Fredoka,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(teks, p[0], p[1] + 0.5); }
+function papanN(v, x, y, teks) { v.tiang(x - 0.25, y, 18, 0.05, '#6a5a4a'); v.tiang(x + 0.25, y, 18, 0.05, '#6a5a4a'); const p = v.P(x, y, 22), c = v.c, w = 40 * v.sc, h = 15 * v.sc; c.fillStyle = '#fffaf0'; c.strokeStyle = '#2d2a3a'; c.lineWidth = Math.max(1.5, 2 * v.sc); c.fillRect(p[0] - w / 2, p[1] - h / 2, w, h); c.strokeRect(p[0] - w / 2, p[1] - h / 2, w, h); c.fillStyle = '#a84326'; let fs = Math.max(7, 10 * v.sc); c.font = `600 ${fs}px Fredoka,sans-serif`; const lb = c.measureText(teks).width; if (lb > w - 6) { fs = Math.max(4, fs * (w - 6) / lb); c.font = `600 ${fs}px Fredoka,sans-serif`; } c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(teks, p[0], p[1] + 0.5); }
 function pin(v, x, y, z, n, t) { const p = v.P(x, y, z + 6 + Math.sin(t * 5) * 3), c = v.c, s = 11 * v.sc; c.fillStyle = '#a84326'; c.strokeStyle = '#2d2a3a'; c.lineWidth = Math.max(1.5, 2 * v.sc); c.beginPath(); c.moveTo(p[0] - s, p[1] - s * 1.8); c.lineTo(p[0] + s, p[1] - s * 1.8); c.lineTo(p[0] + s, p[1] - s * 0.4); c.lineTo(p[0], p[1]); c.lineTo(p[0] - s, p[1] - s * 0.4); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.font = `700 ${Math.max(8, 12 * v.sc)}px Fredoka,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, p[0], p[1] - s * 1.1); }
 function sprite(v, nama, x, y, lebar, naik = 0) { const im = IM[nama]; if (!ok(im)) return false; const p = v.P(x, y, naik), w = lebar * v.tw * v.sc, h = w * im.naturalHeight / im.naturalWidth; v.c.drawImage(im, p[0] - w / 2, p[1] - h * 0.86, w, h); return true; }
 
@@ -432,13 +442,14 @@ add(4, 'stasiun', 8.6, (v) => { const x = 0.2, y = 5.0, w = 2.2, d = 1.5; v.box(
 add(4, 'kereta', 0, (v, t) => { const x = -3 + ((t * 0.7) % 14); [0, 1, 2].forEach((i) => { const xx = x - i * 1.05; if (xx > -0.6 && xx < 8.4) { v.box(xx - 0.45, 7.2, 0.9, 0.38, 11, [C.terra, C.kuning, C.kuning][i], 1.2); v.jend('l', xx - 0.45, 7.2, 0.9, 0.38, 1.2, 0.15, 0.4, 4, 9); v.jend('l', xx - 0.45, 7.2, 0.9, 0.38, 1.2, 0.58, 0.85, 4, 9); } }); }, { dd: (t) => -3 + ((t * 0.7) % 14) + 7.8 });
 [[2.7, 4.8], [2.7, 7.6], [4.8, 2.6]].forEach((a, i) => add(4, 'tiang' + i, a[0] + a[1], (v) => v.tiang(a[0], a[1], 46, 0.07, '#4a4660')));
 add(4, 'kabel', 20, (v) => { const c = v.c; c.strokeStyle = 'rgba(45,42,58,.75)'; c.lineWidth = Math.max(1, 1.3 * v.sc); [[[2.7, 4.8], [2.7, 7.6]], [[2.7, 4.8], [4.8, 2.6]]].forEach(([a, b]) => { const p = v.P(a[0], a[1], 46), q = v.P(b[0], b[1], 46); c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + 10 * v.sc, q[0], q[1]); c.stroke(); }); }, { atas: true });
-add(5, 'masjid', 3, (v) => { const x = 4.1, y = 0.3, w = 1.7, d = 1.7; v.box(x, y, w, d, 24, C.krem); v.jend('l', x, y, w, d, 0, 0.12, 0.3, 5, 16); v.jend('l', x, y, w, d, 0, 0.7, 0.88, 5, 16); v.jend('r', x, y, w, d, 0, 0.12, 0.3, 5, 16); v.jend('r', x, y, w, d, 0, 0.7, 0.88, 5, 16); v.jend('l', x, y, w, d, 0, 0.4, 0.6, 1, 15, 'pintu'); v.hip(x, y, w, d, 24, 16, '#6fa9a0'); v.box(x + w / 2 - 0.08, y + d / 2 - 0.08, 0.16, 0.16, 12, C.kuning, 38); v.box(x + w + 0.1, y + 0.1, 0.32, 0.32, 56, C.krem); v.hip(x + w + 0.1, y + 0.1, 0.32, 0.32, 56, 10, '#6fa9a0', 0.05); papanN(v, 4.9, 2.4, 'AKAD'); });
-add(5, 'resepsi', 12.6, (v) => { if (!sprite(v, 'gedung', 6.1, 6.5, 2.35)) { rumah(v, 5.2, 5.6, { w: 2, d: 1.6, h: 30, col: C.persik }); } papanN(v, 4.5, 4.7, 'RESEPSI'); });
+const namaAc = (i) => (D.acara?.[i]?.nama || '').toUpperCase();
+add(5, 'balai', 3, (v, t) => { const x = 4.1, y = 0.3, w = 1.7, d = 1.7; v.box(x, y, w, d, 24, C.krem); v.jend('l', x, y, w, d, 0, 0.12, 0.3, 5, 16); v.jend('l', x, y, w, d, 0, 0.7, 0.88, 5, 16); v.jend('r', x, y, w, d, 0, 0.12, 0.3, 5, 16); v.jend('r', x, y, w, d, 0, 0.7, 0.88, 5, 16); v.jend('l', x, y, w, d, 0, 0.4, 0.6, 1, 15, 'pintu'); v.hip(x, y, w, d, 24, 16, '#6fa9a0'); bendera(v, x + w / 2, y + d / 2, 52, '#eaa0a8', t); v.box(x + w + 0.1, y + 0.1, 0.32, 0.32, 40, C.krem); v.hip(x + w + 0.1, y + 0.1, 0.32, 0.32, 40, 10, '#6fa9a0', 0.05); if (namaAc(0)) papanN(v, 4.9, 2.4, namaAc(0)); });
+add(5, 'gedung2', 12.6, (v) => { if (!sprite(v, 'gedung', 6.1, 6.5, 2.35)) { rumah(v, 5.2, 5.6, { w: 2, d: 1.6, h: 30, col: C.persik }); } if (namaAc(1)) papanN(v, 4.5, 4.7, namaAc(1)); });
 add(6, 'kampus', 3.4, (v) => { const x = 0.2, y = 2.0, w = 2.3, d = 0.9; v.box(x, y, w, d, 30, C.persik); for (let k = 0; k < 5; k++) { v.jend('l', x, y, w, d, 0, 0.06 + k * 0.19, 0.17 + k * 0.19, 16, 26); v.jend('l', x, y, w, d, 0, 0.06 + k * 0.19, 0.17 + k * 0.19, 4, 12, k === 2 ? 'pintu' : 'jendela'); } v.box(x + w * 0.4, y + d - 0.05, w * 0.2, 0.15, 36, C.krem); v.gable(x + w * 0.4, y + d - 0.1, w * 0.2, 0.2, 36, 6, C.terra, C.krem, 'x', 0.05); v.box(x - 0.03, y - 0.03, w + 0.06, d + 0.06, 3, C.terra, 30); }, {});
 add(6, 'warung', 5.4, (v) => { if (!sprite(v, 'warung', 1.6, 5.0, 1.3)) toko(v, 1.2, 4.4); }, {});
-add(6, 'pin1', 30, (v, t) => pin(v, 1.3, 2.4, 40, '1', t), { atas: true });
-add(6, 'pin2', 30, (v, t) => pin(v, 1.3, 5.7, 44, '2', t), { atas: true });
-add(6, 'pin3', 30, (v, t) => pin(v, 1.1, 1.0, 46, '3', t), { atas: true });
+add(6, 'pin1', 30, (v, t) => { if (D.kisah.length > 0) pin(v, 1.3, 2.4, 40, '1', t); }, { atas: true });
+add(6, 'pin2', 30, (v, t) => { if (D.kisah.length > 1) pin(v, 1.3, 5.7, 44, '2', t); }, { atas: true });
+add(6, 'pin3', 30, (v, t) => { if (D.kisah.length > 2) pin(v, 1.1, 1.0, 46, '3', t); }, { atas: true });
 add(7, 'bunga2', 3.5, (v) => { bunga(v, 7.5, 3.5, 12); bunga(v, 7.5, 4.0, 14); bunga(v, 0.5, 4.5, 15); bunga(v, 0.5, 4.0, 16); }, { flat: true });
 add(7, 'orang3', 0, (v, t) => { const x = 8 - ((t * 0.22) % 8); orang(v, x, 3.7, '#eaa0a8', t); }, { dd: (t) => 8 - ((t * 0.22) % 8) + 3.7 });
 add(7, 'mobil2', 0, (v, t) => { const x = ((t * 0.45) % 9) - 0.5; mobil(v, x, 3.3, '#c8593a', 'x'); }, { dd: (t) => ((t * 0.45) % 9) - 0.5 + 3.3 });
@@ -496,14 +507,15 @@ addEventListener('terbuka', () => { jalan = true; kv.fit(); gulir(); });
 const bag = $$('#isi section[data-bagian]'); let tunggu = false, aktif = null;
 function gulir() {
   tunggu = false; if (!jalan) return; const vh = innerHeight, doc = document.documentElement, mx = Math.max(1, doc.scrollHeight - vh); P = kl(scrollY / mx, 0, 1); malam = sm(0.84, 0.99, P);
-  let a = bag[0]; bag.forEach((s) => { if (s.getBoundingClientRect().top <= vh * 0.62) a = s; }); if (a !== aktif) { aktif = a; bangun(+a.dataset.g); (a.dataset.sorot || '').split(',').filter(Boolean).forEach((n) => ITEMS.filter((i) => i.nama === n).forEach((i) => { i.p = performance.now(); })); }
+  let a = bag.find((s) => s.offsetHeight) || bag[0]; bag.forEach((s) => { if (s.offsetHeight && s.getBoundingClientRect().top <= vh * 0.62) a = s; }); if (a !== aktif) { aktif = a; bangun(+a.dataset.g); (a.dataset.sorot || '').split(',').filter(Boolean).forEach((n) => ITEMS.filter((i) => i.nama === n).forEach((i) => { i.p = performance.now(); })); }
   document.documentElement.style.setProperty('--ah', adeganEl.offsetHeight + 'px');
 }
 addEventListener('scroll', () => { if (!tunggu) { tunggu = true; requestAnimationFrame(gulir); } }, { passive: true });
 addEventListener('resize', () => { kv.fit(); gk.fit(); });
 
 /* ---------- RSVP dan doa ---------- */
-U.rsvp($('#f-rsvp'), $('#st-rsvp'), ({ hadir }) => { if (hadir && !tamuAda) { tamuAda = true; bangun(9); const it = ITEMS.find((i) => i.nama === 'tamu'); it.bt = null; antri = 0; const ch = $('#chip'); ch.hidden = false; ch.textContent = 'Rumah baru: ' + D.tamu; ch.style.animation = 'none'; void ch.offsetWidth; ch.style.animation = ''; U.nada(392, 0.4, 0.06, 'sine'); U.nada(523, 0.5, 0.06, 'sine', 0.15); U.nada(659, 0.6, 0.06, 'sine', 0.3); setTimeout(() => { it.p = performance.now(); }, 800); } });
+U.rsvp($('#f-rsvp'), $('#st-rsvp'), ({ hadir }) => { if (!hadir && tamuAda) { tamuAda = false; $('#chip').hidden = true; ITEMS.find((i) => i.nama === 'tamu').bt = null; } if (hadir && !tamuAda) { tamuAda = true; bangun(9); const it = ITEMS.find((i) => i.nama === 'tamu'); it.bt = null; antri = 0; const ch = $('#chip'); ch.hidden = false; ch.textContent = 'Rumah baru: ' + D.tamu; ch.style.animation = 'none'; void ch.offsetWidth; ch.style.animation = ''; U.nada(392, 0.4, 0.06, 'sine'); U.nada(523, 0.5, 0.06, 'sine', 0.15); U.nada(659, 0.6, 0.06, 'sine', 0.3); setTimeout(() => { it.p = performance.now(); }, 800); } });
+if ($('#f-rsvp').hidden) $('#rs-ket').hidden = true;
 U.doa($('#f-doa'), $('#st-doa'), () => { gambarDoa(); const it = ITEMS.find((i) => i.nama === 'bendera-doa'); it.p = performance.now(); U.nada(660, 0.3, 0.05, 'triangle'); });
 
 /* ---------- permainan: kisi sendiri ---------- */

@@ -10,6 +10,7 @@ import { propsDemoMajalah } from '@/app/(publik)/u/_template/sampul-majalah/demo
 import { propsDemoPoster } from '@/app/(publik)/u/_template/poster-tur/demo';
 import { propsDemoPepadun } from '@/app/(publik)/u/_template/lampung/demo';
 import { KODE_ADAT, KODE_LARIS, KODE_PESTA, KODE_TAMAN, propsDemoAdat } from '@/app/(publik)/u/_template/adat/demo';
+import { KODE_HTML, propsDemoHtml } from '@/app/(publik)/u/_template/html/demo';
 import '@/app/(publik)/u/_template/daftar';
 
 /* Demo publik template React dengan data contoh (tanpa DB), untuk tombol "Lihat template"
@@ -57,6 +58,7 @@ export default async function HalamanDemo({ params, searchParams }: Params) {
   if (t.kode === 'sampul-majalah') return <t.Komponen {...pakaiNama(propsDemoMajalah(), nama)} />;
   if (t.kode === 'lampung-pepadun') return <t.Komponen {...pakaiNama(propsDemoPepadun(), nama)} />;
   if (([...KODE_ADAT, ...KODE_TAMAN, ...KODE_PESTA, ...KODE_LARIS] as string[]).includes(t.kode)) return <t.Komponen {...pakaiNama(propsDemoAdat(t.kode), nama)} />;
+  if ((KODE_HTML as readonly string[]).includes(t.kode)) return <t.Komponen {...pakaiNama(propsDemoHtml(), nama)} />;
   if (t.kode === 'diorama-kertas') return <t.Komponen {...pakaiNama(propsDemoDiorama(), nama)} />;
   if (t.kode === 'galeri-seni') return <t.Komponen {...pakaiNama(propsDemoGaleri(), nama)} />;
   if (PAKAI_TAMU.has(t.kode) || (nama && TERIMA_NAMA.has(t.kode))) return <t.Komponen {...pakaiNama(propsDemoBoarding(), nama)} />;
