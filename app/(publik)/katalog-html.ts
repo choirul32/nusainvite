@@ -113,11 +113,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'laut-dalam',
     nama: 'Laut Dalam',
-    deskripsi: 'Tamu menarik jangkar dan menyelam dari permukaan sampai laut gelap. Namanya menyala dari titik-titik plankton.',
+    deskripsi: 'Tarik jangkar ke air, lalu susuri talinya dari lambung perahu sampai dasar laut. Goyang talinya, gelembung pun naik.',
     gambar: '/preview/laut-dalam.png',
     demo: '/demo/laut-dalam',
     orientasi: 'Portrait',
-    ciri: ['Tarik jangkarnya', 'Ikan menghindari jari', 'Doa dalam botol'],
+    ciri: ['Tali jangkar bisa digoyang', 'Doa dalam botol kaca', 'Galeri disorot lampu selam'],
   },
   {
     kode: 'layang-layang',
