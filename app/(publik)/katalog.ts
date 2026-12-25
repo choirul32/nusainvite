@@ -239,6 +239,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Celup kainnya', 'Warna meresap saat digulir', 'Colet kain sendiri'],
   },
   {
+    kode: 'herbarium',
+    nama: 'Herbarium',
+    deskripsi: 'Tamu memutar mur alat pengepres bunga sampai longgar. Lembarannya tersibak, lalu bunga pres terbang menyusun nama kalian.',
+    gambar: '/preview/herbarium.png',
+    demo: '/demo/herbarium',
+    orientasi: 'Portrait',
+    ciri: ['Buka alat pengepres', 'Kelopak tembus cahaya', 'Pres buket sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

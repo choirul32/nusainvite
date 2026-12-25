@@ -24,7 +24,7 @@ export const KODE_TAMAN = ['rumah-mawar', 'telaga-teratai', 'ladang-matahari', '
 /* Seri pesta (docs/product/seri-pesta.md). */
 export const KODE_PESTA = ['pasar-malam'] as const;
 /* Seri laris (docs/product/seri-laris.md). */
-export const KODE_LARIS = ['gerbang-cahaya', 'kain-sutra', 'kebun-senja', 'malam-perdana', 'rasi-kita', 'tinta-pualam', 'retak-emas', 'taman-kubis', 'menara-emas', 'ukir-jati', 'dinding-bunga', 'batik-buketan'] as const;
+export const KODE_LARIS = ['gerbang-cahaya', 'kain-sutra', 'kebun-senja', 'malam-perdana', 'rasi-kita', 'tinta-pualam', 'retak-emas', 'taman-kubis', 'menara-emas', 'ukir-jati', 'dinding-bunga', 'batik-buketan', 'herbarium'] as const;
 
 export function propsDemoAdat(kode: string): UndanganProps {
   const p = propsDemoBoarding();

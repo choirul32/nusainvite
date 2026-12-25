@@ -48,8 +48,8 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
 
 - [x] F1 `dinding-bunga`
 - [x] F2 `batik-buketan`
-- [ ] F3 `herbarium` **NEXT**
-- [ ] F4 `lukisan-lama`
+- [x] F3 `herbarium`
+- [ ] F4 `lukisan-lama` **NEXT**
 - [ ] F5 `permadani-bunga`
 
 ### Catatan `dinding-bunga`
@@ -70,3 +70,12 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
 - Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan `sampul.css`; ubah semuanya.
 - Peta bidang permainan (`colet.webp`) tanpa rugi, jangan dikompres ulang. Kembang tumpal sengaja serong supaya tidak terbaca salib.
 - Sisa: HP sungguhan (tarik kain, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `herbarium`
+
+- Tiap lembar satu pindaian dengan dua keadaan: `n-*` (cahaya ruangan) dan `c-*` (tembus cahaya), diturunkan oleh `alat/cahaya.py`.
+- `jendela.ts` menahan jendela miring di tengah layar: wadah bertopeng digeser, isinya digeser balik, hanya `transform`. Tanpa WebGL.
+- `huruf.ts` menyebar bunga di dalam huruf (nama sampul dan angka). Di bawah 46 px bunganya mengapit nama supaya tetap terbaca.
+- Jadwal lapisan pembuka ada di `sampul.css`; `--t-nama` (`dasar.css`) harus sama dengan `MULAI` di `nama-bunga.tsx`.
+- Kelas `hb-klip` memberi ruang untuk klip; huruf bodi Buenard tidak punya angka sejajar, jadi jam dan rekening memakai Vidaloka.
+- Sisa: HP sungguhan (putar mur, panas, suara), RSVP dan doa bertoken ke Supabase.

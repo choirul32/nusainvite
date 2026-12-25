@@ -1,0 +1,20 @@
+/* Permainan "Pres buket Anda". */
+.hb-akar .ad-b-main { background: #e9dcc0 url(/herbarium/isap.webp) 50% 0 / cover; }
+.hb-buket { display: grid; gap: 58px; }
+.hb-meja { position: relative; margin: 0 -8px; overflow: hidden; background: #f4ead4; box-shadow: 0 0 0 9px #a8703a, 0 0 0 10.5px #6d441c, 0 0 0 16px #c48a4e, 0 0 0 17px #6d441c, 0 18px 26px 12px #2b231059; }
+.hb-akar .hb-meja canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 900; cursor: grab; touch-action: none; }
+.hb-akar .hb-tahap-jadi canvas { cursor: default; touch-action: auto; }
+.hb-tindih { position: absolute; inset: -2px; visibility: hidden; transform: translateY(-112%); box-shadow: 0 20px 30px #2b1a08a6; pointer-events: none; }
+.hb-akar .hb-tindih img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
+.hb-tahap-pres .hb-tindih { visibility: visible; animation: hb-pres 1.7s cubic-bezier(.5,0,.3,1); }
+@keyframes hb-pres { 0% { transform: translateY(-112%); } 32%, 36% { transform: none; } 42% { transform: scale(.985); } 58% { transform: scale(.985); } 64% { transform: none; } 100% { transform: translateY(-112%) rotate(-2deg); } }
+.hb-baki { text-align: center; }
+.hb-baki .hb-isi { padding-inline: 18px; }
+.hb-baki ul { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.hb-akar .hb-baki li button { position: relative; display: grid; place-items: center; width: 100%; height: 108px; padding: 4px 0; border: 0; background: #f0e5c9; box-shadow: inset 0 0 0 1px #cdbd94; }
+.hb-akar .hb-baki li:nth-child(n + 9) button { height: 48px; }
+.hb-akar .hb-baki li img { width: auto; height: 100%; max-width: 100%; max-height: 100px; object-fit: contain; }
+.hb-akar .hb-baki li:nth-child(n + 9) img { max-height: 40px; }
+.hb-akar .hb-baki button:disabled { opacity: .5; }
+.hb-hasil { display: grid; gap: 16px; justify-items: center; margin-top: 28px; }
+.hb-akar .hb-hasil img { width: min(100%, 260px); box-shadow: 0 8px 16px #2b231059; animation: ad-baca .5s ease-out; }
