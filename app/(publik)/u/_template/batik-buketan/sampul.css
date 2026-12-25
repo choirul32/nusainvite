@@ -28,6 +28,9 @@
 .bb-akar .tm-latar, .bb-akar .tm-gelap { display: none; }
 .bb-latar { position: absolute; inset: 0; background: var(--k-toska) 50% 0 / var(--u) auto; }
 .bb-latar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 40%, #0d3b3580 82%); }
+/* Serpih jatuh di belakang mempelai, supaya tidak melintas di wajah. */
+.bb-akar .tm-panggung > :is(.tm-latar, .bb-latar) { z-index: -2; }
+.bb-akar .tm-panggung > .ad-hujan { z-index: -1; }
 .bb-akar .tm-mempelai { bottom: calc(var(--papan) - 6px); filter: drop-shadow(0 0 1.5px #fffaf0) drop-shadow(0 6px 16px #0d3b3590); }
 .bb-akar .tm-relung { bottom: calc(var(--papan) + 11svh); border: 30px solid #0000; border-image: url(/batik-buketan/bingkai-merah.svg) 40 / 30px round; border-radius: 0; background: var(--mori) padding-box; rotate: -2deg; box-shadow: 0 16px 22px #0d2a2680; }
 .bb-papan { position: absolute; left: 0; right: 0; bottom: 0; height: var(--papan); --dasar: var(--merah); background: repeating-linear-gradient(#0000 0 2px, #7a451d0a 2px 3px), repeating-linear-gradient(90deg, #0000 0 2px, #7a451d0a 2px 3px), var(--mori); }
