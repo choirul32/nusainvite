@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lipatan Kertas | Rani &amp; Dimas</title>
+<title>Undangan Pernikahan</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f3a6e">
 <style>@font-face {
@@ -141,7 +141,7 @@ section[data-bagian].tinta-bg{color:var(--krem)}.tinta-bg h2{color:var(--krem)}
 .sp-teks{position:relative;z-index:3;text-align:center;padding:calc(30px + 3svh) 20px 0}
 .sp-teks small{font-weight:700;letter-spacing:.26em;text-transform:uppercase;font-size:13px}
 .sp-teks h1{font-family:var(--judul);font-weight:400;font-size:clamp(60px,19vw,132px);line-height:.98;margin:6px 0}
-.sp-teks h1 i{display:inline-block;font-style:normal;color:var(--koral);transform:translateY(-.06em) rotate(-8deg)}
+.sp-teks h1{overflow-wrap:anywhere}.sp-teks h1.panjang{font-size:clamp(24px,10.8vw,110px)}.sp-teks h1 i{display:inline-block;font-style:normal;color:var(--koral);transform:translateY(-.06em) rotate(-8deg)}
 .sp-teks p{font-weight:700;font-size:18px;background:var(--krem);display:inline-block;padding:2px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .sp-foto{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;align-items:flex-end;height:min(54svh,540px)}
 .sp-foto img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 12px #14213d55)}
@@ -164,7 +164,7 @@ section[data-bagian].tinta-bg{color:var(--krem)}.tinta-bg h2{color:var(--krem)}
 .kartu-mp .rupa::before{content:"";position:absolute;inset:10% 0 0;background:var(--c1);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%);--c2:var(--c3)}
 .kartu-mp .rupa::after{content:"";position:absolute;inset:10% 0 0 50%;background:#14213d22;clip-path:polygon(0 0,100% 30%,100% 100%,0 100%)}
 .kartu-mp img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);z-index:2}
-.kartu-mp h3{font-family:var(--judul);font-weight:400;font-size:clamp(22px,6vw,30px);line-height:1.15;margin-bottom:6px}
+.kartu-mp>div:last-child{min-width:0;overflow-wrap:anywhere}.kartu-mp h3{font-family:var(--judul);font-weight:400;font-size:clamp(17px,5vw,30px);line-height:1.15;margin-bottom:6px}
 .kartu-mp a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#b8372a}
 .jembatan{display:block;margin:18px auto 0;width:60px}
 /* hitung */
@@ -214,7 +214,7 @@ section[data-bagian].tinta-bg{color:var(--krem)}.tinta-bg h2{color:var(--krem)}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:34px}
 .gl button{border:0;padding:8px 8px 0;background:var(--krem);cursor:pointer;text-align:left;position:relative;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%);box-shadow:0 0 0 1px #0002}
 .gl button::after{content:"";position:absolute;right:0;top:0;width:30px;height:30px;background:linear-gradient(225deg,#fff 0 50%,#d9c3a2 50%)}
-.gl button:nth-child(odd){transform:rotate(-1.4deg)}.gl button:nth-child(even){transform:rotate(1.4deg);margin-top:30px}
+.gl button:only-child{grid-column:1/-1;justify-self:center;width:min(100%,320px)}.gl button:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}.gl button:nth-child(odd){transform:rotate(-1.4deg)}.gl button:nth-child(even){transform:rotate(1.4deg);margin-top:30px}
 .gl img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;clip-path:polygon(0 18px,18px 0,100% 0,100% 100%,0 100%)}
 .gl span{display:block;font-size:13px;font-weight:700;padding:6px 4px 10px;line-height:1.3}
 dialog{border:0;padding:0;background:var(--krem);color:var(--ink);max-width:min(92vw,560px)}
@@ -264,7 +264,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
 @keyframes masuk{from{transform:translate(120px,-300px) rotate(50deg) scale(.4)}to{transform:none}}
 .catatan{margin-top:16px;background:#fff;padding:18px 22px;font-weight:700;min-height:86px;position:relative;z-index:2;box-shadow:0 0 0 1px #14213d33;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
 .catatan b{display:block;color:#b8372a;font-family:var(--judul);font-weight:400;font-size:20px}
-.daftar{margin-top:26px;display:grid;gap:10px;position:relative;z-index:2}
+.daftar{margin-top:26px;display:grid;gap:10px;position:relative;z-index:2;max-height:560px;overflow-y:auto;padding-right:6px}.daftar:empty{display:none}.daftar small,.catatan small{display:block;opacity:.7;font-size:12px;font-weight:700}.lanjut{margin-top:12px;position:relative;z-index:2}.lanjut[hidden]{display:none}.rak .kosong{width:100%;text-align:center;font-weight:700;opacity:.75;align-self:center}
 .daftar article{background:#ffffffcc;padding:12px 18px;border-left:5px solid var(--persik)}
 .daftar b{display:block;color:#b8372a}
 .hitung-bgu{font-weight:700;margin-top:6px}
@@ -275,6 +275,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
 /* penutup */
 [data-bagian=penutup]{--bg:#f4a77a;text-align:center;min-height:90svh;display:flex;align-items:center}
 [data-bagian=penutup] h2{font-size:clamp(38px,11vw,70px)}
+@media(max-width:360px){[data-bagian=penutup] .dalam{padding-top:200px}}
 .turut{margin-top:20px;font-weight:700}
 .kecil{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;opacity:.7}
 .besar-bgu{position:absolute;right:-30px;top:12%;width:240px;opacity:.9;z-index:1;animation:terbang 8s ease-in-out infinite alternate;--dx:-30px;--dy:-26px}
@@ -290,7 +291,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
 <section id="pembuka" aria-label="Pembuka">
   <div class="pb-atas"><small>Kepada Yth.</small><b id="pbTamu"></b><p>Tarik sudut kertas ke kanan bawah.</p></div>
   <div class="panggung" id="panggung"><div class="kertas3d" id="k3d">
-    <div class="tengah"><b>R &amp; D</b><span>20.06.2027</span></div>
+    <div class="tengah"><b id="k3dIni"></b><span id="k3dTgl"></span></div>
     <div class="sayap s-atas" id="fAtas" style="--ca:#ee5a4a;--cb:#f58a76;--cc:#1f3a6e;--cd:#3f64a8"><i class="p-kotak"></i><i class="p-garis"></i></div>
     <div class="sayap s-kanan" id="fKanan" style="--ca:#a9cfa0;--cb:#7fb88b;--cc:#f4a77a;--cd:#fbd0b0"><i class="p-segitiga"></i><i class="p-kotak"></i></div>
     <div class="sayap s-bawah" id="fBawah" style="--ca:#f4a77a;--cb:#fac7a6;--cc:#ee5a4a;--cd:#f9a090"><i class="p-garis"></i><i class="p-segitiga"></i></div>
@@ -306,7 +307,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
     <div class="melayang" style="--w:48px;right:10%;top:36%;--t:10s;--dx:-34px;--dy:26px" id="m2"></div>
     <div class="melayang" style="--w:40px;left:20%;top:26%;--t:11s;--dy:-40px" id="m3"></div>
     <div class="sp-teks"><small>Undangan pernikahan</small><h1 id="spNama"></h1><p id="spTgl"></p></div>
-    <div class="sp-foto"><img id="spW" alt="Rani"><img id="spP" alt="Dimas"></div>
+    <div class="sp-foto"><img id="spW" alt=""><img id="spP" alt=""></div>
   </section>
 
   <section data-bagian="kutipan" class="tinta-bg">
@@ -347,7 +348,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
     <div class="dalam lipatin">
       <h2 class="naik"><small>Konfirmasi kehadiran</small>Amplop jadi bangau</h2>
       <div class="rs-panggung" id="rsPanggung">
-        <div class="rak" id="rak" aria-label="Tamu yang hadir"></div>
+        <div class="rak" id="rak" aria-label="Bangau tamu"></div>
         <div class="amp" id="amp"><div class="badan"><span class="nm" id="ampNm"></span></div><div class="klp"></div></div>
         <div class="terbang-baru bgu" id="bguBaru"></div>
       </div>
@@ -367,6 +368,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
       <h2 class="naik"><small>Seribu bangau</small>Doa yang dilipat</h2>
       <p>Setiap doa jadi satu bangau. Ketuk untuk membukanya.</p>
       <div class="untai" id="untai"></div>
+      <button class="tombol tinta lanjut" id="lanjut" type="button" hidden>Bangau berikutnya</button>
       <div class="catatan" id="catatan" aria-live="polite">Ketuk salah satu bangau.</div>
       <form class="form" id="fDoa" style="margin-top:22px">
         <label>Tulis doa untuk kami<textarea name="pesan" maxlength="400"></textarea></label>
@@ -388,7 +390,7 @@ dialog .tutup-d{position:absolute;top:8px;right:8px;min-width:46px;min-height:46
   <section data-bagian="penutup">
     <div class="besar-bgu" id="bsrBgu" aria-hidden="true"></div>
     <div class="dalam lipatin"><h2 class="naik" id="pnJudul"></h2><p id="pnTeks" style="margin-top:12px"></p><p class="turut" id="pnTurut"></p></div>
-    <div class="kecil">Prototipe Nusainvite</div>
+    <div class="kecil">Nusainvite</div>
   </section>
 </main>
 <dialog id="dlg"><button class="tutup-d" type="button" aria-label="Tutup">X</button><img alt=""><p></p></dialog>
@@ -409,26 +411,29 @@ const sym = (n, i) => FIG[n](PAL[i % 4]);
 
 /* ===== isi ===== */
 $('#pbTamu').textContent = D.tamu;
-$('#spNama').innerHTML = `${U.aman(D.nama1)} <i>&amp;</i> ${U.aman(D.nama2)}`; $('#spTgl').textContent = D.tanggal;
+if (Math.max(...[D.nama1, D.nama2].flatMap((n) => n.split(' ').map((w) => Array.from(w).length))) > 8) $('#spNama').classList.add('panjang'); $('#spNama').innerHTML = `${U.aman(D.nama1)} <i>&amp;</i> ${U.aman(D.nama2)}`; $('#spTgl').textContent = D.tanggal;
+document.title = `Undangan ${D.nama1} & ${D.nama2}`; $('#spW').alt = D.mempelai[0].nama; $('#spP').alt = D.mempelai[1].nama;
+$('#k3dIni').textContent = `${Array.from(D.nama1)[0] || ''} & ${Array.from(D.nama2)[0] || ''}`.toUpperCase(); $('#k3dTgl').textContent = D.tanggalPendek || ''; $('#k3dTgl').hidden = !D.tanggalPendek;
 $('#spW').src = D.foto('lembut', 'wanita'); $('#spP').src = D.foto('lembut', 'pria');
 $('#m1').innerHTML = bgu(0); $('#m2').innerHTML = bgu(2); $('#m3').innerHTML = bgu(1); $('#bsrBgu').innerHTML = bgu(2);
 // bintang lipat: segitiga radial
 (() => { let s = ''; const n = 16, w = ['#f4a77a', '#fbd0b0', '#a9cfa0', '#dff0dd', '#ee5a4a', '#f58a76', '#1f3a6e', '#3f64a8']; for (let k = 0; k < n; k++) { const a0 = k / n * Math.PI * 2, a1 = (k + 1) / n * Math.PI * 2, am = (a0 + a1) / 2; const r1 = 98, r0 = 48; const p = (r, a) => `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; const ff = w[k % 8]; s += `<polygon points="0,0 ${p(r1, a0)} ${p(r1, a1)}" fill="${ff}" opacity="${k % 2 ? .55 : .8}"/><polygon points="${p(r0, am)} ${p(r1, a0)} ${p(r1, a1)}" fill="#fff" opacity=".18"/>`; } $('#spBintang').innerHTML = s; })();
-$('#kt').textContent = D.kutipan.teks; $('#ktS').textContent = D.kutipan.sumber;
+$('#kt').textContent = D.kutipan.teks; $('#ktS').textContent = D.kutipan.sumber || ''; $('#ktS').hidden = !D.kutipan.sumber;
 const wr = [['#ee5a4a', '#f58a76', 'wanita'], ['#7fb88b', '#a9d3ae', 'pria']];
-$('#mpIsi').innerHTML = D.mempelai.map((m, i) => `<div class="kartu-mp naik"><div class="rupa" style="--c1:${wr[i][0]};--c3:${wr[i][1]}"><img src="${D.foto('lembut', wr[i][2])}" alt="${U.aman(m.nama)}"></div><div><h3>${U.aman(m.nama)}</h3><p>${U.aman(m.ortu)}</p><a href="https://instagram.com/${U.aman(m.ig)}" rel="noopener">@${U.aman(m.ig)}</a></div></div>${i === 0 ? '<svg class="jembatan" viewBox="0 0 60 40" aria-hidden="true"><path class="lembah" d="M6 6 L30 34 L54 6" style="color:#14213d"/></svg>' : ''}`).join('');
+$('#mpIsi').innerHTML = D.mempelai.map((m, i) => `<div class="kartu-mp naik"><div class="rupa" style="--c1:${wr[i][0]};--c3:${wr[i][1]}"><img src="${D.foto('lembut', wr[i][2])}" alt="${U.aman(m.nama)}"></div><div><h3>${U.aman(m.nama)}</h3>${m.ortu ? `<p>${U.aman(m.ortu)}</p>` : ''}${m.ig ? `<a href="https://instagram.com/${U.aman(m.ig)}" rel="noopener">@${U.aman(m.ig)}</a>` : ''}</div></div>${i === 0 ? '<svg class="jembatan" viewBox="0 0 60 40" aria-hidden="true"><path class="lembah" d="M6 6 L30 34 L54 6" style="color:#14213d"/></svg>' : ''}`).join('');
 $('#ht').innerHTML = ['hari', 'jam', 'menit', 'detik'].map((k) => `<div class="kal"><b data-h="${k}">00</b><span>${k}</span></div>`).join('');
 const lalu = {}; U.hitung((x) => $$('#ht b').forEach((b) => { const v = U.dua(x[b.dataset.h]); if (lalu[b.dataset.h] !== v) { b.textContent = v; if (lalu[b.dataset.h] != null && !U.kurangi) { b.classList.remove('balik'); void b.offsetWidth; b.classList.add('balik'); } lalu[b.dataset.h] = v; } }));
-$('#acIsi').innerHTML = D.acara.map((a, i) => `<article class="amplop naik"><div class="surat"><h3>${U.aman(a.nama)}</h3><dl><dt>Hari</dt><dd>${U.aman(a.tanggal)}</dd><dt>Jam</dt><dd>${U.aman(a.jam)}</dd><dt>Tempat</dt><dd>${U.aman(a.tempat)}</dd>${i === 0 ? `<dt>Busana</dt><dd>${U.aman(D.busana)}</dd>` : ''}</dl><div class="aksi"><button class="tombol tinta" data-ics="${i}" type="button">Simpan ke kalender</button><a class="tombol" href="${U.aman(D.peta)}" target="_blank" rel="noopener">Buka peta</a></div></div><div class="tutup"><i></i><i></i></div></article>`).join('');
-$('#acCatat').textContent = D.catatan; $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[+b.dataset.ics])));
+$('#acIsi').innerHTML = D.acara.map((a, i) => `<article class="amplop naik"><div class="surat"><h3>${U.aman(a.nama)}</h3><dl>${a.tanggal ? `<dt>Hari</dt><dd>${U.aman(a.tanggal)}</dd>` : ''}${a.jam ? `<dt>Jam</dt><dd>${U.aman(a.jam)}</dd>` : ''}${a.tempat ? `<dt>Tempat</dt><dd>${U.aman(a.tempat)}</dd>` : ''}${i === 0 && D.busana ? `<dt>Busana</dt><dd>${U.aman(D.busana)}</dd>` : ''}</dl><div class="aksi"><button class="tombol tinta" data-ics="${i}" type="button">Simpan ke kalender</button><a class="tombol" href="${U.aman(D.peta)}" target="_blank" rel="noopener">Buka peta</a></div></div><div class="tutup"><i></i><i></i></div></article>`).join('');
+$('#acCatat').textContent = D.catatan; $('#acCatat').hidden = !D.catatan; $$('[data-ics]').forEach((b) => b.addEventListener('click', () => U.ics(D.acara[+b.dataset.ics])));
 const jenis = ['perahu', 'bunga', 'bangau'];
 $('#ksIsi').innerHTML = D.kisah.map((k, i) => `<article class="ks naik"><div class="gbr">${sym(jenis[i % 3], i)}</div><div><small>${U.aman(k.tahun)}</small><h3>${U.aman(k.judul)}</h3><p>${U.aman(k.teks)}</p></div></article>`).join('');
-$('#gl').innerHTML = D.galeri.map((g, i) => `<button type="button" data-g="${i}"><img src="${g.src}" alt="${U.aman(g.ket)}" loading="lazy"><span>${U.aman(g.ket)}</span></button>`).join('');
+$('#gl').innerHTML = D.galeri.map((g, i) => `<button type="button" data-g="${i}"><img src="${g.src}" alt="${U.aman(g.ket)}" loading="lazy">${g.ket ? `<span>${U.aman(g.ket)}</span>` : ''}</button>`).join('');
 const dlg = $('#dlg'); $$('[data-g]').forEach((b) => b.addEventListener('click', () => { const g = D.galeri[+b.dataset.g]; $('img', dlg).src = g.src; $('img', dlg).alt = g.ket; $('p', dlg).textContent = g.ket; dlg.showModal(); }));
 $('.tutup-d', dlg).addEventListener('click', () => dlg.close()); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-$('#kdNo').textContent = `${D.kado.bank} ${D.kado.nomor}`; $('#kdAn').textContent = `a.n. ${D.kado.atasNama}`; $('#kdAl').textContent = D.kado.alamat;
+$('#kdNo').textContent = `${D.kado.bank} ${D.kado.nomor}`.trim(); $('#kdAn').textContent = D.kado.atasNama ? `a.n. ${D.kado.atasNama}` : ''; $('#kdAl').textContent = D.kado.alamat;
+$('#kdNo').closest('.kotak').hidden = !D.kado.nomor; $('#kdAl').closest('.kotak').hidden = !D.kado.alamat;
 U.salin($('#kdSalin'), D.kado.nomor, $('#kdStat'), 'Nomor rekening tersalin.'); U.salin($('#kdSalin2'), D.kado.alamat, $('#kdStat'), 'Alamat tersalin.');
-$('#pnJudul').textContent = 'Sampai jumpa di hari bahagia'; $('#pnTeks').textContent = D.penutup; $('#pnTurut').textContent = 'Turut mengundang: ' + D.turut.join(' dan ');
+$('#pnJudul').textContent = 'Sampai jumpa di hari bahagia'; $('#pnTeks').textContent = D.penutup; $('#pnTurut').textContent = D.turut.length ? 'Turut mengundang: ' + D.turut.join(' dan ') : ''; $('#pnTurut').hidden = !D.turut.length;
 
 /* ===== lipatan saat gulir ===== */
 const sek = $$('section[data-bagian]');
@@ -439,29 +444,35 @@ addEventListener('scroll', () => { if (!tunggu) tunggu = requestAnimationFrame(l
 addEventListener('terbuka', () => { warnaPrev(); lipatSkrol(); });
 
 /* ===== rsvp: amplop jadi bangau ===== */
-const lain = ['Alya & Reza', 'Pak Hendra', 'Dinda']; let hadirku = false;
+let hadirku = false; const waktu = [];
 const rak = $('#rak'), amp = $('#amp');
 $('#ampNm').textContent = D.tamu;
-const gambarRak = () => { rak.textContent = ''; [...lain, ...(hadirku ? [D.tamu] : [])].forEach((n, i, a) => { const d = document.createElement('div'); d.className = 'tamu' + (hadirku && i === a.length - 1 ? ' aku' : ''); d.innerHTML = `<div class="bgu">${bgu(i + 1)}</div>`; const t = document.createElement('span'); t.className = 'tag'; t.textContent = n; d.append(t); rak.append(d); }); };
+const gambarRak = () => { rak.textContent = ''; if (!hadirku) { const k = document.createElement('p'); k.className = 'kosong'; k.textContent = 'Setelah konfirmasi hadir, bangau Anda hinggap di sini.'; rak.append(k); return; } const d = document.createElement('div'); d.className = 'tamu aku'; d.innerHTML = `<div class="bgu">${bgu(1)}</div>`; const t = document.createElement('span'); t.className = 'tag'; t.textContent = D.tamu; d.append(t); rak.append(d); };
 gambarRak();
 const bb = $('#bguBaru'); bb.innerHTML = bgu(0);
 U.rsvp($('#fRsvp'), $('#rsStat'), ({ hadir }) => {
-  if (hadirku || !hadir) { amp.classList.toggle('terlipat', false); if (!hadir) { amp.classList.add('terlipat'); } return; }
-  hadirku = true;
+  waktu.splice(0).forEach(clearTimeout);
+  if (!hadir) { hadirku = false; amp.style.display = ''; amp.classList.remove('terlipat', 'l1', 'l2'); bb.classList.remove('muncul', 'pergi'); gambarRak(); return; }
+  if (hadirku) return;
+  hadirku = true; amp.style.display = ''; amp.classList.remove('terlipat', 'l1', 'l2'); bb.classList.remove('muncul', 'pergi');
   if (U.kurangi) { amp.style.display = 'none'; gambarRak(); return; }
-  amp.classList.add('terlipat'); setTimeout(() => amp.classList.add('l1'), 700); setTimeout(() => { amp.classList.add('l2'); bb.classList.add('muncul'); U.nada(660, .3, .06); }, 1500);
-  setTimeout(() => { bb.classList.add('pergi'); gambarRak(); amp.style.display = 'none'; }, 3000);
+  amp.classList.add('terlipat'); waktu.push(setTimeout(() => amp.classList.add('l1'), 700), setTimeout(() => { amp.classList.add('l2'); bb.classList.add('muncul'); U.nada(660, .3, .06); }, 1500));
+  waktu.push(setTimeout(() => { bb.classList.add('pergi'); gambarRak(); amp.style.display = 'none'; }, 3000));
 });
 
 /* ===== doa: seribu bangau ===== */
 const rd = U.acak(5);
-const tampilDoa = (d) => { const c = $('#catatan'); c.textContent = ''; const t = document.createElement('b'); t.textContent = d.nama; c.append(t, d.pesan); };
+const tampilDoa = (d) => { const c = $('#catatan'); c.textContent = ''; const t = document.createElement('b'); t.textContent = d.nama; c.append(t, d.pesan); if (d.waktu) { const w = document.createElement('small'); w.textContent = d.waktu; c.append(w); } };
+let hal = 0; const PER = 8;
 const gambarDoa = (baru) => {
-  const u = $('#untai'); u.textContent = ''; const jml = Math.min(8, D.doa.length), lebar = u.clientWidth || 320; const kol = Math.min(4, jml);
+  const u = $('#untai'); u.textContent = ''; const n = D.doa.length; const maks = Math.max(1, Math.ceil(n / PER)); if (baru) hal = 0; if (hal >= maks) hal = 0;
+  const mulai = hal * PER, jml = Math.min(PER, n - mulai); const kol = Math.min(4, jml);
+  $('#lanjut').hidden = n <= PER; $('#lanjut').textContent = `Bangau berikutnya (${hal + 1}/${maks})`; u.hidden = !n; if (!n) $('#catatan').textContent = 'Belum ada doa. Jadilah yang pertama melipat bangau.';
   for (let k = 0; k < kol; k++) { const l = document.createElement('div'); l.className = 'utas'; const x = ((k + .5) / kol) * 100; l.style.cssText = `left:${x}%;--h:300px`; u.append(l); }
-  D.doa.slice(0, jml).forEach((d, i) => { const k = i % kol, n = Math.floor(i / kol); const b = document.createElement('button'); b.type = 'button'; b.className = 'bgbtn' + (baru && i === 0 ? ' baru' : ''); b.style.cssText = `left:calc(${((k + .5) / kol) * 100}% - 32px);top:${20 + n * 100 + (k % 2) * 24}px;--t:${(2.6 + rd() * 2).toFixed(1)}s;--dl:${(-rd() * 3).toFixed(1)}s`; b.setAttribute('aria-label', 'Doa dari ' + d.nama); b.innerHTML = bgu(i); b.addEventListener('click', () => tampilDoa(d)); u.append(b); });
-  const dl = $('#daftar'); dl.textContent = ''; D.doa.forEach((d) => { const a = document.createElement('article'); const n = document.createElement('b'); n.textContent = d.nama; a.append(n, d.pesan); dl.append(a); });
+  D.doa.slice(mulai, mulai + jml).forEach((d, i) => { const k = i % kol, m = Math.floor(i / kol); const b = document.createElement('button'); b.type = 'button'; b.className = 'bgbtn' + (baru && i === 0 ? ' baru' : ''); b.style.cssText = `left:calc(${((k + .5) / kol) * 100}% - 32px);top:${20 + m * 100 + (k % 2) * 24}px;--t:${(2.6 + rd() * 2).toFixed(1)}s;--dl:${(-rd() * 3).toFixed(1)}s`; b.setAttribute('aria-label', 'Doa dari ' + d.nama); b.innerHTML = bgu(mulai + i); b.addEventListener('click', () => tampilDoa(d)); u.append(b); });
+  const dl = $('#daftar'); dl.textContent = ''; D.doa.forEach((d) => { const a = document.createElement('article'); const nm = document.createElement('b'); nm.textContent = d.nama; a.append(nm, d.pesan); if (d.waktu) { const w = document.createElement('small'); w.textContent = d.waktu; a.append(w); } dl.append(a); });
 };
+$('#lanjut').addEventListener('click', () => { hal++; gambarDoa(false); });
 gambarDoa(false); U.doa($('#fDoa'), $('#ucStat'), (x) => { gambarDoa(true); tampilDoa(x); });
 addEventListener('resize', () => gambarDoa(false));
 
@@ -521,6 +532,7 @@ pb.addEventListener('pointerup', lepasPb); pb.addEventListener('pointercancel', 
 pb.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { p = Math.min(1, p + .25); pasang(); if (p >= 1) selesaiBuka(); } });
 $('[data-buka]', pb).addEventListener('click', selesaiBuka);
 })();
+U.muatkan(U.$('#spNama'), U.$$('[data-bagian=mempelai] h3'));
 </script>
 </body>
 </html>
