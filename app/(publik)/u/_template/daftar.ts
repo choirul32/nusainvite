@@ -45,5 +45,6 @@ import './menara-emas.tsx';
 import './ukir-jati.tsx';
 import './dinding-bunga.tsx';
 import './batik-buketan.tsx';
+import './herbarium.tsx';
 
 export {};

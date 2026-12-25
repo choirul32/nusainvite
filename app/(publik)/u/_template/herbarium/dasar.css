@@ -1,0 +1,72 @@
+/* Herbarium: huruf, warna, lembar spesimen dengan cahaya jendela, dan label kertas tempat tulisan. */
+@font-face { font-family: 'HB Vidaloka'; font-weight: 400; font-display: swap; src: url(/herbarium/font/vidaloka.woff2) format('woff2'); }
+@font-face { font-family: 'HB Buenard'; font-weight: 400; font-display: swap; src: url(/herbarium/font/buenard-400.woff2) format('woff2'); }
+@font-face { font-family: 'HB Buenard'; font-weight: 700; font-display: swap; src: url(/herbarium/font/buenard-700.woff2) format('woff2'); }
+@font-face { font-family: 'HB Tulis'; font-weight: 400; font-display: swap; src: url(/herbarium/font/tulis.woff2) format('woff2'); }
+.hb-akar {
+  --u: 410px; --kertas: #fbf6e9; --tinta: #2f3a2c; --plum: #5c2a52; --daun: #3f5a35; --garis: #b3a27a; --benang: #3d6a43; --kayu: #a8703a;
+  --papan: max(27svh, 216px);
+  --tm-krem: var(--kertas); --tm-malam: #efe5cd; --tm-inti: #a3571d; --tm-tinta: var(--tinta); --tm-h: 30px; --t-hadir: 2.1s; --t-nama: 2.7s;
+  --ad-hias: 'HB Vidaloka', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'HB Buenard', Georgia, serif; --ad-latar: var(--kertas); --ad-teks: var(--tinta); --ad-warna-judul: var(--plum);
+  --ad-utama: var(--plum); --ad-utama-teks: #fffaf0; --ad-garis: #8f7f58; --ad-sudut: 2px; --ad-isian: #fffdf6; --ad-isian-teks: var(--tinta); --ad-fokus: #2f5fa8; --ad-galat: #a3142f; --ad-kendali: var(--kertas); --ad-kendali-teks: var(--tinta); --ad-lihat: var(--kertas); --ad-lihat-teks: var(--tinta);
+}
+.hb-akar.hb-dua { --papan: max(30svh, 232px); }
+.hb-akar.ad-singkat { --t-hadir: .5s; --t-nama: .9s; }
+.hb-akar .ad-tombol { min-height: 50px; padding: 10px 20px; border: 0; background: #ebdfc2; color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f7f58; }
+.hb-akar .ad-tombol.ad-utama { background: var(--plum); color: #fffaf0; box-shadow: inset 0 0 0 1.5px var(--plum), inset 0 0 0 3px #c9a3bf; }
+.hb-akar .ad-tombol.hb-terang-tombol { background: var(--kertas); box-shadow: inset 0 0 0 1.5px #8f7f58, 0 6px 12px #2b231066; }
+.hb-akar .ad-baris { justify-content: center; }
+.hb-akar :is(.ad-jam, .ad-nomor, .tm-nama p) { font-family: var(--ad-hias); font-weight: 400; }
+.hb-akar .ad-tautan { color: var(--plum); }
+
+/* Lembar spesimen: n = cahaya ruangan, c = tembus cahaya di balik jendela miring (jendela.ts) */
+.hb-akar .ad-bagian::before { display: none; }
+.hb-akar:not(.ad-selesai) .ad-isi > main { display: none; }
+.hb-akar .hb-ruang { isolation: isolate; background: #ded2b8; }
+.hb-akar .hb-polos { background: #efe4cc; }
+.hb-akar .ad-b-hitung { background: #1b4c86; }
+.hb-akar .ad-b-kisah { background: #b28f65; }
+.hb-lembaran { position: absolute; inset: 0; overflow: hidden; overflow: clip; pointer-events: none; }
+.hb-lembaran[data-dekat] { background: var(--n) 50% 0 / var(--u) calc(var(--u) * var(--r)); }
+.hb-sinar { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; -webkit-mask: url(/herbarium/jendela.webp) 0 0 / 100% 100% no-repeat; mask: url(/herbarium/jendela.webp) 0 0 / 100% 100% no-repeat; }
+.hb-sinar:not([style*='transform']) { visibility: hidden; }
+.hb-terang { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.hb-lembaran[data-dekat] .hb-terang { background: var(--c) 50% 0 / var(--u) calc(var(--u) * var(--r)); }
+
+/* Tepi kertas buatan tangan: lembar ini menindih lembar sebelumnya */
+.hb-tepi { position: absolute; z-index: 1; left: 0; right: 0; top: -13px; height: 40px; filter: drop-shadow(0 -3px 4px #2b23105c); pointer-events: none; }
+.hb-tepi::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 17px; background: linear-gradient(#fffdf5, #f4ead2); -webkit-mask: url(/herbarium/tepi.webp) 50% 0 / 960px 26px repeat-x; mask: url(/herbarium/tepi.webp) 50% 0 / 960px 26px repeat-x; }
+
+/* Label kertas arsip */
+.hb-kartu { position: relative; isolation: isolate; }
+.hb-kartu::before { content: ''; position: absolute; inset: 0; background: linear-gradient(118deg, #fffdf6, #0000 38%), repeating-linear-gradient(92deg, #0000 0 5px, #8a744009 5px 6px), var(--kertas); box-shadow: inset 0 0 0 8px var(--kertas), inset 0 0 0 9px var(--garis), inset 0 0 0 12px var(--kertas), inset 0 0 0 12.6px #cfc19c, 0 1px 2px #2b231080, 0 12px 20px #2b231059; }
+.hb-isi { position: relative; padding: 42px 26px 38px; }
+.hb-klip .hb-isi { padding-top: 50px; }
+.hb-kartu + .hb-kartu { margin-top: 74px; }
+.hb-akar .hb-kartu > img { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
+.hb-akar .hb-kartu > .hb-tahan-pita { left: -26px; top: -9px; width: 92px; height: auto; rotate: -38deg; opacity: .94; filter: drop-shadow(0 1px 1px #2b231059); }
+.hb-akar .hb-kartu > .hb-tahan-pita + .hb-tahan-pita { left: auto; right: -26px; rotate: 36deg; scale: -1 1; }
+.hb-akar .hb-kartu > .hb-tahan-klip { left: 50%; top: -29px; width: 17px; height: auto; margin-left: -8px; rotate: 3deg; filter: drop-shadow(1px 2px 1px #2b231080); -webkit-mask: linear-gradient(#000 0 0); }
+.hb-akar .hb-kartu > .hb-tahan-peniti { left: 16px; top: -10px; width: 8px; height: auto; rotate: -42deg; filter: drop-shadow(3px 4px 1px #2b231066); }
+.hb-akar .hb-kartu > .hb-tahan-peniti + .hb-tahan-peniti { left: auto; right: 16px; rotate: 38deg; }
+.hb-akar .hb-tangkai { position: absolute; z-index: -1; right: 20px; top: -158px; height: 240px; rotate: 13deg; pointer-events: none; }
+.hb-akar .hb-tangkai > img:first-child { width: auto; height: 100%; max-width: none; transform-origin: 50% 96%; filter: drop-shadow(1px 2px 1px #2b23104d); }
+.hb-akar .hb-tangkai > img + img { position: absolute; left: 50%; top: 38%; width: 46px; height: auto; max-width: none; translate: -50% 0; rotate: -8deg; opacity: .92; }
+.hb-akar .hb-tangkai-bawah { right: auto; left: 20px; top: auto; bottom: -150px; height: 230px; rotate: 194deg; }
+
+.hb-akar .ad-kolom { z-index: 2; max-width: 480px; padding: 104px 30px 168px; }
+.hb-akar .ad-kaki { background: #2f3a2c; color: #f2e8d0; }
+.hb-judul { position: relative; width: fit-content; max-width: calc(100% - 44px); margin: 0 auto 112px; padding: 20px 34px 22px; background: var(--kertas); box-shadow: inset 0 0 0 6px var(--kertas), inset 0 0 0 7px var(--garis), 0 1px 2px #2b231080, 0 9px 16px #2b231059; rotate: -1.1deg; }
+.hb-akar .hb-ruang:nth-of-type(even) .hb-judul { rotate: 1deg; }
+.hb-akar .hb-judul .ad-judul { margin: 0; font-size: clamp(28px, 8.2vw, 44px); line-height: 1.12; text-align: center; }
+.hb-akar .hb-judul > img { position: absolute; left: -44px; top: -40px; width: 74px; height: 72px; max-width: none; rotate: -18deg; filter: drop-shadow(1px 2px 1px #2b231059); }
+.hb-akar .hb-ruang:nth-of-type(even) .hb-judul > img { left: auto; right: -44px; rotate: 22deg; }
+
+/* Sudut foto dari kertas hitam */
+.hb-siku { position: absolute; inset: 0; pointer-events: none; }
+.hb-siku i { position: absolute; width: 34px; height: 34px; background: url(/herbarium/siku.webp) 50% / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px #0006); }
+.hb-siku i:nth-child(1) { left: -4px; bottom: -4px; } .hb-siku i:nth-child(2) { left: -4px; top: -4px; rotate: 90deg; } .hb-siku i:nth-child(3) { right: -4px; top: -4px; rotate: 180deg; } .hb-siku i:nth-child(4) { right: -4px; bottom: -4px; rotate: 270deg; }
+
+@media (max-width: 345px) { .hb-akar .ad-kolom { padding-inline: 20px; } .hb-isi { padding-inline: 20px; } .hb-akar .ad-tombol { padding-inline: 15px; } .hb-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .hb-akar { --u: 500px; } .hb-akar .ad-kolom { max-width: 560px; padding-block: 140px 200px; } .hb-isi { padding: 56px 48px 50px; } .hb-akar .hb-tangkai { height: 280px; top: -150px; right: 6px; } .hb-akar .hb-tangkai-bawah { right: auto; left: 10px; top: auto; bottom: -180px; } .hb-akar .hb-judul > img { left: -58px; width: 88px; height: 88px; } .hb-akar .hb-ruang:nth-of-type(even) .hb-judul > img { right: -58px; } }
+@media (prefers-reduced-motion: reduce) { .hb-akar .hb-sinar { inset: 0; width: auto !important; height: auto !important; transform: none !important; visibility: visible; -webkit-mask: none; mask: none; } .hb-akar .hb-terang { inset: 0; width: auto !important; height: auto !important; transform: none !important; } }
