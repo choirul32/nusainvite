@@ -176,10 +176,10 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'komik-cinta',
     nama: 'Komik Kita',
-    deskripsi: 'Halaman komik dibuka dari sudutnya. Undangan bercerita lewat panel, balon kata, dan efek bunyi.',
+    deskripsi: 'Halaman komik di meja gambar. Usap sketsanya sampai bertinta, warnai kertasnya, lalu gambar panel terakhir.',
     gambar: '/preview/komik-cinta.png',
     demo: '/demo/komik-cinta',
     orientasi: 'Portrait',
-    ciri: ['Buka halaman komiknya', 'Tamu jadi tokoh', 'Buat panel sendiri'],
+    ciri: ['Usap sketsa jadi tinta', 'Kertasnya bisa diwarnai', 'Kursi bernama tamu'],
   },
 ];
