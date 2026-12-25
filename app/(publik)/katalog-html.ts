@@ -14,11 +14,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'obrolan-hp',
     nama: 'Obrolan Kita',
-    deskripsi: 'Undangan berupa percakapan. Tamu membuka notifikasi, membaca obrolan kalian berdua, lalu membalas untuk hadir.',
+    deskripsi: 'Buka HP lipat di jok angkot, baca pesannya, tarik gantungan manik, dan jawab undangan lewat tombol telepon.',
     gambar: '/preview/obrolan-hp.png',
     demo: '/demo/obrolan-hp',
     orientasi: 'Portrait',
-    ciri: ['Buka dari notifikasi', 'Undangan jadi obrolan', 'Balas untuk hadir'],
+    ciri: ['HP lipat bisa dibuka', 'Nama dari manik huruf', 'RSVP lewat tombol HP'],
   },
   {
     kode: 'kaset-kita',
