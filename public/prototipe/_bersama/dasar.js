@@ -135,7 +135,14 @@
         if (!e || !e.clientWidth) return;
         e.style.fontSize = ''; e.style.overflowWrap = 'normal'; e.style.wordBreak = 'normal';
         let s = parseFloat(getComputedStyle(e).fontSize);
-        const awal = s; while (e.scrollWidth > e.clientWidth && s > 13) { s *= 0.95; e.style.fontSize = `${s.toFixed(1)}px`; }
+        /* Yang diukur lebar tiap kata, bukan scrollWidth: hiasan miring di dalam judul ikut terhitung di sana. */
+        const g = getComputedStyle(e); const ruang = e.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight);
+        const kelebihan = () => {
+          const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+          while ((n = w.nextNode())) for (const m of n.textContent.matchAll(/\S+/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (r.getBoundingClientRect().width > ruang) return true; }
+          return false;
+        };
+        const awal = s; while (kelebihan() && s > 13) { s *= 0.95; e.style.fontSize = `${s.toFixed(1)}px`; }
         /* Sedikit lebih kecil dari pas, karena lebar kata dibulatkan peramban. */
         if (s < awal) e.style.fontSize = `${(s * 0.96).toFixed(1)}px`;
         e.style.overflowWrap = 'anywhere';
