@@ -1,0 +1,84 @@
+/* Permadani Bunga: huruf, warna, kain yang menenun dirinya, lis berumbai, dan panel wol tempat tulisan. */
+@font-face { font-family: 'PB Fondamento'; font-weight: 400; font-display: swap; src: url(/permadani-bunga/font/fondamento.woff2) format('woff2'); }
+@font-face { font-family: 'PB Piazzolla'; font-weight: 400; font-display: swap; src: url(/permadani-bunga/font/piazzolla-500.woff2) format('woff2'); }
+@font-face { font-family: 'PB Piazzolla'; font-weight: 700; font-display: swap; src: url(/permadani-bunga/font/piazzolla-700.woff2) format('woff2'); }
+.pb-akar {
+  --u: 345px; --tepi: 90px; --krem: #f0e2c4; --tinta: #35211a; --merah: #7d1f24; --b: 30px;
+  --k-malam: url(/permadani-bunga/k-malam.webp); --k-merah: url(/permadani-bunga/k-merah.webp); --k-mustar: url(/permadani-bunga/k-mustar.webp); --k-lumut: url(/permadani-bunga/k-lumut.webp); --k-krem: url(/permadani-bunga/k-krem.webp); --k-teal: url(/permadani-bunga/k-teal.webp); --k-anggur: url(/permadani-bunga/k-anggur.webp);
+  --papan: max(23svh, 186px);
+  --tm-krem: var(--krem); --tm-malam: #2a1210; --tm-inti: #9a5a10; --tm-tinta: var(--tinta); --tm-h: 30px; --t-hadir: 2.75s; --t-nama: 3.4s;
+  --ad-hias: 'PB Fondamento', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'PB Piazzolla', Georgia, serif; --ad-latar: var(--krem); --ad-teks: var(--tinta); --ad-warna-judul: var(--merah);
+  --ad-utama: var(--merah); --ad-utama-teks: #fdf3dc; --ad-garis: #a07c4c; --ad-sudut: 0; --ad-isian: #fffaf0; --ad-isian-teks: var(--tinta); --ad-fokus: #1c5a9a; --ad-galat: #a3142f; --ad-kendali: var(--krem); --ad-kendali-teks: var(--tinta); --ad-lihat: var(--krem); --ad-lihat-teks: var(--tinta);
+  font-size: 18px;
+}
+.pb-akar.pb-dua { --papan: max(29svh, 224px); }
+.pb-akar.ad-singkat { --t-hadir: 1.3s; --t-nama: 1.6s; }
+.pb-akar .ad-tombol { min-height: 50px; padding: 10px 18px; border: 0; background: repeating-linear-gradient(#0000 0 2px, #6b43140f 2px 3px), #dcc391; color: var(--tinta); box-shadow: inset 0 0 0 2px #8a6231, inset 0 0 0 5px #ecd9ae; }
+.pb-akar .ad-tombol.ad-utama { background: repeating-linear-gradient(#0000 0 2px, #0000001f 2px 3px), var(--merah); color: #fdf3dc; box-shadow: inset 0 0 0 2px #4e1013, inset 0 0 0 4px #d9a441; }
+.pb-akar .ad-tombol.pb-terang { box-shadow: inset 0 0 0 2px #8a6231, inset 0 0 0 5px #ecd9ae, 0 7px 14px #1a0a0673; }
+.pb-akar .ad-baris { justify-content: center; }
+
+/* Kain satu bagian: lungsin dulu, lalu ditenun turun */
+.pb-akar .ad-bagian::before { display: none; }
+.pb-akar:not(.ad-selesai) .ad-isi > main { display: none; }
+.pb-akar .pb-ruang { isolation: isolate; background: #4a2f22 url(/permadani-bunga/lungsin.webp) 50% 0 / 48px 12px; }
+.pb-kain, .pb-warna { position: absolute; inset: 0; }
+.pb-kain { overflow: hidden; overflow: clip; pointer-events: none; background: linear-gradient(#1d0c0880, #1d0c0800 110px); }
+[data-dekat] > .pb-kain .pb-warna { background: var(--k) 50% 0 / var(--u) auto; }
+.pb-tenun { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + var(--tepi)); overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tepi) + 1px) no-repeat, url(/permadani-bunga/tepi.webp) 50% 100% / 480px var(--tepi) repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tepi) + 1px) no-repeat, url(/permadani-bunga/tepi.webp) 50% 100% / 480px var(--tepi) repeat-x; will-change: transform; }
+.pb-warna { bottom: var(--tepi); will-change: transform; }
+.pb-ujung { position: absolute; left: 0; right: 0; top: 0; height: var(--tepi); background: url(/permadani-bunga/ujung.webp) 50% 0 / 480px var(--tepi) repeat-x; will-change: transform; }
+.pb-teropong { position: absolute; left: 0; top: 0; width: 150px; height: 18px; background: url(/permadani-bunga/teropong.webp) 50% / 100% 100% no-repeat; filter: drop-shadow(0 6px 4px #1a0a0699); pointer-events: none; will-change: transform; }
+.pb-kain:not([data-usai]) :is(.pb-tenun, .pb-ujung, .pb-teropong):not([style]) { visibility: hidden; }
+.pb-kain[data-usai] .pb-tenun { -webkit-mask: none; mask: none; will-change: auto; }
+.pb-kain[data-usai] .pb-warna { will-change: auto; }
+.pb-kain[data-usai] :is(.pb-ujung, .pb-teropong) { display: none; }
+/* Kain menggantung: lipit lebar terang dan gelap yang bergeser sangat pelan */
+.pb-lipit { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pb-lipit i { position: absolute; top: 0; bottom: 0; left: -240px; right: 0; background: linear-gradient(100deg, #1d0a0600 0 8%, #1d0a064d 24%, #ffe9c02e 40%, #ffe9c000 52%, #1d0a0640 72%, #ffe9c024 88%, #1d0a0600) 0 0 / 240px 100%; }
+.ad-hidup .pb-lipit i { animation: pb-lipit 13s ease-in-out infinite alternate; }
+@keyframes pb-lipit { to { transform: translateX(170px); } }
+
+/* Tepi atas: lis dan rumbai kain sebelumnya, menutupi awal kain berikutnya */
+.pb-lis { position: absolute; z-index: 2; left: 0; right: 0; top: -1px; height: 37px; background: var(--lis) 50% 0 / 40px 37px repeat-x; filter: drop-shadow(0 5px 4px #1a0a0680); pointer-events: none; }
+.pb-lis::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 26px; background: url(/permadani-bunga/rumbai.webp) 50% 0 / 120px 26px repeat-x; }
+.pb-l-merah { --lis: url(/permadani-bunga/lis-merah.webp); } .pb-l-malam { --lis: url(/permadani-bunga/lis-malam.webp); } .pb-l-lumut { --lis: url(/permadani-bunga/lis-lumut.webp); } .pb-l-mustar { --lis: url(/permadani-bunga/lis-mustar.webp); }
+
+/* Panel wol krem berbingkai tenun, berumbai di kaki */
+.pb-b-merah { --bingkai: url(/permadani-bunga/bingkai-merah.webp); } .pb-b-malam { --bingkai: url(/permadani-bunga/bingkai-malam.webp); } .pb-b-lumut { --bingkai: url(/permadani-bunga/bingkai-lumut.webp); } .pb-b-mustar { --bingkai: url(/permadani-bunga/bingkai-mustar.webp); }
+.pb-wol { position: relative; border: var(--b) solid #0000; border-image: var(--bingkai) 80 / var(--b) round; background: #f0e2c4 url(/permadani-bunga/wol.webp) 0 0 / 120px 60px border-box; color: var(--tinta); padding: 18px 12px 20px; box-shadow: 0 14px 22px #1a0a0680; }
+.pb-wol::after { content: ''; position: absolute; left: calc(var(--b) * -1); right: calc(var(--b) * -1); top: calc(100% + var(--b) - 2px); height: 26px; background: url(/permadani-bunga/rumbai.webp) 0 0 / 120px 26px repeat-x; filter: drop-shadow(0 6px 4px #1a0a0666); pointer-events: none; }
+.pb-panel { position: relative; }
+.pb-panel + .pb-panel, .pb-panel + .ad-baris, .ad-baris + .pb-panel { margin-top: 66px; }
+
+/* Tanaman di balik tepi atas panel */
+.pb-semak { position: absolute; left: 6px; right: 6px; bottom: calc(100% - 12px); height: 122px; pointer-events: none; }
+.pb-semak i { position: absolute; bottom: 0; left: calc(var(--x) * 100%); height: calc(var(--t) * 100%); translate: calc(var(--x) * -100%) 0; transform-origin: 50% 100%; }
+.pb-akar .pb-semak img { width: auto; height: 100%; max-width: none; transform-origin: 50% 100%; filter: drop-shadow(2px 3px 2px #1a0a0680); }
+.ad-hidup .pb-semak img { animation: pb-ayun 4.4s ease-in-out calc(var(--i) * -1.1s) infinite alternate; }
+@keyframes pb-ayun { from { transform: rotate(-2.4deg); } to { transform: rotate(2.8deg); } }
+.ad-selesai .pb-ruang:not(.ad-tampak) .pb-semak i { transform: scaleY(0); }
+.ad-selesai .ad-tampak .pb-semak i { animation: pb-tumbuh 1s cubic-bezier(.2,1.35,.35,1) calc(.25s + var(--i) * .13s) backwards; }
+@keyframes pb-tumbuh { from { transform: scale(.4, 0); } }
+
+/* Hewan tenun */
+.pb-akar .pb-hewan { height: var(--th); filter: drop-shadow(2px 4px 3px #1a0a068c); }
+.pb-h-kelinci { --th: 104px; } .pb-h-landak { --th: 66px; } .pb-h-rusa { --th: 146px; } .pb-h-rubah { --th: 104px; } .pb-h-robin { --th: 72px; } .pb-h-kuau { --th: 112px; }
+.pb-akar .pb-duduk { position: absolute; z-index: 2; right: 8px; bottom: calc(100% - 9px); }
+.pb-akar .pb-duduk.pb-kiri { right: auto; left: 8px; }
+.pb-kiri > span { scale: 1 1; }
+.pb-semak + .pb-duduk { right: -4px; } .pb-semak + .pb-duduk.pb-kiri { right: auto; left: -4px; }
+.ad-selesai .pb-ruang:not(.ad-tampak) .pb-duduk { visibility: hidden; }
+.pb-akar .pb-ruang.ad-tampak .pb-duduk:not(.lr-aksi) { animation: pb-muncul .9s cubic-bezier(.2,1.4,.4,1) .75s backwards, lr-napas 2.6s ease-in-out infinite alternate; }
+@keyframes pb-muncul { from { transform: translateY(60%) scale(.8, .3); opacity: 0; } 30% { opacity: 1; } }
+
+.pb-akar .ad-kolom { z-index: 1; max-width: 480px; padding: 116px 20px 118px; }
+.pb-akar .ad-kaki { background: #2a1410; color: #f3e4c8; }
+/* Judul: pita wol bertepi tangga dengan benang lepas di kedua ujung */
+.pb-judul { position: relative; width: fit-content; max-width: calc(100% - 26px); margin: 0 auto 148px; padding: 15px 22px 17px; background: linear-gradient(#0000 6px, #a5382f 6px 9px, #0000 9px calc(100% - 9px), #a5382f calc(100% - 9px) calc(100% - 6px), #0000 calc(100% - 6px)), #f0e2c4 url(/permadani-bunga/wol.webp) 0 0 / 120px 60px; filter: drop-shadow(0 8px 9px #1a0a0680); }
+.pb-judul::before, .pb-judul::after { content: ''; position: absolute; top: 3px; bottom: 3px; width: 18px; right: 100%; background: repeating-linear-gradient(#f3e6c9 0 2px, #b7986a 2px 3px, #0000 3px 5px); -webkit-mask: linear-gradient(90deg, #0000, #000 45%); mask: linear-gradient(90deg, #0000, #000 45%); }
+.pb-judul::after { right: auto; left: 100%; transform: scaleX(-1); }
+.pb-akar .pb-judul .ad-judul { margin: 0; font-size: clamp(29px, 8.4vw, 46px); line-height: 1.12; }
+
+@media (max-width: 345px) { .pb-akar { --b: 24px; } .pb-akar .ad-kolom { padding-inline: 13px; } .pb-wol { padding-inline: 8px; } .pb-akar .ad-tombol { padding-inline: 13px; } .pb-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .pb-akar { --u: 460px; --b: 40px; } .pb-akar .ad-kolom { max-width: 560px; padding-block: 150px 160px; } .pb-wol { padding: 28px 34px 32px; } .pb-semak { height: 170px; } .pb-judul { margin-bottom: 196px; } .pb-h-kelinci { --th: 140px; } .pb-h-landak { --th: 90px; } .pb-h-rusa { --th: 200px; } .pb-h-rubah { --th: 140px; } .pb-h-robin { --th: 96px; } .pb-h-kuau { --th: 150px; } }

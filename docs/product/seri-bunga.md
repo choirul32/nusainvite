@@ -50,7 +50,9 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
 - [x] F2 `batik-buketan`
 - [x] F3 `herbarium`
 - [x] F4 `lukisan-lama`
-- [ ] F5 `permadani-bunga` **NEXT**
+- [x] F5 `permadani-bunga`
+
+Seri selesai 2026-12-25. Berikutnya: uji di HP Android dan iPhone sungguhan, lalu izin merge untuk `ukir-jati` dan kelima tema bunga.
 
 ### Catatan `dinding-bunga`
 
@@ -88,3 +90,12 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
   biasa tanpa terlihat. Jadwal: `PENUH`/`SINGKAT` di `pintu.tsx` harus cocok dengan `--t-sibak` di `dasar.css`.
 - `kusam.ts` membuat kotoran dan menghapusnya (lukisan kecil, permainan, pembuka tanpa WebGL). `pernis.ts` = versi WebGL untuk pembuka.
 - Sisa: HP sungguhan (usap, beban GPU, suara), RSVP dan doa bertoken ke Supabase.
+
+### Catatan `permadani-bunga`
+
+- Semua gambar ditenun ulang oleh `alat/gobelin.py`: satu sel = satu benang pakan, warna wol dibatasi. `wol.ts` menggambar sel yang sama di
+  kanvas untuk angka, nama tamu, dan pola buatan tamu.
+- `laju.ts` menenun kain tiap bagian (hanya `transform`); `--tepi` di `dasar.css` dan `TEPI` harus sama.
+- Latar sampul menyambung ke samping: ukurannya `auto max(100%, 700px)` di `sampul.css` dan harus sama dengan `ukuran()` di `alat-tenun.ts`.
+- Jadwal pembuka ada di `PENUH`/`SINGKAT` (`pintu.tsx`), `--t-hadir` (`dasar.css`), dan pudarnya `.pb-alat` di `sampul.css`; ubah semuanya.
+- Tanpa WebGL. Sisa: HP sungguhan (tarik teropong, suara, panas), RSVP dan doa bertoken ke Supabase.
