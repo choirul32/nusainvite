@@ -59,11 +59,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'tirai-manik',
     nama: 'Tirai Manik',
-    deskripsi: 'Tamu menyibak tirai manik yang berayun dan bergemerincing. Namanya kemudian dirangkai dari butir manik.',
+    deskripsi: 'Sibak tirai manik di pintu rumah nenek, lalu susuri dinding toska berisi pigura, kalender sobek, dan radio tua.',
     gambar: '/preview/tirai-manik.png',
     demo: '/demo/tirai-manik',
     orientasi: 'Portrait',
-    ciri: ['Sibak tirainya', 'Nama dari butir manik', 'Rangkai pola sendiri'],
+    ciri: ['Tirai manik bisa disibak', 'Rumah nenek tahun 70-an', 'Kalender sobek dan pigura'],
   },
   {
     kode: 'neon-hujan',
