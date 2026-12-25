@@ -52,7 +52,7 @@ Nomor migrasi 0060 sampai 0064, urutan 37 sampai 41. Langkah kerja dan daftar pe
 - [x] F4 `lukisan-lama`
 - [x] F5 `permadani-bunga`
 
-Seri selesai 2026-12-25. Berikutnya: uji di HP Android dan iPhone sungguhan, lalu izin merge untuk `ukir-jati` dan kelima tema bunga.
+Seri selesai 2026-12-25. Berikutnya: uji di HP Android dan iPhone sungguhan. `ukir-jati` dan kelima tema bunga di-merge ke `main` 2026-12-25 atas izin user.
 
 ### Catatan `dinding-bunga`
 

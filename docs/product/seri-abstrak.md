@@ -58,9 +58,9 @@ Nomor migrasi 0055 sampai 0059, urutan 32 sampai 36. Langkah kerja dan daftar pe
 - [x] A2 `retak-emas`. Sudah di-merge ke `main` dan tayang
 - [x] A3 `taman-kubis`. Sudah di-merge ke `main` dan tayang
 - [x] A4 `menara-emas`. Sudah di-merge ke `main` dan tayang
-- [x] A5 `ukir-jati`. Commit di `feat/ukir-jati`, belum di-merge
+- [x] A5 `ukir-jati`. Di-merge ke `main` 2026-12-25
 
-Seri selesai 2026-12-25. L1 sampai L5 dan A1 sampai A4 sudah di-merge dan tayang atas izin user; yang menunggu izin tinggal `ukir-jati`.
+Seri selesai 2026-12-25. L1 sampai L5 dan A1 sampai A5 sudah di-merge ke `main` atas izin user.
 Kesepuluhnya belum diuji di HP sungguhan. Berikutnya: F1 di `seri-bunga.md`.
 
 ### Catatan teknis `tinta-pualam`

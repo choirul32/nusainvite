@@ -64,16 +64,16 @@ jatuh yang bisa ditangkap. Posisi bintang hari H hanya dipakai bila dihitung ben
 
 ## Task
 
-- [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), belum di-merge
-- [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), belum di-merge
-- [x] L3 `kebun-senja` (migrasi 0052, urutan 29, branch `feat/kebun-senja`), belum di-merge
-- [x] L4 `malam-perdana` (migrasi 0053, urutan 30, branch `feat/malam-perdana`), belum di-merge
-- [x] L5 `rasi-kita` (migrasi 0054, urutan 31, branch `feat/rasi-kita`), belum di-merge
+- [x] L1 `gerbang-cahaya` (migrasi 0050, urutan 27, branch `feat/gerbang-cahaya`), sudah di-merge dan tayang
+- [x] L2 `kain-sutra` (migrasi 0051, urutan 28, branch `feat/kain-sutra`), sudah di-merge dan tayang
+- [x] L3 `kebun-senja` (migrasi 0052, urutan 29, branch `feat/kebun-senja`), sudah di-merge dan tayang
+- [x] L4 `malam-perdana` (migrasi 0053, urutan 30, branch `feat/malam-perdana`), sudah di-merge dan tayang
+- [x] L5 `rasi-kita` (migrasi 0054, urutan 31, branch `feat/rasi-kita`), sudah di-merge dan tayang
 
 Seri ini selesai. **NEXT**: A1 di `seri-abstrak.md`.
 
 Nomor migrasi berikutnya 0055, urutan 32. Langkah kerja dan daftar periksa tiap tema mengikuti P1 sampai P7 di `seri-pesta.md`.
-Merge dan deploy tiap tema menunggu izin user.
+Kelimanya di-merge dan tayang 2026-12-25 atas izin user.
 
 ### Catatan teknis `gerbang-cahaya`
 
