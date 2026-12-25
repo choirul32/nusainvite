@@ -167,11 +167,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'aurora-utara',
     nama: 'Aurora',
-    deskripsi: 'Tamu mengusap langit gelap sampai aurora menyala di atas gunung es dan nama kalian berpendar.',
+    deskripsi: 'Usap embun di jendela pondok, lihat aurora, lalu ikuti syal rajut merah bertuliskan nama kalian sampai api unggun.',
     gambar: '/preview/aurora-utara.png',
     demo: '/demo/aurora-utara',
     orientasi: 'Portrait',
-    ciri: ['Usap langitnya', 'Nama tamu di jendela kabin', 'Lentera doa'],
+    ciri: ['Usap embun di kaca', 'Nama dirajut di syal', 'Syal merah bisa ditarik'],
   },
   {
     kode: 'komik-cinta',
