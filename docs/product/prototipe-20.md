@@ -21,6 +21,27 @@ katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template 
 - Belum: HP Android dan iPhone sungguhan, axe, pembaca layar, RSVP ke Supabase produksi dari tiap tema.
 - `kampung-piksel` menampilkan masjid di latar desanya; kurang cocok untuk pasangan nonmuslim.
 
+## Rombak mutu (mulai 2026-12-25)
+
+User menilai 20 tema awal "masih kelihatan slop ai", lalu menyukai versi baru `layang-layang` ("aku suka lanjutkan"). Tiap tema ditulis ulang.
+
+- Selesai: `layang-layang`, `taman-pasir`.
+- NEXT (usul urutan): `kartu-pos`, `lipat-origami`, `tirai-manik`, `bunga-garis`, `kaset-kita`, `koran-pagi`, `laut-dalam`, `aurora-utara`,
+  `empat-musim`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`,
+  `obrolan-hp`, `terminal-cinta`. Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
+
+Resep:
+1. Satu benda nyata dan satu tempat. Buat satu foto acuan (Astrocade), lalu pakai sebagai `references` supaya cahaya dan bahannya sama.
+   10 sampai 14 gambar per tema. Acuan bisa tersalin mentah ke hasil; ulangi tanpa acuan bila itu terjadi.
+2. Satu adegan menerus dengan satu unsur penyambung yang bisa disentuh (benang yang ditarik, alur pasir yang digaru).
+3. Isi menempel pada benda dengan skala berbeda. Dilarang: label kecil huruf besar, kartu sudut terpotong, bayangan offset keras, kotak hitung
+   mundur, galeri kisi 2x2, pola judul-lalu-kartu berulang, judul puitis.
+4. 2 sampai 3 warna diambil dari bendanya, satu huruf hias + satu huruf isi, kalimat polos.
+5. Bayangan benda ditanam di gambarnya (bukan `filter`), dan kanvas hanya digambar ulang saat ada perubahan.
+6. Kritik dari potret ukuran asli minimal tiga putaran, lalu uji lima keadaan data, gestur, 320/820/1280 px, axe, CPU 4x, gerak dikurangi.
+
+Alat potret/uji, `TUGAS-ISI.md` (kontrak isi), dan lembar banding ada di `marketing/sumber-template/_alat-html/kandidat/` (lokal, diabaikan git).
+
 Kode: `koran-pagi`, `obrolan-hp`, `kaset-kita`, `empat-musim`, `terminal-cinta`, `kampung-piksel`, `tirai-manik`, `neon-hujan`, `taman-pasir`,
 `gelombang-janji`, `kota-isometrik`, `kartu-pos`, `laut-dalam`, `layang-layang`, `lipat-origami`, `bunga-garis`, `huruf-besar`, `ubin-kinetik`,
 `aurora-utara`, `komik-cinta`.
