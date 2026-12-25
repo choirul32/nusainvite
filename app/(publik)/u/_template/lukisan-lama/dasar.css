@@ -1,0 +1,76 @@
+/* Lukisan Lama: huruf, warna, dinding damas, lis bersepuh, bingkai, dan label tempat tulisan. */
+@font-face { font-family: 'LL Ibarra'; font-weight: 600; font-display: swap; src: url(/lukisan-lama/font/ibarra.woff2) format('woff2'); }
+@font-face { font-family: 'LL Caslon'; font-weight: 400; font-display: swap; src: url(/lukisan-lama/font/caslon-400.woff2) format('woff2'); }
+@font-face { font-family: 'LL Caslon'; font-weight: 700; font-display: swap; src: url(/lukisan-lama/font/caslon-700.woff2) format('woff2'); }
+.ll-akar {
+  --gading: #f8f0df; --tinta: #2b1a10; --anggur: #6d1a2b; --emas: #f0d08a; --krem: #f7ead0; --garis: #9c7a43; --dinding: #1d120a;
+  --papan: max(27svh, 214px); --besar: 1.35;
+  --tm-krem: var(--krem); --tm-malam: #140b05; --tm-inti: var(--emas); --tm-tinta: var(--tinta); --tm-h: 126px; --t-sibak: 1.62s; --t-hadir: 2s; --t-nama: 2.7s;
+  --ad-hias: 'LL Ibarra', Georgia, serif; --ad-tebal: 600; --ad-huruf: 'LL Caslon', Georgia, serif; --ad-latar: var(--dinding); --ad-teks: var(--krem); --ad-warna-judul: var(--emas);
+  --ad-utama: var(--anggur); --ad-utama-teks: #fff6e6; --ad-garis: #9c7a43; --ad-sudut: 2px; --ad-isian: #fffaf0; --ad-isian-teks: var(--tinta); --ad-fokus: #2f63b8; --ad-galat: #a3142f; --ad-kendali: #2a180d; --ad-kendali-teks: var(--krem); --ad-lihat: var(--gading); --ad-lihat-teks: var(--tinta);
+}
+.ll-akar { font-size: 17px; }
+.ll-akar.ad-singkat { --t-sibak: .76s; --t-hadir: 1s; --t-nama: 1.4s; }
+.ll-akar .ad-tombol { min-height: 50px; padding: 10px 20px; border: 0; background: #ecdcb9; color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8d6a35, inset 0 0 0 4px #ecdcb9, inset 0 0 0 4.7px #b9965a; }
+.ll-akar .ad-tombol.ad-utama { background: var(--anggur); color: #fff6e6; box-shadow: inset 0 0 0 1.5px var(--anggur), inset 0 0 0 4px var(--anggur), inset 0 0 0 4.8px #d9a96a; }
+.ll-akar .ad-baris { justify-content: center; }
+.ll-akar :is(.ad-jam, .ad-nomor) { font-family: var(--ad-hias); font-weight: 600; font-size: 26px; }
+
+/* Dinding tiap bagian: warna lukisannya, damas senada, dan cahaya dari kiri atas */
+.ll-akar .ad-bagian::before { display: none; }
+.ll-akar:not(.ad-selesai) .ad-isi > main { display: none; }
+.ll-akar .ll-ruang { isolation: isolate; background: var(--dinding); color: var(--krem); }
+.ll-w-hijau { --dinding: #17301f; --dinding-terang: #2f5a3b; } .ll-w-anggur { --dinding: #49121e; --dinding-terang: #86293b; } .ll-w-biru { --dinding: #11233c; --dinding-terang: #274a78; } .ll-w-umber { --dinding: #4d260f; --dinding-terang: #86481c; }
+.ll-w-terung { --dinding: #2c1632; --dinding-terang: #5a3166; } .ll-w-lumut { --dinding: #2d2c14; --dinding-terang: #5b5a2c; } .ll-w-teal { --dinding: #0b2c31; --dinding-terang: #1d5a61; } .ll-w-oker { --dinding: #452f0c; --dinding-terang: #82601f; } .ll-w-kayu { --dinding: #36200f; --dinding-terang: #6a4322; }
+.ll-damas { position: absolute; inset: 0; background: var(--dinding-terang); opacity: .34; -webkit-mask: url(/lukisan-lama/damas.webp) 50% 0 / 320px auto; mask: url(/lukisan-lama/damas.webp) 50% 0 / 320px auto; pointer-events: none; }
+.ll-damas + .ll-cahaya, .ll-cahaya { position: absolute; inset: 0; background: radial-gradient(120% 620px at 12% 0, #ffdf9f33, #0000 70%), linear-gradient(90deg, #0000 55%, #0000004d); pointer-events: none; }
+
+/* Lis kayu bersepuh di batas dua bagian */
+.ll-lis { position: absolute; z-index: 1; left: 0; right: 0; top: -20px; height: 40px; background: url(/lukisan-lama/lis.webp) 50% 0 / auto 100% repeat-x; box-shadow: 0 9px 14px #0009, 0 -5px 9px #0006; pointer-events: none; }
+.ll-lis::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #ffe9b34d, #0000 30%, #2b120080 100%); }
+
+/* Bingkai ukir; lubangnya 19,5% dari sisi dan 14,5% dari atas */
+.ll-bingkai { position: relative; aspect-ratio: 760 / 950; filter: drop-shadow(0 16px 16px #000a); }
+.ll-akar .ll-bingkai > .ll-kayu { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.ll-dalam { position: absolute; left: 18.6%; right: 18.6%; top: 13.6%; bottom: 14.5%; overflow: hidden; background: #1a0f07; box-shadow: 0 0 0 1px #1a0f07; }
+.ll-dalam::after { content: ''; position: absolute; inset: 0; box-shadow: inset 5px 9px 16px #000b, inset -2px -2px 7px #0007; pointer-events: none; }
+.ll-kilau { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(/lukisan-lama/kilau.webp) 0 0 / 100% 100% no-repeat; mask: url(/lukisan-lama/kilau.webp) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.ll-kilau i { position: absolute; left: -40%; top: -20%; width: 180%; height: 140%; background: linear-gradient(112deg, #0000 36%, #fff2c4 48%, #fffbe8 50%, #fff2c4 52%, #0000 64%); opacity: .85; will-change: transform; }
+
+/* Label museum */
+.ll-label { position: relative; color: var(--tinta); --ad-warna-judul: var(--anggur); }
+.ll-label::before { content: ''; position: absolute; inset: 0; border: 34px solid #0000; border-image: url(/lukisan-lama/label.svg) 34 fill / 34px stretch; background: linear-gradient(118deg, #fffaf0, #0000 40%) border-box, var(--gading); box-shadow: 0 1px 2px #0009, 0 14px 22px #0007; }
+.ll-isi { position: relative; padding: 44px 30px 42px; }
+.ll-label .ad-tautan, .ll-label .ad-orang a { color: var(--anggur); }
+
+.ll-akar .ad-kolom { z-index: 2; max-width: 480px; padding: 84px 26px 156px; }
+.ll-akar .ad-judul { margin: 0 0 34px; font-size: clamp(34px, 9.6vw, 52px); line-height: 1.08; text-align: center; text-shadow: 0 2px 10px #0008; }
+.ll-akar .ad-kaki { background: #140b05; color: #ecd9b4; }
+
+/* Bunga yang membuka: kuncup, setengah, mekar */
+.ll-mekar { position: absolute; z-index: 3; width: 104px; aspect-ratio: 256 / 382; pointer-events: none; filter: drop-shadow(0 6px 5px #0009); transform-origin: 50% 100%; }
+.ll-akar .ll-mekar img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; transform-origin: 50% 62%; }
+.ll-akar .ll-mekar img:nth-child(-n + 2) { opacity: 0; }
+.ad-selesai .ll-mekar:not(.ll-buka) img:nth-child(1) { opacity: 1; } .ad-selesai .ll-mekar:not(.ll-buka) img:nth-child(3) { opacity: 0; }
+.ll-buka img:nth-child(1) { animation: ll-mekar-1 3.4s ease-in-out var(--tunda, .3s) backwards; } .ll-buka img:nth-child(2) { animation: ll-mekar-2 3.4s ease-in-out var(--tunda, .3s) backwards; } .ll-buka img:nth-child(3) { animation: ll-mekar-3 3.4s ease-in-out var(--tunda, .3s) backwards; }
+@keyframes ll-mekar-1 { from { opacity: 1; } 32% { opacity: 1; transform: scale(1.1); } 46%, to { opacity: 0; transform: scale(1.14); } }
+@keyframes ll-mekar-2 { from, 26% { opacity: 0; transform: scale(.88); } 42%, 60% { opacity: 1; transform: none; } 78%, to { opacity: 0; transform: scale(1.08); } }
+@keyframes ll-mekar-3 { from, 56% { opacity: 0; transform: scale(.82); } 78% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* Kupu-kupu: dua belahan sayap yang mengepak */
+.ll-kupu { position: absolute; z-index: 4; width: var(--u, 46px); aspect-ratio: var(--rasio); rotate: var(--r, -24deg); pointer-events: none; filter: drop-shadow(0 7px 4px #0008); }
+.ll-kupu i { position: absolute; top: 0; width: 50%; height: 100%; overflow: hidden; left: 0; transform-origin: 100% 50%; animation: ll-kepak 1.5s ease-in-out infinite alternate paused; }
+.ll-kupu i + i { left: 50%; transform-origin: 0 50%; }
+.ad-hidup .ll-kupu i { animation-play-state: running; }
+.ll-akar .ll-kupu img { position: absolute; left: 0; top: 0; width: 200%; height: 100%; max-width: none; } .ll-akar .ll-kupu i + i img { left: -100%; }
+@keyframes ll-kepak { 0%, 30% { transform: none; } 42% { transform: scaleX(.32); } 54% { transform: none; } 66% { transform: scaleX(.4); } 100% { transform: scaleX(.96); } }
+.ad-tampak .ll-kupu, .ad-main .ll-kupu { animation: ll-hinggap 3.2s cubic-bezier(.3,.1,.3,1) .5s backwards; }
+@keyframes ll-hinggap { 0% { transform: translate(var(--dari, -60vw), -170px) rotate(60deg); } 35% { transform: translate(calc(var(--dari, -60vw) * .5), 26px) rotate(-30deg); } 70% { transform: translate(calc(var(--dari, -60vw) * .12), -58px) rotate(24deg); } 100% { transform: none; } }
+
+/* Setitik embun yang mengumpul lalu menetes */
+.ll-embun { position: absolute; width: 7px; height: 9px; border-radius: 48% 48% 52% 52% / 58% 58% 42% 42%; background: radial-gradient(circle at 34% 30%, #fff 0 12%, #fff6 22%, #0000 46%), radial-gradient(circle at 60% 76%, #fffc, #fff0 58%), #ffffff2e; box-shadow: inset 0 -1px 2px #fff9, 0 2px 2px #0007; animation: ll-tetes 5.4s ease-in infinite var(--tunda, 0s) paused; }
+.ad-hidup .ll-embun { animation-play-state: running; }
+@keyframes ll-tetes { 0% { transform: scale(0); opacity: 0; } 30% { transform: none; opacity: 1; } 62% { transform: translateY(5px) scale(1, 1.14); opacity: 1; } 88% { transform: translateY(74px) scale(.8, 1.4); opacity: .9; } 92%, 100% { transform: translateY(80px) scale(1.4, .2); opacity: 0; } }
+
+@media (max-width: 345px) { .ll-akar .ad-kolom { padding-inline: 18px; } .ll-isi { padding-inline: 22px; } .ll-akar .ad-tombol { padding-inline: 14px; } .ll-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .ll-akar .ad-kolom { max-width: 580px; padding-block: 124px 170px; } .ll-isi { padding: 56px 52px 54px; } .ll-lis { height: 52px; top: -26px; } .ll-mekar { width: 140px; } }
