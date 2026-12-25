@@ -25,8 +25,8 @@ katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template 
 
 User menilai 20 tema awal "masih kelihatan slop ai", lalu menyukai versi baru `layang-layang` ("aku suka lanjutkan"). Tiap tema ditulis ulang.
 
-- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`.
-- NEXT (usul urutan): `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`,
+- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`.
+- NEXT (usul urutan): `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`,
   `obrolan-hp`, `terminal-cinta`. Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
 
 Resep:
