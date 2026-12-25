@@ -140,11 +140,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'bunga-garis',
     nama: 'Satu Garis',
-    deskripsi: 'Satu garis tinta menumbuhkan bunga dari awal sampai akhir undangan. Tamu menggambar garisnya dan bunga ikut tumbuh.',
+    deskripsi: 'Tarik kawat kuningan sampai jadi nama, lalu ikuti satu kawat itu dari bunga, foto, sampai meja kerja.',
     gambar: '/preview/bunga-garis.png',
     demo: '/demo/bunga-garis',
     orientasi: 'Portrait',
-    ciri: ['Garis jari jadi bunga', 'Tiap doa satu bunga', 'Gambar bunga sendiri'],
+    ciri: ['Nama dari kawat kuningan', 'Kawat bergetar saat disentil', 'Bunga kering di dinding kapur'],
   },
   {
     kode: 'huruf-besar',
