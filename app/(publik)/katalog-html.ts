@@ -131,11 +131,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'lipat-origami',
     nama: 'Lipatan Kertas',
-    deskripsi: 'Kertas terlipat rapat dibuka tamu lipatan demi lipatan. Konfirmasi hadirnya berubah menjadi bangau kertas.',
+    deskripsi: 'Kertas washi bercelup nila dan merah bata. Tamu menarik lipatannya, menekan kertasnya, dan membuka bangau berisi doa.',
     gambar: '/preview/lipat-origami.png',
     demo: '/demo/lipat-origami',
     orientasi: 'Portrait',
-    ciri: ['Buka lipatannya', 'Amplop menjadi bangau', 'Doa jadi seribu bangau'],
+    ciri: ['Tarik kertas untuk membuka', 'Lipatan bisa ditekan', 'Doa di dalam bangau kertas'],
   },
   {
     kode: 'bunga-garis',
