@@ -23,11 +23,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'kaset-kita',
     nama: 'Kaset Kita',
-    deskripsi: 'Tamu memasukkan kaset ke pemutar. Tiap bagian undangan menjadi satu lagu, dan nama tamu ditulis di labelnya.',
+    deskripsi: 'Gulung pita kaset kusut dengan pensil, lalu ikuti pitanya melewati sampul, foto, dan cerita di meja kamar 90-an.',
     gambar: '/preview/kaset-kita.png',
     demo: '/demo/kaset-kita',
     orientasi: 'Portrait',
-    ciri: ['Masukkan kasetnya', 'Tiap bagian satu lagu', 'Gulung pita dengan pensil'],
+    ciri: ['Pensil penggulung pita', 'Hitung mundur di perekam', 'RSVP stiker label kaset'],
   },
   {
     kode: 'empat-musim',
