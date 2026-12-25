@@ -1,0 +1,2 @@
+Huruf di folder ini berasal dari Google Fonts (lisensi SIL Open Font License 1.1 atau Apache 2.0) dan disimpan lokal tanpa diubah.
+Nama keluarga hurufnya tertulis di @font-face tiap halaman. https://openfontlicense.org dan https://www.apache.org/licenses/LICENSE-2.0

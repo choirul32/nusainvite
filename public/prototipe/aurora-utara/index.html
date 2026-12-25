@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora</title>
+<meta name="robots" content="noindex">
+<style>@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../_bersama/huruf/1bb29fad8372.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../_bersama/huruf/b58a5805e17f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../_bersama/huruf/1bb29fad8372.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../_bersama/huruf/b58a5805e17f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../_bersama/huruf/1bb29fad8372.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../_bersama/huruf/b58a5805e17f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../_bersama/huruf/1bb29fad8372.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../_bersama/huruf/b58a5805e17f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../_bersama/huruf/7bc9b41ef916.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../_bersama/huruf/5ce37ca8e2c5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<style>
+:root{--mlm:#07102e;--navy:#12204f;--krem:#fff3df;--tepi:#fbe8d0;--cokelat:#3a2418;--hijau:#3dffa0;--toska:#38d9c2;--ungu:#a06bff;--pink:#ff8fc0;--api:#ffb347;
+ --disp:'Syncopate','Arial Black',sans-serif;--tx:'Jost',system-ui,sans-serif;
+ --rj:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cpath fill='%2312204f' d='M0 0H54V18H0ZM0 36H54V54H0ZM0 18H18V36H0ZM36 18H54V36H36Z'/%3E%3Cg fill='%23fbe8d0'%3E%3Cpath d='M18 16 27 3 36 16Z'/%3E%3Cpath d='M18 38 27 51 36 38Z'/%3E%3Cpath d='M16 18 3 27 16 36Z'/%3E%3Cpath d='M38 18 51 27 38 36Z'/%3E%3C/g%3E%3Cg fill='%23ff8fc0'%3E%3Crect x='25' y='9' width='4' height='4'/%3E%3Crect x='25' y='41' width='4' height='4'/%3E%3Crect x='9' y='25' width='4' height='4'/%3E%3Crect x='41' y='25' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%2338d9c2'%3E%3Cpath d='M9 2 16 9 9 16 2 9Z'/%3E%3Cpath d='M45 2 52 9 45 16 38 9Z'/%3E%3Cpath d='M9 38 16 45 9 52 2 45Z'/%3E%3Cpath d='M45 38 52 45 45 52 38 45Z'/%3E%3C/g%3E%3C/svg%3E");
+ --b1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30'%3E%3Crect width='28' height='30' fill='%2312204f'/%3E%3Cpath d='M0 22 7 8 14 22 21 8 28 22' fill='none' stroke='%23fbe8d0' stroke-width='3'/%3E%3Cpath d='M0 27 7 14 14 27 21 14 28 27' fill='none' stroke='%23ff8fc0' stroke-width='2'/%3E%3Crect x='12' y='2' width='4' height='4' fill='%2338d9c2'/%3E%3C/svg%3E");
+ --b2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%2312204f'/%3E%3Cpath d='M15 2 28 15 15 28 2 15Z' fill='none' stroke='%23fbe8d0' stroke-width='2.5'/%3E%3Cpath d='M15 9 21 15 15 21 9 15Z' fill='%23ff8fc0'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%2338d9c2'/%3E%3Crect x='26' y='26' width='4' height='4' fill='%2338d9c2'/%3E%3C/svg%3E");
+ --b3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='30'%3E%3Crect width='32' height='30' fill='%2312204f'/%3E%3Cpath d='M16 2 23 12 19 12 25 20 7 20 13 12 9 12Z' fill='%2338d9c2'/%3E%3Crect x='14' y='20' width='4' height='6' fill='%23fbe8d0'/%3E%3Cpath d='M0 15 3 12 6 15 3 18ZM26 26 29 23 32 26 29 29Z' fill='%23ff8fc0'/%3E%3C/svg%3E");
+ --rl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28'%3E%3Crect width='20' height='28' fill='%2312204f'/%3E%3Cpath d='M16 0 4 7 16 14 4 21 16 28' fill='none' stroke='%23fbe8d0' stroke-width='3'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mlm)}
+html:not(.terbuka){overflow:hidden}
+body{font-family:var(--tx);font-size:1.05rem;color:#eaf6ff;background:var(--mlm);overflow-x:hidden;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--api);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dp{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.glow{color:#eafff6;text-shadow:0 0 14px rgba(61,255,160,.85),0 0 38px rgba(160,107,255,.7)}
+.lbl{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--toska)}
+.tb{white-space:nowrap;min-height:48px;padding:0 24px;border:0;background:var(--api);color:#2b1608;font-weight:700;font-size:1rem;letter-spacing:.04em;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:filter .15s}
+.tb:hover{filter:brightness(1.1)}
+.tb.sk{background:var(--tepi);color:var(--cokelat)}
+[role=status]{min-height:1.4em}
+
+/* latar */
+#au{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.au-css{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;background:linear-gradient(#050b24,#0a1a48)}
+.nogl .au-css{display:block}.nogl #au{display:none}
+.au-css i{position:absolute;left:-30%;width:160%;height:46%;top:6%;background:linear-gradient(100deg,transparent 10%,rgba(61,255,160,.45) 35%,rgba(160,107,255,.4) 62%,transparent 90%);filter:blur(28px);animation:ay 16s ease-in-out infinite alternate;transform-origin:50% 100%}
+.au-css i:nth-child(2){top:22%;height:36%;background:linear-gradient(80deg,transparent 15%,rgba(56,217,194,.4) 45%,rgba(255,143,192,.35) 70%,transparent 95%);animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes ay{from{transform:translateX(-6%) skewX(-8deg)}to{transform:translateX(6%) skewX(8deg)}}
+#sj{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#sj::before{content:'';position:absolute;left:0;top:-100%;width:100%;height:200%;background-image:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 110px 120px,#fff,transparent),radial-gradient(2.5px 2.5px at 180px 220px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 260px,#fff,transparent);background-size:220px 300px;opacity:.55;animation:salju 18s linear infinite}
+@keyframes salju{to{transform:translateY(50%)}}
+
+/* pembuka */
+#pembuka{position:fixed;inset:0;z-index:50;background:#050b24;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#pc{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pembuka .gb{position:absolute;inset:0;background:url(aset/langit.webp) center bottom/cover no-repeat;mix-blend-mode:lighten;pointer-events:none}
+#pembuka .tx{position:absolute;left:0;right:0;top:0;padding:22px 20px 0;text-align:center;pointer-events:none;z-index:2}
+#pembuka .tx small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--toska);font-weight:600}
+#pembuka .tx b{display:block;margin:4px auto 0;font-weight:600;font-size:1.25rem;overflow-wrap:anywhere;max-width:22ch}
+#pembuka .tx p{margin:8px auto 0;max-width:30ch;font-size:.95rem;color:#cfe3ff}
+#nm{position:absolute;left:0;right:0;top:36%;text-align:center;z-index:2;opacity:.12;transition:opacity .25s;pointer-events:none;padding:0 10px}
+#nm .dp{font-size:clamp(2.1rem,12.5vw,5rem);display:block}
+#nm i{font-style:normal;display:block;font-size:clamp(1.3rem,6vw,2.4rem);color:var(--pink);font-family:var(--disp);margin:6px 0}
+#bw{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;padding:0 20px 18px}
+#pg{display:flex;gap:6px;flex:1 0 100%;padding-left:4px}#pg i{width:12px;height:12px;border:2px solid var(--toska);transform:rotate(45deg)}#pg i.n{background:var(--hijau);border-color:var(--hijau)}
+html.membuka #pembuka{animation:pudar 1.2s ease-in .9s forwards}
+@keyframes pudar{to{opacity:0}}
+
+/* bagian */
+main{display:block}
+section[data-bagian]{position:relative;padding:60px 18px;max-width:100%}
+.in{max-width:560px;margin:0 auto;position:relative}
+.pk{background:var(--krem);color:var(--cokelat);border:14px solid transparent;border-image:var(--rj) 18/14px round;padding:20px 18px;position:relative}
+.pk h2,.pk h3{font-family:var(--disp);text-transform:uppercase;line-height:1.1;letter-spacing:.03em;font-weight:700}
+.pk a{color:#8a3b00}
+.bd{height:30px;background-size:auto 100%;background-repeat:repeat-x;border-block:3px solid var(--tepi);position:relative;z-index:2}
+.bd1{background-image:var(--b1)}.bd2{background-image:var(--b2)}.bd3{background-image:var(--b3)}
+.naik{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.tampak .naik{opacity:1;transform:none}
+.tampak .naik:nth-child(2){transition-delay:.14s}.tampak .naik:nth-child(3){transition-delay:.28s}
+.jd{font-size:clamp(1.5rem,7.5vw,2.4rem);margin:6px 0 18px}
+
+/* sampul */
+.s-sampul{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:0;overflow:hidden}
+.s-sampul .gb{position:absolute;inset:0;background:url(aset/langit.webp) center bottom/cover no-repeat;mix-blend-mode:lighten}
+.s-sampul .at{position:relative;text-align:center;padding:12svh 16px 0}
+.s-sampul .nm{display:block}
+.s-sampul .nm span{display:block;font-size:clamp(2.6rem,14.5vw,6.4rem)}
+.s-sampul .nm i{display:block;font-style:normal;font-family:var(--disp);color:var(--pink);font-size:clamp(1.4rem,6vw,2.6rem);margin:10px 0;text-shadow:0 0 18px rgba(255,143,192,.8)}
+.s-sampul .tg{position:relative;margin:0 auto 5svh;width:min(86vw,340px);text-align:center}
+.s-sampul .tg b{display:block;font-family:var(--disp);font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+.s-sampul .tg span{display:block;margin-top:4px;font-size:.92rem}
+
+/* kutipan */
+.s-kutipan{padding-top:50px}
+.pnn{background:var(--krem);color:var(--cokelat);padding:44px 24px 74px;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);position:relative;text-align:center;margin:0 auto;max-width:440px}
+.pnn::before{content:'';position:absolute;left:0;right:0;top:0;height:30px;background:var(--b1) repeat-x;background-size:auto 100%}
+.pnn p{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.45;font-weight:500}
+.pnn cite{display:block;margin-top:14px;font-style:normal;font-weight:700;color:#8a3b00;letter-spacing:.08em;font-size:.9rem}
+
+/* mempelai */
+.jdl{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto;border:16px solid transparent;border-image:var(--rj) 18/16px round;background:radial-gradient(ellipse at 50% 70%,#ffd98a,#ff9f4a 70%,#c4601f);overflow:hidden}
+.jdl img{position:absolute;bottom:0;width:auto;height:92%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(255,190,90,.7))}
+.jdl .w{left:4%;z-index:2}.jdl .p{right:4%;z-index:1;height:84%}
+.jdl::before,.jdl::after{content:'';position:absolute;z-index:3;background:rgba(58,36,24,.78);pointer-events:none}
+.jdl::before{left:calc(50% - 4px);top:0;bottom:0;width:8px}.jdl::after{top:calc(50% - 4px);left:0;right:0;height:8px}
+.jdl .sl{position:absolute;left:0;right:0;bottom:0;height:12%;background:#f4faff;z-index:4;clip-path:polygon(0 30%,12% 10%,26% 34%,42% 8%,60% 30%,78% 6%,100% 28%,100% 100%,0 100%)}
+.nmk{display:grid;gap:16px;margin-top:26px}
+.nmk .pk{text-align:center}
+.nmk h3{font-size:1.15rem}.nmk p{margin-top:6px}.nmk a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(min-width:700px){.nmk{grid-template-columns:1fr 1fr}}
+
+/* hitung */
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:34px 16px;max-width:420px;margin:30px auto 0;position:relative}
+.lt div{position:relative;aspect-ratio:1/1;background:linear-gradient(#2a1236,#14091f);border:10px solid transparent;border-image:var(--rj) 18/10px round;display:grid;place-items:center;text-align:center;box-shadow:0 0 38px rgba(255,179,71,.35);transform-origin:50% -34px;animation:ay2 5s ease-in-out infinite alternate}
+.lt div:nth-child(2){animation-delay:-1.4s}.lt div:nth-child(3){animation-delay:-2.6s}.lt div:nth-child(4){animation-delay:-3.7s}
+.lt div::before{content:'';position:absolute;left:50%;top:-44px;width:2px;height:34px;background:var(--tepi)}
+.lt b{display:block;font-family:var(--disp);font-size:clamp(1.9rem,11vw,2.8rem);color:#ffe8b0;text-shadow:0 0 18px rgba(255,179,71,.9)}
+.lt span{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#ffd7a0;margin-top:2px}
+@keyframes ay2{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.slh{text-align:center;margin-top:22px;color:#cfe3ff}
+
+/* acara */
+.ac{display:grid;gap:22px}
+.ac .pk h3{font-size:1.35rem;margin:6px 0 4px}
+.ac .jm{display:inline-block;background:var(--navy);color:var(--tepi);font-family:var(--disp);font-size:.95rem;padding:6px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.ac .tm{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ac .pk:nth-child(2){margin-left:6%}.ac .pk:nth-child(1){margin-right:6%}
+.inf{margin-top:22px;background:rgba(7,16,46,.7);border-left:5px solid var(--toska);padding:12px 16px}
+
+/* kisah */
+.tl{position:relative;padding-left:44px;display:grid;gap:30px}
+.tl::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:20px;background:var(--rl) repeat-y;background-size:100% auto}
+.tl .it{position:relative}
+.tl .it::before{content:'';position:absolute;left:-44px;top:20px;width:22px;height:22px;background:var(--api);transform:rotate(45deg);box-shadow:0 0 16px rgba(255,179,71,.9);margin-left:3px}
+.tl .th{font-family:var(--disp);color:var(--pink);font-size:1.7rem}
+.tl h3{font-size:1.05rem;margin:4px 0}
+
+/* galeri */
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gl button{display:block;padding:0;border:12px solid transparent;border-image:var(--rj) 18/12px round;background:var(--krem);cursor:pointer;text-align:left}
+.gl button:nth-child(even){transform:translateY(24px)}
+.gl img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.gl em{display:block;font-style:normal;color:var(--cokelat);font-size:.78rem;font-weight:600;padding:6px 6px 8px;background:var(--krem)}
+dialog{border:14px solid transparent;border-image:var(--rj) 18/14px round;padding:0;max-width:min(92vw,520px);background:var(--krem);color:var(--cokelat)}
+dialog::backdrop{background:rgba(3,8,26,.9)}
+dialog img{display:block;width:100%;max-height:66svh;object-fit:cover}
+dialog p{padding:10px 14px}
+dialog .tb{position:absolute;right:6px;top:6px}
+
+/* lukis */
+.sky{position:relative;aspect-ratio:3/4;max-height:72svh;width:100%;margin:0 auto;background:#050b24 url(aset/langit.webp) center bottom/cover no-repeat;border:14px solid transparent;border-image:var(--rj) 18/14px round;touch-action:none;overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;animation:ay3 9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes ay3{from{transform:skewX(-1.4deg)}to{transform:skewX(1.4deg)}}
+.pal{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pal button{width:48px;height:48px;border:3px solid var(--tepi);cursor:pointer;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0}
+.pal button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px}
+.pal .t{width:auto;clip-path:none;padding:0 16px;background:var(--navy);color:#fff;border:2px solid var(--tepi)}
+.lukis-aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* rsvp */
+.fm{display:grid;gap:14px}
+.fm fieldset{border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.pil{position:relative}.pil input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pil span{display:flex;min-height:48px;align-items:center;justify-content:center;padding:0 22px;border:2px solid var(--cokelat);background:#fff;font-weight:600}
+.pil input:checked+span{background:var(--navy);color:var(--tepi);border-color:var(--navy)}
+.pil input:focus-visible+span{outline:3px solid var(--api);outline-offset:2px}
+select,textarea{min-height:48px;border:2px solid var(--cokelat);background:#fff;color:var(--cokelat);padding:8px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+#kj{display:none;margin:24px auto 0;max-width:340px}
+#kj.on{display:block;animation:nyala .9s ease-out}
+@keyframes nyala{from{opacity:0;transform:scale(.8)}}
+.jn{position:relative;aspect-ratio:1/1;border:14px solid transparent;border-image:var(--rj) 18/14px round;background:radial-gradient(ellipse at 50% 60%,#ffe29a,#ffa24d 75%);display:grid;place-items:center;padding:18px;text-align:center;box-shadow:0 0 50px rgba(255,179,71,.6)}
+.jn::before,.jn::after{content:'';position:absolute;background:rgba(58,36,24,.55);pointer-events:none}
+.jn::before{left:calc(50% - 2px);top:0;bottom:0;width:4px}.jn::after{top:calc(50% - 2px);left:0;right:0;height:4px}
+.jn .tr{position:absolute;top:0;width:34%;height:34%;background:#8c1f3d}.jn .tr.a{left:0;clip-path:polygon(0 0,100% 0,0 100%)}.jn .tr.b{right:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.jn p{position:relative;z-index:2;color:#2b1608;font-weight:700;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.05;letter-spacing:.03em;text-wrap:balance;background:rgba(255,243,223,.78);padding:6px 10px}
+.jn small{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#2b1608;font-weight:700;font-size:.78rem;z-index:2}
+
+/* ucapan */
+#lt{position:relative;height:560px;overflow:hidden;margin-top:18px;border-block:3px solid rgba(251,232,208,.4)}
+.ln{position:absolute;top:560px;width:132px;animation:nl var(--d,24s) linear var(--w,0s) infinite;will-change:transform}
+#lt:hover .ln,#lt:focus-within .ln{animation-play-state:paused}
+@keyframes nl{0%{transform:translateY(0);opacity:0}6%{opacity:1}92%{opacity:1}100%{transform:translateY(-740px);opacity:0}}
+.ln .k{background:linear-gradient(90deg,#d96a1e,#ffc46a 30%,#ffd98a 50%,#ffc46a 70%,#d96a1e);padding:12px 8px;aspect-ratio:1/1;display:grid;place-items:center;text-align:center;color:#2b1608;font-size:.72rem;font-weight:600;line-height:1.25;box-shadow:0 0 34px rgba(255,170,70,.75);border-top:8px solid #8c1f3d;border-bottom:8px solid #8c1f3d;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.ln .k span{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.ln b{display:block;text-align:center;font-size:.7rem;margin-top:6px;color:#ffe8b0;letter-spacing:.06em;overflow-wrap:anywhere}
+.semua{margin-top:18px}
+.semua summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--toska)}
+.semua li{list-style:none;background:var(--krem);color:var(--cokelat);padding:10px 14px;margin-top:8px;border-left:6px solid var(--navy)}
+.semua li b{display:block}
+.fu{display:grid;gap:12px}
+.fu label{font-weight:600}
+
+/* kado & penutup */
+.kd{display:grid;gap:12px;text-align:left}
+.kd .no{font-family:var(--disp);font-size:clamp(1.3rem,6.5vw,1.8rem);overflow-wrap:anywhere;color:var(--navy)}
+.s-penutup{text-align:center;padding-bottom:0;overflow:hidden}
+.s-penutup .kb{display:block;width:min(70vw,300px);margin:20px auto 0;filter:drop-shadow(0 0 30px rgba(255,170,70,.6))}
+.s-penutup .sn{height:60px;background:linear-gradient(#e8f6ff,#bfe0f5);margin-top:-4px;clip-path:polygon(0 40%,10% 10%,24% 40%,40% 0,58% 36%,76% 6%,100% 38%,100% 100%,0 100%)}
+.s-penutup .dp{font-size:clamp(1.8rem,9.5vw,3.6rem)}
+.s-penutup p{max-width:34ch;margin:12px auto 0}
+html:not(.terbuka) .bsu{display:none}.bsu{position:fixed;right:10px;bottom:10px;z-index:60;min-width:60px;height:48px;padding:0 10px;font-size:.78rem;border:2px solid var(--tepi);background:var(--navy);color:#fff;cursor:pointer;font-weight:700;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.bsu[aria-pressed=false]{background:#555;text-decoration:line-through}
+@media(prefers-reduced-motion:reduce){.naik{opacity:1;transform:none;transition:none}.au-css i,#sj::before,.lt div,.sky canvas{animation:none}html.membuka #pembuka{animation:none}#lt{height:auto;display:flex;flex-wrap:wrap;gap:16px;padding:10px 0}.ln{position:static;animation:none;opacity:1}#kj.on{animation:none}}
+@media(min-width:900px){section[data-bagian]{padding-block:84px}}
+</style>
+</head>
+<body>
+<canvas id="au" aria-hidden="true"></canvas>
+<div class="au-css" aria-hidden="true"><i></i><i></i></div>
+<div id="sj" aria-hidden="true"></div>
+
+<section id="pembuka" aria-label="Pembuka">
+  <canvas id="pc" aria-hidden="true"></canvas>
+  <div class="gb" aria-hidden="true"></div>
+  <div class="tx"><small>Kepada Yth.</small><b id="pt">Tamu</b><p>Usap langit gelap dengan jarimu sampai aurora memenuhi malam.</p></div>
+  <div id="nm" aria-hidden="true"><span class="dp glow" id="n1">RANI</span><i>&amp;</i><span class="dp glow" id="n2">DIMAS</span></div>
+  <div id="bw"><div id="pg" aria-hidden="true"></div><button class="tb" data-buka type="button">Buka undangan</button></div>
+</section>
+
+<main id="isi" inert>
+  <section data-bagian="sampul" class="s-sampul">
+    <div class="gb" aria-hidden="true"></div>
+    <div class="at"><p class="lbl">Kami menikah</p><h1 class="nm dp glow"><span id="a1">RANI</span><i>&amp;</i><span id="a2">DIMAS</span></h1></div>
+    <div class="pk tg naik"><b id="sd"></b><span id="st"></span></div>
+  </section>
+  <div class="bd bd1" aria-hidden="true"></div>
+
+  <section data-bagian="kutipan" class="s-kutipan"><div class="in"><div class="pnn naik"><p id="kq"></p><cite id="ks-s"></cite></div></div></section>
+  <div class="bd bd2" aria-hidden="true"></div>
+
+  <section data-bagian="mempelai"><div class="in">
+    <p class="lbl">Mempelai</p><h2 class="dp glow jd">Dua cahaya<br>satu jendela</h2>
+    <div class="jdl naik"><img class="p" id="fp" alt="Dimas" width="400" height="600"><img class="w" id="fw" alt="Rani" width="400" height="600"><div class="sl" aria-hidden="true"></div></div>
+    <div class="nmk"><div class="pk naik"><h3 id="m1"></h3><p id="o1"></p><a id="i1" href="#">@</a></div><div class="pk naik"><h3 id="m2"></h3><p id="o2"></p><a id="i2" href="#">@</a></div></div>
+  </div></section>
+  <div class="bd bd3" aria-hidden="true"></div>
+
+  <section data-bagian="hitung"><div class="in" style="text-align:center">
+    <p class="lbl">Menuju hari bahagia</p><h2 class="dp glow jd">Lentera<br>menyala</h2>
+    <div class="lt"><div><p><b id="d-h">0</b><span>Hari</span></p></div><div><p><b id="d-j">0</b><span>Jam</span></p></div><div><p><b id="d-m">0</b><span>Menit</span></p></div><div><p><b id="d-d">0</b><span>Detik</span></p></div></div>
+    <p class="slh" id="d-s" role="status"></p>
+  </div></section>
+  <div class="bd bd1" aria-hidden="true"></div>
+
+  <section data-bagian="acara"><div class="in"><p class="lbl">Acara</p><h2 class="dp glow jd">Kapan dan<br>di mana</h2><div class="ac" id="ac"></div><p class="inf naik"><b>Busana:</b> <span id="bs"></span><br><b>Catatan:</b> <span id="ct"></span></p></div></section>
+  <div class="bd bd2" aria-hidden="true"></div>
+
+  <section data-bagian="kisah"><div class="in"><p class="lbl">Kisah kami</p><h2 class="dp glow jd">Jejak di salju</h2><div class="tl" id="kis"></div></div></section>
+  <div class="bd bd3" aria-hidden="true"></div>
+
+  <section data-bagian="galeri"><div class="in"><p class="lbl">Galeri</p><h2 class="dp glow jd">Potret<br>kami</h2><div class="gl" id="gl"></div>
+    <dialog id="dlg"><button class="tb sk" id="dx" type="button" aria-label="Tutup">Tutup</button><img alt="" id="di"><p id="dk"></p></dialog></div></section>
+  <div class="bd bd1" aria-hidden="true"></div>
+
+  <section data-bagian="lukis"><div class="in"><p class="lbl">Main dulu</p><h2 class="dp glow jd">Lukis<br>auroramu</h2>
+    <div class="sky" id="sky"><canvas id="lc" aria-label="Kanvas lukis aurora" role="img"></canvas></div>
+    <div class="pal" id="pal" role="group" aria-label="Warna aurora"></div>
+    <div class="lukis-aksi"><button class="tb sk" id="hps" type="button">Hapus</button><button class="tb" id="smp" type="button">Simpan gambar</button></div>
+    <p role="status" id="ls" class="slh" style="text-align:left"></p></div></section>
+  <div class="bd bd2" aria-hidden="true"></div>
+
+  <section data-bagian="rsvp"><div class="in"><p class="lbl">RSVP</p><h2 class="dp glow jd">Nyalakan<br>jendelamu</h2>
+    <div class="pk"><form id="fr" class="fm"><fieldset><legend class="sr">Kehadiran</legend><label class="pil"><input type="radio" name="hadir" value="ya"><span>Hadir</span></label><label class="pil"><input type="radio" name="hadir" value="tidak"><span>Berhalangan</span></label></fieldset>
+      <label>Jumlah tamu <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label>
+      <button class="tb" type="submit">Kirim kabar</button><p role="status" id="rs"></p></form></div>
+    <div id="kj" aria-live="polite"></div></div></section>
+  <div class="bd bd3" aria-hidden="true"></div>
+
+  <section data-bagian="ucapan"><div class="in"><p class="lbl">Ucapan</p><h2 class="dp glow jd">Lentera<br>doa</h2>
+    <div class="pk"><form id="fu" class="fu"><label>Tulis doa untuk kami<textarea name="pesan" maxlength="400"></textarea></label><button class="tb" type="submit">Lepas lentera</button><p role="status" id="us"></p></form></div>
+    <div id="lt" aria-hidden="true"></div>
+    <details class="semua" open><summary>Baca semua doa</summary><ul id="sm" style="padding:0"></ul></details></div></section>
+  <div class="bd bd1" aria-hidden="true"></div>
+
+  <section data-bagian="kado"><div class="in"><p class="lbl">Kado</p><h2 class="dp glow jd">Hadiah<br>hangat</h2>
+    <div class="pk kd"><p id="kb"></p><p class="no" id="kn"></p><p id="ka"></p><button class="tb" id="sn" type="button" style="justify-self:start">Salin nomor</button></div>
+    <div class="pk kd" style="margin-top:22px"><p>Kirim ke alamat</p><p id="kal"></p><button class="tb sk" id="sa" type="button" style="justify-self:start">Salin alamat</button><p role="status" id="ks2"></p></div></div></section>
+  <div class="bd bd2" aria-hidden="true"></div>
+
+  <section data-bagian="penutup" class="s-penutup"><div class="in"><h2 class="dp glow">Terima kasih</h2><p id="pt2"></p><p id="tr" style="color:var(--toska);font-weight:600"></p><img class="kb" src="aset/kabin.webp" alt="" width="300" height="289"></div><div class="sn" aria-hidden="true"></div></section>
+</main>
+<button class="bsu" id="bsu" type="button">Bunyi</button>
+
+<script src="../_bersama/dasar.js"></script>
+<script>
+(() => {
+const $ = U.$, $$ = U.$$;
+const el = (t, c, tx) => { const e = document.createElement(t); if (c) e.className = c; if (tx != null) e.textContent = tx; return e; };
+const txt = (e, t) => { e.textContent = t; return e; };
+
+/* ---- isi ---- */
+const N1 = D.nama1.toUpperCase(), N2 = D.nama2.toUpperCase();
+txt($('#pt'), D.tamu); [['#n1', N1], ['#n2', N2], ['#a1', N1], ['#a2', N2]].forEach(([s, t]) => txt($(s), t));
+txt($('#sd'), D.tanggal); txt($('#st'), D.acara[1].tempat + ', Bandung');
+txt($('#kq'), D.kutipan.teks); txt($('#ks-s'), D.kutipan.sumber);
+$('#fw').src = D.foto('biru', 'wanita'); $('#fp').src = D.foto('biru', 'pria');
+D.mempelai.forEach((m, i) => { txt($('#m' + (i + 1)), m.nama); txt($('#o' + (i + 1)), m.ortu); const a = $('#i' + (i + 1)); a.href = 'https://instagram.com/' + m.ig; txt(a, '@' + m.ig); });
+D.acara.forEach((a) => { const c = el('div', 'pk naik'); c.append(el('span', 'jm', a.jam), el('h3', '', a.nama), el('p', '', a.tanggal), el('p', '', a.tempat));
+  const t = el('div', 'tm'); const b1 = el('button', 'tb sk', 'Simpan ke kalender'); b1.type = 'button'; b1.onclick = () => U.ics(a);
+  const b2 = el('a', 'tb', 'Buka peta'); b2.href = D.peta; b2.target = '_blank'; b2.rel = 'noopener'; b2.style.color = '#2b1608'; t.append(b1, b2); c.append(t); $('#ac').append(c); });
+txt($('#bs'), D.busana); txt($('#ct'), D.catatan);
+D.kisah.forEach((k) => { const it = el('div', 'it'); const p = el('div', 'pk naik'); p.append(el('span', 'th', k.tahun), el('h3', '', k.judul), el('p', '', k.teks)); it.append(p); $('#kis').append(it); });
+D.galeri.forEach((g) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Perbesar: ' + g.ket); const i = new Image(); i.src = g.src; i.alt = g.ket; i.loading = 'lazy'; i.width = 300; i.height = 400; b.append(i, el('em', '', g.ket));
+  b.onclick = () => { $('#di').src = g.src; $('#di').alt = g.ket; txt($('#dk'), g.ket); $('#dlg').showModal(); }; $('#gl').append(b); });
+$('#dx').onclick = () => $('#dlg').close(); $('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
+txt($('#kb'), `Transfer ${D.kado.bank} a.n. ${D.kado.atasNama}`); txt($('#kn'), D.kado.nomor); txt($('#kal'), D.kado.alamat);
+U.salin($('#sn'), D.kado.nomor, $('#ks2'), 'Nomor rekening tersalin.'); U.salin($('#sa'), D.kado.alamat, $('#ks2'), 'Alamat tersalin.');
+txt($('#pt2'), D.penutup); txt($('#tr'), 'Turut mengundang: ' + D.turut.join(' dan '));
+U.tombolSuara($('#bsu'));
+U.hitung((t) => { txt($('#d-h'), t.hari); txt($('#d-j'), U.dua(t.jam)); txt($('#d-m'), U.dua(t.menit)); txt($('#d-d'), U.dua(t.detik)); txt($('#d-s'), t.lewat ? 'Hari bahagia sudah tiba.' : `Tinggal ${t.hari} hari lagi sampai hari bahagia.`); });
+
+/* ---- rsvp: jendela kabin ---- */
+U.rsvp($('#fr'), $('#rs'), ({ hadir, jumlah }) => {
+  const k = $('#kj'); k.textContent = ''; if (!hadir) { k.classList.remove('on'); return; }
+  const j = el('div', 'jn'); const L = D.tamu.length; const p = el('p', '', D.tamu); p.style.fontSize = L <= 10 ? '1.8rem' : L <= 20 ? '1.35rem' : L <= 34 ? '1.05rem' : '.88rem';
+  j.append(el('span', 'tr a'), el('span', 'tr b'), p, el('small', '', jumlah > 1 ? `Hadir bersama ${jumlah - 1} orang` : 'Hadir')); k.append(j); k.classList.add('on'); U.nada(523, .3, .06, 'sine'); U.nada(784, .5, .06, 'sine', .15);
+});
+
+/* ---- doa: lentera naik ---- */
+function lentera() {
+  const w = $('#lt'); w.textContent = ''; const sm = $('#sm'); sm.textContent = '';
+  const L = Math.max(1, Math.floor((w.clientWidth || 340) / 150)), tot = Math.min(D.doa.length, L * 4), per = Math.ceil(tot / L), dur = 20;
+  D.doa.slice(0, tot).forEach((d, i) => {
+    const lane = i % L, rank = Math.floor(i / L); const l = el('div', 'ln'); l.style.left = `calc(${((lane + 0.5) / L * 100).toFixed(2)}% - 66px)`; l.style.setProperty('--d', dur + 's'); l.style.setProperty('--w', (-(rank / per) * dur - lane * 1.7).toFixed(2) + 's');
+    const k = el('div', 'k'); k.append(el('span', '', d.pesan)); l.append(k, el('b', '', d.nama)); w.append(l);
+  });
+  D.doa.forEach((d) => { const li = el('li'); li.append(el('b', '', d.nama), el('span', '', d.pesan)); sm.append(li); });
+}
+lentera(); U.doa($('#fu'), $('#us'), () => lentera()); addEventListener('terbuka', lentera);
+
+/* ---- aurora WebGL ---- */
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T;uniform float F;uniform float G;uniform sampler2D C;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.1;a*=.5;}return s;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
+ vec3 col=mix(vec3(.035,.09,.24),vec3(.012,.022,.09),uv.y);
+ float f=max(texture2D(C,vec2(uv.x,1.-uv.y)).r,F);f=smoothstep(.04,.85,f);
+ for(int k=0;k<3;k++){
+  float kf=float(k);float x=uv.x*asp*1.5+kf*3.1;
+  float w=.08*sin(x*1.3+T*.25+kf)+.05*sin(x*2.7-T*.35+kf*2.)+.07*fbm(vec2(x*.8,T*.07+kf));
+  float c0=.30+kf*.13+w;float d=uv.y-c0;
+  float st=.45+.55*fbm(vec2(uv.x*asp*16.+w*7.,T*.12+kf*5.));
+  float it=smoothstep(-.02,.012,d)*exp(-max(d,0.)*3.6)*st;
+  vec3 tint=mix(vec3(.2,1.,.6),vec3(.62,.38,1.),clamp(d*2.4+kf*.2,0.,1.));
+  if(k==2)tint=mix(tint,vec3(1.,.45,.75),.55);
+  col+=tint*it*f*G*.85;
+ }
+ float s=step(.9972,h(floor(gl_FragCoord.xy/2.)));col+=vec3(s)*(.5+.5*sin(T*2.+uv.x*40.))*(1.-f*.6)*smoothstep(.3,.9,uv.y);
+ gl_FragColor=vec4(col,1.);
+}`;
+function gl2(cv, skala) {
+  let gl; try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); } catch { gl = null; } if (!gl) return null;
+  const mk = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
+  const v = mk(gl.VERTEX_SHADER, VS), f = mk(gl.FRAGMENT_SHADER, FS); if (!v || !f) return null;
+  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const u = (n) => gl.getUniformLocation(pr, n); const L = { R: u('R'), T: u('T'), F: u('F'), G: u('G'), C: u('C') };
+  const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 16, 24, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, new Uint8Array(16 * 24));
+  gl.uniform1i(L.C, 0);
+  const ukur = () => { const w = Math.max(2, Math.round(cv.clientWidth * skala)), h = Math.max(2, Math.round(cv.clientHeight * skala)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); };
+  return { gambar(t, F, G, data) { ukur(); if (data) gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 16, 24, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data); gl.uniform2f(L.R, cv.width, cv.height); gl.uniform1f(L.T, t); gl.uniform1f(L.F, F); gl.uniform1f(L.G, G); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+}
+const bg = gl2($('#au'), 0.4);
+if (!bg) document.documentElement.classList.add('nogl'); else U.putar($('#au'), (dt, t) => { bg.gambar(t, 0.72, 0.62, null); });
+
+/* ---- pembuka: usap langit ---- */
+const P = $('#pembuka'), PC = $('#pc'); const GW = 16, GH = 24, grid = new Uint8Array(GW * GH); let kotor = false, penuh = false, F0 = 0.05, tujuan = 0.05, c2 = null;
+const pg = $('#pg'); for (let i = 0; i < 10; i++) pg.append(document.createElement('i'));
+const pgl = gl2(PC, 0.5); if (!pgl) { c2 = PC.getContext('2d'); }
+const WRN = ['61,255,160', '56,217,194', '160,107,255', '255,143,192'];
+function sel(x, y) {
+  const W = P.clientWidth, H = P.clientHeight, gx = x / W * GW - .5, gy = y / H * GH - .5, rr = 2.4;
+  for (let j = Math.floor(gy - rr); j <= Math.ceil(gy + rr); j++) for (let i = Math.floor(gx - rr); i <= Math.ceil(gx + rr); i++) {
+    if (i < 0 || j < 0 || i >= GW || j >= GH) continue; const d = Math.hypot(i - gx, (j - gy) * 0.85) / rr; if (d < 1) grid[j * GW + i] = Math.min(255, grid[j * GW + i] + (1 - d) * 120);
+  } kotor = true;
+  if (c2) { const w = PC.width, h = PC.height, sx = x / W * w, sy = y / H * h; c2.globalCompositeOperation = 'lighter'; const g = c2.createLinearGradient(0, sy, 0, sy - h * .4); const c = WRN[Math.floor(x / W * 4) % 4]; g.addColorStop(0, `rgba(${c},.35)`); g.addColorStop(1, `rgba(${c},0)`); c2.fillStyle = g; c2.fillRect(sx - 9, sy - h * .4, 18, h * .4); }
+}
+function progres() {
+  let n = 0; for (let i = 0; i < grid.length; i++) if (grid[i] > 130) n++; const p = Math.min(1, n / (grid.length * 0.42));
+  $$('#pg i').forEach((e, i) => e.classList.toggle('n', i < p * 10)); $('#nm').style.opacity = (0.12 + 0.88 * p).toFixed(2);
+  if (p >= 1) selesai(); return p;
+}
+function selesai() { if (penuh) return; penuh = true; tujuan = 1; U.nada(392, .5, .06, 'sine'); U.nada(587, .7, .06, 'sine', .2); U.nada(784, 1, .06, 'sine', .45); $('#nm').style.opacity = 1; U.buka(2100); }
+let pl = null; const RP = (e) => { const r = P.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const usap = (e) => { if (penuh || e.target.closest('button')) { pl = null; return; } const [x, y] = RP(e); if (pl) { const d = Math.hypot(x - pl[0], y - pl[1]), n = Math.ceil(d / 14); for (let i = 1; i <= n; i++) sel(pl[0] + (x - pl[0]) * i / n, pl[1] + (y - pl[1]) * i / n); } else sel(x, y); pl = [x, y]; progres(); };
+P.addEventListener('pointermove', usap); P.addEventListener('pointerdown', usap); P.addEventListener('pointerup', () => { pl = null; });
+$('[data-buka]').addEventListener('click', () => { grid.fill(255); kotor = true; progres(); if (U.kurangi) { tujuan = 1; } });
+if (pgl) U.putar(PC, (dt, t) => { F0 += (tujuan - F0) * Math.min(1, dt * 1.6); pgl.gambar(t, F0, 1.1, kotor ? grid : null); kotor = false; });
+else if (c2) { const rs = () => { PC.width = PC.clientWidth / 2; PC.height = PC.clientHeight / 2; }; rs(); addEventListener('resize', rs); }
+
+/* ---- permainan: lukis aurora ---- */
+const LC = $('#lc'), lx = LC.getContext('2d'); let warna = 0; const NW = [['Hijau', '61,255,160'], ['Toska', '56,217,194'], ['Ungu', '160,107,255'], ['Merah muda', '255,143,192'], ['Warna-warni', '']];
+function ukurLukis() { const r = $('#sky').getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1); const w = Math.round(LC.clientWidth * d) || 300, h = Math.round(LC.clientHeight * d) || 400; if (LC.width !== w || LC.height !== h) { LC.width = w; LC.height = h; } }
+addEventListener('terbuka', ukurLukis); addEventListener('resize', ukurLukis); ukurLukis();
+NW.forEach((n, i) => { const b = el('button', n[1] ? '' : 't', n[1] ? '' : 'Warna-warni'); b.type = 'button'; if (n[1]) b.style.background = `rgb(${n[1]})`; b.setAttribute('aria-label', n[0]); b.setAttribute('aria-pressed', i === 0); b.onclick = () => { warna = i; $$('#pal button').forEach((x, j) => x.setAttribute('aria-pressed', j === i)); }; $('#pal').append(b); });
+let ll = null, kk = 0;
+function tarik(x, y) {
+  const d = Math.min(2, devicePixelRatio || 1); const h = LC.height * (0.22 + Math.random() * 0.2); const c = NW[warna][1] || WRN[(kk++ >> 3) % 4]; const gx = x * d, gy = y * d + 6;
+  const g = lx.createLinearGradient(0, gy, 0, gy - h); g.addColorStop(0, `rgba(${c},.5)`); g.addColorStop(.55, `rgba(${c},.14)`); g.addColorStop(1, `rgba(${c},0)`);
+  lx.globalCompositeOperation = 'lighter'; lx.fillStyle = g; lx.fillRect(gx - 5 * d, gy - h, 10 * d, h);
+  const g2 = lx.createRadialGradient(gx, gy, 0, gx, gy, 26 * d); g2.addColorStop(0, `rgba(${c},.35)`); g2.addColorStop(1, `rgba(${c},0)`); lx.fillStyle = g2; lx.fillRect(gx - 26 * d, gy - 26 * d, 52 * d, 52 * d);
+}
+const RL = (e) => { const r = LC.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+LC.parentElement.addEventListener('pointerdown', (e) => { LC.parentElement.setPointerCapture(e.pointerId); ll = RL(e); tarik(...ll); });
+LC.parentElement.addEventListener('pointermove', (e) => { if (!ll) return; const [x, y] = RL(e); const d = Math.hypot(x - ll[0], y - ll[1]), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) tarik(ll[0] + (x - ll[0]) * i / n, ll[1] + (y - ll[1]) * i / n); ll = [x, y]; });
+['pointerup', 'pointercancel'].forEach((v) => LC.parentElement.addEventListener(v, () => { ll = null; }));
+$('#hps').onclick = () => { lx.clearRect(0, 0, LC.width, LC.height); txt($('#ls'), 'Langit sudah bersih.'); };
+$('#smp').onclick = () => {
+  const c = document.createElement('canvas'); c.width = LC.width; c.height = LC.height; const x = c.getContext('2d'); x.fillStyle = '#050b24'; x.fillRect(0, 0, c.width, c.height);
+  const simpan = () => { x.globalCompositeOperation = 'screen'; x.drawImage(LC, 0, 0); c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'aurora-kita.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); txt($('#ls'), 'Gambar tersimpan.'); }); };
+  const im = new Image(); im.onload = () => { const s = Math.max(c.width / im.width, c.height / im.height), w = im.width * s, h = im.height * s; x.globalCompositeOperation = 'lighten'; x.drawImage(im, (c.width - w) / 2, c.height - h, w, h); try { simpan(); } catch { x.globalCompositeOperation = 'source-over'; x.fillStyle = '#050b24'; x.fillRect(0, 0, c.width, c.height); simpan(); } };
+  im.onerror = simpan; im.src = 'aset/langit.webp';
+};
+})();
+</script>
+</body>
+</html>

@@ -43,6 +43,9 @@ export default function configFase(phase: string): NextConfig {
         { source: '/taman-sari/index.html', destination: '/demo/taman-sari', permanent: false },
         { source: '/rapor-cinta', destination: '/rapor-cinta/index.html', permanent: false },
         { source: '/popup-jawa', destination: '/popup-jawa/index.html', permanent: false },
+        /* Galeri prototipe HTML (marketing/prototipe-html), belum terhubung ke data undangan. */
+        { source: '/prototipe', destination: '/prototipe/index.html', permanent: false },
+        { source: '/prototipe/:kode([a-z-]+)', destination: '/prototipe/:kode/index.html', permanent: false },
       ];
     },
     // Halaman tamu tidak boleh di-cache bersama antar tamu (token berbeda per orang).
