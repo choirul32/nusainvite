@@ -68,11 +68,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'neon-hujan',
     nama: 'Neon Hujan',
-    deskripsi: 'Rantai saklar ditarik, papan neon menyala, dan nama kalian berpendar di gang kota sesudah hujan.',
+    deskripsi: 'Colokkan stekernya, nama kalian menyala jadi neon di tembok gang basah, lalu terpantul di genangan air.',
     gambar: '/preview/neon-hujan.png',
     demo: '/demo/neon-hujan',
     orientasi: 'Portrait',
-    ciri: ['Tarik rantai saklarnya', 'Nama tamu di papan neon', 'Gambar neon sendiri'],
+    ciri: ['Nama jadi tabung neon', 'RSVP lewat mesin minuman', 'Genangan beriak disentuh'],
   },
   {
     kode: 'taman-pasir',
