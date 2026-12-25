@@ -41,11 +41,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'terminal-cinta',
     nama: 'Terminal Cinta',
-    deskripsi: 'Undangan berupa layar perintah untuk pasangan yang akrab dengan komputer. Isinya tetap mudah dibaca siapa saja.',
+    deskripsi: 'Ketuk papan ketik tua, lalu undangan keluar dari printer di kertas panjang bergaris hijau yang bisa digeser.',
     gambar: '/preview/terminal-cinta.png',
     demo: '/demo/terminal-cinta',
     orientasi: 'Portrait',
-    ciri: ['Ketik untuk membuka', 'Nama dari karakter', 'Perintah rahasia'],
+    ciri: ['Papan ketik bisa diketuk', 'Potret dari huruf cetak', 'RSVP di layar tabung'],
   },
   {
     kode: 'kampung-piksel',
