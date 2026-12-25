@@ -129,6 +129,19 @@
       f(); return setInterval(f, 1000);
     },
     dua: (n) => String(n).padStart(2, '0'),
+    /** Kecilkan huruf sampai kata terpanjang muat, supaya nama tidak terpecah di tengah kata. */
+    muatkan(...daftar) {
+      const f = () => daftar.flat().forEach((e) => {
+        if (!e || !e.clientWidth) return;
+        e.style.fontSize = ''; e.style.overflowWrap = 'normal'; e.style.wordBreak = 'normal';
+        let s = parseFloat(getComputedStyle(e).fontSize);
+        const awal = s; while (e.scrollWidth > e.clientWidth && s > 13) { s *= 0.95; e.style.fontSize = `${s.toFixed(1)}px`; }
+        /* Sedikit lebih kecil dari pas, karena lebar kata dibulatkan peramban. */
+        if (s < awal) e.style.fontSize = `${(s * 0.96).toFixed(1)}px`;
+        e.style.overflowWrap = 'anywhere';
+      });
+      f(); document.fonts?.ready.then(f); addEventListener('terbuka', f); addEventListener('resize', f);
+    },
     /** Tombol salin: status ditulis ke elemen `status` (role=status). */
     salin(tombol, teks, status, pesan = 'Tersalin.') {
       tombol.addEventListener('click', async () => {

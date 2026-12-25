@@ -1,19 +1,26 @@
-# Prototipe HTML: 20 tema (2026-12-25)
+# Template HTML: 20 tema (2026-12-25)
 
-Permintaan user: 20 template unik, tema bebas, dibuat cepat, "yang penting html-nya jadi dulu", lalu ditayangkan semua "meskipun belum sinkron
-dengan Supabase". Alamat: `/prototipe` (galeri, bisa dicentang lalu disalin) dan `/prototipe/<kode>/index.html?to=Nama`.
+Permintaan user: 20 template unik, tema bebas, dibuat cepat, "yang penting html-nya jadi dulu", ditayangkan semua, lalu "usahakan bisa masuk
+katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template yang bisa dipesan (migrasi 0065 dan 0066, urutan 42 sampai 61).
 
-- **Belum template Nusainvite**: tidak ada di katalog, tabel `templates`, atau migrasi. Data contoh dari `_bersama/dasar.js`; RSVP dan doa hanya
-  tampil di layar dan tidak tersimpan. Halaman ditandai noindex.
-- Sumber = `public/prototipe/`. Huruf disimpan lokal karena CSP situs menolak Google Fonts. Tiap tema satu `index.html` + `aset/`.
-- Kontrak tiap halaman: `#pembuka` dengan gestur + tombol `[data-buka]`, lalu `#isi` berisi `section[data-bagian]` (sampul sampai penutup).
-- Diuji headless: 320, 390, 1280 px; nama tamu panjang; gestur sentuhan simulasi (sebagian besar); gulir CPU 4x. Belum: HP sungguhan, axe,
-  reduced-motion, pembaca layar.
+## Cara kerja
 
-Kode: `koran-pagi`, `obrolan-hp`, `kaset-kita`, `empat-musim`, `laut-dalam`, `layang-layang`, `lipat-origami`, `bunga-garis`, `terminal-cinta`,
-`kampung-piksel`, `tirai-manik`, `neon-hujan`, `huruf-besar`, `ubin-kinetik`, `aurora-utara`, `komik-cinta`, `taman-pasir`, `gelombang-janji`,
-`kota-isometrik`, `kartu-pos`.
+- Sumber tiap tema satu berkas: `public/prototipe/<kode>/index.html` + `aset/`. Huruf disimpan lokal karena CSP situs menolak Google Fonts.
+- `_template/html/bingkai.tsx` menampilkan halaman itu di iframe layar penuh dan menaruh data di `window.__undangan`.
+  `_template/html/data.ts` menyusun datanya dari `UndanganProps`.
+- `public/prototipe/_bersama/dasar.js` membaca data itu ke objek `D`, menyembunyikan bagian tanpa data, membingkai foto biasa atau inisial,
+  memutar lagu, dan mengirim RSVP (per acara) serta doa ke `/api/rsvp` dan `/api/ucapan`. Dibuka langsung = data contoh, tidak mengirim apa pun.
+- Kontrak halaman: `#pembuka` dengan gestur + tombol `[data-buka]`, lalu `#isi` berisi `section[data-bagian]`. Isi hanya dari `D`; field boleh
+  kosong, jumlah acara, kisah, foto, dan doa bebas. Nama panjang pakai `U.muatkan`.
+- `/prototipe` = galeri statis (noindex), tetap ada untuk melihat semuanya sekaligus.
 
-## Berikutnya
+## Sudah dan belum diuji
 
-- [ ] User memilih tema yang disukai; yang terpilih dikerjakan penuh (React, foto pelanggan, RSVP dan doa ke Supabase, migrasi, katalog).
+- Headless lewat `/uji/<kode>` (lokal): data lain, nama panjang + 3 acara + 23 doa di 320 px, tanpa foto + undangan umum + 1 acara, sudah
+  menjawab, dan demo. RSVP per acara, ubah jawaban, QR, dan doa diuji sampai database percobaan (PGlite) dengan `koran-pagi`.
+- Belum: HP Android dan iPhone sungguhan, axe, pembaca layar, RSVP ke Supabase produksi dari tiap tema.
+- `kampung-piksel` menampilkan masjid di latar desanya; kurang cocok untuk pasangan nonmuslim.
+
+Kode: `koran-pagi`, `obrolan-hp`, `kaset-kita`, `empat-musim`, `terminal-cinta`, `kampung-piksel`, `tirai-manik`, `neon-hujan`, `taman-pasir`,
+`gelombang-janji`, `kota-isometrik`, `kartu-pos`, `laut-dalam`, `layang-layang`, `lipat-origami`, `bunga-garis`, `huruf-besar`, `ubin-kinetik`,
+`aurora-utara`, `komik-cinta`.
