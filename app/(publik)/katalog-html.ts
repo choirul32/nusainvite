@@ -104,11 +104,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'kartu-pos',
     nama: 'Kartu Pos',
-    deskripsi: 'Pita ditarik dan setumpuk kartu pos tersebar. Tiap kartu bisa dibalik, dan tamu membalas dengan kartunya sendiri.',
+    deskripsi: 'Kartu pos di meja kantor pos lama. Tamu mengecap prangko, menarik rol tinta, dan mengirim kartu balasan.',
     gambar: '/preview/kartu-pos.png',
     demo: '/demo/kartu-pos',
     orientasi: 'Portrait',
-    ciri: ['Tarik pitanya', 'Kartu bisa dibalik', 'Rancang perangko'],
+    ciri: ['Cap prangko sendiri', 'Rol tinta bisa ditarik', 'RSVP masuk lubang surat'],
   },
   {
     kode: 'laut-dalam',
