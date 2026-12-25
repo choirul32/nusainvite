@@ -87,10 +87,13 @@
     } catch { return 'Koneksi bermasalah. Coba lagi.'; }
   };
   const sebagaiInfo = (form, teks) => { const p = document.createElement('p'); p.className = 'u-info'; p.textContent = teks; form.before(p); return p; };
+  /** QR hanya untuk tamu yang menyatakan hadir. */
+  let hadirKini = false;
   const pasangQr = (form) => {
     /* Induk mengganti objeknya saat data baru datang, jadi dibaca ulang di sini. */
-    const url = ((parent !== window && parent.__undangan) || J).data.rsvp?.qrUrl; const lama = document.querySelector('.u-qr'); if (!url || lama) return;
-    const g = document.createElement('figure'); g.className = 'u-qr'; const i = new Image(180, 180); i.src = url; i.alt = 'Kode QR check-in'; const k = document.createElement('figcaption'); k.textContent = 'Tunjukkan kode ini kepada penerima tamu.'; g.append(i, k); form.after(g);
+    const url = ((parent !== window && parent.__undangan) || J).data.rsvp?.qrUrl; const lama = document.querySelector('.u-qr-rsvp');
+    if (!url || !hadirKini) { lama?.remove(); return; } if (lama) return;
+    const g = document.createElement('figure'); g.className = 'u-qr u-qr-rsvp'; const i = new Image(180, 180); i.src = url; i.alt = 'Kode QR check-in'; const k = document.createElement('figcaption'); k.textContent = 'Tunjukkan kode ini kepada penerima tamu.'; g.append(i, k); form.after(g);
   };
 
   const kurangi = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -142,15 +145,19 @@
       let pilihan = null; const jumlah = form.elements.namedItem('jumlah'); const radio = (v) => form.querySelector(`input[name="hadir"][value="${v}"]`);
       if (R) {
         if (jumlah) { const n = Math.max(1, R.kuota); jumlah.replaceChildren(...Array.from({ length: n }, (_, i) => new Option(`${i + 1} orang`, String(i + 1)))); if (n === 1) { const l = jumlah.closest('label') || (jumlah.id && form.querySelector(`label[for="${jumlah.id}"]`)); if (l) l.hidden = true, l.style.display = 'none'; jumlah.style.display = 'none'; } }
-        if (R.batasTeks) sebagaiInfo(form, `Mohon kabari kami sebelum ${R.batasTeks}.`);
+        if (R.batasTeks && (contoh || (R.tokenRsvp && R.bisaRsvp))) sebagaiInfo(form, `Mohon kabari kami sebelum ${R.batasTeks}.`);
         if (R.sesi.length > 1) {
           pilihan = document.createElement('fieldset'); pilihan.className = 'u-sesi'; const l = document.createElement('legend'); l.textContent = 'Acara yang dihadiri'; pilihan.append(l);
           R.sesi.forEach((s) => { const e = document.createElement('label'); const i = document.createElement('input'); i.type = 'checkbox'; i.value = s.id; i.checked = !s.jawaban || s.jawaban.status === 'hadir'; e.append(i, `${s.nama}, ${s.jam}`); pilihan.append(e); });
           pilihan.hidden = true; const tombol = form.querySelector('button[type="submit"], button:not([type])'); let t = tombol; while (t && t.parentElement !== form) t = t.parentElement; form.insertBefore(pilihan, t);
-          form.addEventListener('change', () => { pilihan.hidden = !radio('ya')?.checked; });
+          form.addEventListener('change', (e) => {
+            pilihan.hidden = !radio('ya')?.checked; const kotak = [...pilihan.querySelectorAll('input')];
+            /* Baru memilih hadir: semua acara tercentang dulu, tamu tinggal menghapus yang tidak diikuti. */
+            if (e.target.name === 'hadir' && !pilihan.hidden && !kotak.some((x) => x.checked)) kotak.forEach((x) => { x.checked = true; });
+          });
         }
         const lama = R.sesi.filter((s) => s.jawaban); const h = lama.find((s) => s.jawaban.status === 'hadir');
-        if (lama.length) { const r = radio(h ? 'ya' : 'tidak'); if (r) r.checked = true; if (h && jumlah) jumlah.value = String(Math.min(R.kuota, h.jawaban.jumlah)); if (pilihan) pilihan.hidden = !h; addEventListener('terbuka', () => { status.textContent = 'Konfirmasi Anda sudah kami terima. Kirim ulang bila ada perubahan.'; if (h) cb?.({ hadir: true, jumlah: h.jawaban.jumlah }); pasangQr(form); }); }
+        if (lama.length) { const r = radio(h ? 'ya' : 'tidak'); if (r) r.checked = true; if (h && jumlah) jumlah.value = String(Math.min(R.kuota, h.jawaban.jumlah)); if (pilihan) pilihan.hidden = !h; hadirKini = Boolean(h); addEventListener('terbuka', () => { status.textContent = 'Konfirmasi Anda sudah kami terima. Kirim ulang bila ada perubahan.'; if (h) cb?.({ hadir: true, jumlah: h.jawaban.jumlah }); pasangQr(form); }); }
         addEventListener('undangan-baru', () => pasangQr(form));
       }
       form.addEventListener('submit', async (e) => {
@@ -162,7 +169,7 @@
           const isi = { token: R.tokenRsvp }; R.sesi.forEach((s) => { isi[`session_${s.id}`] = s.id; isi[`status_${s.id}`] = h === 'ya' && (!pilih || pilih.includes(s.id)) ? 'hadir' : 'tidak'; isi[`jumlah_${s.id}`] = String(n); });
           sibuk = true; status.textContent = 'Mengirim…'; const galat = await kirim('/api/rsvp', 'x-rsvp-json', isi); sibuk = false;
           if (galat) { status.textContent = galat; return; }
-          J.segarkan?.();
+          hadirKini = h === 'ya'; pasangQr(form); J.segarkan?.();
         }
         status.textContent = kirimTeks(h === 'ya') + (A?.pratinjau ? ' (Pratinjau, tidak dikirim.)' : ''); cb?.({ hadir: h === 'ya', jumlah: n });
       });
