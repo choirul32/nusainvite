@@ -158,11 +158,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'ubin-kinetik',
     nama: 'Ubin Kinetik',
-    deskripsi: 'Ratusan ubin geometris berputar saat diusap sampai inisial kalian terbentuk. Tiap doa menjadi satu ubin.',
+    deskripsi: 'Lantai tegel kunci rumah lama. Tamu memutar ubin sampai bunganya utuh, lalu menyusuri jalurnya sampai kucing tidur.',
     gambar: '/preview/ubin-kinetik.png',
     demo: '/demo/ubin-kinetik',
     orientasi: 'Portrait',
-    ciri: ['Usap ubinnya', 'Pola terus berubah', 'Rancang ubin sendiri'],
+    ciri: ['Ubin bisa diputar', 'Nama tersusun dari ubin', 'Doa di papan congklak'],
   },
   {
     kode: 'aurora-utara',
