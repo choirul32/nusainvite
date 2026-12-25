@@ -149,11 +149,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'huruf-besar',
     nama: 'Huruf Besar',
-    deskripsi: 'Huruf-huruf nama kalian berjatuhan. Tamu melemparnya sampai tersusun menjadi poster huruf raksasa.',
+    deskripsi: 'Gilas huruf kayu nama mempelai dengan rol tinta merah, lalu lihat undangannya tercetak jadi poster besar.',
     gambar: '/preview/huruf-besar.png',
     demo: '/demo/huruf-besar',
     orientasi: 'Portrait',
-    ciri: ['Lempar hurufnya', 'Poster nama tamu', 'Warna berani tiap bagian'],
+    ciri: ['Huruf kayu bisa digilas', 'Rol tinta ikut turun', 'Nama tamu ikut tercetak'],
   },
   {
     kode: 'ubin-kinetik',
