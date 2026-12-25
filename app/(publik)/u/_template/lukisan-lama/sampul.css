@@ -1,0 +1,82 @@
+/* Pembuka dan sampul Lukisan Lama. Kanvas memudar di --t-sibak; saat itu latar dan rumpun masih di letak yang sama (komposisi.ts). */
+.ll-pintu { background: #2c1b0c; cursor: none; }
+.ll-pintu[data-siap] { background: none; }
+.ll-kanvas, .ll-akar .ll-kanvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.ll-kanvas { pointer-events: none; }
+.ll-kapas { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.ll-akar .ll-kapas img { position: absolute; left: -17px; top: -17px; width: 186px; height: auto; max-width: none; filter: drop-shadow(5px 12px 6px #0009); }
+.ll-kapas i { position: absolute; left: -14px; top: -13px; width: 34px; height: 30px; border-radius: 48%; background: radial-gradient(circle at 40% 45%, #5a3712, #6b451ab3 50%, #6b451a00 72%); opacity: calc(var(--kotor, 0) * .92); }
+.ll-pintu:not([data-siap]) .ll-kapas { visibility: hidden; }
+.ll-akar .ll-kain { position: absolute; z-index: 2; left: 0; top: 0; width: 220px; height: auto; max-width: none; transform: translate3d(0, -320px, 0); filter: drop-shadow(0 16px 12px #0009); pointer-events: none; }
+.ll-sapa { position: absolute; z-index: 3; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); width: min(calc(100% - 36px), 390px); translate: -50% 0; cursor: auto; }
+.ll-sapa .tm-sapa { position: relative; padding: 32px 26px 30px; }
+.ll-sapa .tm-sapa strong { color: var(--anggur); font-size: 34px; }
+.ll-sapa .tm-sapa .tm-panjang { font-size: 23px; }
+.ll-sapa .tm-sapa p { max-width: 32ch; color: var(--tinta); font-size: 16px; line-height: 1.42; }
+.ll-akar .ll-sapa .ad-tombol { margin-top: 10px; }
+.ad-main .ll-sapa { animation: ll-turun .55s cubic-bezier(.5,0,.8,.4) forwards; }
+@keyframes ll-turun { to { transform: translateY(135%); } }
+.ad-main .ll-kapas { opacity: 0; transition: opacity .2s; }
+.ad-main .ll-kanvas { animation: ll-hilang .4s linear var(--t-sibak) forwards; }
+.ad-main .ll-pintu:not([data-siap]) { animation: ll-hilang .4s linear .2s forwards; }
+@keyframes ll-hilang { to { opacity: 0; } }
+.ad-main .ll-kain { transition: opacity .25s linear 1.1s; opacity: 0; }
+
+/* Sampul */
+.ll-akar .tm-panggung { --mempelai: min(61svh, 98svh - var(--papan)); background: #140b05; }
+.ll-akar .tm-latar { inset: 0 0 auto; height: calc(100svh - var(--papan) + 14px); transform: none; transform-origin: 50% 0; object-position: 50% 100%; }
+.ll-akar .tm-gelap { display: none; }
+.ll-akar .tm-panggung > .tm-latar { z-index: -3; }
+.ll-pendar { position: absolute; z-index: -2; left: 0; right: 0; top: 0; height: calc(100svh - var(--papan)); background: radial-gradient(56% 46% at 48% 46%, #ffcf7a42, #0000), radial-gradient(70% 40% at 50% 100%, #120903cc, #0000); }
+.ll-akar .tm-panggung > .ll-rumpun-0, .ll-akar .tm-panggung > .ll-rumpun-1 { z-index: -2; }
+/* Kelopak jatuh di belakang mempelai, supaya tidak melintas di wajah. */
+.ll-akar .tm-panggung > .ad-hujan { z-index: -1; }
+.ll-rumpun { --lebar: min(50vw, 60svh); position: absolute; left: 50%; top: 50svh; height: var(--t0); translate: -50% -50%; pointer-events: none; transform: translate(calc(var(--ex) * var(--lebar)), var(--ey)) rotate(var(--er)) scale(var(--es)); }
+.ll-akar .ll-rumpun img { width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 7px 9px #080401bf); }
+.ll-rumpun-0 { --ex: -.94; --ey: -4svh; --er: -34deg; --es: 1.12; } .ll-rumpun-1 { --ex: .96; --ey: -1svh; --er: 30deg; --es: 1.14; }
+.ll-rumpun-2 { --ex: -.8; --ey: 15svh; --er: 4deg; --es: 1.14; } .ll-rumpun-3 { --ex: .82; --ey: 15svh; --er: -4deg; --es: 1.14; }
+.ad-hidup .ll-rumpun img { animation: ll-angin 6s ease-in-out infinite alternate; transform-origin: 20% 90%; }
+.ad-hidup .ll-rumpun-3 img { transform-origin: 85% 90%; animation-delay: -2.6s; }
+.ad-main .ll-rumpun img { animation: none; }
+@keyframes ll-angin { from { transform: rotate(-1.3deg); } to { transform: rotate(1.5deg); } }
+.ll-akar .tm-mempelai { bottom: calc(var(--papan) - 6px); filter: drop-shadow(0 0 22px #120903) drop-shadow(0 8px 14px #0a0502b3); }
+.ll-akar .tm-relung { bottom: calc(var(--papan) + 12svh); width: min(62vw, 36svh, 340px); aspect-ratio: 760 / 950; padding: 0; overflow: visible; border: 0; border-radius: 0; background: url(/lukisan-lama/bingkai.webp) 50% / 100% 100% no-repeat; color: var(--emas); filter: drop-shadow(0 16px 18px #000b); }
+.ll-akar .tm-relung::before { content: ''; position: absolute; z-index: -1; inset: 13.6% 18.6% 14.5%; background: linear-gradient(160deg, #6d1a2b, #35101a); }
+.ll-akar .tm-relung img { position: absolute; z-index: -1; left: 18.6%; top: 13.6%; width: 62.8%; height: 71.9%; max-width: none; }
+.ll-papan { position: absolute; left: 0; right: 0; bottom: 0; height: var(--papan); --dinding: #3f101b; --dinding-terang: #86293b; background: radial-gradient(90% 120% at 20% 0, #6d1f2f, #0000 70%), var(--dinding); }
+.ll-papan .ll-damas { opacity: .2; }
+.ll-papan .ll-lis { top: -18px; height: 36px; }
+.ll-akar .tm-nama { bottom: 0; height: calc(var(--papan) - 18px); padding: 0 16px 34px; display: flex; flex-direction: column; justify-content: center; color: var(--emas); text-shadow: 0 2px 7px #1d060c; }
+.ll-akar .tm-dan { color: #f3a9a0; }
+.ll-akar .tm-nama h1 { font-size: min(calc((100vw - 34px) / (var(--panjang) + 3) / .505), calc((var(--papan) - 92px) * .66), 74px); line-height: 1.04; white-space: nowrap; }
+.ll-akar.ll-dua .tm-nama h1 { white-space: normal; font-size: min(calc((100vw - 34px) / var(--sisi) / .5), calc((var(--papan) - 92px) * .43), 58px); }
+.ll-akar .tm-nama p { color: var(--krem); font-size: 15px; letter-spacing: .04em; }
+.ll-akar .tm-gulir { z-index: 3; bottom: calc(6px + env(safe-area-inset-bottom)); background: none; color: var(--emas); }
+.ll-akar .tm-panggung > .ll-kupu { z-index: 2; --u: 42px; }
+
+.ad-diam .ll-papan, .ad-diam .ll-pendar, .ad-diam .ad-panggung .ll-kupu { visibility: hidden; }
+.ll-akar.ad-diam .tm-latar { transform: scale(var(--besar)); }
+.ll-akar.ad-main .tm-latar { animation: ll-mundur 1.7s cubic-bezier(.6,0,.2,1) calc(var(--t-sibak) + .1s) backwards; }
+@keyframes ll-mundur { from { transform: scale(var(--besar)); } }
+.ad-main .ll-rumpun { animation: ll-sibak 1.75s cubic-bezier(.55,0,.15,1) calc(var(--t-sibak) + .1s) backwards; }
+@keyframes ll-sibak { from { transform: translate(var(--x0), var(--y0)) rotate(var(--r0)) scale(1); } }
+.ad-main .ll-pendar { animation: ll-terbit 1.4s ease-out var(--t-hadir) backwards; }
+@keyframes ll-terbit { from { opacity: 0; } }
+.ad-main .ll-papan { animation: ll-naik .85s cubic-bezier(.2,.9,.3,1) calc(var(--t-hadir) + .1s) backwards; }
+@keyframes ll-naik { from { transform: translateY(150%); } }
+.ad-main .ll-kupu { animation-delay: 3s; }
+.ad-singkat.ad-main .ll-kain { transition-delay: .5s; } .ad-singkat.ad-main .ll-rumpun, .ad-singkat.ll-akar.ad-main .tm-latar { animation-duration: 1.1s; }
+
+@media (min-width: 900px) { .ll-rumpun-0, .ll-rumpun-1 { --es: 1.5; } .ll-rumpun-2, .ll-rumpun-3 { --es: 1.45; --ey: 10svh; } .ll-akar .tm-nama h1 { font-size: min(calc((var(--papan) - 92px) * .7), 86px); } }
+@media (max-height: 640px) and (max-width: 420px) { .ll-sapa .tm-sapa { padding-block: 26px 24px; } .ll-sapa .tm-sapa strong { font-size: 27px; } .ll-sapa .tm-sapa p { font-size: 15px; line-height: 1.32; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .ll-akar, .ll-akar.ll-dua { --papan: 0px; }
+  .ll-akar .tm-latar { height: 100svh; }
+  .ll-papan { left: 52%; height: 100%; } .ll-papan .ll-lis { display: none; }
+  .ll-akar .tm-panggung { --mempelai: 100svh; }
+  .ll-akar .tm-mempelai { left: 27%; bottom: -12svh; } .ll-akar .tm-relung { left: 26%; bottom: 12svh; width: 58svh; }
+  .ll-rumpun { --lebar: 24vw; --es: 1.9; } .ll-rumpun-0, .ll-rumpun-2 { transform: translate(-48vw, var(--ey)) rotate(var(--er)) scale(1.8); } .ll-rumpun-1, .ll-rumpun-3 { transform: translate(-1vw, var(--ey)) rotate(var(--er)) scale(1.8); }
+  .ll-akar .tm-nama { left: 52%; height: 100%; padding: 0 28px 24px; }
+  .ll-akar .tm-nama h1, .ll-akar.ll-dua .tm-nama h1 { font-size: min(58px, calc(42vw / var(--sisi) / .5)); white-space: normal; }
+  .ll-sapa { left: auto; right: 20px; bottom: 14px; translate: none; width: 350px; } .ll-sapa .tm-sapa { padding-block: 26px 24px; } .ll-sapa .tm-sapa strong { font-size: 26px; } .ll-sapa .tm-sapa p { font-size: 15px; line-height: 1.32; }
+}

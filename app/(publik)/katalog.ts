@@ -248,6 +248,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Buka alat pengepres', 'Kelopak tembus cahaya', 'Pres buket sendiri'],
   },
   {
+    kode: 'lukisan-lama',
+    nama: 'Lukisan Lama',
+    deskripsi: 'Tamu membersihkan lukisan kusam dengan kapas sampai warnanya menyala, lalu bunganya menyibak dan kalian muncul di baliknya.',
+    gambar: '/preview/lukisan-lama.png',
+    demo: '/demo/lukisan-lama',
+    orientasi: 'Portrait',
+    ciri: ['Bersihkan lukisannya', 'Bunga keluar dari bingkai', 'Pulihkan lukisan sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',
