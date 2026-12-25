@@ -24,8 +24,8 @@ katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template 
 
 User menilai 20 tema awal "masih kelihatan slop ai", lalu menyukai versi baru `layang-layang` ("aku suka lanjutkan"). Tiap tema ditulis ulang.
 
-- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`.
-- NEXT (usul urutan): `obrolan-hp`, `terminal-cinta`. Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
+- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`, `terminal-cinta`.
+- NEXT (usul urutan): `obrolan-hp`, . Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
 
 Resep:
 1. Satu benda nyata dan satu tempat. Buat satu foto acuan (Astrocade), lalu pakai sebagai `references` supaya cahaya dan bahannya sama.
