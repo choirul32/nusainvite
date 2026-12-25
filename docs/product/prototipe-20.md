@@ -19,15 +19,13 @@ katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template 
 - Headless lewat `/uji/<kode>` (lokal): data lain, nama panjang + 3 acara + 23 doa di 320 px, tanpa foto + undangan umum + 1 acara, sudah
   menjawab, dan demo. RSVP per acara, ubah jawaban, QR, dan doa diuji sampai database percobaan (PGlite) dengan `koran-pagi`.
 - Belum: HP Android dan iPhone sungguhan, axe, pembaca layar, RSVP ke Supabase produksi dari tiap tema.
-- `kampung-piksel` menampilkan masjid di latar desanya; kurang cocok untuk pasangan nonmuslim.
 
 ## Rombak mutu (mulai 2026-12-25)
 
 User menilai 20 tema awal "masih kelihatan slop ai", lalu menyukai versi baru `layang-layang` ("aku suka lanjutkan"). Tiap tema ditulis ulang.
 
-- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`.
-- NEXT (usul urutan): `kampung-piksel`,
-  `obrolan-hp`, `terminal-cinta`. Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
+- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`.
+- NEXT (usul urutan): `obrolan-hp`, `terminal-cinta`. Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
 
 Resep:
 1. Satu benda nyata dan satu tempat. Buat satu foto acuan (Astrocade), lalu pakai sebagai `references` supaya cahaya dan bahannya sama.

@@ -50,11 +50,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'kampung-piksel',
     nama: 'Kampung Piksel',
-    deskripsi: 'Gim piksel berlatar kampung. Kalian berdua berjalan menyusuri jalan desa mengikuti guliran tamu.',
+    deskripsi: 'Kampung bersulam kristik di kain strimin. Tamu menyulam nama, lalu mengikuti benang merah sampai ujung kain.',
     gambar: '/preview/kampung-piksel.png',
     demo: '/demo/kampung-piksel',
     orientasi: 'Portrait',
-    ciri: ['Tekan mulai', 'Berjalan saat digulir', 'Kumpulkan bunga'],
+    ciri: ['Nama disulam tusuk silang', 'Benang merah bisa ditarik', 'Foto di jendela rumah'],
   },
   {
     kode: 'tirai-manik',
