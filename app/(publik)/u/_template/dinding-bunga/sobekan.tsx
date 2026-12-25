@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { antre, kerapatan } from './antre';
+import { antre, kerapatan } from '../laris/antre';
 import { LAPIS, lukisDinding, siapkanDinding } from './lapis';
 import type { Kode } from './motif';
 import { lukisSisa, medan, muat, ubin, type Lubang, type Medan } from './sobek';

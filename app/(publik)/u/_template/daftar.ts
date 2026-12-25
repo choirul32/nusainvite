@@ -44,5 +44,6 @@ import './taman-kubis.tsx';
 import './menara-emas.tsx';
 import './ukir-jati.tsx';
 import './dinding-bunga.tsx';
+import './batik-buketan.tsx';
 
 export {};

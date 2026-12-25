@@ -1,4 +1,4 @@
-import { antre, kerapatan, napas } from './antre';
+import { antre, kerapatan, napas } from '../laris/antre';
 import type { Kode } from './motif';
 import { isiMotif, lukisSisa, medan, muat, ubin, type Lubang, type Medan } from './sobek';
 

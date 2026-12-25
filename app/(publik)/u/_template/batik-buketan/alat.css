@@ -1,0 +1,16 @@
+/* Permainan mencolet. */
+.bb-colet { display: grid; gap: 50px; }
+.bb-bentang { position: relative; margin: 0 -4px; box-shadow: 0 0 0 9px #b98238, 0 0 0 10.5px #6d4a1c, 0 0 0 16px #d6a657, 0 0 0 17.5px #6d4a1c, 0 18px 26px 12px #2a160859; }
+.bb-akar .bb-bentang canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--mori); cursor: pointer; }
+.bb-akar .bb-kuas { position: absolute; width: 40px; height: auto; max-width: none; opacity: 0; pointer-events: none; transform-origin: 50% 100%; filter: drop-shadow(5px 9px 5px #2a160866); }
+.bb-meja { text-align: center; }
+.bb-meja ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.bb-akar .bb-meja li button { position: relative; display: block; width: 100%; min-width: 44px; height: 54px; padding: 0; border: 0; background: none; }
+.bb-meja li i { position: absolute; inset: 5px 4px; background: linear-gradient(115deg, #ffffff5c, #0000 46%), var(--c); clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); }
+.bb-akar .bb-meja li button::before { content: ''; position: absolute; inset: 0; background: #a87c4e; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); }
+.bb-akar .bb-meja li button[aria-pressed='true']::before { background: var(--tinta); inset: -3px; }
+.bb-akar .bb-meja li button:disabled { opacity: .5; }
+.bb-akar .bb-meja .ad-baris .ad-tombol:disabled { opacity: .55; }
+.bb-hasil { display: grid; gap: 16px; justify-items: center; margin-top: 28px; }
+.bb-akar .bb-hasil img { width: min(100%, 260px); box-shadow: 0 8px 16px #2a160859; animation: ad-baca .5s ease-out; }
+@media (max-width: 345px) { .bb-meja ul { grid-template-columns: repeat(3, 1fr); } }

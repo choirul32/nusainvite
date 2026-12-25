@@ -1,0 +1,73 @@
+/* Batik Buketan: huruf, warna, kain yang meresap warna, tepi tumpal, dan mori tempat tulisan. */
+@font-face { font-family: 'BB Simonetta'; font-weight: 400; font-display: swap; src: url(/batik-buketan/font/simonetta.woff2) format('woff2'); }
+@font-face { font-family: 'BB Puritan'; font-weight: 400; font-display: swap; src: url(/batik-buketan/font/puritan-400.woff2) format('woff2'); }
+@font-face { font-family: 'BB Puritan'; font-weight: 700; font-display: swap; src: url(/batik-buketan/font/puritan-700.woff2) format('woff2'); }
+.bb-akar {
+  --u: 400px; --jari: 110px; --mori: #fbf5e6; --tinta: #3a2416; --soga: #7a451d; --merah: #a32b35;
+  --k-toska: url(/batik-buketan/k-toska.webp); --k-kuning: url(/batik-buketan/k-kuning.webp); --k-pink: url(/batik-buketan/k-pink.webp); --k-biru: url(/batik-buketan/k-biru.webp); --k-mengkudu: url(/batik-buketan/k-mengkudu.webp); --k-hijau: url(/batik-buketan/k-hijau.webp); --k-jingga: url(/batik-buketan/k-jingga.webp);
+  --g-toska: url(/batik-buketan/g-toska.webp); --g-kuning: url(/batik-buketan/g-kuning.webp); --g-pink: url(/batik-buketan/g-pink.webp); --g-biru: url(/batik-buketan/g-biru.webp); --g-mengkudu: url(/batik-buketan/g-mengkudu.webp); --g-hijau: url(/batik-buketan/g-hijau.webp); --g-jingga: url(/batik-buketan/g-jingga.webp);
+  /* w = warna dasar kain (tumpal), p = warna pekat di ujung rembesan */
+  --w-toska: #2f9385; --w-kuning: #dba437; --w-pink: #d6688f; --w-biru: #4a93c4; --w-mengkudu: #b23a34; --w-hijau: #6fa35a; --w-jingga: #dd8a5e;
+  --p-toska: #1c6f66; --p-kuning: #c08717; --p-pink: #b8426f; --p-biru: #2f74a8; --p-mengkudu: #8c2320; --p-hijau: #4c7f3b; --p-jingga: #c0663a;
+  --papan: max(23svh, 188px);
+  --tm-krem: var(--mori); --tm-malam: #2f9385; --tm-inti: #b26a12; --tm-tinta: var(--tinta); --tm-h: 30px; --t-hadir: 3.1s; --t-nama: 3.6s;
+  --ad-hias: 'BB Simonetta', Georgia, serif; --ad-tebal: 400; --ad-huruf: 'BB Puritan', system-ui, sans-serif; --ad-latar: var(--mori); --ad-teks: var(--tinta); --ad-warna-judul: var(--merah);
+  --ad-utama: var(--merah); --ad-utama-teks: #fff8ea; --ad-garis: #a87c4e; --ad-sudut: 0; --ad-isian: #fffdf6; --ad-isian-teks: var(--tinta); --ad-fokus: #0c5f8a; --ad-galat: #a3142f; --ad-kendali: var(--mori); --ad-kendali-teks: var(--tinta); --ad-lihat: var(--mori); --ad-lihat-teks: var(--tinta);
+}
+.bb-akar.bb-dua { --papan: max(29svh, 226px); }
+.bb-akar.ad-singkat { --t-hadir: 1.2s; --t-nama: 1.5s; }
+.bb-akar .ad-tombol { min-height: 50px; padding: 10px 20px; border: 0; background: #ecdcb9; color: var(--tinta); box-shadow: inset 0 0 0 3px #ecdcb9, inset 0 0 0 4.5px #a87c4e; }
+.bb-akar .ad-tombol.ad-utama { background: var(--merah); color: #fff8ea; box-shadow: inset 0 0 0 3px var(--merah), inset 0 0 0 4.5px #f3c9b4; }
+.bb-akar .ad-tombol.bb-terang { background: var(--mori); box-shadow: inset 0 0 0 3px var(--mori), inset 0 0 0 4.5px #a87c4e, 0 6px 12px #0d2a2655; }
+.bb-akar .ad-baris { justify-content: center; }
+
+/* Kain satu bagian */
+.bb-akar .ad-bagian::before { display: none; }
+.bb-akar:not(.ad-selesai) .ad-isi > main { display: none; }
+.bb-akar .bb-ruang { isolation: isolate; background: var(--mori); }
+.bb-akar .bb-polos { background: var(--mori) url(/batik-buketan/galaran.svg) 50% 0; }
+/* Meja colet: kain yang belum dicelup sama sekali. */
+.bb-akar .bb-polos.ad-b-main.ad-hidup, .bb-akar .bb-polos.ad-b-main.ad-tampak { background: linear-gradient(#fbf5e673 0 0), var(--g-hijau) 50% 0 / var(--u) auto; }
+.bb-kain, .bb-warna, .bb-serong { position: absolute; inset: 0; }
+.bb-kain { overflow: hidden; overflow: clip; pointer-events: none; }
+[data-dekat] > .bb-kain { background: var(--g) 50% 0 / var(--u) auto; }
+[data-dekat] > .bb-kain .bb-warna { background: var(--k) 50% 0 / var(--u) auto; }
+.bb-serong { clip-path: polygon(0 64%, 100% 40%, 100% 100%, 0 100%); }
+[data-dekat] > .bb-kain > .bb-serong { background: var(--g2) 50% 0 / var(--u) auto; }
+[data-dekat] > .bb-kain .bb-warna .bb-serong { background: var(--k2) 50% 0 / var(--u) auto; }
+/* Pertemuan dua tata warna: pita putih bertitik */
+.bb-kain > .bb-serong::after { content: ''; }
+.bb-celup { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + var(--jari)); overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--jari) + 1px) no-repeat, url(/batik-buketan/front.webp) 50% 100% / 960px var(--jari) repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--jari) + 1px) no-repeat, url(/batik-buketan/front.webp) 50% 100% / 960px var(--jari) repeat-x; will-change: transform; }
+.bb-warna { bottom: var(--jari); will-change: transform; }
+.bb-basah { position: absolute; left: 0; right: 0; top: 0; height: var(--jari); background: var(--pekat); -webkit-mask: url(/batik-buketan/basah.webp) 50% 0 / 960px var(--jari) repeat-x; mask: url(/batik-buketan/basah.webp) 50% 0 / 960px var(--jari) repeat-x; will-change: transform; }
+.bb-kain:not([data-usai]) .bb-celup:not([style]), .bb-kain:not([data-usai]) .bb-basah:not([style]) { visibility: hidden; }
+.bb-kain[data-usai] .bb-celup { -webkit-mask: none; mask: none; will-change: auto; }
+.bb-kain[data-usai] .bb-warna { will-change: auto; }
+.bb-kain[data-usai] .bb-basah { display: none; }
+
+/* Tepi atas: deret tumpal sewarna kainnya, menindih kain sebelumnya */
+.bb-tumpal { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(100% - 7px); height: 66px; pointer-events: none; filter: drop-shadow(0 -2px 3px #2a160855); }
+.bb-ruang > .bb-tumpal { bottom: auto; top: -59px; }
+.bb-tumpal i { position: absolute; inset: 0; background: var(--dasar, var(--merah)); -webkit-mask: url(/batik-buketan/tumpal-bentuk.svg) 50% 0 / 50.3px 66px repeat-x; mask: url(/batik-buketan/tumpal-bentuk.svg) 50% 0 / 50.3px 66px repeat-x; }
+.bb-tumpal i::after { content: ''; position: absolute; inset: 0; background: url(/batik-buketan/tumpal-garis.svg) 50% 0 / 50.3px 66px repeat-x; }
+.bb-polos > .bb-tumpal i { background: #b8763f; }
+
+/* Mori: kain putih bertepi tumpal kecil dan berumbai */
+.bb-mori { position: relative; padding: 46px 20px 44px; background: var(--pinggir) 50% 0 / 40px 34px repeat-x, var(--pinggir-b) 50% 100% / 40px 34px repeat-x, repeating-linear-gradient(#0000 0 2px, #7a451d0a 2px 3px), repeating-linear-gradient(90deg, #0000 0 2px, #7a451d0a 2px 3px), var(--mori); color: var(--tinta); box-shadow: 0 12px 22px #2a160859, 0 1px 3px #2a160866; }
+.bb-mori::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 11px; background: repeating-linear-gradient(90deg, #f3e8d0 0 2px, #cdb892 2px 2.6px, #0000 2.6px 5px); -webkit-mask: linear-gradient(#000 55%, #0000); mask: linear-gradient(#000 55%, #0000); }
+.bb-pink { --pinggir: url(/batik-buketan/pinggir-pink.svg); --pinggir-b: url(/batik-buketan/pinggir-pink-b.svg); } .bb-toska { --pinggir: url(/batik-buketan/pinggir-toska.svg); --pinggir-b: url(/batik-buketan/pinggir-toska-b.svg); }
+.bb-merah { --pinggir: url(/batik-buketan/pinggir-merah.svg); --pinggir-b: url(/batik-buketan/pinggir-merah-b.svg); } .bb-biru { --pinggir: url(/batik-buketan/pinggir-biru.svg); --pinggir-b: url(/batik-buketan/pinggir-biru-b.svg); }
+.bb-kuning { --pinggir: url(/batik-buketan/pinggir-kuning.svg); --pinggir-b: url(/batik-buketan/pinggir-kuning-b.svg); } .bb-hijau { --pinggir: url(/batik-buketan/pinggir-hijau.svg); --pinggir-b: url(/batik-buketan/pinggir-hijau-b.svg); }
+.bb-mori + .bb-mori { margin-top: 64px; }
+.bb-akar .bb-tangkai { position: absolute; z-index: 1; right: -44px; top: -104px; width: auto; height: 170px; max-width: none; rotate: 14deg; pointer-events: none; transform-origin: 40% 90%; filter: drop-shadow(3px 6px 4px #2a160866); }
+.bb-akar .bb-tangkai-bawah { right: auto; left: -46px; top: auto; bottom: -98px; height: 158px; rotate: 196deg; }
+.ad-hidup .bb-tangkai { animation: bb-angin 5.4s ease-in-out infinite alternate; }
+@keyframes bb-angin { from { transform: rotate(-1.8deg); } to { transform: rotate(2.4deg); } }
+
+.bb-akar .ad-kolom { z-index: 1; max-width: 480px; padding: 108px 32px 158px; }
+.bb-akar .ad-kaki { background: #3a2416; color: #f3e4c8; }
+.bb-judul { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 104px; padding: 20px 24px 42px; background: url(/batik-buketan/sulur.svg) 50% calc(100% - 13px) / 150px 22px no-repeat, var(--mori); box-shadow: inset 0 0 0 5px var(--mori), inset 0 0 0 6.5px var(--soga), inset 0 0 0 9px var(--mori), inset 0 0 0 10px #a87c4e, 0 10px 18px #2a160859; }
+.bb-akar .bb-judul .ad-judul { margin: 0; font-size: clamp(28px, 8vw, 44px); line-height: 1.12; }
+
+@media (max-width: 345px) { .bb-akar .ad-kolom { padding-inline: 20px; } .bb-mori { padding-inline: 14px; } .bb-akar .ad-tombol { padding-inline: 15px; } .bb-akar .ad-form fieldset span { font-size: 15px; } }
+@media (min-width: 700px) { .bb-akar { --u: 480px; } .bb-akar .ad-kolom { max-width: 540px; padding-block: 150px 190px; } .bb-mori { padding: 56px 40px 54px; } .bb-akar .bb-tangkai { height: 240px; right: -108px; top: -120px; } .bb-akar .bb-tangkai-bawah { right: auto; left: -112px; top: auto; bottom: -118px; height: 224px; } }
