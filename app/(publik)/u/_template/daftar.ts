@@ -42,5 +42,6 @@ import './tinta-pualam.tsx';
 import './retak-emas.tsx';
 import './taman-kubis.tsx';
 import './menara-emas.tsx';
+import './ukir-jati.tsx';
 
 export {};
