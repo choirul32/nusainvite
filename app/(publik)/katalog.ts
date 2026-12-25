@@ -257,6 +257,15 @@ export const TEMPLATE: Kartu[] = [
     ciri: ['Bersihkan lukisannya', 'Bunga keluar dari bingkai', 'Pulihkan lukisan sendiri'],
   },
   {
+    kode: 'permadani-bunga',
+    nama: 'Permadani Bunga',
+    deskripsi: 'Tamu menarik teropong di alat tenun. Permadani seribu bunga menenun dirinya sampai kelinci, landak, dan kalian muncul.',
+    gambar: '/preview/permadani-bunga.png',
+    demo: '/demo/permadani-bunga',
+    orientasi: 'Portrait',
+    ciri: ['Tenun permadaninya', 'Hewan tenun yang menyapa', 'Buat pola tenun sendiri'],
+  },
+  {
     kode: 'bunga',
     nama: 'Merangkai Buket',
     deskripsi: 'Kertas bungkus dibuka, tiap bagian menambah bunga ke buket, lalu tamu mengikat pitanya saat konfirmasi hadir.',

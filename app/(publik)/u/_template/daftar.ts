@@ -47,5 +47,6 @@ import './dinding-bunga.tsx';
 import './batik-buketan.tsx';
 import './herbarium.tsx';
 import './lukisan-lama.tsx';
+import './permadani-bunga.tsx';
 
 export {};

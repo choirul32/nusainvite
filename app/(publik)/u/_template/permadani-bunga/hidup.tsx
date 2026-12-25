@@ -1,0 +1,7 @@
+'use client';
+
+import KetukTumbuh from '../taman/ketuk';
+import { BUNGA, DAUN, KELOPAK } from './aset';
+import { suara } from './bunyi';
+
+export const Ketuk = () => <KetukTumbuh bunga={BUNGA} daun={DAUN.src} kelopak={KELOPAK.src} bunyi={suara.tumbuh} />;

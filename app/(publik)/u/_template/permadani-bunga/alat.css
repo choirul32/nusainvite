@@ -1,0 +1,15 @@
+/* Permainan menenun pola sendiri. */
+.pb-akar .pb-polos.ad-b-main { background: linear-gradient(#2a141059, #2a141033), #4a2f22 url(/permadani-bunga/lungsin.webp) 50% 0 / 48px 12px; }
+.pb-kisi { position: relative; width: min(100%, 360px); margin: 0 auto 60px; border: 24px solid #0000; border-image: var(--bingkai) 80 / 24px round; background: var(--krem); box-shadow: 0 16px 24px #1a0a068c; }
+.pb-akar .pb-kisi canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.pb-benang { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin: 0 -8px 12px; }
+.pb-akar .pb-benang button { display: grid; justify-items: center; width: 100%; min-height: 70px; padding: 7px 2px; border: 0; background: none; transition: transform .2s; }
+.pb-akar .pb-benang img { width: auto; height: 62px; filter: drop-shadow(1px 3px 2px #1a0a0666); }
+.pb-akar .pb-benang button[aria-pressed='true'] { box-shadow: inset 0 0 0 2.5px var(--merah); background: #fff8e6; transform: translateY(-4px); }
+.pb-ket { min-height: 3.1em; margin-bottom: 14px; text-align: center; }
+.pb-main .ad-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pb-akar .pb-main .ad-baris .ad-tombol { padding: 8px 5px; font-size: 16px; }
+.pb-hasil { display: grid; justify-items: center; gap: 34px; margin-top: 66px; }
+.pb-hasil[hidden] { display: grid; height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+.pb-hasil > div { position: relative; width: min(100%, 320px); box-shadow: 0 16px 26px #1a0a0699; overflow: clip; overflow-clip-margin: 60px; }
+.pb-akar .pb-hasil canvas { display: block; width: 100%; height: auto; }
