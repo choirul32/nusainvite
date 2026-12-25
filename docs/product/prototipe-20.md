@@ -24,8 +24,12 @@ katalog". Awalnya prototipe statis di `/prototipe`; sekarang ke-20-nya template 
 
 User menilai 20 tema awal "masih kelihatan slop ai", lalu menyukai versi baru `layang-layang` ("aku suka lanjutkan"). Tiap tema ditulis ulang.
 
-- Selesai: `layang-layang`, `taman-pasir`, `tirai-manik`, `kartu-pos`, `lipat-origami`, `bunga-garis`, `koran-pagi`, `kaset-kita`, `laut-dalam`, `empat-musim`, `aurora-utara`, `neon-hujan`, `ubin-kinetik`, `kota-isometrik`, `huruf-besar`, `gelombang-janji`, `komik-cinta`, `kampung-piksel`, `terminal-cinta`.
-- NEXT (usul urutan): `obrolan-hp`, . Empat yang terakhir bergaya digital atau gambar, jadi foto benda nyata belum tentu cocok.
+- Selesai semua (2026-12-26): ke-20 tema ditulis ulang dan tayang. Arahan dunia tiap tema dan resep lengkap: `ARAHAN-TEMA.md` dan
+  `RESEP-ROMBAK.md` di folder alat (lihat bawah).
+- NEXT: coba di HP Android dan iPhone sungguhan. Yang paling perlu dilihat: guliran pertama (rata-rata tersendat sekali 0,1 sampai 0,4 detik
+  di CPU 4x), `obrolan-hp` (median 18 ms per bingkai, terberat), `komik-cinta` (total 2,5 MB bila digulir habis), dan nama 12 huruf di 320 px
+  pada `kampung-piksel` dan `obrolan-hp` (terbaca, tetapi ramping atau kecil).
+- `neon-hujan` dan `kota-isometrik` dirakit dari sumber terpisah (`marketing/sumber-template/<kode>/kandidat/src`, lokal).
 
 Resep:
 1. Satu benda nyata dan satu tempat. Buat satu foto acuan (Astrocade), lalu pakai sebagai `references` supaya cahaya dan bahannya sama.
