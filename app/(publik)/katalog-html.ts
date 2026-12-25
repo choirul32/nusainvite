@@ -86,11 +86,11 @@ export const TEMPLATE_HTML: Kartu[] = [
   {
     kode: 'gelombang-janji',
     nama: 'Gelombang Janji',
-    deskripsi: 'Tamu menahan jari dan garis-garis bergetar sampai membentuk nama kalian. Tiap tamu punya gelombangnya sendiri.',
+    deskripsi: 'Tarik telepon kaleng sampai jendela terbuka, lalu ikuti benangnya menyusuri dua rumah kampung di siang terik.',
     gambar: '/preview/gelombang-janji.png',
     demo: '/demo/gelombang-janji',
     orientasi: 'Portrait',
-    ciri: ['Tahan untuk bersuara', 'Gelombang unik tiap tamu', 'Garis yang bisa dipetik'],
+    ciri: ['Benang bergetar saat disentuh', 'Foto di label kaleng', 'Jawaban meluncur di benang'],
   },
   {
     kode: 'kota-isometrik',
